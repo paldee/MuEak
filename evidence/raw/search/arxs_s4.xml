@@ -1,0 +1,194 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/Eu3eLemJK84G9S0ReOSLg6gb+qI</id>
+  <title>arXiv Query: search_query=all:"semantic drift" AND (all:tabular OR all:schema OR all:"data pipeline")&amp;id_list=&amp;start=0&amp;max_results=8</title>
+  <updated>2026-11-18T12:03:14Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=all:%22semantic+drift%22+AND+(all:tabular+OR+(all:schema+OR+all:%22data+pipeline%22))&amp;start=0&amp;max_results=8&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>8</opensearch:itemsPerPage>
+  <opensearch:totalResults>7</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2506.06870v1</id>
+    <title>Recursive Semantic Anchoring in ISO 639:2023: A Structural Extension to ISO/TC 37 Frameworks</title>
+    <updated>2025-06-07T17:36:13Z</updated>
+    <link href="https://arxiv.org/abs/2506.06870v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2506.06870v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>ISO 639:2023 unifies the ISO language-code family and introduces contextual metadata, but it lacks a machine-native mechanism for handling dialectal drift and creole mixtures. We propose a formalisation of recursive semantic anchoring, attaching to every language entity $χ$ a family of fixed-point operators $φ_{n,m}$ that model bounded semantic drift via the relation $φ_{n,m}(χ) = χ\oplus Δ(χ)$, where $Δ(χ)$ is a drift vector in a latent semantic manifold. The base anchor $φ_{0,0}$ recovers the canonical ISO 639:2023 identity, whereas $φ_{99,9}$ marks the maximal drift state that triggers a deterministic fallback. Using category theory, we treat the operators $φ_{n,m}$ as morphisms and drift vectors as arrows in a category $\mathrm{DriftLang}$. A functor $Φ: \mathrm{DriftLang} \to \mathrm{AnchorLang}$ maps every drifted object to its unique anchor and proves convergence. We provide an RDF/Turtle schema (\texttt{BaseLanguage}, \texttt{DriftedLanguage}, \texttt{ResolvedAnchor}) and worked examples -- e.g., $φ_{8,4}$ (Standard Mandarin) versus $φ_{8,7}$ (a colloquial variant), and $φ_{1,7}$ for Nigerian Pidgin anchored to English. Experiments with transformer models show higher accuracy in language identification and translation on noisy or code-switched input when the $φ$-indices are used to guide fallback routing. The framework is compatible with ISO/TC 37 and provides an AI-tractable, drift-aware semantic layer for future standards.</summary>
+    <category term="cs.LO" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-06-07T17:36:13Z</published>
+    <arxiv:comment>21 pages, no figures. Includes formal proofs, RDF/Turtle ontology schema, φ-index disambiguation cases, and evaluation of transformer-based AI models under semantic drift</arxiv:comment>
+    <arxiv:primary_category term="cs.LO"/>
+    <author>
+      <name>Bugra Kilictas</name>
+    </author>
+    <author>
+      <name>Faruk Alpay</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2508.07179v1</id>
+    <title>Schema Lineage Extraction at Scale: Multilingual Pipelines, Composite Evaluation, and Language-Model Benchmarks</title>
+    <updated>2025-08-10T05:04:32Z</updated>
+    <link href="https://arxiv.org/abs/2508.07179v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2508.07179v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Enterprise data pipelines, characterized by complex transformations across multiple programming languages, often cause a semantic disconnect between original metadata and downstream data. This "semantic drift" compromises data reproducibility and governance, and impairs the utility of services like retrieval-augmented generation (RAG) and text-to-SQL systems. To address this, a novel framework is proposed for the automated extraction of fine-grained schema lineage from multilingual enterprise pipeline scripts. This method identifies four key components: source schemas, source tables, transformation logic, and aggregation operations, creating a standardized representation of data transformations. For the rigorous evaluation of lineage quality, this paper introduces the Schema Lineage Composite Evaluation (SLiCE), a metric that assesses both structural correctness and semantic fidelity. A new benchmark is also presented, comprising 1,700 manually annotated lineages from real-world industrial scripts. Experiments were conducted with 12 language models, from 1.3B to 32B small language models (SLMs) to large language models (LLMs) like GPT-4o and GPT-4.1. The results demonstrate that the performance of schema lineage extraction scales with model size and the sophistication of prompting techniques. Specially, a 32B open-source model, using a single reasoning trace, can achieve performance comparable to the GPT series under standard prompting. This finding suggests a scalable and economical approach for deploying schema-aware agents in practical applications.</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.DB" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-08-10T05:04:32Z</published>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Jiaqi Yin</name>
+    </author>
+    <author>
+      <name>Yi-Wei Chen</name>
+    </author>
+    <author>
+      <name>Meng-Lung Lee</name>
+    </author>
+    <author>
+      <name>Xiya Liu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2508.12769v3</id>
+    <title>CRED-SQL: Enhancing Real-world Large Scale Database Text-to-SQL Parsing through Cluster Retrieval and Execution Description</title>
+    <updated>2025-08-20T08:11:10Z</updated>
+    <link href="https://arxiv.org/abs/2508.12769v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2508.12769v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Recent advances in large language models (LLMs) have significantly improved the accuracy of Text-to-SQL systems. However, a critical challenge remains: the semantic mismatch between natural language questions (NLQs) and their corresponding SQL queries. This issue is exacerbated in large-scale databases, where semantically similar attributes hinder schema linking and semantic drift during SQL generation, ultimately reducing model accuracy. To address these challenges, we introduce CRED-SQL, a framework designed for large-scale databases that integrates Cluster Retrieval and Execution Description. CRED-SQL first performs cluster-based large-scale schema retrieval to pinpoint the tables and columns most relevant to a given NLQ, alleviating schema mismatch. It then introduces an intermediate natural language representation-Execution Description Language (EDL)-to bridge the gap between NLQs and SQL. This reformulation decomposes the task into two stages: Text-to-EDL and EDL-to-SQL, leveraging LLMs' strong general reasoning capabilities while reducing semantic deviation. Extensive experiments on two large-scale, cross-domain benchmarks-SpiderUnion and BirdUnion-demonstrate that CRED-SQL achieves new state-of-the-art (SOTA) performance, validating its effectiveness and scalability. Our code is available at https://github.com/smduan/CRED-SQL.git</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-08-18T09:43:07Z</published>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Shaoming Duan</name>
+    </author>
+    <author>
+      <name>Zirui Wang</name>
+    </author>
+    <author>
+      <name>Chuanyi Liu</name>
+    </author>
+    <author>
+      <name>Zhibin Zhu</name>
+    </author>
+    <author>
+      <name>Yuhao Zhang</name>
+    </author>
+    <author>
+      <name>Peiyi Han</name>
+    </author>
+    <author>
+      <name>Liang Yan</name>
+    </author>
+    <author>
+      <name>Zewu Peng</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2605.03706v1</id>
+    <title>SAM-NER: Semantic Archetype Mediation for Zero-Shot Named Entity Recognition</title>
+    <updated>2026-05-05T12:54:17Z</updated>
+    <link href="https://arxiv.org/abs/2605.03706v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2605.03706v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Zero-shot Named Entity Recognition (ZS-NER) remains brittle under domain and schema shifts, where unseen label definitions often misalign with a large language model's (LLM's) intrinsic semantic organization. As a result, directly mapping entity mentions to fine-grained target labels can induce systematic semantic drift, especially when target schemas are novel or semantically overlapping. We propose \textbf{SAM-NER}, a three-stage framework based on \emph{Semantic Archetype Mediation} that stabilizes cross-domain transfer through an intermediate, domain-invariant archetype space. SAM-NER: (i) performs \emph{Entity Discovery} via cooperative extraction and consensus-based denoising to obtain high-coverage, high-fidelity entity spans; (ii) conducts \emph{Abstract Mediation} by projecting entities into a compact set of universal semantic archetypes distilled from high-level ontological abstractions; and (iii) applies \emph{Semantic Calibration} to resolve archetype-level predictions into target-domain types through constrained, definition-aligned inference with a frozen LLM. Experiments on the CrossNER benchmark show that SAM-NER consistently outperforms strong prior ZS-NER baselines in cross-domain settings. Our implementation will be open-sourced at https://github.com/DMIRLAB-Group/SAM-NER.</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-05-05T12:54:17Z</published>
+    <arxiv:comment>Accepted to Findings of ACL 2026</arxiv:comment>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Ruichu Cai</name>
+    </author>
+    <author>
+      <name>Juntao Gan</name>
+    </author>
+    <author>
+      <name>Miao Mai</name>
+    </author>
+    <author>
+      <name>Zhifeng Hao</name>
+    </author>
+    <author>
+      <name>Boyan Xu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2605.28557v1</id>
+    <title>Token Optimization Strategies for LLM-Based Oracle-to-PostgreSQL Migration</title>
+    <updated>2026-05-27T14:46:35Z</updated>
+    <link href="https://arxiv.org/abs/2605.28557v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2605.28557v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>LLMs are increasingly used for software modernization, code translation, and database migration. However, LLM-based Oracle2PostgreSQL migration remains constrained by high token consumption, long-context degradation, dialect-specific semantic differences, and the risk of semantic drift during query transformation. Direct inclusion of large Oracle SQL/PL-SQL artefacts, schema definitions, procedural logic, and migration instructions into the model context increases cost and may reduce generation quality. This paper shows token optimization as a constrained transformation problem in LLM-based Oracle2PostgreSQL migration. The study formalizes and evaluates twelve token optimization strategies: baseline representation, context pruning, minification, DSL-based semantic compression, metadata augmentation, context refactoring, schema distillation, adaptive routing, AST-based minification, identifier masking, output constraint enforcement, and hybrid optimization. The strategies are evaluated on samples of 10 and 100 Oracle SQL queries using Valid Syntax Rate, Exact Match, Semantic Match, CodeBLEU, and Token Efficiency. The results show that mild context pruning preserves semantic quality almost at the baseline level, achieving 89.75% Semantic Match on the 100-query sample compared with 89.80% for the unoptimized baseline. Adaptive routing provides the best practical trade-off, reducing input tokens by 8.72% and output tokens by 5.49% while maintaining 88.40% Semantic Match and increasing Token Efficiency by 6.67%. Aggressive schema distillation increases Token Efficiency by 132.22% but results in a 44.50-percentage-point decrease in Semantic Match. The findings demonstrate that token optimization cannot be treated as simple prompt shortening; it must be evaluated as a multi-objective migration problem balancing cost, syntactic validity, semantic preservation, and structural fidelity.</summary>
+    <category term="cs.LO" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-05-27T14:46:35Z</published>
+    <arxiv:comment>11 pages, 3 figures, 5 tables, 38 references</arxiv:comment>
+    <arxiv:primary_category term="cs.LO"/>
+    <author>
+      <name>Oleg Grynets</name>
+    </author>
+    <author>
+      <name>Dmytro Babarytskyi</name>
+    </author>
+    <author>
+      <name>Vasyl Lyashkevych</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2606.23107v1</id>
+    <title>A Dual-Track Framework for Template-Constrained LaTeX Conversion</title>
+    <updated>2026-06-22T09:51:11Z</updated>
+    <link href="https://arxiv.org/abs/2606.23107v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2606.23107v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>With the increasing demands for advanced document conversion, mapping structured Markdown drafts into template-compliant formats like LaTeX remains a challenge. Existing approaches largely depend on either deterministic rule-based converters or pure end-to-end Large Language Model (LLM) generation. The former fails to correctly handle asset insertions and template-specific constraints, while the latter tends to induce semantic drift, leading to hallucinations that are difficult to debug. To address these limitations, we introduce a robust Dual-Track Framework that systematically decouples template formatting from document processing: an offline track extracts template constraints into a reusable manifest, while an online track implements a hybrid execution pipeline. This pipeline confines LLM usage exclusively to reasoning-intensive components (e.g., semantic metadata, bibliographic references, and complex visual/tabular layouts) while delegating rule-based engines for deterministic processing. Empirical evaluation across 7 LaTeX templates and 56 published research papers demonstrates that our method preserves better structural fidelity, satisfies diverse layout constraints, and achieves a higher compilation success rate compared to the previous baselines.</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-06-22T09:51:11Z</published>
+    <arxiv:comment>6 pages (excluding references), 10 figures</arxiv:comment>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Chung Cheuk Hei</name>
+    </author>
+    <author>
+      <name>Liu Li</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2604.06762v1</id>
+    <title>ARuleCon: Agentic Security Rule Conversion</title>
+    <updated>2026-04-08T07:28:05Z</updated>
+    <link href="https://arxiv.org/abs/2604.06762v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2604.06762v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Security Information and Event Management (SIEM) systems make it possible for detecting intrusion anomalies in real-time manner by their applied security rules. However, the heterogeneity of vendor-specific rules (e.g., Splunk SPL, Microsoft KQL, IBM AQL, Google YARA-L, and RSA ESA) makes cross-platform rule reuse extremely difficult, requiring deep domain knowledge for reliable conversion. As a result, an autonomous and accurate rule conversion framework can significantly lead to effort savings, preserving the value of existing rules. In this paper, we propose ARuleCon, an agentic SIEM-rule conversion approach. Using ARuleCon, the security professionals do not need to distill the source rules' logic, the documentation of the target rules and ARuleCon can purposely convert to the target vendors without more intervention. To achieve this, ARuleCon is equipped with conversion/schema mismatches, and Python-based consistency check that running both source and target rules in controlled test environments to mitigate subtle semantic drifts. We present a comprehensive evaluation of ARuleCon ranging from textual alignment and the execution success, showcasing ARuleCon can convert rules with high fidelity, outperforming the baseline LLM model by 15% averagely. Finally, we perform case studies and interview with our industry collaborators in Singtel Singapore, which showcases that ARuleCon can significantly save expert's time on understanding cross-SIEM's documentation and remapping logic.</summary>
+    <category term="cs.CR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-04-08T07:28:05Z</published>
+    <arxiv:comment>This paper has been accepted for publication at WWW 2026</arxiv:comment>
+    <arxiv:primary_category term="cs.CR"/>
+    <author>
+      <name>Ming Xu</name>
+    </author>
+    <author>
+      <name>Hongtai Wang</name>
+    </author>
+    <author>
+      <name>Yanpei Guo</name>
+    </author>
+    <author>
+      <name>Zhengmin Yu</name>
+    </author>
+    <author>
+      <name>Weili Han</name>
+    </author>
+    <author>
+      <name>Hoon Wei Lim</name>
+    </author>
+    <author>
+      <name>Jin Song Dong</name>
+    </author>
+    <author>
+      <name>Jiaheng Zhang</name>
+    </author>
+  </entry>
+</feed>

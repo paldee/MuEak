@@ -1,0 +1,100 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/AFlKF8JvRcu+o7nhShutEIaD7kg</id>
+  <title>arXiv Query: search_query=all:"open food facts"&amp;id_list=&amp;start=0&amp;max_results=8</title>
+  <updated>2026-11-18T12:24:04Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=all:%22open+food+facts%22&amp;start=0&amp;max_results=8&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>8</opensearch:itemsPerPage>
+  <opensearch:totalResults>3</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2512.17169v1</id>
+    <title>Application of machine learning to predict food processing level using Open Food Facts</title>
+    <updated>2025-12-19T02:10:59Z</updated>
+    <link href="https://arxiv.org/abs/2512.17169v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2512.17169v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Ultra-processed foods are increasingly linked to health issues like obesity, cardiovascular disease, type 2 diabetes, and mental health disorders due to poor nutritional quality. This first-of-its-kind study at such a scale uses machine learning to classify food processing levels (NOVA) based on the Open Food Facts dataset of over 900,000 products. Models including LightGBM, Random Forest, and CatBoost were trained on nutrient concentration data. LightGBM performed best, achieving 80-85% accuracy across different nutrient panels and effectively distinguishing minimally from ultra-processed foods. Exploratory analysis revealed strong associations between higher NOVA classes and lower Nutri-Scores, indicating poorer nutritional quality. Products in NOVA 3 and 4 also had higher carbon footprints and lower Eco-Scores, suggesting greater environmental impact. Allergen analysis identified gluten and milk as common in ultra-processed items, posing risks to sensitive individuals. Categories like Cakes and Snacks were dominant in higher NOVA classes, which also had more additives, highlighting the role of ingredient modification. This study, leveraging the largest dataset of NOVA-labeled products, emphasizes the health, environmental, and allergenic implications of food processing and showcases machine learning's value in scalable classification. A user-friendly web tool is available for NOVA prediction using nutrient data: https://cosylab.iiitd.edu.in/foodlabel/.</summary>
+    <category term="q-bio.BM" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-12-19T02:10:59Z</published>
+    <arxiv:comment>27 Pages (22 Pages of Main Manuscript + Supplementary Material), 7 Figures, 1 Table</arxiv:comment>
+    <arxiv:primary_category term="q-bio.BM"/>
+    <author>
+      <name>Nalin Arora</name>
+    </author>
+    <author>
+      <name>Aviral Chauhan</name>
+    </author>
+    <author>
+      <name>Siddhant Rana</name>
+    </author>
+    <author>
+      <name>Mahansh Aditya</name>
+    </author>
+    <author>
+      <name>Sumit Bhagat</name>
+    </author>
+    <author>
+      <name>Aditya Kumar</name>
+    </author>
+    <author>
+      <name>Akash Kumar</name>
+    </author>
+    <author>
+      <name>Akanksh Semar</name>
+    </author>
+    <author>
+      <name>Ayush Vikram Singh</name>
+    </author>
+    <author>
+      <name>Ganesh Bagler</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2505.17087v2</id>
+    <title>Informatics for Food Processing</title>
+    <updated>2026-04-03T20:12:56Z</updated>
+    <link href="https://arxiv.org/abs/2505.17087v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2505.17087v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>This chapter explores the evolution, classification, and health implications of food processing, while emphasizing the transformative role of machine learning, artificial intelligence (AI), and data science in advancing food informatics. It begins with a historical overview and a critical review of traditional classification frameworks such as NOVA, Nutri-Score, and SIGA, highlighting their strengths and limitations, particularly the subjectivity and reproducibility challenges that hinder epidemiological research and public policy. To address these issues, the chapter presents novel computational approaches, including FoodProX, a random forest model trained on nutrient composition data to infer processing levels and generate a continuous FPro score. It also explores how large language models like BERT and BioBERT can semantically embed food descriptions and ingredient lists for predictive tasks, even in the presence of missing data. A key contribution of the chapter is a novel case study using the Open Food Facts database, showcasing how multimodal AI models can integrate structured and unstructured data to classify foods at scale, offering a new paradigm for food processing assessment in public health and research.</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CY" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.DB" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-05-20T20:44:31Z</published>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Gordana Ispirova</name>
+    </author>
+    <author>
+      <name>Michael Sebek</name>
+    </author>
+    <author>
+      <name>Giulia Menichetti</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.01612v1</id>
+    <title>Halal-NeSyNet: Clause-Scoped Neuro-Symbolic Cross-Attention for Automated Food Ingredient Auditing and Risk-Aware Halal Logistics Triage</title>
+    <updated>2026-11-01T05:56:41Z</updated>
+    <link href="https://arxiv.org/abs/2611.01612v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.01612v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Verifying that a packaged food is Halal requires reading ingredient declarations and E-number additives before goods enter certified warehouses. Dual-origin additives such as E471, E422, E441 and E920 are Mushbooh (doubtful) unless a botanical, microbial or certified-Halal qualifier appears in the same ingredient clause, so a plant-based qualifier on one clause must not clear an unqualified additive in another. We call a failure to respect this scope cross-clause modifier confounding and build a benchmark of 3,199 items (277 Open Food Facts records and 2,922 template-generated clause-swap items, labelled by an explicit 50-code rule base rather than by a certification authority) with a 540-item counterfactual suite. We propose Halal-NeSyNet, which couples a DistilBERT encoder with a 16-dimensional rule-derived symbolic vector through cross-attention and gated fusion, trained with an asymmetric false-Halal risk loss. Over five seeds, text-only TF-IDF baselines reach 86.25-86.71 % accuracy with 13.42-21.73 % false-Halal leakage and 6.33-26.00 % counterfactual triad consistency, whereas Halal-NeSyNet reaches 97.04+/-0.34 % and 99.67+/-0.50 %. Gradient boosting given the same symbolic vector reaches 96.25+/-1.24 % (+0.59 points from Halal-NeSyNet, 95 % CI [-1.11, +2.28]), so most of the gain comes from clause-scoped symbolic features and not from the network, and the risk loss did not help. Holding out whole template families, text-only models fall to 61.91-78.35 %, Halal-NeSyNet to 90.87+/-11.76 % and logistic regression with the symbolic vector to 91.11+/-2.88 %, with far more spread for Halal-NeSyNet. A three-lane receiving simulation auto-clears 49.33 % of cargo at 0.76 % green-lane contamination. Because labels and features come from one rule engine and 91.3 % of the items are templated, the results measure fidelity to a rule policy, not religious certification.</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-01T05:56:41Z</published>
+    <arxiv:comment>14 pages, 7 figures, 13 tables</arxiv:comment>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Mochamad Rizal Fauzan</name>
+    </author>
+    <author>
+      <name>Naila Nursyifa</name>
+    </author>
+    <author>
+      <name>Irgi Surya</name>
+    </author>
+  </entry>
+</feed>

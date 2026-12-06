@@ -1,0 +1,7 @@
+Error: Conversion Error: Type DOUBLE with value 9.30698521208023e+18 can't be cast because the value is out of range for the destination type INT64
+
+LINE 1: ...), CAST(ROUND(CAST(r."1996" AS DOUBLE) * 1000000) AS BIGINT), CAST(ROUND(CAST(r."1997" AS DOUBLE) * 1000000) AS BIGINT...
+                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Caused by:
+    Error code 1: Unknown error code

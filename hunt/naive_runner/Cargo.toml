@@ -1,0 +1,8 @@
+[package]
+name = "naive_runner"
+version = "0.1.0"
+edition = "2021"
+[dependencies]
+dc-engine = { path = "../../dcert/crates/dc-engine" }
+anyhow = "1"
+[workspace]

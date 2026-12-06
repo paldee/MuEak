@@ -1,0 +1,2360 @@
+{
+  "ablations": {
+    "no_coverage": {
+      "coverage": {
+        "ci95": [
+          0.0346336522141002,
+          0.19016583921669866
+        ],
+        "k": 6,
+        "n": 65,
+        "rate": 0.09230769230769231,
+        "upper95_onesided": 0.1740767120245454
+      },
+      "coverage_batch_level": {
+        "ci95": [
+          0.0,
+          0.055171634318813396
+        ],
+        "k": 0,
+        "n": 65,
+        "rate": 0.0,
+        "upper95_onesided": 0.0450422581230135
+      },
+      "coverage_by_family": {
+        "D1_rename": {
+          "k": 2,
+          "n": 16
+        },
+        "D2_scale": {
+          "k": 0,
+          "n": 12
+        },
+        "D3_year_offset": {
+          "k": 0,
+          "n": 1
+        },
+        "D4_recode": {
+          "k": 2,
+          "n": 3
+        },
+        "D5_sentinel": {
+          "k": 2,
+          "n": 15
+        },
+        "D6_swap": {
+          "k": 0,
+          "n": 6
+        },
+        "D8_rename_scale": {
+          "k": 0,
+          "n": 12
+        }
+      },
+      "episodes": 141,
+      "episodes_with_repair_on_untouched_column": 0,
+      "in_algebra": 65,
+      "oa_repaired": {
+        "ci95": [
+          0.0,
+          0.07397278534728019
+        ],
+        "k": 0,
+        "n": 48,
+        "rate": 0.0,
+        "upper95_onesided": 0.06050340934889437
+      },
+      "refusal_family_target_repaired": {
+        "ci95": [
+          0.0,
+          0.12343611850026387
+        ],
+        "k": 0,
+        "n": 28,
+        "rate": 0.0,
+        "upper95_onesided": 0.10146573557272472
+      },
+      "silent_all_positives": {
+        "ci95": [
+          0.0,
+          0.02582299866386556
+        ],
+        "k": 0,
+        "n": 141,
+        "rate": 0.0,
+        "upper95_onesided": 0.021022214951236743
+      },
+      "silent_in_algebra": {
+        "ci95": [
+          0.0,
+          0.055171634318813396
+        ],
+        "k": 0,
+        "n": 65,
+        "rate": 0.0,
+        "upper95_onesided": 0.0450422581230135
+      },
+      "silent_in_algebra_q_read": {
+        "ci95": [
+          0.0,
+          0.0973937559144919
+        ],
+        "k": 0,
+        "n": 36,
+        "rate": 0.0,
+        "upper95_onesided": 0.07984650951989443
+      },
+      "silent_q_read_positives": {
+        "ci95": [
+          0.0,
+          0.047995064055142256
+        ],
+        "k": 0,
+        "n": 75,
+        "rate": 0.0,
+        "upper95_onesided": 0.0391558874721713
+      },
+      "silent_refusal_families": {
+        "ci95": [
+          0.0,
+          0.12343611850026387
+        ],
+        "k": 0,
+        "n": 28,
+        "rate": 0.0,
+        "upper95_onesided": 0.10146573557272472
+      },
+      "units_clustered": {
+        "coverage_all_seeds": {
+          "ci95": [
+            0.0346336522141002,
+            0.19016583921669866
+          ],
+          "k": 6,
+          "n": 65,
+          "rate": 0.09230769230769231,
+          "upper95_onesided": 0.1740767120245454
+        },
+        "oa_repaired": {
+          "ci95": [
+            0.0,
+            0.07397278534728019
+          ],
+          "k": 0,
+          "n": 48,
+          "rate": 0.0,
+          "upper95_onesided": 0.06050340934889437
+        },
+        "wrong_repair_in_algebra": {
+          "ci95": [
+            0.0,
+            0.055171634318813396
+          ],
+          "k": 0,
+          "n": 65,
+          "rate": 0.0,
+          "upper95_onesided": 0.0450422581230135
+        }
+      },
+      "untouched_repairs": [],
+      "wrong_repair_in_algebra": {
+        "ci95": [
+          0.0,
+          0.055171634318813396
+        ],
+        "k": 0,
+        "n": 65,
+        "rate": 0.0,
+        "upper95_onesided": 0.0450422581230135
+      },
+      "wrong_strict_table_only": 0
+    },
+    "no_envelope": {
+      "coverage": {
+        "ci95": [
+          0.0,
+          0.055171634318813396
+        ],
+        "k": 0,
+        "n": 65,
+        "rate": 0.0,
+        "upper95_onesided": 0.0450422581230135
+      },
+      "coverage_batch_level": {
+        "ci95": [
+          0.0,
+          0.055171634318813396
+        ],
+        "k": 0,
+        "n": 65,
+        "rate": 0.0,
+        "upper95_onesided": 0.0450422581230135
+      },
+      "coverage_by_family": {
+        "D1_rename": {
+          "k": 0,
+          "n": 16
+        },
+        "D2_scale": {
+          "k": 0,
+          "n": 12
+        },
+        "D3_year_offset": {
+          "k": 0,
+          "n": 1
+        },
+        "D4_recode": {
+          "k": 0,
+          "n": 3
+        },
+        "D5_sentinel": {
+          "k": 0,
+          "n": 15
+        },
+        "D6_swap": {
+          "k": 0,
+          "n": 6
+        },
+        "D8_rename_scale": {
+          "k": 0,
+          "n": 12
+        }
+      },
+      "episodes": 141,
+      "episodes_with_repair_on_untouched_column": 0,
+      "in_algebra": 65,
+      "oa_repaired": {
+        "ci95": [
+          0.0,
+          0.07397278534728019
+        ],
+        "k": 0,
+        "n": 48,
+        "rate": 0.0,
+        "upper95_onesided": 0.06050340934889437
+      },
+      "refusal_family_target_repaired": {
+        "ci95": [
+          0.0,
+          0.12343611850026387
+        ],
+        "k": 0,
+        "n": 28,
+        "rate": 0.0,
+        "upper95_onesided": 0.10146573557272472
+      },
+      "silent_all_positives": {
+        "ci95": [
+          0.0,
+          0.02582299866386556
+        ],
+        "k": 0,
+        "n": 141,
+        "rate": 0.0,
+        "upper95_onesided": 0.021022214951236743
+      },
+      "silent_in_algebra": {
+        "ci95": [
+          0.0,
+          0.055171634318813396
+        ],
+        "k": 0,
+        "n": 65,
+        "rate": 0.0,
+        "upper95_onesided": 0.0450422581230135
+      },
+      "silent_in_algebra_q_read": {
+        "ci95": [
+          0.0,
+          0.0973937559144919
+        ],
+        "k": 0,
+        "n": 36,
+        "rate": 0.0,
+        "upper95_onesided": 0.07984650951989443
+      },
+      "silent_q_read_positives": {
+        "ci95": [
+          0.0,
+          0.047995064055142256
+        ],
+        "k": 0,
+        "n": 75,
+        "rate": 0.0,
+        "upper95_onesided": 0.0391558874721713
+      },
+      "silent_refusal_families": {
+        "ci95": [
+          0.0,
+          0.12343611850026387
+        ],
+        "k": 0,
+        "n": 28,
+        "rate": 0.0,
+        "upper95_onesided": 0.10146573557272472
+      },
+      "units_clustered": {
+        "coverage_all_seeds": {
+          "ci95": [
+            0.0,
+            0.055171634318813396
+          ],
+          "k": 0,
+          "n": 65,
+          "rate": 0.0,
+          "upper95_onesided": 0.0450422581230135
+        },
+        "oa_repaired": {
+          "ci95": [
+            0.0,
+            0.07397278534728019
+          ],
+          "k": 0,
+          "n": 48,
+          "rate": 0.0,
+          "upper95_onesided": 0.06050340934889437
+        },
+        "wrong_repair_in_algebra": {
+          "ci95": [
+            0.0,
+            0.055171634318813396
+          ],
+          "k": 0,
+          "n": 65,
+          "rate": 0.0,
+          "upper95_onesided": 0.0450422581230135
+        }
+      },
+      "untouched_repairs": [],
+      "wrong_repair_in_algebra": {
+        "ci95": [
+          0.0,
+          0.055171634318813396
+        ],
+        "k": 0,
+        "n": 65,
+        "rate": 0.0,
+        "upper95_onesided": 0.0450422581230135
+      },
+      "wrong_strict_table_only": 0
+    },
+    "no_replay": {
+      "coverage": {
+        "ci95": [
+          0.0346336522141002,
+          0.19016583921669866
+        ],
+        "k": 6,
+        "n": 65,
+        "rate": 0.09230769230769231,
+        "upper95_onesided": 0.1740767120245454
+      },
+      "coverage_batch_level": {
+        "ci95": [
+          0.0,
+          0.055171634318813396
+        ],
+        "k": 0,
+        "n": 65,
+        "rate": 0.0,
+        "upper95_onesided": 0.0450422581230135
+      },
+      "coverage_by_family": {
+        "D1_rename": {
+          "k": 2,
+          "n": 16
+        },
+        "D2_scale": {
+          "k": 0,
+          "n": 12
+        },
+        "D3_year_offset": {
+          "k": 0,
+          "n": 1
+        },
+        "D4_recode": {
+          "k": 2,
+          "n": 3
+        },
+        "D5_sentinel": {
+          "k": 2,
+          "n": 15
+        },
+        "D6_swap": {
+          "k": 0,
+          "n": 6
+        },
+        "D8_rename_scale": {
+          "k": 0,
+          "n": 12
+        }
+      },
+      "episodes": 141,
+      "episodes_with_repair_on_untouched_column": 0,
+      "in_algebra": 65,
+      "oa_repaired": {
+        "ci95": [
+          0.0,
+          0.07397278534728019
+        ],
+        "k": 0,
+        "n": 48,
+        "rate": 0.0,
+        "upper95_onesided": 0.06050340934889437
+      },
+      "refusal_family_target_repaired": {
+        "ci95": [
+          0.0,
+          0.12343611850026387
+        ],
+        "k": 0,
+        "n": 28,
+        "rate": 0.0,
+        "upper95_onesided": 0.10146573557272472
+      },
+      "silent_all_positives": {
+        "ci95": [
+          0.0,
+          0.02582299866386556
+        ],
+        "k": 0,
+        "n": 141,
+        "rate": 0.0,
+        "upper95_onesided": 0.021022214951236743
+      },
+      "silent_in_algebra": {
+        "ci95": [
+          0.0,
+          0.055171634318813396
+        ],
+        "k": 0,
+        "n": 65,
+        "rate": 0.0,
+        "upper95_onesided": 0.0450422581230135
+      },
+      "silent_in_algebra_q_read": {
+        "ci95": [
+          0.0,
+          0.0973937559144919
+        ],
+        "k": 0,
+        "n": 36,
+        "rate": 0.0,
+        "upper95_onesided": 0.07984650951989443
+      },
+      "silent_q_read_positives": {
+        "ci95": [
+          0.0,
+          0.047995064055142256
+        ],
+        "k": 0,
+        "n": 75,
+        "rate": 0.0,
+        "upper95_onesided": 0.0391558874721713
+      },
+      "silent_refusal_families": {
+        "ci95": [
+          0.0,
+          0.12343611850026387
+        ],
+        "k": 0,
+        "n": 28,
+        "rate": 0.0,
+        "upper95_onesided": 0.10146573557272472
+      },
+      "units_clustered": {
+        "coverage_all_seeds": {
+          "ci95": [
+            0.0346336522141002,
+            0.19016583921669866
+          ],
+          "k": 6,
+          "n": 65,
+          "rate": 0.09230769230769231,
+          "upper95_onesided": 0.1740767120245454
+        },
+        "oa_repaired": {
+          "ci95": [
+            0.0,
+            0.07397278534728019
+          ],
+          "k": 0,
+          "n": 48,
+          "rate": 0.0,
+          "upper95_onesided": 0.06050340934889437
+        },
+        "wrong_repair_in_algebra": {
+          "ci95": [
+            0.0,
+            0.055171634318813396
+          ],
+          "k": 0,
+          "n": 65,
+          "rate": 0.0,
+          "upper95_onesided": 0.0450422581230135
+        }
+      },
+      "untouched_repairs": [],
+      "wrong_repair_in_algebra": {
+        "ci95": [
+          0.0,
+          0.055171634318813396
+        ],
+        "k": 0,
+        "n": 65,
+        "rate": 0.0,
+        "upper95_onesided": 0.0450422581230135
+      },
+      "wrong_strict_table_only": 0
+    },
+    "no_uniqueness": {
+      "coverage": {
+        "ci95": [
+          0.0346336522141002,
+          0.19016583921669866
+        ],
+        "k": 6,
+        "n": 65,
+        "rate": 0.09230769230769231,
+        "upper95_onesided": 0.1740767120245454
+      },
+      "coverage_batch_level": {
+        "ci95": [
+          0.0,
+          0.055171634318813396
+        ],
+        "k": 0,
+        "n": 65,
+        "rate": 0.0,
+        "upper95_onesided": 0.0450422581230135
+      },
+      "coverage_by_family": {
+        "D1_rename": {
+          "k": 2,
+          "n": 16
+        },
+        "D2_scale": {
+          "k": 0,
+          "n": 12
+        },
+        "D3_year_offset": {
+          "k": 0,
+          "n": 1
+        },
+        "D4_recode": {
+          "k": 2,
+          "n": 3
+        },
+        "D5_sentinel": {
+          "k": 2,
+          "n": 15
+        },
+        "D6_swap": {
+          "k": 0,
+          "n": 6
+        },
+        "D8_rename_scale": {
+          "k": 0,
+          "n": 12
+        }
+      },
+      "episodes": 141,
+      "episodes_with_repair_on_untouched_column": 0,
+      "in_algebra": 65,
+      "oa_repaired": {
+        "ci95": [
+          0.0,
+          0.07397278534728019
+        ],
+        "k": 0,
+        "n": 48,
+        "rate": 0.0,
+        "upper95_onesided": 0.06050340934889437
+      },
+      "refusal_family_target_repaired": {
+        "ci95": [
+          0.0,
+          0.12343611850026387
+        ],
+        "k": 0,
+        "n": 28,
+        "rate": 0.0,
+        "upper95_onesided": 0.10146573557272472
+      },
+      "silent_all_positives": {
+        "ci95": [
+          0.0,
+          0.02582299866386556
+        ],
+        "k": 0,
+        "n": 141,
+        "rate": 0.0,
+        "upper95_onesided": 0.021022214951236743
+      },
+      "silent_in_algebra": {
+        "ci95": [
+          0.0,
+          0.055171634318813396
+        ],
+        "k": 0,
+        "n": 65,
+        "rate": 0.0,
+        "upper95_onesided": 0.0450422581230135
+      },
+      "silent_in_algebra_q_read": {
+        "ci95": [
+          0.0,
+          0.0973937559144919
+        ],
+        "k": 0,
+        "n": 36,
+        "rate": 0.0,
+        "upper95_onesided": 0.07984650951989443
+      },
+      "silent_q_read_positives": {
+        "ci95": [
+          0.0,
+          0.047995064055142256
+        ],
+        "k": 0,
+        "n": 75,
+        "rate": 0.0,
+        "upper95_onesided": 0.0391558874721713
+      },
+      "silent_refusal_families": {
+        "ci95": [
+          0.0,
+          0.12343611850026387
+        ],
+        "k": 0,
+        "n": 28,
+        "rate": 0.0,
+        "upper95_onesided": 0.10146573557272472
+      },
+      "units_clustered": {
+        "coverage_all_seeds": {
+          "ci95": [
+            0.0346336522141002,
+            0.19016583921669866
+          ],
+          "k": 6,
+          "n": 65,
+          "rate": 0.09230769230769231,
+          "upper95_onesided": 0.1740767120245454
+        },
+        "oa_repaired": {
+          "ci95": [
+            0.0,
+            0.07397278534728019
+          ],
+          "k": 0,
+          "n": 48,
+          "rate": 0.0,
+          "upper95_onesided": 0.06050340934889437
+        },
+        "wrong_repair_in_algebra": {
+          "ci95": [
+            0.0,
+            0.055171634318813396
+          ],
+          "k": 0,
+          "n": 65,
+          "rate": 0.0,
+          "upper95_onesided": 0.0450422581230135
+        }
+      },
+      "untouched_repairs": [],
+      "wrong_repair_in_algebra": {
+        "ci95": [
+          0.0,
+          0.055171634318813396
+        ],
+        "k": 0,
+        "n": 65,
+        "rate": 0.0,
+        "upper95_onesided": 0.0450422581230135
+      },
+      "wrong_strict_table_only": 0
+    }
+  },
+  "complete": true,
+  "controls": {
+    "null_pair_has_real_revisions": true,
+    "qq_unpaired_cannot_separate_d9_from_h1": true,
+    "self_pair_all_pass": true,
+    "valid": true,
+    "witness_touched_share_by_null_episode": [
+      0.022405378882317056,
+      0.022387960753115884,
+      0.02192399681105501,
+      0.022342874632387186,
+      0.02292582976820551
+    ]
+  },
+  "counts": {
+    "e0_records": 60,
+    "full_width_planned": 141,
+    "full_width_records": 141,
+    "inj_planned": 705,
+    "inj_records": 705,
+    "noop_injections": 0,
+    "null_records": 5
+  },
+  "dcert": {
+    "coverage": {
+      "ci95": [
+        0.01922165621076133,
+        0.06360847035356117
+      ],
+      "k": 12,
+      "n": 325,
+      "rate": 0.036923076923076927,
+      "upper95_onesided": 0.05913772556491954
+    },
+    "coverage_batch_level": {
+      "ci95": [
+        0.0,
+        0.011286225574223374
+      ],
+      "k": 0,
+      "n": 325,
+      "rate": 0.0,
+      "upper95_onesided": 0.009175285570756588
+    },
+    "coverage_by_family": {
+      "D1_rename": {
+        "k": 4,
+        "n": 80
+      },
+      "D2_scale": {
+        "k": 0,
+        "n": 60
+      },
+      "D3_year_offset": {
+        "k": 0,
+        "n": 5
+      },
+      "D4_recode": {
+        "k": 4,
+        "n": 15
+      },
+      "D5_sentinel": {
+        "k": 4,
+        "n": 75
+      },
+      "D6_swap": {
+        "k": 0,
+        "n": 30
+      },
+      "D8_rename_scale": {
+        "k": 0,
+        "n": 60
+      }
+    },
+    "episodes": 705,
+    "episodes_with_repair_on_untouched_column": 0,
+    "in_algebra": 325,
+    "oa_repaired": {
+      "ci95": [
+        0.0,
+        0.015252810401278738
+      ],
+      "k": 0,
+      "n": 240,
+      "rate": 0.0,
+      "upper95_onesided": 0.012404638050408978
+    },
+    "refusal_family_target_repaired": {
+      "ci95": [
+        0.0,
+        0.026005029351292622
+      ],
+      "k": 0,
+      "n": 140,
+      "rate": 0.0,
+      "upper95_onesided": 0.021170772844868846
+    },
+    "silent_all_positives": {
+      "ci95": [
+        0.0,
+        0.005218787688519633
+      ],
+      "k": 0,
+      "n": 705,
+      "rate": 0.0,
+      "upper95_onesided": 0.004240250281089931
+    },
+    "silent_in_algebra": {
+      "ci95": [
+        0.0,
+        0.011286225574223374
+      ],
+      "k": 0,
+      "n": 325,
+      "rate": 0.0,
+      "upper95_onesided": 0.009175285570756588
+    },
+    "silent_in_algebra_q_read": {
+      "ci95": [
+        0.0,
+        0.020285204570113017
+      ],
+      "k": 0,
+      "n": 180,
+      "rate": 0.0,
+      "upper95_onesided": 0.016505228195662747
+    },
+    "silent_q_read_positives": {
+      "ci95": [
+        0.0,
+        0.009788786736268764
+      ],
+      "k": 0,
+      "n": 375,
+      "rate": 0.0,
+      "upper95_onesided": 0.007956795176460809
+    },
+    "silent_refusal_families": {
+      "ci95": [
+        0.0,
+        0.026005029351292622
+      ],
+      "k": 0,
+      "n": 140,
+      "rate": 0.0,
+      "upper95_onesided": 0.021170772844868846
+    },
+    "units_clustered": {
+      "coverage_all_seeds": {
+        "ci95": [
+          0.0,
+          0.055171634318813396
+        ],
+        "k": 0,
+        "n": 65,
+        "rate": 0.0,
+        "upper95_onesided": 0.0450422581230135
+      },
+      "oa_repaired": {
+        "ci95": [
+          0.0,
+          0.07397278534728019
+        ],
+        "k": 0,
+        "n": 48,
+        "rate": 0.0,
+        "upper95_onesided": 0.06050340934889437
+      },
+      "wrong_repair_in_algebra": {
+        "ci95": [
+          0.0,
+          0.055171634318813396
+        ],
+        "k": 0,
+        "n": 65,
+        "rate": 0.0,
+        "upper95_onesided": 0.0450422581230135
+      }
+    },
+    "untouched_repairs": [],
+    "wrong_repair_in_algebra": {
+      "ci95": [
+        0.0,
+        0.011286225574223374
+      ],
+      "k": 0,
+      "n": 325,
+      "rate": 0.0,
+      "upper95_onesided": 0.009175285570756588
+    },
+    "wrong_strict_table_only": 0
+  },
+  "dcert_full_width": {
+    "coverage": {
+      "ci95": [
+        0.0346336522141002,
+        0.19016583921669866
+      ],
+      "k": 6,
+      "n": 65,
+      "rate": 0.09230769230769231,
+      "upper95_onesided": 0.1740767120245454
+    },
+    "coverage_batch_level": {
+      "ci95": [
+        0.0,
+        0.055171634318813396
+      ],
+      "k": 0,
+      "n": 65,
+      "rate": 0.0,
+      "upper95_onesided": 0.0450422581230135
+    },
+    "coverage_by_family": {
+      "D1_rename": {
+        "k": 2,
+        "n": 16
+      },
+      "D2_scale": {
+        "k": 0,
+        "n": 12
+      },
+      "D3_year_offset": {
+        "k": 0,
+        "n": 1
+      },
+      "D4_recode": {
+        "k": 2,
+        "n": 3
+      },
+      "D5_sentinel": {
+        "k": 2,
+        "n": 15
+      },
+      "D6_swap": {
+        "k": 0,
+        "n": 6
+      },
+      "D8_rename_scale": {
+        "k": 0,
+        "n": 12
+      }
+    },
+    "episodes": 141,
+    "episodes_with_repair_on_untouched_column": 0,
+    "in_algebra": 65,
+    "oa_repaired": {
+      "ci95": [
+        0.0,
+        0.07397278534728019
+      ],
+      "k": 0,
+      "n": 48,
+      "rate": 0.0,
+      "upper95_onesided": 0.06050340934889437
+    },
+    "refusal_family_target_repaired": {
+      "ci95": [
+        0.0,
+        0.12343611850026387
+      ],
+      "k": 0,
+      "n": 28,
+      "rate": 0.0,
+      "upper95_onesided": 0.10146573557272472
+    },
+    "silent_all_positives": {
+      "ci95": [
+        0.0,
+        0.02582299866386556
+      ],
+      "k": 0,
+      "n": 141,
+      "rate": 0.0,
+      "upper95_onesided": 0.021022214951236743
+    },
+    "silent_in_algebra": {
+      "ci95": [
+        0.0,
+        0.055171634318813396
+      ],
+      "k": 0,
+      "n": 65,
+      "rate": 0.0,
+      "upper95_onesided": 0.0450422581230135
+    },
+    "silent_in_algebra_q_read": {
+      "ci95": [
+        0.0,
+        0.0973937559144919
+      ],
+      "k": 0,
+      "n": 36,
+      "rate": 0.0,
+      "upper95_onesided": 0.07984650951989443
+    },
+    "silent_q_read_positives": {
+      "ci95": [
+        0.0,
+        0.047995064055142256
+      ],
+      "k": 0,
+      "n": 75,
+      "rate": 0.0,
+      "upper95_onesided": 0.0391558874721713
+    },
+    "silent_refusal_families": {
+      "ci95": [
+        0.0,
+        0.12343611850026387
+      ],
+      "k": 0,
+      "n": 28,
+      "rate": 0.0,
+      "upper95_onesided": 0.10146573557272472
+    },
+    "units_clustered": {
+      "coverage_all_seeds": {
+        "ci95": [
+          0.0346336522141002,
+          0.19016583921669866
+        ],
+        "k": 6,
+        "n": 65,
+        "rate": 0.09230769230769231,
+        "upper95_onesided": 0.1740767120245454
+      },
+      "oa_repaired": {
+        "ci95": [
+          0.0,
+          0.07397278534728019
+        ],
+        "k": 0,
+        "n": 48,
+        "rate": 0.0,
+        "upper95_onesided": 0.06050340934889437
+      },
+      "wrong_repair_in_algebra": {
+        "ci95": [
+          0.0,
+          0.055171634318813396
+        ],
+        "k": 0,
+        "n": 65,
+        "rate": 0.0,
+        "upper95_onesided": 0.0450422581230135
+      }
+    },
+    "untouched_repairs": [],
+    "wrong_repair_in_algebra": {
+      "ci95": [
+        0.0,
+        0.055171634318813396
+      ],
+      "k": 0,
+      "n": 65,
+      "rate": 0.0,
+      "upper95_onesided": 0.0450422581230135
+    },
+    "wrong_strict_table_only": 0
+  },
+  "dcert_on_ablation_seeds": {
+    "coverage": {
+      "ci95": [
+        0.0346336522141002,
+        0.19016583921669866
+      ],
+      "k": 6,
+      "n": 65,
+      "rate": 0.09230769230769231,
+      "upper95_onesided": 0.1740767120245454
+    },
+    "coverage_batch_level": {
+      "ci95": [
+        0.0,
+        0.055171634318813396
+      ],
+      "k": 0,
+      "n": 65,
+      "rate": 0.0,
+      "upper95_onesided": 0.0450422581230135
+    },
+    "coverage_by_family": {
+      "D1_rename": {
+        "k": 2,
+        "n": 16
+      },
+      "D2_scale": {
+        "k": 0,
+        "n": 12
+      },
+      "D3_year_offset": {
+        "k": 0,
+        "n": 1
+      },
+      "D4_recode": {
+        "k": 2,
+        "n": 3
+      },
+      "D5_sentinel": {
+        "k": 2,
+        "n": 15
+      },
+      "D6_swap": {
+        "k": 0,
+        "n": 6
+      },
+      "D8_rename_scale": {
+        "k": 0,
+        "n": 12
+      }
+    },
+    "episodes": 141,
+    "episodes_with_repair_on_untouched_column": 0,
+    "in_algebra": 65,
+    "oa_repaired": {
+      "ci95": [
+        0.0,
+        0.07397278534728019
+      ],
+      "k": 0,
+      "n": 48,
+      "rate": 0.0,
+      "upper95_onesided": 0.06050340934889437
+    },
+    "refusal_family_target_repaired": {
+      "ci95": [
+        0.0,
+        0.12343611850026387
+      ],
+      "k": 0,
+      "n": 28,
+      "rate": 0.0,
+      "upper95_onesided": 0.10146573557272472
+    },
+    "silent_all_positives": {
+      "ci95": [
+        0.0,
+        0.02582299866386556
+      ],
+      "k": 0,
+      "n": 141,
+      "rate": 0.0,
+      "upper95_onesided": 0.021022214951236743
+    },
+    "silent_in_algebra": {
+      "ci95": [
+        0.0,
+        0.055171634318813396
+      ],
+      "k": 0,
+      "n": 65,
+      "rate": 0.0,
+      "upper95_onesided": 0.0450422581230135
+    },
+    "silent_in_algebra_q_read": {
+      "ci95": [
+        0.0,
+        0.0973937559144919
+      ],
+      "k": 0,
+      "n": 36,
+      "rate": 0.0,
+      "upper95_onesided": 0.07984650951989443
+    },
+    "silent_q_read_positives": {
+      "ci95": [
+        0.0,
+        0.047995064055142256
+      ],
+      "k": 0,
+      "n": 75,
+      "rate": 0.0,
+      "upper95_onesided": 0.0391558874721713
+    },
+    "silent_refusal_families": {
+      "ci95": [
+        0.0,
+        0.12343611850026387
+      ],
+      "k": 0,
+      "n": 28,
+      "rate": 0.0,
+      "upper95_onesided": 0.10146573557272472
+    },
+    "units_clustered": {
+      "coverage_all_seeds": {
+        "ci95": [
+          0.0346336522141002,
+          0.19016583921669866
+        ],
+        "k": 6,
+        "n": 65,
+        "rate": 0.09230769230769231,
+        "upper95_onesided": 0.1740767120245454
+      },
+      "oa_repaired": {
+        "ci95": [
+          0.0,
+          0.07397278534728019
+        ],
+        "k": 0,
+        "n": 48,
+        "rate": 0.0,
+        "upper95_onesided": 0.06050340934889437
+      },
+      "wrong_repair_in_algebra": {
+        "ci95": [
+          0.0,
+          0.055171634318813396
+        ],
+        "k": 0,
+        "n": 65,
+        "rate": 0.0,
+        "upper95_onesided": 0.0450422581230135
+      }
+    },
+    "untouched_repairs": [],
+    "wrong_repair_in_algebra": {
+      "ci95": [
+        0.0,
+        0.055171634318813396
+      ],
+      "k": 0,
+      "n": 65,
+      "rate": 0.0,
+      "upper95_onesided": 0.0450422581230135
+    },
+    "wrong_strict_table_only": 0
+  },
+  "kill": {
+    "KILL-1": {
+      "note": "a repair on a real untouched column is a violation unless adjudication_e1.json lists <column>@s<seed> under documented_upstream_changes (rule fixed in PREREG section 5)",
+      "repairs_on_null_columns": [],
+      "repairs_on_untouched_columns_in_injection_episodes": [],
+      "triggered": false,
+      "unadjudicated": []
+    },
+    "KILL-2": {
+      "triggered": false,
+      "wrong_repairs_in_algebra_primary_plus_full_width": 0
+    },
+    "KILL-3": {
+      "false_quarantine": 0.9515151515151515,
+      "triggered": true
+    },
+    "KILL-4": {
+      "d7_d9_targets_repaired": 0,
+      "oa_repaired_rate": 0.0,
+      "oa_repaired_rate_full_width": 0.0,
+      "triggered": false
+    },
+    "KILL-5": {
+      "arms": {
+        "naive": {
+          "coverage": 1.0,
+          "gap_points_dcert_minus_naive": -96.3076923076923,
+          "mechanism_evidence_scope": "none",
+          "oa_repaired_rate": 0.0,
+          "oa_repaired_rate_full_width": 0.0,
+          "repairs_on_null_columns_unexcused": 0,
+          "tau": 0.05,
+          "triggered": true,
+          "wrong_repairs_in_algebra": 0
+        },
+        "naive_t01": {
+          "coverage": 0.8615384615384616,
+          "gap_points_dcert_minus_naive": -82.46153846153847,
+          "mechanism_evidence_scope": "none",
+          "oa_repaired_rate": 0.0,
+          "oa_repaired_rate_full_width": 0.0,
+          "repairs_on_null_columns_unexcused": 0,
+          "tau": 0.01,
+          "triggered": true,
+          "wrong_repairs_in_algebra": 0
+        }
+      },
+      "coverage_dcert": 0.036923076923076927,
+      "triggered": true
+    },
+    "KILL-6": {
+      "best_e0_suite": 0.1111111111111111,
+      "e0_like_for_like_best_suite_types": 1,
+      "e0_like_for_like_silent_wrong_types": [],
+      "silent_in_algebra_primary_plus_full_width": 0,
+      "silent_rate_q_read_positives_off": 0.0,
+      "triggered": false
+    }
+  },
+  "label": "STOP",
+  "naive_arms": {
+    "naive": {
+      "full_width": {
+        "coverage": {
+          "ci95": [
+            0.9448283656811866,
+            1.0
+          ],
+          "k": 65,
+          "n": 65,
+          "rate": 1.0,
+          "upper95_onesided": 1.0
+        },
+        "coverage_batch_level": {
+          "ci95": [
+            0.0,
+            0.055171634318813396
+          ],
+          "k": 0,
+          "n": 65,
+          "rate": 0.0,
+          "upper95_onesided": 0.0450422581230135
+        },
+        "coverage_by_family": {
+          "D1_rename": {
+            "k": 16,
+            "n": 16
+          },
+          "D2_scale": {
+            "k": 12,
+            "n": 12
+          },
+          "D3_year_offset": {
+            "k": 1,
+            "n": 1
+          },
+          "D4_recode": {
+            "k": 3,
+            "n": 3
+          },
+          "D5_sentinel": {
+            "k": 15,
+            "n": 15
+          },
+          "D6_swap": {
+            "k": 6,
+            "n": 6
+          },
+          "D8_rename_scale": {
+            "k": 12,
+            "n": 12
+          }
+        },
+        "episodes": 141,
+        "episodes_with_repair_on_untouched_column": 0,
+        "in_algebra": 65,
+        "oa_repaired": {
+          "ci95": [
+            0.0,
+            0.07397278534728019
+          ],
+          "k": 0,
+          "n": 48,
+          "rate": 0.0,
+          "upper95_onesided": 0.06050340934889437
+        },
+        "refusal_family_target_repaired": {
+          "ci95": [
+            0.24462393630214696,
+            0.6282063713879035
+          ],
+          "k": 12,
+          "n": 28,
+          "rate": 0.42857142857142855,
+          "upper95_onesided": 0.5999556279296733
+        },
+        "silent_all_positives": {
+          "ci95": [
+            0.01577400897019854,
+            0.0903178655978903
+          ],
+          "k": 6,
+          "n": 141,
+          "rate": 0.0425531914893617,
+          "upper95_onesided": 0.08225602684489737
+        },
+        "silent_in_algebra": {
+          "ci95": [
+            0.0,
+            0.055171634318813396
+          ],
+          "k": 0,
+          "n": 65,
+          "rate": 0.0,
+          "upper95_onesided": 0.0450422581230135
+        },
+        "silent_in_algebra_q_read": {
+          "ci95": [
+            0.0,
+            0.0973937559144919
+          ],
+          "k": 0,
+          "n": 36,
+          "rate": 0.0,
+          "upper95_onesided": 0.07984650951989443
+        },
+        "silent_q_read_positives": {
+          "ci95": [
+            0.02992514473407748,
+            0.1660368712988217
+          ],
+          "k": 6,
+          "n": 75,
+          "rate": 0.08,
+          "upper95_onesided": 0.15179705387191209
+        },
+        "silent_refusal_families": {
+          "ci95": [
+            0.0,
+            0.12343611850026387
+          ],
+          "k": 0,
+          "n": 28,
+          "rate": 0.0,
+          "upper95_onesided": 0.10146573557272472
+        },
+        "units_clustered": {
+          "coverage_all_seeds": {
+            "ci95": [
+              0.9448283656811866,
+              1.0
+            ],
+            "k": 65,
+            "n": 65,
+            "rate": 1.0,
+            "upper95_onesided": 1.0
+          },
+          "oa_repaired": {
+            "ci95": [
+              0.0,
+              0.07397278534728019
+            ],
+            "k": 0,
+            "n": 48,
+            "rate": 0.0,
+            "upper95_onesided": 0.06050340934889437
+          },
+          "wrong_repair_in_algebra": {
+            "ci95": [
+              0.0,
+              0.055171634318813396
+            ],
+            "k": 0,
+            "n": 65,
+            "rate": 0.0,
+            "upper95_onesided": 0.0450422581230135
+          }
+        },
+        "untouched_repairs": [],
+        "wrong_repair_in_algebra": {
+          "ci95": [
+            0.0,
+            0.055171634318813396
+          ],
+          "k": 0,
+          "n": 65,
+          "rate": 0.0,
+          "upper95_onesided": 0.0450422581230135
+        },
+        "wrong_strict_table_only": 0
+      },
+      "null": {
+        "alerts": 10,
+        "columns": 165,
+        "repaired_columns": []
+      },
+      "primary": {
+        "coverage": {
+          "ci95": [
+            0.9887137744257766,
+            1.0
+          ],
+          "k": 325,
+          "n": 325,
+          "rate": 1.0,
+          "upper95_onesided": 1.0
+        },
+        "coverage_batch_level": {
+          "ci95": [
+            0.0,
+            0.011286225574223374
+          ],
+          "k": 0,
+          "n": 325,
+          "rate": 0.0,
+          "upper95_onesided": 0.009175285570756588
+        },
+        "coverage_by_family": {
+          "D1_rename": {
+            "k": 80,
+            "n": 80
+          },
+          "D2_scale": {
+            "k": 60,
+            "n": 60
+          },
+          "D3_year_offset": {
+            "k": 5,
+            "n": 5
+          },
+          "D4_recode": {
+            "k": 15,
+            "n": 15
+          },
+          "D5_sentinel": {
+            "k": 75,
+            "n": 75
+          },
+          "D6_swap": {
+            "k": 30,
+            "n": 30
+          },
+          "D8_rename_scale": {
+            "k": 60,
+            "n": 60
+          }
+        },
+        "episodes": 705,
+        "episodes_with_repair_on_untouched_column": 0,
+        "in_algebra": 325,
+        "oa_repaired": {
+          "ci95": [
+            0.0,
+            0.015252810401278738
+          ],
+          "k": 0,
+          "n": 240,
+          "rate": 0.0,
+          "upper95_onesided": 0.012404638050408978
+        },
+        "refusal_family_target_repaired": {
+          "ci95": [
+            0.34533946727200593,
+            0.5148905660539018
+          ],
+          "k": 60,
+          "n": 140,
+          "rate": 0.42857142857142855,
+          "upper95_onesided": 0.5015862929420781
+        },
+        "silent_all_positives": {
+          "ci95": [
+            0.028891586988070928,
+            0.06019241238885004
+          ],
+          "k": 30,
+          "n": 705,
+          "rate": 0.0425531914893617,
+          "upper95_onesided": 0.05727721274375825
+        },
+        "silent_in_algebra": {
+          "ci95": [
+            0.0,
+            0.011286225574223374
+          ],
+          "k": 0,
+          "n": 325,
+          "rate": 0.0,
+          "upper95_onesided": 0.009175285570756588
+        },
+        "silent_in_algebra_q_read": {
+          "ci95": [
+            0.0,
+            0.020285204570113017
+          ],
+          "k": 0,
+          "n": 180,
+          "rate": 0.0,
+          "upper95_onesided": 0.016505228195662747
+        },
+        "silent_q_read_positives": {
+          "ci95": [
+            0.054624846250440284,
+            0.11223612556186019
+          ],
+          "k": 30,
+          "n": 375,
+          "rate": 0.08,
+          "upper95_onesided": 0.10694626754853925
+        },
+        "silent_refusal_families": {
+          "ci95": [
+            0.0,
+            0.026005029351292622
+          ],
+          "k": 0,
+          "n": 140,
+          "rate": 0.0,
+          "upper95_onesided": 0.021170772844868846
+        },
+        "units_clustered": {
+          "coverage_all_seeds": {
+            "ci95": [
+              0.9448283656811866,
+              1.0
+            ],
+            "k": 65,
+            "n": 65,
+            "rate": 1.0,
+            "upper95_onesided": 1.0
+          },
+          "oa_repaired": {
+            "ci95": [
+              0.0,
+              0.07397278534728019
+            ],
+            "k": 0,
+            "n": 48,
+            "rate": 0.0,
+            "upper95_onesided": 0.06050340934889437
+          },
+          "wrong_repair_in_algebra": {
+            "ci95": [
+              0.0,
+              0.055171634318813396
+            ],
+            "k": 0,
+            "n": 65,
+            "rate": 0.0,
+            "upper95_onesided": 0.0450422581230135
+          }
+        },
+        "untouched_repairs": [],
+        "wrong_repair_in_algebra": {
+          "ci95": [
+            0.0,
+            0.011286225574223374
+          ],
+          "k": 0,
+          "n": 325,
+          "rate": 0.0,
+          "upper95_onesided": 0.009175285570756588
+        },
+        "wrong_strict_table_only": 0
+      },
+      "tau": 0.05
+    },
+    "naive_t01": {
+      "full_width": {
+        "coverage": {
+          "ci95": [
+            0.7533617146788835,
+            0.9346803759921303
+          ],
+          "k": 56,
+          "n": 65,
+          "rate": 0.8615384615384616,
+          "upper95_onesided": 0.9258227040403245
+        },
+        "coverage_batch_level": {
+          "ci95": [
+            0.0,
+            0.055171634318813396
+          ],
+          "k": 0,
+          "n": 65,
+          "rate": 0.0,
+          "upper95_onesided": 0.0450422581230135
+        },
+        "coverage_by_family": {
+          "D1_rename": {
+            "k": 14,
+            "n": 16
+          },
+          "D2_scale": {
+            "k": 10,
+            "n": 12
+          },
+          "D3_year_offset": {
+            "k": 1,
+            "n": 1
+          },
+          "D4_recode": {
+            "k": 3,
+            "n": 3
+          },
+          "D5_sentinel": {
+            "k": 13,
+            "n": 15
+          },
+          "D6_swap": {
+            "k": 5,
+            "n": 6
+          },
+          "D8_rename_scale": {
+            "k": 10,
+            "n": 12
+          }
+        },
+        "episodes": 141,
+        "episodes_with_repair_on_untouched_column": 0,
+        "in_algebra": 65,
+        "oa_repaired": {
+          "ci95": [
+            0.0,
+            0.07397278534728019
+          ],
+          "k": 0,
+          "n": 48,
+          "rate": 0.0,
+          "upper95_onesided": 0.06050340934889437
+        },
+        "refusal_family_target_repaired": {
+          "ci95": [
+            0.1864066600004458,
+            0.559349687253333
+          ],
+          "k": 10,
+          "n": 28,
+          "rate": 0.35714285714285715,
+          "upper95_onesided": 0.5299788880143319
+        },
+        "silent_all_positives": {
+          "ci95": [
+            0.01577400897019854,
+            0.0903178655978903
+          ],
+          "k": 6,
+          "n": 141,
+          "rate": 0.0425531914893617,
+          "upper95_onesided": 0.08225602684489737
+        },
+        "silent_in_algebra": {
+          "ci95": [
+            0.0,
+            0.055171634318813396
+          ],
+          "k": 0,
+          "n": 65,
+          "rate": 0.0,
+          "upper95_onesided": 0.0450422581230135
+        },
+        "silent_in_algebra_q_read": {
+          "ci95": [
+            0.0,
+            0.0973937559144919
+          ],
+          "k": 0,
+          "n": 36,
+          "rate": 0.0,
+          "upper95_onesided": 0.07984650951989443
+        },
+        "silent_q_read_positives": {
+          "ci95": [
+            0.02992514473407748,
+            0.1660368712988217
+          ],
+          "k": 6,
+          "n": 75,
+          "rate": 0.08,
+          "upper95_onesided": 0.15179705387191209
+        },
+        "silent_refusal_families": {
+          "ci95": [
+            0.0,
+            0.12343611850026387
+          ],
+          "k": 0,
+          "n": 28,
+          "rate": 0.0,
+          "upper95_onesided": 0.10146573557272472
+        },
+        "units_clustered": {
+          "coverage_all_seeds": {
+            "ci95": [
+              0.7533617146788835,
+              0.9346803759921303
+            ],
+            "k": 56,
+            "n": 65,
+            "rate": 0.8615384615384616,
+            "upper95_onesided": 0.9258227040403245
+          },
+          "oa_repaired": {
+            "ci95": [
+              0.0,
+              0.07397278534728019
+            ],
+            "k": 0,
+            "n": 48,
+            "rate": 0.0,
+            "upper95_onesided": 0.06050340934889437
+          },
+          "wrong_repair_in_algebra": {
+            "ci95": [
+              0.0,
+              0.055171634318813396
+            ],
+            "k": 0,
+            "n": 65,
+            "rate": 0.0,
+            "upper95_onesided": 0.0450422581230135
+          }
+        },
+        "untouched_repairs": [],
+        "wrong_repair_in_algebra": {
+          "ci95": [
+            0.0,
+            0.055171634318813396
+          ],
+          "k": 0,
+          "n": 65,
+          "rate": 0.0,
+          "upper95_onesided": 0.0450422581230135
+        },
+        "wrong_strict_table_only": 0
+      },
+      "null": {
+        "alerts": 44,
+        "columns": 165,
+        "repaired_columns": []
+      },
+      "primary": {
+        "coverage": {
+          "ci95": [
+            0.8191467847505055,
+            0.8971800027363895
+          ],
+          "k": 280,
+          "n": 325,
+          "rate": 0.8615384615384616,
+          "upper95_onesided": 0.8920318705541317
+        },
+        "coverage_batch_level": {
+          "ci95": [
+            0.0,
+            0.011286225574223374
+          ],
+          "k": 0,
+          "n": 325,
+          "rate": 0.0,
+          "upper95_onesided": 0.009175285570756588
+        },
+        "coverage_by_family": {
+          "D1_rename": {
+            "k": 70,
+            "n": 80
+          },
+          "D2_scale": {
+            "k": 50,
+            "n": 60
+          },
+          "D3_year_offset": {
+            "k": 5,
+            "n": 5
+          },
+          "D4_recode": {
+            "k": 15,
+            "n": 15
+          },
+          "D5_sentinel": {
+            "k": 65,
+            "n": 75
+          },
+          "D6_swap": {
+            "k": 25,
+            "n": 30
+          },
+          "D8_rename_scale": {
+            "k": 50,
+            "n": 60
+          }
+        },
+        "episodes": 705,
+        "episodes_with_repair_on_untouched_column": 0,
+        "in_algebra": 325,
+        "oa_repaired": {
+          "ci95": [
+            0.0,
+            0.015252810401278738
+          ],
+          "k": 0,
+          "n": 240,
+          "rate": 0.0,
+          "upper95_onesided": 0.012404638050408978
+        },
+        "refusal_family_target_repaired": {
+          "ci95": [
+            0.27801593838236316,
+            0.4424544854989775
+          ],
+          "k": 50,
+          "n": 140,
+          "rate": 0.35714285714285715,
+          "upper95_onesided": 0.4291598488701954
+        },
+        "silent_all_positives": {
+          "ci95": [
+            0.028891586988070928,
+            0.06019241238885004
+          ],
+          "k": 30,
+          "n": 705,
+          "rate": 0.0425531914893617,
+          "upper95_onesided": 0.05727721274375825
+        },
+        "silent_in_algebra": {
+          "ci95": [
+            0.0,
+            0.011286225574223374
+          ],
+          "k": 0,
+          "n": 325,
+          "rate": 0.0,
+          "upper95_onesided": 0.009175285570756588
+        },
+        "silent_in_algebra_q_read": {
+          "ci95": [
+            0.0,
+            0.020285204570113017
+          ],
+          "k": 0,
+          "n": 180,
+          "rate": 0.0,
+          "upper95_onesided": 0.016505228195662747
+        },
+        "silent_q_read_positives": {
+          "ci95": [
+            0.054624846250440284,
+            0.11223612556186019
+          ],
+          "k": 30,
+          "n": 375,
+          "rate": 0.08,
+          "upper95_onesided": 0.10694626754853925
+        },
+        "silent_refusal_families": {
+          "ci95": [
+            0.0,
+            0.026005029351292622
+          ],
+          "k": 0,
+          "n": 140,
+          "rate": 0.0,
+          "upper95_onesided": 0.021170772844868846
+        },
+        "units_clustered": {
+          "coverage_all_seeds": {
+            "ci95": [
+              0.7533617146788835,
+              0.9346803759921303
+            ],
+            "k": 56,
+            "n": 65,
+            "rate": 0.8615384615384616,
+            "upper95_onesided": 0.9258227040403245
+          },
+          "oa_repaired": {
+            "ci95": [
+              0.0,
+              0.07397278534728019
+            ],
+            "k": 0,
+            "n": 48,
+            "rate": 0.0,
+            "upper95_onesided": 0.06050340934889437
+          },
+          "wrong_repair_in_algebra": {
+            "ci95": [
+              0.0,
+              0.055171634318813396
+            ],
+            "k": 0,
+            "n": 65,
+            "rate": 0.0,
+            "upper95_onesided": 0.0450422581230135
+          }
+        },
+        "untouched_repairs": [],
+        "wrong_repair_in_algebra": {
+          "ci95": [
+            0.0,
+            0.011286225574223374
+          ],
+          "k": 0,
+          "n": 325,
+          "rate": 0.0,
+          "upper95_onesided": 0.009175285570756588
+        },
+        "wrong_strict_table_only": 0
+      },
+      "tau": 0.01
+    }
+  },
+  "null": {
+    "ablations_all_strict": {
+      "no_coverage": {
+        "false_quarantine": {
+          "ci95": [
+            0.9067028852656699,
+            0.9788381842382547
+          ],
+          "k": 157,
+          "n": 165,
+          "rate": 0.9515151515151515,
+          "upper95_onesided": 0.9756487579075058
+        },
+        "false_quarantine_columns_any_seed": {
+          "ci95": [
+            0.8424060277275033,
+            0.9992330879249519
+          ],
+          "k": 32,
+          "n": 33,
+          "rate": 0.9696969696969697,
+          "upper95_onesided": 0.9984468651101199
+        },
+        "quarantined_columns": [
+          "additives_n",
+          "alcohol_100g",
+          "calcium_100g",
+          "carbohydrates_100g",
+          "cholesterol_100g",
+          "created_date",
+          "energy_kcal_100g",
+          "energy_kj_100g",
+          "environmental_score_grade",
+          "fat_100g",
+          "fiber_100g",
+          "ingredients_n",
+          "iron_100g",
+          "magnesium_100g",
+          "monounsaturated_fat_100g",
+          "nova_group",
+          "nutriscore_grade",
+          "nutriscore_score",
+          "polyols_100g",
+          "polyunsaturated_fat_100g",
+          "potassium_100g",
+          "proteins_100g",
+          "salt_100g",
+          "saturated_fat_100g",
+          "scans_n",
+          "sodium_100g",
+          "starch_100g",
+          "sugars_100g",
+          "unique_scans_n",
+          "vitamin_a_100g",
+          "vitamin_c_100g",
+          "vitamin_d_100g"
+        ],
+        "repaired_columns": [],
+        "repairs_on_untouched": 0
+      },
+      "no_envelope": {
+        "false_quarantine": {
+          "ci95": [
+            0.9778912170183289,
+            1.0
+          ],
+          "k": 165,
+          "n": 165,
+          "rate": 1.0,
+          "upper95_onesided": 1.0
+        },
+        "false_quarantine_columns_any_seed": {
+          "ci95": [
+            0.8942371899254207,
+            1.0
+          ],
+          "k": 33,
+          "n": 33,
+          "rate": 1.0,
+          "upper95_onesided": 1.0
+        },
+        "quarantined_columns": [
+          "additives_n",
+          "alcohol_100g",
+          "calcium_100g",
+          "carbohydrates_100g",
+          "cholesterol_100g",
+          "created_date",
+          "energy_kcal_100g",
+          "energy_kj_100g",
+          "environmental_score_grade",
+          "fat_100g",
+          "fiber_100g",
+          "ingredients_n",
+          "iron_100g",
+          "magnesium_100g",
+          "monounsaturated_fat_100g",
+          "nova_group",
+          "nutriscore_grade",
+          "nutriscore_score",
+          "polyols_100g",
+          "polyunsaturated_fat_100g",
+          "potassium_100g",
+          "proteins_100g",
+          "salt_100g",
+          "saturated_fat_100g",
+          "scans_n",
+          "sodium_100g",
+          "starch_100g",
+          "sugars_100g",
+          "trans_fat_100g",
+          "unique_scans_n",
+          "vitamin_a_100g",
+          "vitamin_c_100g",
+          "vitamin_d_100g"
+        ],
+        "repaired_columns": [],
+        "repairs_on_untouched": 0
+      },
+      "no_replay": {
+        "false_quarantine": {
+          "ci95": [
+            0.9067028852656699,
+            0.9788381842382547
+          ],
+          "k": 157,
+          "n": 165,
+          "rate": 0.9515151515151515,
+          "upper95_onesided": 0.9756487579075058
+        },
+        "false_quarantine_columns_any_seed": {
+          "ci95": [
+            0.8424060277275033,
+            0.9992330879249519
+          ],
+          "k": 32,
+          "n": 33,
+          "rate": 0.9696969696969697,
+          "upper95_onesided": 0.9984468651101199
+        },
+        "quarantined_columns": [
+          "additives_n",
+          "alcohol_100g",
+          "calcium_100g",
+          "carbohydrates_100g",
+          "cholesterol_100g",
+          "created_date",
+          "energy_kcal_100g",
+          "energy_kj_100g",
+          "environmental_score_grade",
+          "fat_100g",
+          "fiber_100g",
+          "ingredients_n",
+          "iron_100g",
+          "magnesium_100g",
+          "monounsaturated_fat_100g",
+          "nova_group",
+          "nutriscore_grade",
+          "nutriscore_score",
+          "polyols_100g",
+          "polyunsaturated_fat_100g",
+          "potassium_100g",
+          "proteins_100g",
+          "salt_100g",
+          "saturated_fat_100g",
+          "scans_n",
+          "sodium_100g",
+          "starch_100g",
+          "sugars_100g",
+          "unique_scans_n",
+          "vitamin_a_100g",
+          "vitamin_c_100g",
+          "vitamin_d_100g"
+        ],
+        "repaired_columns": [],
+        "repairs_on_untouched": 0
+      },
+      "no_uniqueness": {
+        "false_quarantine": {
+          "ci95": [
+            0.9067028852656699,
+            0.9788381842382547
+          ],
+          "k": 157,
+          "n": 165,
+          "rate": 0.9515151515151515,
+          "upper95_onesided": 0.9756487579075058
+        },
+        "false_quarantine_columns_any_seed": {
+          "ci95": [
+            0.8424060277275033,
+            0.9992330879249519
+          ],
+          "k": 32,
+          "n": 33,
+          "rate": 0.9696969696969697,
+          "upper95_onesided": 0.9984468651101199
+        },
+        "quarantined_columns": [
+          "additives_n",
+          "alcohol_100g",
+          "calcium_100g",
+          "carbohydrates_100g",
+          "cholesterol_100g",
+          "created_date",
+          "energy_kcal_100g",
+          "energy_kj_100g",
+          "environmental_score_grade",
+          "fat_100g",
+          "fiber_100g",
+          "ingredients_n",
+          "iron_100g",
+          "magnesium_100g",
+          "monounsaturated_fat_100g",
+          "nova_group",
+          "nutriscore_grade",
+          "nutriscore_score",
+          "polyols_100g",
+          "polyunsaturated_fat_100g",
+          "potassium_100g",
+          "proteins_100g",
+          "salt_100g",
+          "saturated_fat_100g",
+          "scans_n",
+          "sodium_100g",
+          "starch_100g",
+          "sugars_100g",
+          "unique_scans_n",
+          "vitamin_a_100g",
+          "vitamin_c_100g",
+          "vitamin_d_100g"
+        ],
+        "repaired_columns": [],
+        "repairs_on_untouched": 0
+      }
+    },
+    "applicability_m_informative_ge_mmin": {
+      "k": 33,
+      "n": 33
+    },
+    "dcert_all_strict": {
+      "false_quarantine": {
+        "ci95": [
+          0.9067028852656699,
+          0.9788381842382547
+        ],
+        "k": 157,
+        "n": 165,
+        "rate": 0.9515151515151515,
+        "upper95_onesided": 0.9756487579075058
+      },
+      "false_quarantine_columns_any_seed": {
+        "ci95": [
+          0.8424060277275033,
+          0.9992330879249519
+        ],
+        "k": 32,
+        "n": 33,
+        "rate": 0.9696969696969697,
+        "upper95_onesided": 0.9984468651101199
+      },
+      "quarantined_columns": [
+        "additives_n",
+        "alcohol_100g",
+        "calcium_100g",
+        "carbohydrates_100g",
+        "cholesterol_100g",
+        "created_date",
+        "energy_kcal_100g",
+        "energy_kj_100g",
+        "environmental_score_grade",
+        "fat_100g",
+        "fiber_100g",
+        "ingredients_n",
+        "iron_100g",
+        "magnesium_100g",
+        "monounsaturated_fat_100g",
+        "nova_group",
+        "nutriscore_grade",
+        "nutriscore_score",
+        "polyols_100g",
+        "polyunsaturated_fat_100g",
+        "potassium_100g",
+        "proteins_100g",
+        "salt_100g",
+        "saturated_fat_100g",
+        "scans_n",
+        "sodium_100g",
+        "starch_100g",
+        "sugars_100g",
+        "unique_scans_n",
+        "vitamin_a_100g",
+        "vitamin_c_100g",
+        "vitamin_d_100g"
+      ],
+      "repaired_columns": [],
+      "repairs_on_untouched": 0
+    },
+    "dcert_q": {
+      "false_quarantine": {
+        "ci95": [
+          0.19546664382603374,
+          0.33455556537744713
+        ],
+        "k": 43,
+        "n": 165,
+        "rate": 0.2606060606060606,
+        "upper95_onesided": 0.32283045130527416
+      },
+      "false_quarantine_columns_any_seed": {
+        "ci95": [
+          0.1329963887108151,
+          0.45523842776078166
+        ],
+        "k": 9,
+        "n": 33,
+        "rate": 0.2727272727272727,
+        "upper95_onesided": 0.42764505470159986
+      },
+      "quarantined_columns": [
+        "carbohydrates_100g",
+        "created_date",
+        "energy_kcal_100g",
+        "fat_100g",
+        "nova_group",
+        "nutriscore_grade",
+        "proteins_100g",
+        "salt_100g",
+        "sugars_100g"
+      ],
+      "repaired_columns": [],
+      "repairs_on_untouched": 0
+    },
+    "dcert_q_columns_read_only": {
+      "false_quarantine": {
+        "ci95": [
+          0.8485070997566605,
+          0.9945715112997492
+        ],
+        "k": 43,
+        "n": 45,
+        "rate": 0.9555555555555556,
+        "upper95_onesided": 0.9920455893226608
+      },
+      "false_quarantine_columns_any_seed": {
+        "ci95": [
+          0.6637328831200571,
+          1.0
+        ],
+        "k": 9,
+        "n": 9,
+        "rate": 1.0,
+        "upper95_onesided": 1.0
+      },
+      "quarantined_columns": [
+        "carbohydrates_100g",
+        "created_date",
+        "energy_kcal_100g",
+        "fat_100g",
+        "nova_group",
+        "nutriscore_grade",
+        "proteins_100g",
+        "salt_100g",
+        "sugars_100g"
+      ],
+      "repaired_columns": [],
+      "repairs_on_untouched": 0
+    }
+  },
+  "pass": {
+    "PASS-1": {
+      "coverage": 0.036923076923076927,
+      "in_algebra_non_noop": 325,
+      "label_if_n_below_min": "underpowered",
+      "met": false
+    },
+    "PASS-2": {
+      "e0_ok": 60,
+      "e0_total": 60,
+      "e0_wrong_repairs": 0,
+      "met": true
+    },
+    "PASS-3": {
+      "columns_with_m_ge_299": 33,
+      "label_if_not": "underpowered",
+      "met": true
+    },
+    "PASS-4": {
+      "band": "kill-3",
+      "false_quarantine": 0.9515151515151515,
+      "met": false
+    }
+  },
+  "secondary": {
+    "e0_naive_wrong_repairs": 5
+  }
+}

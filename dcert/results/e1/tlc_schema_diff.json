@@ -1,0 +1,116 @@
+{
+  "note": "real, documented-by-file schema evolution of the TLC yellow feed; no row key exists, so tier A (witnesses) is unavailable: reported separately, never pooled with injected positives",
+  "pairs": [
+    {
+      "added": [],
+      "case_only_renames": [],
+      "from": "2015-01",
+      "removed": [],
+      "retyped": [],
+      "to": "2016-01"
+    },
+    {
+      "added": [],
+      "case_only_renames": [],
+      "from": "2016-01",
+      "removed": [],
+      "retyped": [],
+      "to": "2017-01"
+    },
+    {
+      "added": [],
+      "case_only_renames": [],
+      "from": "2017-01",
+      "removed": [],
+      "retyped": [
+        "congestion_surcharge: INT32 -> DOUBLE",
+        "airport_fee: INT32 -> DOUBLE"
+      ],
+      "to": "2018-01"
+    },
+    {
+      "added": [],
+      "case_only_renames": [],
+      "from": "2018-01",
+      "removed": [],
+      "retyped": [
+        "passenger_count: INT64 -> DOUBLE",
+        "RatecodeID: INT64 -> DOUBLE",
+        "airport_fee: DOUBLE -> INT32"
+      ],
+      "to": "2019-01"
+    },
+    {
+      "added": [],
+      "case_only_renames": [],
+      "from": "2019-01",
+      "removed": [],
+      "retyped": [],
+      "to": "2020-01"
+    },
+    {
+      "added": [],
+      "case_only_renames": [],
+      "from": "2020-01",
+      "removed": [],
+      "retyped": [
+        "airport_fee: INT32 -> DOUBLE"
+      ],
+      "to": "2021-01"
+    },
+    {
+      "added": [],
+      "case_only_renames": [],
+      "from": "2021-01",
+      "removed": [],
+      "retyped": [],
+      "to": "2022-01"
+    },
+    {
+      "added": [],
+      "case_only_renames": [],
+      "from": "2022-01",
+      "removed": [],
+      "retyped": [],
+      "to": "2023-01"
+    },
+    {
+      "added": [
+        "Airport_fee"
+      ],
+      "case_only_renames": [
+        "airport_fee -> Airport_fee"
+      ],
+      "from": "2023-01",
+      "removed": [
+        "airport_fee"
+      ],
+      "retyped": [
+        "VendorID: INT64 -> INT32",
+        "passenger_count: DOUBLE -> INT64",
+        "RatecodeID: DOUBLE -> INT64",
+        "PULocationID: INT64 -> INT32",
+        "DOLocationID: INT64 -> INT32"
+      ],
+      "to": "2024-01"
+    },
+    {
+      "added": [
+        "cbd_congestion_fee"
+      ],
+      "case_only_renames": [],
+      "from": "2024-01",
+      "removed": [],
+      "retyped": [],
+      "to": "2025-01"
+    },
+    {
+      "added": [],
+      "case_only_renames": [],
+      "from": "2025-01",
+      "removed": [],
+      "retyped": [],
+      "to": "2026-01"
+    }
+  ]
+}

@@ -1,0 +1,200 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/T3oRn+xxjw4NAGH2H3LpxHn1uPg</id>
+  <title>arXiv Query: search_query=all:"semantic drift" AND all:data&amp;id_list=&amp;start=0&amp;max_results=8</title>
+  <updated>2026-11-18T12:06:10Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=all:%22semantic+drift%22+AND+all:data&amp;start=0&amp;max_results=8&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>8</opensearch:itemsPerPage>
+  <opensearch:totalResults>94</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2407.16726v1</id>
+    <title>Topology Reorganized Graph Contrastive Learning with Mitigating Semantic Drift</title>
+    <updated>2024-07-23T13:55:33Z</updated>
+    <link href="https://arxiv.org/abs/2407.16726v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2407.16726v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Graph contrastive learning (GCL) is an effective paradigm for node representation learning in graphs. The key components hidden behind GCL are data augmentation and positive-negative pair selection. Typical data augmentations in GCL, such as uniform deletion of edges, are generally blind and resort to local perturbation, which is prone to producing under-diversity views. Additionally, there is a risk of making the augmented data traverse to other classes. Moreover, most methods always treat all other samples as negatives. Such a negative pairing naturally results in sampling bias and likewise may make the learned representation suffer from semantic drift. Therefore, to increase the diversity of the contrastive view, we propose two simple and effective global topological augmentations to compensate current GCL. One is to mine the semantic correlation between nodes in the feature space. The other is to utilize the algebraic properties of the adjacency matrix to characterize the topology by eigen-decomposition. With the help of both, we can retain important edges to build a better view. To reduce the risk of semantic drift, a prototype-based negative pair selection is further designed which can filter false negative samples. Extensive experiments on various tasks demonstrate the advantages of the model compared to the state-of-the-art methods.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-07-23T13:55:33Z</published>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Jiaqiang Zhang</name>
+    </author>
+    <author>
+      <name>Songcan Chen</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2509.04438v3</id>
+    <title>The Telephone Game: Evaluating Semantic Drift in Unified Models</title>
+    <updated>2026-08-27T19:48:00Z</updated>
+    <link href="https://arxiv.org/abs/2509.04438v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2509.04438v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Unified models (UMs) combine visual understanding (I2T) and generation (T2I) in a single framework. We focus on T2I and I2T, where cross-consistency---what a model understands, it should be able to generate---is a promise of unification and a necessity when composing both capabilities. Yet, existing benchmarks evaluate them in isolation: FID/GenEval for T2I; MME/MMBench for I2T. We show this gap is consequential: models scoring competitively on these benchmarks can fail severely when understanding and generation are composed, losing entities, attributes, spatial relations, and counts, resulting in semantic drift. To quantify drift, we introduce the Semantic Drift Protocol (SDP), inspired by the Telephone Game: starting from a caption or image, we alternate I2T and T2I over multiple generations and measure semantic preservation. We propose Mean Cumulative Drift (MCD), an embedding-based measure of content retention across three representation spaces, and Multi-Generation GenEval (MGG), extending GenEval's object-level compliance scoring across generations. To stress-test models beyond COCO-style data, we create a benchmark of 400 image-text pairs sampled from NoCaps and DOCCI, emphasizing novel objects and fine-grained descriptions. Applying SDP to seven models reveals that drift varies dramatically and is not predicted by single-pass scores: BAGEL retains high semantic fidelity over multiple generations, while VILA-U and Janus variants collapse within five generations, despite comparable isolated metrics. We identify six recurring failure modes and find degradation is typically catastrophic rather than gradual: once a critical error occurs, subsequent generations compound it. SDP exposes failure modes that single-pass benchmarks miss, enabling a more faithful assessment of unified model reliability. Code and benchmark: https://github.com/mollahsabbir/telephone-game-semantic-drift</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-09-04T17:53:52Z</published>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Sabbir Mollah</name>
+    </author>
+    <author>
+      <name>Rohit Gupta</name>
+    </author>
+    <author>
+      <name>Sirnam Swetha</name>
+    </author>
+    <author>
+      <name>Qingyang Liu</name>
+    </author>
+    <author>
+      <name>Ahnaf Munir</name>
+    </author>
+    <author>
+      <name>Mubarak Shah</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2502.04870v1</id>
+    <title>IPSeg: Image Posterior Mitigates Semantic Drift in Class-Incremental Segmentation</title>
+    <updated>2025-02-07T12:19:37Z</updated>
+    <link href="https://arxiv.org/abs/2502.04870v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2502.04870v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Class incremental learning aims to enable models to learn from sequential, non-stationary data streams across different tasks without catastrophic forgetting. In class incremental semantic segmentation (CISS), the semantic content of image pixels evolves over incremental phases, known as semantic drift. In this work, we identify two critical challenges in CISS that contribute to semantic drift and degrade performance. First, we highlight the issue of separate optimization, where different parts of the model are optimized in distinct incremental stages, leading to misaligned probability scales. Second, we identify noisy semantics arising from inappropriate pseudo-labeling, which results in sub-optimal results. To address these challenges, we propose a novel and effective approach, Image Posterior and Semantics Decoupling for Segmentation (IPSeg). IPSeg introduces two key mechanisms: (1) leveraging image posterior probabilities to align optimization across stages and mitigate the effects of separate optimization, and (2) employing semantics decoupling to handle noisy semantics and tailor learning strategies for different semantics. Extensive experiments on the Pascal VOC 2012 and ADE20K datasets demonstrate that IPSeg achieves superior performance compared to state-of-the-art methods, particularly in challenging long-term incremental scenarios.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-02-07T12:19:37Z</published>
+    <arxiv:comment>20 pages, 9 figures</arxiv:comment>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Xiao Yu</name>
+    </author>
+    <author>
+      <name>Yan Fang</name>
+    </author>
+    <author>
+      <name>Yao Zhao</name>
+    </author>
+    <author>
+      <name>Yunchao Wei</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2004.00440v1</id>
+    <title>Semantic Drift Compensation for Class-Incremental Learning</title>
+    <updated>2020-04-01T13:31:19Z</updated>
+    <link href="https://arxiv.org/abs/2004.00440v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2004.00440v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Class-incremental learning of deep networks sequentially increases the number of classes to be classified. During training, the network has only access to data of one task at a time, where each task contains several classes. In this setting, networks suffer from catastrophic forgetting which refers to the drastic drop in performance on previous tasks. The vast majority of methods have studied this scenario for classification networks, where for each new task the classification layer of the network must be augmented with additional weights to make room for the newly added classes. Embedding networks have the advantage that new classes can be naturally included into the network without adding new weights. Therefore, we study incremental learning for embedding networks. In addition, we propose a new method to estimate the drift, called semantic drift, of features and compensate for it without the need of any exemplars. We approximate the drift of previous tasks based on the drift that is experienced by current task data. We perform experiments on fine-grained datasets, CIFAR100 and ImageNet-Subset. We demonstrate that embedding networks suffer significantly less from catastrophic forgetting. We outperform existing methods which do not require exemplars and obtain competitive results compared to methods which store exemplars. Furthermore, we show that our proposed SDC when combined with existing methods to prevent forgetting consistently improves results.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2020-04-01T13:31:19Z</published>
+    <arxiv:comment>Accepted at CVPR2020, Code available at \url{https://github.com/yulu0724/SDC-IL}</arxiv:comment>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Lu Yu</name>
+    </author>
+    <author>
+      <name>Bartłomiej Twardowski</name>
+    </author>
+    <author>
+      <name>Xialei Liu</name>
+    </author>
+    <author>
+      <name>Luis Herranz</name>
+    </author>
+    <author>
+      <name>Kai Wang</name>
+    </author>
+    <author>
+      <name>Yongmei Cheng</name>
+    </author>
+    <author>
+      <name>Shangling Jui</name>
+    </author>
+    <author>
+      <name>Joost van de Weijer</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1608.01298v1</id>
+    <title>A Physical Metaphor to Study Semantic Drift</title>
+    <updated>2016-08-03T19:34:13Z</updated>
+    <link href="https://arxiv.org/abs/1608.01298v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1608.01298v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In accessibility tests for digital preservation, over time we experience drifts of localized and labelled content in statistical models of evolving semantics represented as a vector field. This articulates the need to detect, measure, interpret and model outcomes of knowledge dynamics. To this end we employ a high-performance machine learning algorithm for the training of extremely large emergent self-organizing maps for exploratory data analysis. The working hypothesis we present here is that the dynamics of semantic drifts can be modeled on a relaxed version of Newtonian mechanics called social mechanics. By using term distances as a measure of semantic relatedness vs. their PageRank values indicating social importance and applied as variable `term mass', gravitation as a metaphor to express changes in the semantic content of a vector field lends a new perspective for experimentation. From `term gravitation' over time, one can compute its generating potential whose fluctuations manifest modifications in pairwise term similarity vs. social importance, thereby updating Osgood's semantic differential. The dataset examined is the public catalog metadata of Tate Galleries, London.</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.NE" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="stat.ML" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2016-08-03T19:34:13Z</published>
+    <arxiv:comment>8 pages, 4 figures, to appear in Proceedings of SuCCESS-16, 1st International Workshop on Semantic Change &amp; Evolving Semantics</arxiv:comment>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Sándor Darányi</name>
+    </author>
+    <author>
+      <name>Peter Wittek</name>
+    </author>
+    <author>
+      <name>Konstantinos Konstantinidis</name>
+    </author>
+    <author>
+      <name>Symeon Papadopoulos</name>
+    </author>
+    <author>
+      <name>Efstratios Kontopoulos</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2607.22758v1</id>
+    <title>Spectral Dynamics of Semantic Drift in Clinical Multi-Agent Language Model Networks</title>
+    <updated>2026-07-23T20:20:45Z</updated>
+    <link href="https://arxiv.org/abs/2607.22758v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2607.22758v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The integration of iterative LLMs within multi-agent diagnostic frameworks requires a rigorous quantitative reevaluation of underlying communication topologies. Frequently used architectural paradigms depend on scale-free or small-world networks, assuming optimal communication efficiency. Our study mathematically dismantles that assumption for semantic data. By mapping multi-agent communication uncertainty trajectories onto a 768-dimensional Bio_ClinicalBERT embedding space via an analytical isotropic variance proxy using Barab'asi--Albert (BA) and Watts--Strogatz (WS) networks, we prove that structural bottlenecks compromise diagnostic safety. Our phase transition matrices illustrate that localized dense cliques confine hallucinated data, preventing global consensus and forcing the system toward a permanent entropy saturation threshold of $H_{\infty} \approx 5.947$. As a result, we measure a severe terminal cosine similarity degradation of 53.29%, completely overwriting the original ground-truth. Moreover, the terminal semantic drift reveals a catastrophic variance amplification of 51.81% ($ρ= 1.5181$) in highly clustered architectures, proving total system unpredictability when compared to Erdős--R'enyi configurations ($ρ= 1.0766$). Instead of reducing errors, hub-centric systems autonomously compound localized hallucinations. By introducing dynamic spectral monitoring operating at an $\mathcal{O}(N^3)$ time complexity and imposing a strict lower bound on algebraic connectivity ($λ_{2_{min}}$) via the continuous eigen-decomposition of the graph Laplacian, we present a mathematically rigorous technique to ensure global state diffusion. Securing the reliability of autonomous medical diagnostics necessitates treating topological stability as a non-negotiable quantitative imperative.</summary>
+    <category term="cs.MA" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-07-23T20:20:45Z</published>
+    <arxiv:primary_category term="cs.MA"/>
+    <author>
+      <name>Amritesh Banerjee</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1909.06356v1</id>
+    <title>Addressing Semantic Drift in Question Generation for Semi-Supervised Question Answering</title>
+    <updated>2019-09-13T17:59:03Z</updated>
+    <link href="https://arxiv.org/abs/1909.06356v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1909.06356v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Text-based Question Generation (QG) aims at generating natural and relevant questions that can be answered by a given answer in some context. Existing QG models suffer from a "semantic drift" problem, i.e., the semantics of the model-generated question drifts away from the given context and answer. In this paper, we first propose two semantics-enhanced rewards obtained from downstream question paraphrasing and question answering tasks to regularize the QG model to generate semantically valid questions. Second, since the traditional evaluation metrics (e.g., BLEU) often fall short in evaluating the quality of generated questions, we propose a QA-based evaluation method which measures the QG model's ability to mimic human annotators in generating QA training data. Experiments show that our method achieves the new state-of-the-art performance w.r.t. traditional metrics, and also performs best on our QA-based evaluation metrics. Further, we investigate how to use our QG model to augment QA datasets and enable semi-supervised QA. We propose two ways to generate synthetic QA pairs: generate new questions from existing articles or collect QA pairs from new articles. We also propose two empirically effective strategies, a data filter and mixing mini-batch training, to properly use the QG-generated data for QA. Experiments show that our method improves over both BiDAF and BERT QA baselines, even without introducing new articles.</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2019-09-13T17:59:03Z</published>
+    <arxiv:comment>15 pages (EMNLP 2019)</arxiv:comment>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Shiyue Zhang</name>
+    </author>
+    <author>
+      <name>Mohit Bansal</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2506.09671v3</id>
+    <title>DHoTT: A Temporal Extension of Homotopy Type Theory for Semantic Drift</title>
+    <updated>2025-11-16T01:38:41Z</updated>
+    <link href="https://arxiv.org/abs/2506.09671v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2506.09671v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Dynamic HoTT (DHoTT) is a conservative extension of Homotopy Type Theory designed for evolving texts in conversational AI. In a chat system, a large language model (LLM) is queried with a growing prefix: at turn tau the input is C(tau), the concatenation of all previous prompts and replies, and the new answer extends C(tau+1). We study the logical semantics of these time indexed texts and how their meanings drift or break over time, linking Homotopy Type Theory with distributional semantics and topological data analysis on embedding spaces.
+  For each turn we embed all tokens seen so far using a frozen encoder and map them to the unit sphere, build a good cover by spherical caps, and form the Cech nerve. A Kan fibrant replacement yields a Kan complex ET(tau), the Evolving Text at time tau, where identity types are path spaces and dependent types support ordinary HoTT transport. Time is treated functorially so that all HoTT rules interpret fibrewise and standard substitution and conservativity properties hold.
+  On top of this fibrewise HoTT layer we add a small cross time calculus for semantic change. A carry records when a later use has a certified path back into an earlier fibre under an admissibility policy. A rupture is a positive sigma type storing finite, policy checked failed attempts together with an open horn tag. An append only ledger accumulates carries and ruptures so that earlier failures are not erased when later alignments appear.
+  We illustrate the construction on small, replicable examples from real human LLM dialogues using a concrete DeBERTa based embedding pipeline. This provides a principled, geometrically grounded core for analysing and auditing semantic drift in large language models and other embedding based systems.</summary>
+    <category term="cs.LO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-06-11T12:41:53Z</published>
+    <arxiv:primary_category term="cs.LO"/>
+    <author>
+      <name>Iman Poernomo</name>
+    </author>
+  </entry>
+</feed>

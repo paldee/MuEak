@@ -1,0 +1,7 @@
+Error: Conversion Error: Type DOUBLE with value 9.323216763627763e+23 can't be cast because the value is out of range for the destination type INT64
+
+LINE 1: ...(r."gas_energy_per_capita" AS DOUBLE) * 1000000) AS BIGINT), CAST(ROUND(CAST(r."gas_prod_change_pct" AS DOUBLE) * 1000000...
+                                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Caused by:
+    Error code 1: Unknown error code

@@ -1,0 +1,37 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/GrSp44tL5UeD2PMmhameV6fAn2A</id>
+  <title>arXiv Query: search_query=&amp;id_list=1902.04938&amp;start=0&amp;max_results=10</title>
+  <updated>2026-11-18T12:23:18Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=&amp;start=0&amp;max_results=10&amp;id_list=1902.04938" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>10</opensearch:itemsPerPage>
+  <opensearch:totalResults>1</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/1902.04938v1</id>
+    <title>Snapshot Semantics for Temporal Multiset Relations (Extended Version)</title>
+    <updated>2019-02-13T14:54:40Z</updated>
+    <link href="https://arxiv.org/abs/1902.04938v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1902.04938v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Snapshot semantics is widely used for evaluating queries over temporal data: temporal relations are seen as sequences of snapshot relations, and queries are evaluated at each snapshot. In this work, we demonstrate that current approaches for snapshot semantics over interval-timestamped multiset relations are subject to two bugs regarding snapshot aggregation and bag difference. We introduce a novel temporal data model based on K-relations that overcomes these bugs and prove it to correctly encode snapshot semantics. Furthermore, we present an efficient implementation of our model as a database middleware and demonstrate experimentally that our approach is competitive with native implementations and significantly outperforms such implementations on queries that involve aggregation.</summary>
+    <category term="cs.DB" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2019-02-13T14:54:40Z</published>
+    <arxiv:comment>extended version of PVLDB paper</arxiv:comment>
+    <arxiv:primary_category term="cs.DB"/>
+    <author>
+      <name>Anton Dignös</name>
+    </author>
+    <author>
+      <name>Boris Glavic</name>
+    </author>
+    <author>
+      <name>Xing Niu</name>
+    </author>
+    <author>
+      <name>Michael Böhlen</name>
+    </author>
+    <author>
+      <name>Johann Gamper</name>
+    </author>
+  </entry>
+</feed>

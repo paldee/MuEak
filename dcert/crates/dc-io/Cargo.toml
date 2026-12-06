@@ -1,0 +1,10 @@
+[package]
+name = "dc-io"
+version.workspace = true
+edition.workspace = true
+[dependencies]
+duckdb.workspace = true
+anyhow.workspace = true
+serde.workspace = true
+dc-core = { path = "../dc-core" }
+blake3.workspace = true

@@ -1,0 +1,2631 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        
+        
+            <title>Schema Drift vs. Semantic Drift in Data Pipelines</title>
+        
+        <meta name="HandheldFriendly" content="True">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <script>
+            (function() {
+                var theme = localStorage.getItem('theme');
+                if (theme === 'dark' || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                    document.documentElement.classList.add('dark-mode');
+                }
+            })();
+        </script>
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+        <link rel="preload" as="style" onload="this.onload=null;this.rel='stylesheet'" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;1,400&family=Roboto+Mono:wght@400;700&display=swap">
+        
+
+        
+        
+    <link id="prism-theme-light" rel="preload" as="style" onload="this.onload=null;this.rel='stylesheet'" href="https://cdn.freecodecamp.org/news-assets/prism/1.29.0/themes/prism.min.css">
+<noscript>
+  <link rel="stylesheet" href="https://cdn.freecodecamp.org/news-assets/prism/1.29.0/themes/prism.min.css">
+</noscript>
+<link id="prism-theme-dark" rel="preload" as="style" onload="this.onload=null;this.rel='stylesheet'" href="https://cdn.freecodecamp.org/news-assets/prism/1.29.0/themes/prism-dark.min.css">
+<noscript>
+  <link rel="stylesheet" href="https://cdn.freecodecamp.org/news-assets/prism/1.29.0/themes/prism-dark.min.css">
+</noscript>
+<script>
+  (function() {
+    var isDark = document.documentElement.classList.contains('dark-mode');
+    var light = document.getElementById('prism-theme-light');
+    var dark = document.getElementById('prism-theme-dark');
+    if (isDark) {
+      light.disabled = true;
+    } else {
+      dark.disabled = true;
+    }
+  })();
+</script>
+<link rel="preload" as="style" onload="this.onload=null;this.rel='stylesheet'" href="https://cdn.freecodecamp.org/news-assets/prism/1.29.0/plugins/unescaped-markup/prism-unescaped-markup.min.css">
+<noscript>
+  <link rel="stylesheet" href="https://cdn.freecodecamp.org/news-assets/prism/1.29.0/plugins/unescaped-markup/prism-unescaped-markup.min.css">
+</noscript>
+
+<script defer="" src="https://cdn.freecodecamp.org/news-assets/prism/1.29.0/components/prism-core.min.js"></script>
+<script defer="" src="https://cdn.freecodecamp.org/news-assets/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+
+
+
+        
+        <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/fontawesome.min.css">
+        <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/solid.min.css">
+
+        
+        <link rel="preload" as="style" onload="this.onload=null;this.rel='stylesheet'" href="/news/assets/css/global-f141287a91.css">
+        <link rel="stylesheet" type="text/css" href="/news/assets/css/variables-54e5c7c52a.css">
+        <link rel="stylesheet" type="text/css" href="/news/assets/css/print-118c07de60.css">
+        <link rel="stylesheet" type="text/css" href="/news/assets/css/screen-91e2a6e32f.css">
+        <link rel="stylesheet" type="text/css" href="/news/assets/css/search-bar-beba8d2b76.css">
+
+        
+        <script defer="" src="https://cdn.freecodecamp.org/news-assets/algolia/algoliasearch/5.46.3/lite/browser.umd.js"></script>
+        <script defer="" src="https://cdn.freecodecamp.org/news-assets/algolia/autocomplete/1.19.4/index.production.min.js"></script>
+
+        
+        <script defer="" src="https://cdn.freecodecamp.org/news-assets/dayjs/1.10.4/dayjs.min.js"></script>
+        <script defer="" src="https://cdn.freecodecamp.org/news-assets/dayjs/1.10.4/localizedFormat.min.js"></script>
+        <script defer="" src="https://cdn.freecodecamp.org/news-assets/dayjs/1.10.4/relativeTime.min.js"></script>
+
+        
+        
+            <script defer="" src="https://cdn.freecodecamp.org/news-assets/dayjs/1.10.4/locale/en.min.js"></script>
+        
+
+        
+        <script>document.addEventListener("DOMContentLoaded",async()=>{const{liteClient:e}=window["algoliasearch/lite"],{autocomplete:t,getAlgoliaResults:n}=window["@algolia/autocomplete-js"],a=e("QMJYL5WYTI","89770b24481654192d7a5c402c6ad9a0"),s=window.screen.width>=767&&window.screen.height>=768?8:5,o=((e,t)=>{let n;return(...a)=>(n&&clearTimeout(n),new Promise(s=>{n=setTimeout(()=>s(e(...a)),t)}))})(e=>Promise.resolve(e),200),i=e=>t({container:e,panelContainer:e,stallThreshold:500,detachedMediaQuery:"none",debug:!0,placeholder:Number("13100")<100?"Search our news articles, tutorials, and books":"Search 13,100+ news articles, tutorials, and books",getSources:()=>o([{sourceId:"links",getItemUrl:({item:e})=>e.url,getItems:({query:e})=>n({searchClient:a,queries:[{indexName:"news",params:{query:e,hitsPerPage:s}}]}),templates:{item:({item:e,components:t,html:n})=>n`<a class="aa-ItemLink" href=${e.url}>
+                  <div class="aa-ItemContent">
+                    <div class="aa-ItemContentBody">
+                      <div class="aa-ItemContentTitle">
+                        ${t.Highlight({hit:e,attribute:"title",tagName:"mark"})}
+                      </div>
+                    </div>
+                  </div>
+                </a>`,footer({state:e,html:t}){const n=e?.query,a=e?.collections[0]?.items;if(a.length)return t`<a
+                    class="aa-ItemLink"
+                    href="https://www.freecodecamp.org/news/search?query=${n}"
+                    ><div class="aa-ItemContent">
+                      See all results for ${n}
+                    </div></a
+                  >`},noResults:()=>"No results found"}}])}),r=i("#nav-left-search-container");i("#nav-right-search-container");const c=document.querySelectorAll(".fcc-search-container");document.addEventListener("keydown",e=>{e.target instanceof HTMLInputElement||e.target instanceof HTMLTextAreaElement||e.target.isContentEditable||"/"!==e.key&&"s"!==e.key||(e.preventDefault(),c.forEach(e=>{e.checkVisibility()&&e.querySelector("input").focus()}))}),c.forEach(e=>{e.addEventListener("submit",t=>{t.preventDefault();const n=e.querySelector("input").value.trim(),a=e.querySelector(".aa-List");n&&a&&window.location.assign(`https://www.freecodecamp.org/news/search?query=${n}`)})}),document.addEventListener("click",e=>{e.target!==document.querySelector("#nav-left-search-container .aa-Form")&&r.setIsOpen(!1)})}),document.addEventListener("DOMContentLoaded",()=>{dayjs.extend(dayjs_plugin_localizedFormat),dayjs.extend(dayjs_plugin_relativeTime),dayjs.locale("en")});const isAuthenticated=document.cookie.split(";").some(e=>e.trim().startsWith("jwt_access_token=")),isDonor=document.cookie.split(";").some(e=>e.trim().startsWith("isDonor=true"));document.addEventListener("DOMContentLoaded",()=>{const e=[{button:document.getElementById("toggle-lang-button"),menu:document.getElementById("lang-dropdown")},{button:document.getElementById("toggle-menu-button"),menu:document.getElementById("menu-dropdown")}].filter(e=>e.button&&e.menu),t=({button:e,menu:t})=>{t.classList.remove("display-menu"),e.ariaExpanded="false"};e.forEach(n=>{n.button.addEventListener("click",()=>{const a=n.menu.classList.contains("display-menu");e.forEach(t),a||(({button:e,menu:t})=>{t.classList.add("display-menu"),e.ariaExpanded="true"})(n)})}),document.addEventListener("click",n=>{e.forEach(e=>{!e.menu.classList.contains("display-menu")||e.button.contains(n.target)||e.menu.contains(n.target)||t(e)})}),document.addEventListener("focusout",n=>{const a=n.relatedTarget;a&&e.forEach(e=>{!e.menu.classList.contains("display-menu")||e.button.contains(a)||e.menu.contains(a)||t(e)})}),document.addEventListener("keydown",n=>{"Escape"===n.key&&e.forEach(e=>{e.menu.classList.contains("display-menu")&&(t(e),e.button.focus())})})}),document.addEventListener("DOMContentLoaded",()=>{const e=document.getElementById("toggle-dark-mode");if(!e)return;const t=e.querySelector("i"),n=document.getElementById("prism-theme-light"),a=document.getElementById("prism-theme-dark"),s=e=>{t&&(t.classList.toggle("fa-square-check",e),t.classList.toggle("fa-square",!e))},o=e=>{n&&(n.disabled=e),a&&(a.disabled=!e)},i=(t,{persist:n=!0}={})=>{document.documentElement.classList.toggle("dark-mode",t),e.setAttribute("aria-pressed",String(t)),s(t),o(t),n&&localStorage.setItem("theme",t?"dark":"light")},r=document.documentElement.classList.contains("dark-mode");e.setAttribute("aria-pressed",String(r)),s(r),o(r),e.addEventListener("click",()=>{const e=!document.documentElement.classList.contains("dark-mode");i(e)});const c=window.matchMedia("(prefers-color-scheme: dark)"),d=e=>{localStorage.getItem("theme")||i(e.matches,{persist:!1})};"function"==typeof c.addEventListener?c.addEventListener("change",d):"function"==typeof c.addListener&&c.addListener(d)});</script>
+
+        
+            <script src="https://securepubads.g.doubleclick.net/tag/js/gpt.js" crossorigin="anonymous" async=""></script>
+        
+
+        
+        
+    
+        
+            <script>
+document.addEventListener('DOMContentLoaded', function() {
+    var sidebar = document.querySelector('.sidebar');
+    var postContent = document.querySelector('.post-content');
+    var isSideBarDisplayed = window.getComputedStyle(sidebar).display !== 'none';
+
+    // Cap the sidebar height so it can never render taller than the main content
+    function capSidebarHeight() {
+        if (!isSideBarDisplayed || !postContent) return;
+        sidebar.style.maxHeight = postContent.offsetHeight + 'px';
+        sidebar.style.overflow = 'hidden';
+    }
+    capSidebarHeight();
+    window.addEventListener('load', capSidebarHeight);
+
+    function prepareAdSlot(elementId) {
+        // Get the element by ID
+        const targetElement = document.getElementById(elementId);
+
+        // Ensure the element exists before proceeding
+        if (!targetElement) {
+            console.error(`Element with ID ${elementId} not found`);
+            return;
+        }
+
+        const parentElement = targetElement.parentElement;
+        // Change the background color of the parent element
+
+        if (parentElement) {
+            console.log(elementId)
+
+            if (elementId === 'gam-ad-bottom' ) {
+                parentElement.style.backgroundColor = '#eeeef0';
+                if(getComputedStyle(parentElement).visibility === 'hidden') {
+                    parentElement.style.visibility = 'inherit'; 
+                }
+            }
+
+            // Get the sibling elements
+            const siblingElements = parentElement.children;
+
+            for (let i = 0; i < siblingElements.length; i++) {
+                const sibling = siblingElements[i];
+
+                // Skip the element itself
+                if (sibling === targetElement) continue;
+
+                // Log the sibling or perform any other action
+                console.log('Found sibling:', sibling);
+
+                // Check visibility
+                if(getComputedStyle(sibling).visibility === 'hidden') {
+                    sibling.style.visibility = 'inherit'; 
+                }
+
+                // Check if display is 'none', then change it to 'block'
+                if (getComputedStyle(sibling).display === 'none') {
+                    sibling.style.display = 'block'; 
+                }
+            }
+        } else {
+            console.warn('No parent element found');
+        }
+    }
+
+    
+    window.googletag = window.googletag || {cmd: []};
+    googletag.cmd.push(function() {
+
+        if(isSideBarDisplayed){
+            var sideBarAdContainer = 600 + 17;
+            var sideAdIndex = 0;
+
+            // Measure every segment which start with CC courses before adding Google ads
+            // so they don't affect each other
+            var segments = Array.prototype.slice.call(sidebar.querySelectorAll('.sidebar-segment'));
+            var segmentAdCounts = segments.map(function(segment) {
+                var existingContentHeight = 0;
+                for (var j = 0; j < segment.children.length; j++) {
+                    existingContentHeight += segment.children[j].offsetHeight;
+                }
+                var avaiableSideAdSpace = segment.offsetHeight - existingContentHeight;
+                return Math.max(0, Math.floor(avaiableSideAdSpace / sideBarAdContainer));
+            });
+
+            segments.forEach(function(segment, segmentIndex) {
+                for (var i = 0; i < segmentAdCounts[segmentIndex]; i++) {
+                    // container element
+                    var containerElement = document.createElement('div');
+                    containerElement.classList.add('ad-wrapper');
+
+                    // text element
+                    var textElement = document.createElement('div');
+                    textElement.classList.add('ad-text');
+                    textElement.innerText = localizedAdText;
+
+                    // ad element
+                    var adElement = document.createElement('div');
+                    var sideAdElementId = 'side-gam-ad-' + sideAdIndex++;
+                    adElement.id = sideAdElementId;
+                    adElement.classList.add('side-bar-ad-slot');
+
+                    // finalize setup
+                    containerElement.appendChild(textElement);
+                    containerElement.appendChild(adElement);
+                    segment.appendChild(containerElement);
+                    googletag.defineSlot('/23075930536/post-side', [[292, 30], [240, 400], [300, 75], [216, 54], [250, 360], [300, 50], 'fluid', [300, 31], [120, 20], [300, 250], [120, 30], [180, 150], [200, 446], [168, 42], [200, 200], [160, 600], [120, 90], [125, 125], [240, 133], [120, 60], [1, 1], [120, 240], [220, 90], [216, 36], [250, 250], [168, 28], [234, 60], [120, 600], [300, 600], [88, 31], [300, 100]], sideAdElementId).addService(googletag.pubads());
+                }
+            });
+        }
+
+        // Define the bottom ad when it should exist (no Class Central banner)
+        var hasBottomAd = !!document.getElementById('gam-ad-bottom');
+        if (hasBottomAd) {
+            googletag.defineSlot('/23075930536/post-bottom', ['fluid'], 'gam-ad-bottom').addService(googletag.pubads());
+        }
+
+        // Enable lazy loading with default settings.
+        googletag.setConfig({
+            lazyLoad: {},
+        });
+
+        googletag.pubads().addEventListener("slotRequested", (event) => {
+            console.log(`Slot ${event.slot.getSlotElementId()} fetched`);
+        });
+
+        googletag.pubads().addEventListener("slotOnload", (event) => {
+            const elementId = event.slot.getSlotElementId();
+            prepareAdSlot(elementId);
+            console.log(`Slot ${event.slot.getSlotElementId()} rendered`);
+        });
+
+        googletag.pubads().enableSingleRequest();
+        googletag.enableServices();
+
+        // Since SRA is enabled, call display() on the first ad slot to lazily load
+        // all ads on the page
+        var slots = googletag.pubads().getSlots();
+        if (slots.length) {
+            googletag.display(slots[0]);
+        }
+    });
+});
+</script>
+
+        
+    
+
+
+        
+            <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-5D6RKKP');</script>
+
+        
+
+        
+        
+    
+        
+    
+        
+    
+        
+    
+        
+    
+
+
+        
+        
+        
+
+        
+        
+
+        <link rel="icon" href="https://cdn.freecodecamp.org/universal/favicons/favicon.ico" type="image/png">
+        
+        
+            <link rel="canonical" href="https://www.freecodecamp.org/news/schema-drift-vs-semantic-drift-in-data-pipelines/">
+        
+        <meta name="referrer" content="no-referrer-when-downgrade">
+
+        
+
+        
+    <meta name="description" content="When a column is removed from a source database or dataset, the next pipeline run usually fails, making the problem easy to detect. But when a field keeps the same name and data type but its meaning c">
+
+    
+    <meta property="og:site_name" content="freeCodeCamp.org">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Schema Drift vs. Semantic Drift in Data Pipelines">
+    
+        <meta property="og:description" content="When a column is removed from a source database or dataset, the next pipeline run usually fails, making the problem easy to detect. But when a field keeps the same name and data type but its meaning c">
+    
+    <meta property="og:url" content="https://www.freecodecamp.org/news/schema-drift-vs-semantic-drift-in-data-pipelines/">
+    <meta property="og:image" content="https://cdn.hashnode.com/uploads/covers/5e1e335a7a1d3fcc59028c64/ae47b7ae-2c13-49b9-bad7-a20a28edbecb.png">
+    <meta property="article:published_time" content="2026-11-13T11:23:18.854Z">
+    <meta property="article:modified_time" content="2026-11-13T11:23:18.885Z">
+    
+        <meta property="article:tag" content="Data pipelines">
+    
+        <meta property="article:tag" content="pydantic">
+    
+        <meta property="article:tag" content="Python">
+    
+        <meta property="article:tag" content="data-engineering">
+    
+    <meta property="article:publisher" content="https://www.facebook.com/freecodecamp">
+    
+
+    
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Schema Drift vs. Semantic Drift in Data Pipelines">
+    
+        <meta name="twitter:description" content="When a column is removed from a source database or dataset, the next pipeline run usually fails, making the problem easy to detect. But when a field keeps the same name and data type but its meaning c">
+    
+    <meta name="twitter:url" content="https://www.freecodecamp.org/news/schema-drift-vs-semantic-drift-in-data-pipelines/">
+    <meta name="twitter:image" content="https://cdn.hashnode.com/uploads/covers/5e1e335a7a1d3fcc59028c64/ae47b7ae-2c13-49b9-bad7-a20a28edbecb.png">
+    <meta name="twitter:label1" content="Written by">
+    <meta name="twitter:data1" content="Yemi Ojedapo">
+    <meta name="twitter:label2" content="Filed under">
+    <meta name="twitter:data2" content="Data pipelines, pydantic, Python, data-engineering">
+    <meta name="twitter:site" content="@freecodecamp">
+    
+
+    <meta property="og:image:width" content="1920">
+    <meta property="og:image:height" content="1080">
+
+
+        
+    <script type="application/ld+json">{
+	"@context": "https://schema.org",
+	"@type": "Article",
+	"publisher": {
+		"@type": "Organization",
+		"name": "freeCodeCamp.org",
+		"url": "https://www.freecodecamp.org/news/",
+		"logo": {
+			"@type": "ImageObject",
+			"url": "https://cdn.freecodecamp.org/platform/universal/fcc_primary.svg",
+			"width": 2100,
+			"height": 240
+		}
+	},
+	"image": {
+		"@type": "ImageObject",
+		"url": "https://cdn.hashnode.com/uploads/covers/5e1e335a7a1d3fcc59028c64/ae47b7ae-2c13-49b9-bad7-a20a28edbecb.png",
+		"width": 1920,
+		"height": 1080
+	},
+	"url": "https://www.freecodecamp.org/news/schema-drift-vs-semantic-drift-in-data-pipelines/",
+	"mainEntityOfPage": {
+		"@type": "WebPage",
+		"@id": "https://www.freecodecamp.org/news/"
+	},
+	"datePublished": "2026-11-13T11:23:18.854Z",
+	"dateModified": "2026-11-13T11:23:18.885Z",
+	"keywords": "Data pipelines, pydantic, Python, data-engineering",
+	"description": "When a column is removed from a source database or dataset, the next pipeline run usually fails, making the problem easy to detect. But when a field keeps the same name and data type but its meaning c",
+	"headline": "Schema Drift vs. Semantic Drift in Data Pipelines",
+	"author": {
+		"@type": "Person",
+		"name": "Yemi Ojedapo",
+		"url": "https://www.freecodecamp.org/news/author/Hyemiie/",
+		"sameAs": [],
+		"image": {
+			"@type": "ImageObject",
+			"url": "https://cdn.hashnode.com/uploads/avatars/64a1e3d1e16902f78ec7f9c0/85b3b32b-fbb8-491b-bddf-97c9e50e8c67.jpg",
+			"width": 901,
+			"height": 1600
+		}
+	}
+}</script>
+
+
+        <meta name="generator" content="Eleventy">
+        <link rel="alternate" type="application/rss+xml" title="freeCodeCamp.org" href="https://www.freecodecamp.org/news/rss/">
+
+        
+        
+
+        
+  <meta name="x-fcc-source" data-test-label="x-fcc-source" content="Hashnode">
+
+    </head>
+
+    
+        <body class="home-template">
+    
+
+    
+        <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5D6RKKP" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+    
+
+        <div class="site-wrapper">
+            <nav class="site-nav nav-padding universal-nav">
+    <div class="site-nav-left">
+        <div id="nav-left-search-container" class="fcc-search-container" data-test-label="fcc-search-container"></div>
+    </div>
+    <div class="site-nav-middle">
+        <a class="site-nav-logo" href="https://www.freecodecamp.org/news/" data-test-label="site-nav-logo"><img src="https://cdn.freecodecamp.org/platform/universal/fcc_primary.svg" alt="freeCodeCamp.org"></a>
+    </div>
+    <div class="site-nav-right">
+        <button data-test-label="header-toggle-lang-button" id="toggle-lang-button" class="lang-button-nav" title="Change Language" aria-label="Change Language" aria-controls="lang-dropdown" aria-expanded="false">
+             <svg aria-hidden="true" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg" data-test-label="globe-icon">
+      <path d="M2 12C2 17.5228 6.47715 22 12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+      <path d="M13 2.04932C13 2.04932 16 5.99994 16 11.9999C16 17.9999 13 21.9506 13 21.9506" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+      <path d="M11 21.9506C11 21.9506 8 17.9999 8 11.9999C8 5.99994 11 2.04932 11 2.04932" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+      <path d="M2.62964 15.5H21.3704" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+      <path d="M2.62964 8.5H21.3704" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+    </svg>
+
+        </button>
+            <ul data-test-label="header-lang-list" id="lang-dropdown" class="nav-list" aria-labelledby="toggle-lang-button">
+                
+                    <li>
+                        <a data-test-label="header-lang-list-option" class="nav-link nav-lang-list-option" href="https://www.freecodecamp.org/news/" hreflang="en" lang="en" aria-current="true">English</a>
+                    </li>
+                
+                    <li>
+                        <a data-test-label="header-lang-list-option" class="nav-link nav-lang-list-option" href="https://www.freecodecamp.org/espanol/news/" hreflang="es" lang="es">Español</a>
+                    </li>
+                
+                    <li>
+                        <a data-test-label="header-lang-list-option" class="nav-link nav-lang-list-option" href="https://www.freecodecamp.org/chinese/news/" hreflang="zh" lang="zh">中文（简体字）</a>
+                    </li>
+                
+                    <li>
+                        <a data-test-label="header-lang-list-option" class="nav-link nav-lang-list-option" href="https://www.freecodecamp.org/italian/news/" hreflang="it" lang="it">Italiano</a>
+                    </li>
+                
+                    <li>
+                        <a data-test-label="header-lang-list-option" class="nav-link nav-lang-list-option" href="https://www.freecodecamp.org/portuguese/news/" hreflang="pt-BR" lang="pt-BR">Português</a>
+                    </li>
+                
+                    <li>
+                        <a data-test-label="header-lang-list-option" class="nav-link nav-lang-list-option" href="https://www.freecodecamp.org/ukrainian/news/" hreflang="uk" lang="uk">Українська</a>
+                    </li>
+                
+                    <li>
+                        <a data-test-label="header-lang-list-option" class="nav-link nav-lang-list-option" href="https://www.freecodecamp.org/japanese/news/" hreflang="ja" lang="ja">日本語</a>
+                    </li>
+                
+                    <li>
+                        <a data-test-label="header-lang-list-option" class="nav-link nav-lang-list-option" href="https://www.freecodecamp.org/korean/news/" hreflang="ko" lang="ko">한국어</a>
+                    </li>
+                
+            </ul>
+        <button aria-expanded="false" class="menu-button-nav" id="toggle-menu-button" data-test-label="header-menu-button" aria-label="Menu" aria-controls="menu-dropdown">
+            <span class="menu-btn-text">Menu</span>
+            <i class="fa-solid fa-bars menu-btn-icon" aria-hidden="true"></i>
+        </button>
+        <ul id="menu-dropdown" class="nav-list" aria-labelledby="toggle-menu-button" data-test-label="header-menu">
+            <li>
+                <div id="nav-right-search-container" class="fcc-search-container" data-test-label="fcc-search-container"></div>
+            </li>
+            <li><a class="nav-link nav-link-flex" id="nav-forum" rel="noopener noreferrer" href="https://forum.freecodecamp.org/" target="_blank" data-test-label="forum-button">Forum</a></li>
+            <li><a class="nav-link nav-link-flex" id="nav-learn" rel="noopener noreferrer" href="https://www.freecodecamp.org/learn" target="_blank" data-test-label="learn-button">Curriculum</a></li>
+        <li><button class="nav-link nav-link-flex" id="toggle-dark-mode" aria-pressed="false" data-test-label="dark-mode-button">
+        <span>Night Mode</span><i class="fa-regular fa-square-check" aria-hidden="true"></i></button></li>
+        </ul>
+        <a class="donate-button-nav" id="nav-donate" rel="noopener noreferrer" href="https://www.freecodecamp.org/donate/" target="_blank" data-test-label="donate-button">Donate</a>
+    </div>
+</nav>
+
+
+            
+            <a class="banner" id="banner" data-test-label="banner" rel="noopener noreferrer" target="_blank">
+    <p id="banner-text"></p>
+</a>
+
+
+    
+    <script>document.addEventListener("DOMContentLoaded",()=>{const e=document.getElementById("banner"),t=document.getElementById("banner-text");if(isAuthenticated){t.innerHTML=isDonor?"Thank you for supporting freeCodeCamp through <span>your donations</span>.":"Support our charity and our mission. <span>Donate to freeCodeCamp.org</span>.",e.href=isDonor?"https://www.freecodecamp.org/news/how-to-donate-to-free-code-camp/":"https://www.freecodecamp.org/donate";const n=isDonor?"donor":"authenticated";e.setAttribute("text-variation",n)}else t.innerHTML="Learn Software Engineering Fundamentals – <span>Try Our FREE Curriculum</span>",e.href="https://www.freecodecamp.org/",e.setAttribute("text-variation","default")});</script>
+
+
+            <div id="error-message"></div>
+
+            
+    <main id="site-main" class="post-template site-main outer">
+        <div class="inner ad-layout">
+            <article class="post-full post">
+                <header class="post-full-header">
+                    <section class="post-full-meta">
+                        <time class="post-full-meta-date" data-test-label="post-full-meta-date" datetime="2026-11-13T11:23:18.854Z">
+                            November 13, 2026
+                        </time>
+                        
+                            <span class="date-divider">/</span>
+                            <a dir="ltr" href="/news/tag/data-pipelines/">
+                                #Data pipelines
+                            </a>
+                        
+                    </section>
+                    <h1 class="post-full-title" data-test-label="post-full-title">Schema Drift vs. Semantic Drift in Data Pipelines</h1>
+                </header>
+                
+                    <div class="post-full-author-header" data-test-label="author-header-no-bio">
+                        
+                            
+    
+    
+    
+
+    <section class="author-card" data-test-label="author-card">
+        
+            
+    <img srcset="https://cdn.hashnode.com/uploads/avatars/64a1e3d1e16902f78ec7f9c0/85b3b32b-fbb8-491b-bddf-97c9e50e8c67.jpg 60w" sizes="60px" src="https://cdn.hashnode.com/uploads/avatars/64a1e3d1e16902f78ec7f9c0/85b3b32b-fbb8-491b-bddf-97c9e50e8c67.jpg" class="author-profile-image" alt="Yemi Ojedapo" width="901" height="1600" onerror="this.style.display='none'" data-test-label="profile-image">
+  
+        
+
+        <section class="author-card-content author-card-content-no-bio">
+            <span class="author-card-name">
+                <a href="/news/author/Hyemiie/" data-test-label="profile-link">
+                    
+                        Yemi Ojedapo
+                    
+                </a>
+            </span>
+            
+        </section>
+    </section>
+
+                        
+                    </div>
+                
+                <figure class="post-full-image">
+                    
+    <picture>
+      <source media="(max-width: 700px)" sizes="1px" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7 1w">
+      <source media="(min-width: 701px)" sizes="(max-width: 800px) 400px, (max-width: 1170px) 700px, 1400px" srcset="https://cdn.hashnode.com/uploads/covers/5e1e335a7a1d3fcc59028c64/ae47b7ae-2c13-49b9-bad7-a20a28edbecb.png">
+      <img onerror="this.style.display='none'" src="https://cdn.hashnode.com/uploads/covers/5e1e335a7a1d3fcc59028c64/ae47b7ae-2c13-49b9-bad7-a20a28edbecb.png" alt="Schema Drift vs. Semantic Drift in Data Pipelines" ,="" width="1920" height="1080" data-test-label="feature-image">
+    </picture>
+  
+                </figure>
+                <section class="post-full-content">
+                    <div class="post-and-sidebar">
+                        <section class="post-content " data-test-label="post-content">
+                            
+<p>When a column is removed from a source database or dataset, the next pipeline run usually fails, making the problem easy to detect. But when a field keeps the same name and data type but its meaning changes (known as semantic drift), the pipeline can continue running normally, allowing the problem to go unnoticed.</p>
+<p>This happens because a schema describes the structure of data, not what the values actually represent. It tells us which fields exist, their data types, and whether they can contain null values, but not whether a timestamp uses UTC, a durability score should range from 10 to 100, or an empty string means something different from null.</p>
+<p>As a result, most pipeline checks are designed to catch obvious errors, such as missing columns or incorrect data types, but often fail to detect less obvious problems where the data looks correct but its meaning or values have changed.</p>
+<p>I wanted to see how far this limitation reaches in practice, so I built a small lab where I introduced nine types of pipeline failures and tested four detectors against each one. This article looks at what each detector caught and what happened when changes went unnoticed and corrupted the data.</p>
+<p>You can find the code <a href="https://github.com/hyemiie/game_inventory-schema_drift_lab-">here</a> and reproduce the experiment with a few commands.</p>
+<h3 id="heading-what-well-cover">What We'll Cover:</h3>
+<ul>
+<li><a href="#heading-how-the-lab-works">How the Lab Works</a></li>
+<li><a href="#heading-understanding-data-shape-and-meaning">Understanding Data Shape and Meaning</a></li>
+<li><a href="#heading-the-results-matrix">The Results Matrix</a></li>
+<li><a href="#heading-detecting-changes-in-data-shape">Detecting Changes in Data Shape</a></li>
+<li><a href="#heading-semantic-changes-what-the-wrong-numbers-looked-like">Semantic Changes: What the Wrong Numbers Looked Like</a></li>
+<li><a href="#heading-damage-vs-visibility">Damage vs. Visibility</a></li>
+<li><a href="#heading-detecting-changes-in-data-meaning">Detecting Changes in Data Meaning</a></li>
+<li><a href="#heading-what-this-experiment-suggests">What this Experiment Suggests</a></li>
+<li><a href="#heading-limitations">Limitations</a></li>
+</ul>
+<h3 id="heading-prerequisites">Prerequisites</h3>
+<p>To follow along and run the lab yourself, you’ll need:</p>
+<ul>
+<li><strong>Python 3.10 or newer</strong>, and basic comfort reading Python code</li>
+<li><strong>Pydantic v2</strong>, installed with <code>pip install pydantic</code></li>
+<li><strong>Git</strong>, to clone the repository</li>
+<li><strong>A terminal</strong>, to run the scripts</li>
+<li><strong>Basic SQL</strong>, such as <code>GROUP BY</code> and <code>WHERE ... IS NULL</code>. SQLite comes with Python, so there is nothing extra to install.</li>
+<li><strong>A general idea of what a data pipeline does</strong>: reading data from a source, transforming it, and loading it somewhere else</li>
+</ul>
+<h2 id="heading-how-the-lab-works">How the Lab Works</h2>
+<p>I intentionally kept the pipeline simple. It reads 1,000 game-inventory records from a JSONL file, flattens the nested <code>stats</code> and <code>attributes</code> objects, loads the data into SQLite, and calculates six metrics: total number of records, unequipped items, item counts by rarity, average attack per category, items acquired per day, and average durability. I also left out defensive checks so that each change could affect the pipeline in the same way it might affect a real pipeline when someone assumes the source data is reliable.</p>
+<p>Each drift applies a deterministic function that takes one record and returns a changed one, so every result is repeatable. For instance, the timezone drift shifts each UTC timestamp to UTC+4 wall time and drops the offset:</p>
+<pre><code class="language-python">def local_time_without_offset(row):
+    timestamp = row["acquired_at"]
+    if not timestamp.endswith("Z"):
+        raise ValueError(f"Expected UTC timestamp ending in Z, got: {timestamp!r}")
+
+    utc_time = datetime.fromisoformat(timestamp.removesuffix("Z") + "+00:00")
+    local_time = utc_time + timedelta(hours=4)
+    row["acquired_at"] = local_time.replace(tzinfo=None).isoformat()
+    return row
+</code></pre>
+<p>After applying each drift, I ran the pipeline and saved its output in a separate SQLite database. I then compared it with the database generated from the original data, checking each row and column for differences. This step helped identify whether the pipeline had produced correct results, rather than simply checking whether it ran successfully.</p>
+<p>The comparison placed each change into one of four categories:</p>
+<ul>
+<li>failed loudly (the error names a field the drift touched)</li>
+<li>failed confusingly (the pipeline crashed but the error doesn't mention the cause)</li>
+<li>passed with corruption (it finished, but values differ from the baseline)</li>
+<li>or passed clean (the database matches the baseline exactly).</li>
+</ul>
+<p>I tested each drifted file with four detectors. Each detector follows the same structure: it takes the baseline file and the incoming file as input, checks for changes, and returns whether it found a problem along with a message. This shared interface keeps the setup simple and makes it easy to add more detectors.</p>
+<p>The four detectors are:</p>
+<ol>
+<li><strong>Schema snapshot diff:</strong> Compares the fields and data types in the incoming file against the baseline to identify schema changes.</li>
+<li><strong>Loose Pydantic model:</strong> Validates the data against a basic set of rules and restricts <code>rarity</code> to the five known values.</li>
+<li><strong>Strict Pydantic model:</strong> Applies additional validation rules. It also restricts <code>rarity</code> to the five known values, requires timezone-aware timestamps, limits <code>equipped_slot</code> to five known values, and rejects unknown top-level fields. This refers to the validation rules in the model, not Pydantic's <code>strict=True</code> mode.</li>
+<li><strong>Statistical profile:</strong> Compares the statistical profile of the incoming data with the baseline. It checks each field's mean, category shares, and null rate to identify changes that the other detectors might miss</li>
+</ol>
+<h2 id="heading-understanding-data-shape-and-meaning">Understanding Data Shape and Meaning</h2>
+<p>The rest of this article uses two terms: <strong>data shape</strong> and <strong>data meaning</strong>. Data shape refers to the fields in a dataset, their paths, and the types of values they contain. The schema detector captures this information by checking each field and the types found in it.</p>
+<pre><code class="language-python">def walk(obj, prefix, schema):
+    for key, value in obj.items():
+        field = f"{prefix}{key}"
+        if isinstance(value, dict):
+            walk(value, field + ".", schema)
+        else:
+            schema.setdefault(field, set()).add(type(value).__name__)
+</code></pre>
+<p>For the baseline, this returns entries like <code>acquired_at: {'str'}</code>, <code>equipped_slot: {'NoneType', 'str'}</code>, and <code>attributes.durability: {'int'}</code>.<br><br>Data meaning, however, includes everything the dictionary leaves out including the unit and time zone of a value, its expected range, the set of valid strings, and what a null value represents. This reveals a limitation of any detector that only looks at data shape. Since the schema detector bases its results on the dictionary of field paths and data types, it can't distinguish between datasets that produce the same dictionary but contain values with different meanings.</p>
+<p>Three of the nine drifts left this dictionary unchanged: the timezone shift, the new enum value, and the durability scaling. As a result, the schema detector didn't flag any of them.</p>
+<p>Detectors can check data at different levels:</p>
+<ol>
+<li>Shape: Checks which fields exist and the types of values they contain.</li>
+<li>Value constraints: Checks whether individual values follow specific rules, such as requiring timezone information or limiting a field to a known set of values.</li>
+<li>Distribution: Compares statistics, such as averages, category shares, and null rates, against a baseline. This can reveal changes in the data without defining exactly what each value should mean.</li>
+<li>Semantics: Checks what the data actually represents, including units, timezone conventions, and the meaning of null values. These rules require knowledge of the data and must come from the people or systems that produce and use it.</li>
+</ol>
+<p>The four detectors cover the first three levels. The fourth level goes beyond what these detectors can establish because a dataset can pass checks on its structure, individual values, and statistical distributions while its meaning has changed. To know what the data means, we need context that can't be gotten from its values alone.</p>
+<h2 id="heading-the-results-matrix">The Results Matrix</h2>
+<p>The results matrix summarizes how each of the four detectors responded to the nine drift scenarios.</p>
+<pre><code class="language-python">for drift in ALL_DRIFTS:
+    dst = ROOT / "data" / "drifted" / f"{drift.name}.jsonl"
+    drifted_db = DB_DIR / f"{drift.name}.db"
+
+    apply_drift(drift, BASELINE, dst)
+    result = run_pipeline(dst, db_path=str(drifted_db))
+    outcome = classify(result, baseline_db, drifted_db, drift.fields)
+
+    detected = {
+        det.name: det.check(str(BASELINE), str(dst))["detected"]
+        for det in DETECTORS
+    }
+
+    rows.append((drift, outcome, detected, result.get("error")))
+</code></pre>
+<p>It shows which changes they caught, which they missed, and whether the pipeline failed or continued with incorrect data.</p>
+<table>
+<thead>
+<tr>
+<th>Drift</th>
+<th>What changed</th>
+<th>Pipeline outcome</th>
+<th>Rows corrupted</th>
+<th>Schema diff</th>
+<th>Pydantic (loose)</th>
+<th>Pydantic (strict)</th>
+<th>Statistical profile</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>rename_rarity</code></td>
+<td><code>rarity</code> renamed</td>
+<td>Failed loudly</td>
+<td>n/a</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>drop_equipped_slot</code></td>
+<td><code>equipped_slot</code> removed</td>
+<td>Failed loudly</td>
+<td>n/a</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>stats_become_list</code></td>
+<td><code>stats</code> object became an array</td>
+<td>Failed confusingly</td>
+<td>n/a</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>add_column</code></td>
+<td>New <code>guild</code> field</td>
+<td>Passed clean</td>
+<td>0</td>
+<td>Yes</td>
+<td>No</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>type_change_level</code></td>
+<td><code>level</code> int became string</td>
+<td>Passed clean</td>
+<td>0</td>
+<td>Yes (only)</td>
+<td>No</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>empty_equipped_slot</code></td>
+<td>Null slots became <code>""</code></td>
+<td>Passed with corruption</td>
+<td>205</td>
+<td>Yes</td>
+<td>No</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><code>new_enum_value</code></td>
+<td>20 rows relabeled <code>mythic</code></td>
+<td>Passed with corruption</td>
+<td>20</td>
+<td>No</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>local_time_without_offset</code></td>
+<td>Timestamps shifted to UTC+4, offset dropped</td>
+<td>Passed with corruption</td>
+<td>1,000</td>
+<td>No</td>
+<td>No</td>
+<td>Yes (only)</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>durability_scaled</code></td>
+<td>Durability multiplied by 10</td>
+<td>Passed with corruption</td>
+<td>1,000</td>
+<td>No</td>
+<td>No</td>
+<td>No</td>
+<td>Yes (only)</td>
+</tr>
+<tr>
+<td><strong>Total caught</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td><strong>6 / 9</strong></td>
+<td><strong>4 / 9</strong></td>
+<td><strong>7 / 9</strong></td>
+<td><strong>2 / 9</strong></td>
+</tr>
+</tbody></table>
+<p>"Yes (only)” means that detector was the only one to catch the change. “n/a” means the pipeline crashed, so no rows were loaded.</p>
+<h3 id="heading-pipeline-errors">Pipeline Errors</h3>
+<table>
+<thead>
+<tr>
+<th>Drift</th>
+<th>Label</th>
+<th>Error</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>rename_rarity</code></td>
+<td>Failed loudly</td>
+<td><code>KeyError: 'rarity'</code></td>
+</tr>
+<tr>
+<td><code>drop_equipped_slot</code></td>
+<td>Failed loudly</td>
+<td><code>KeyError: 'equipped_slot'</code></td>
+</tr>
+<tr>
+<td><code>stats_become_list</code></td>
+<td>Failed confusingly</td>
+<td><code>TypeError: list indices must be integers or slices, not str</code></td>
+</tr>
+</tbody></table>
+<p>The strict model detected the most changes (7 out of 9), followed by the schema diff (6), the loose model (4), and the statistical profile (2).</p>
+<p>But each detector missed some changes. Three drifts were detected by only one detector: the strict model caught the timezone shift, the schema diff caught the <code>level</code> change, and the statistical profile caught the durability scaling.</p>
+<h2 id="heading-detecting-changes-in-data-shape">Detecting Changes in Data Shape</h2>
+<p>Five of the nine drifts changed the data structure. These included renaming <code>rarity</code>, removing <code>equipped_slot</code>, adding a <code>guild</code> field, replacing the <code>stats</code> object with an array, and changing <code>level</code> from an integer to a string.</p>
+<p>The schema diff detected all five changes. The strict model detected four, and the loose model detected three. This shows that the schema diff was the most effective at detecting structural changes.</p>
+<p>The pipeline failed on three of the drifts, but some error messages were more useful than others. Renaming <code>rarity</code> caused a <code>KeyError: 'rarity'</code>, which tells us exactly which field is missing. Replacing <code>stats</code> with <code>[attack, defense, speed]</code> caused a <code>TypeError: list indices must be integers or slices, not str</code>. This message explains the type of error but doesn't identify the field involved. To find the cause, the reader has to trace the error back through the transformation code.</p>
+<p>The classifier labels the first error loud and the second <a href="http://confusing.It">confusing.It</a> makes this distinction by checking whether the error message mentions a field affected by the drift.</p>
+<pre><code class="language-python">if result["status"] == "error":
+    error_text = result["error"].lower()
+    names_cause = any(f.lower() in error_text for f in drift_fields)
+    return {
+        "label": "failed_loudly" if names_cause else "failed_confusingly",
+        "rows_affected": None,
+        "loss_cells": 0,
+        "corrupt_cells": 0,
+        "extra_rows": 0,
+    }
+</code></pre>
+<p>The Pydantic detectors ran on the same file and reported <code>stats: Input should be a valid dictionary</code>, directly identifying the field with the problem.</p>
+<p>The <code>level</code> change reveals another way a structural change can go undetected. Both Pydantic models accepted it because Pydantic's default lax mode converts the string <code>"42"</code> into the integer <code>42</code>. The pipeline also accepted it because SQLite's INTEGER affinity converts text that looks like a number when inserting it into an INTEGER column. As a result, the database matched the baseline, and the classifier labeled the run <code>passed_clean</code>.</p>
+<p>Only the schema diff detected the change because it checks the type of the raw value before any conversion takes place. This shows the limitation of checking data after coercion: once a value has been converted, the original type change is no longer visible. In this case, the simplest detector caught a change that both Pydantic models accepted.</p>
+<p>The experiment also showed that not every detected change causes a problem. Adding <code>guild</code> and changing <code>level</code> from an integer to a string both triggered alerts. The schema diff detected both changes, while the strict model detected only the addition of <code>guild</code>. But neither change corrupted any rows because the load step reads only the fields it expects.</p>
+<p>This highlights the need to distinguish between changes that should stop a pipeline and those that only need to be logged. If detectors flag too many harmless changes, users may start to ignore their warnings.</p>
+<h2 id="heading-semantic-changes-what-the-wrong-numbers-looked-like">Semantic Changes: What the Wrong Numbers Looked Like</h2>
+<p>The remaining drifts didn't change the fields or data types. They changed what the values represented. These changes were harder to detect but had real effects on the results. The table below shows the impact of each drift and whether it was visible in the pipeline's output.</p>
+<table>
+<thead>
+<tr>
+<th>Drift</th>
+<th>Rows corrupted</th>
+<th>Metric that moved</th>
+<th>Before</th>
+<th>After</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Timestamps shifted to UTC+4, offset dropped</td>
+<td>1,000</td>
+<td>items acquired per day</td>
+<td>Jan 2: 9, Jan 3: 3</td>
+<td>Jan 2: 6, Jan 3: 6</td>
+</tr>
+<tr>
+<td>Null slots replaced with <code>""</code></td>
+<td>205</td>
+<td>unequipped item count</td>
+<td>205</td>
+<td>0</td>
+</tr>
+<tr>
+<td>New <code>mythic</code> rarity on 20 rows</td>
+<td>20</td>
+<td>item count per rarity</td>
+<td>common: 619</td>
+<td>common: 609, mythic: 20</td>
+</tr>
+<tr>
+<td>Durability multiplied by 10</td>
+<td>1,000</td>
+<td>average durability</td>
+<td>54.78</td>
+<td>547.85</td>
+</tr>
+</tbody></table>
+<p>A major thing I noticed is that most of the numbers still look normal. For example, moving timestamps forward by four hours shifts some items onto the next calendar day. Since four hours is one-sixth of a day, roughly one in six items moves to a different day. Each day loses some items to the next day but also gains items from the previous day.</p>
+<p>The total number of items remains 1,000, and the daily counts change very little overall. With an average of about 5.5 items per day, the counts already vary by two or three items. So a drop from 9 items to 6 can easily look like typical variation rather than a data problem.</p>
+<p>The pipeline's total-row-count check still passed because no items were lost. Any check that only compares totals would also miss the problem. The total is correct, but some items are now counted under the wrong day.</p>
+<p>I also looked at why the pipeline didn't report a problem. The original timestamp, <code>2026-01-02T22:30:00+00:00</code>, changed to <code>2026-01-03T02:30:00</code> after the drift. The new timestamp has no timezone offset, so <code>datetime.fromisoformat</code> reads it as a naïve datetime. The <code>isoformat()</code> method then writes it back without an offset. SQLite's <code>DATE()</code> treats this offset-free timestamp as UTC, placing the item on January 3 instead of January 2.</p>
+<p>The pipeline processed the timestamp without errors but assigned the item to the wrong day. If the producer had written <code>2026-01-03T02:30:00+04:00</code> instead, the timestamp would have represented the same instant as the original. SQLite would have converted it to UTC, and the item would still have been counted on January 2.</p>
+<p>The problem was the missing timezone offset. Without it, the pipeline had no way to know which timezone the timestamp represented, so it treated the time as UTC.</p>
+<p>The empty-string drift caused a different problem. Replacing <code>null</code> with <code>""</code> kept the field as a string, so checks that only verify the data type still passed.</p>
+<p>The schema diff caught the change because the type set for <code>equipped_slot</code> changed from <code>{'NoneType', 'str'}</code> to <code>{'str'}</code>. The pipeline raised no errors, but the query <code>WHERE equipped_slot IS NULL</code> returned no rows. The dashboard would show 0 unequipped items instead of 205, making it look as though every player had equipped their gear.</p>
+<p>The statistical profile showed what had happened: <code>equipped_slot: null rate 20% -&gt; 0%; equipped_slot='': share 0% -&gt; 20%</code>. The null values had been replaced with empty strings, not real values.</p>
+<p>The new <code>mythic</code> rarity went through the pipeline without an error for a similar reason. The drift changed 20 records to <code>mythic</code>: 10 from <code>common</code> (619 to 609), 9 from <code>uncommon</code> (236 to 227), and 1 from <code>rare</code> (98 to 97). The query <code>GROUP BY rarity</code> accepted the new value without any error. It simply created a new row for <code>mythic</code> and reduced the counts for the other rarities. A dashboard that only knows the five original rarities might hide <code>mythic</code> or group it under "other", depending on how it handles unknown values.</p>
+<p>The durability change shows most clearly how data can keep the same structure but mean something different. In the original data, durability ranges from 10 to 100, so an average of 547.85 is clearly wrong. But the field kept the same name and integer type, so the schema diff didn't detect the change.</p>
+<p>The pipeline also accepted the values because nothing checked them against the expected range. Only a check that knows durability should be between 10 and 100 can catch this problem. To test this, I added a range constraint to the strict Pydantic model:</p>
+<pre><code class="language-python">class RangedAttributes(Attributes):
+    durability: int = Field(ge=10, le=100)
+
+
+class StrictWithRange(StrictItem):
+    attributes: RangedAttributes
+
+
+flagged = 0
+for row in drifted:
+    try:
+        StrictWithRange(**row)
+    except ValidationError:
+        flagged += 1
+</code></pre>
+<p>This caught 985 of the 1,000 drifted records. The remaining 15 had an original durability value of 10, which became 100 after scaling by 10. Since 100 still falls within the allowed range, those records passed validation.</p>
+<h2 id="heading-damage-vs-visibility">Damage vs. Visibility</h2>
+<p>The four drifts corrupted 1,000, 205, 20, and 1,000 rows, but each one changed only one of the six metrics the pipeline calculates. The other five metrics stayed the same. Anyone monitoring the pipeline could miss the damage unless they checked the affected metric and knew its expected value.</p>
+<p>The main finding is that data can change across many rows without changing most of the results people monitor. People only notice the problem if they check the metric that the drift affects.</p>
+<h2 id="heading-detecting-changes-in-data-meaning">Detecting Changes in Data Meaning</h2>
+<p>To catch changes beyond the data structure, we need checks that examine the values themselves.</p>
+<p>The strict model checks whether values follow specific rules. It caught the timezone drift because <code>AwareDatetime</code> rejects timestamps without a timezone offset (<code>acquired_at: Input should have timezone info</code>). It also caught the empty-string slot because its <code>Literal</code> rule only accepts five known slot names and rejects <code>""</code>.</p>
+<p>The loose model has fewer restrictions. It accepts any string for <code>acquired_at</code>, any string or <code>None</code> for <code>equipped_slot</code>, and unknown fields. As a result, it missed the timezone shift, the empty-string slot, and the new column.</p>
+<p>The strict model also missed the durability change because I hadn't defined an allowed range for that field. In a separate run, I added <code>Field(ge=10, le=100)</code> to a copy of the model. This caught 985 of the 1,000 changed rows. It missed the remaining 15 because their original durability was 10, which became exactly 100 after scaling and still passed the check.</p>
+<p>The statistical profile compares data distributions with the baseline. It was the only detector to catch the durability scaling because it doesn't need a predefined range. It simply detected that the average durability rose from 54.8 to 547.9.</p>
+<p>But it may also flag normal changes in the data. To test this, I scaled durability by factors from 1.02 to 1.3 and tried four mean-change thresholds. I also tested the detector on 200 clean files generated with different seeds to see how often it raised false alarms. I excluded the baseline seed because it would produce identical data.</p>
+<table>
+<thead>
+<tr>
+<th>Mean threshold</th>
+<th>False alarms, durability only</th>
+<th>False alarms, any numeric field</th>
+<th>Shifts caught</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>25%</td>
+<td>0 / 200</td>
+<td>0 / 200</td>
+<td>1.3x only</td>
+</tr>
+<tr>
+<td>10%</td>
+<td>0 / 200</td>
+<td>0 / 200</td>
+<td>1.1x and above</td>
+</tr>
+<tr>
+<td>5%</td>
+<td>0 / 200</td>
+<td>23 / 200 (11.5%)</td>
+<td>1.05x and above</td>
+</tr>
+<tr>
+<td>2%</td>
+<td>37 / 200 (18.5%)</td>
+<td>188 / 200 (94%)</td>
+<td>every shift tested</td>
+</tr>
+</tbody></table>
+<p>The 2% threshold shows how easily the detector can flag normal variation. Durability is roughly uniform from 10 to 100, so a 1,000-row sample has a standard deviation of about 26. That means the sample mean typically lands within about 0.8 of the true mean, which is roughly 1.5% of its value. A 2% threshold is only a little bigger than that, so it should fire on roughly 18% of clean files. It fired on 37 of 200 (18.5%). This shows a tradeoff that lowering the threshold helps catch small changes but also increases false alarms.</p>
+<p>The results also show why one threshold doesn't work for every numeric field. <code>stats.attack</code>, <code>level</code>, and <code>player_id</code> vary more than durability relative to their averages. At a 2% threshold, at least one of these fields triggered an alarm in 188 of 200 clean files. At 5%, they caused all 23 false alarms, while durability caused none. <code>stats.attack</code> caused 15 of those alarms. Even <code>player_id</code> triggered alarms, although its average has no useful meaning.</p>
+<p>Using a single threshold treats every numeric field the same, even though some vary more than others and some shouldn't be checked by their average at all.</p>
+<p>The category-share check uses a fixed 5-percentage-point threshold, so changing the mean threshold doesn't affect its results. It raised 26 alarms across 22 of the 200 clean files (11%). Seventeen alarms involved <code>equipped_slot</code>, and 16 of those involved <code>chest</code> or <code>off_hand</code>.</p>
+<p>There are two reasons for these alarms. First, the check calculates each slot's share using only the 795 non-null rows, not all 1,000. This gives each share a standard error of about 1.4 percentage points.</p>
+<p>Second, my baseline doesn't match the intended shares exactly. <code>chest</code> makes up 17.2% of the baseline instead of the intended 20%. As a result, a clean file only needs to reach 22.2% to trigger an alarm. This happens in roughly 6% of files. <code>off_hand</code> has the opposite problem: its baseline share is higher than intended, at 22.3%. This shows that a baseline can contain its own sampling errors, which then affect every comparison.</p>
+<p>One more limitation comes from the detector design, not from a measured result. I didn't test this case, but the code shows why it would go undetected. The strict model caught the timezone drift because the timestamp lost its offset. But a producer could shift the clock and keep the <code>Z</code> suffix. Every detector would then accept the data. The strict model checks only whether a timestamp has an offset, not whether the time is correct. The statistical profile skips timestamp strings because they have too many distinct values to treat as categories and aren't numeric.</p>
+<p>This is a limitation of the fourth layer: the timestamp still looks valid, but it represents the wrong time. None of the detectors checks whether the timestamp matches the actual time it is supposed to represent.</p>
+<h2 id="heading-what-this-experiment-suggests">What this Experiment Suggests</h2>
+<p>The results suggest that combining all four detectors provides better coverage because each one catches changes the others miss.</p>
+<p>The schema diff is simple and cheap to run on every load. It caught six of the nine drifts, including the <code>level</code> change that both Pydantic models missed because they converted the value before checking it. It also identified the field that caused an error when the pipeline's own error message did not. But it caught only one of the four drifts that corrupted data.</p>
+<p>The strict model and statistical profile caught all four harmful drifts between them. I'd use the strict model for fields with known rules, such as timezone-aware timestamps, allowed values, and numeric ranges. I'd use statistical checks for important metrics that have no clear validation rules, setting a separate threshold for each field based on past data.</p>
+<p>The lab showed why one threshold doesn't work for every field. A global 5% mean threshold raised 23 false alarms across 200 clean files, all from fields other than durability. I'd only apply statistical checks to fields where the average is meaningful and set thresholds based on how much each field normally varies.</p>
+<p>The fourth layer requires the producer and consumers to agree on what the data means. If the producer changes a field's unit, time zone, or allowed values without telling anyone, consumers can't interpret it correctly. Both sides should agree on clear rules, such as the unit of measurement, the time zone, and the allowed values.</p>
+<p>This is a recommendation based on what my detectors couldn't catch. I haven't tested this approach in the lab yet.</p>
+<h2 id="heading-limitations">Limitations</h2>
+<p>The data is synthetic and independent, so it's much simpler than real data, which often has seasonal patterns and natural growth. Real-world false-alarm rates may therefore be higher than the ones I measured. I also used one fixed baseline, so any sampling error in that sample affects every comparison. A production system would likely use a rolling baseline instead.</p>
+<p>I used the same thresholds across fields. Setting a separate threshold based on how much each field normally varies might work better, but I didn't test this. I also tested only four detectors from a much larger set of available tools. These results show where the detectors have blind spots, not which tools are best.</p>
+<p>Finally, I chose to group changes into "shape" and "meaning," but some changes, such as replacing <code>null</code> with an empty string, could fit into either group.</p>
+<p>My first threshold test also contained a bug. I used the wrong variable name (<code>SEED</code> instead of <code>seed</code>) in the data generator, which caused all 20 clean files to match the baseline exactly. This produced zero false alarms. A result that good at a 2% threshold seemed unlikely, so I checked the code and found the mistake. I corrected the bug and excluded seed 42, the baseline's own seed, because it would generate identical data and could never trigger an alarm. All results in this article use the corrected run.</p>
+<h2 id="heading-conclusion">Conclusion</h2>
+<p>The experiment showed that schema changes are not the only source of pipeline failures. The schema diff caught all five structural changes but missed semantic changes that left field names and types untouched. For example, timestamps shifted to the wrong day, null values became empty strings, and durability values increased tenfold. In each case, the pipeline ran successfully but produced incorrect results.</p>
+<p>The four detectors caught different types of changes, and using them together improved detection coverage. However, detecting changes is only part of the problem. Pipeline checks also need to validate whether values fall within expected ranges and whether they still represent what downstream calculations assume.</p>
+<p>A pipeline completing successfully doesn't necessarily mean the data is correct. It’s just as important to check that the data retains its intended meaning and that downstream calculations still produce reliable results.</p>
+
+
+                        </section>
+                        
+                            <div class="sidebar">
+                                
+                                    
+                                    <script>var localizedAdText = "ADVERTISEMENT";</script>
+                                
+                                
+                                    <div class="sidebar-segment" data-test-label="sidebar-segment">
+                                        
+                                            
+    <section class="partner-courses partner-courses-rail" aria-labelledby="partner-courses-label-rail-1" data-test-label="class-central-course-rail">
+        <p class="partner-courses-label" id="partner-courses-label-rail-1">Recommended courses from our partners<span class="sr-only"> (sidebar, 1 of 5)</span></p>
+        <div class="partner-courses-card">
+            
+    
+    <div class="partner-courses-disclosure">
+        <a class="partner-courses-logo-link" href="https://www.classcentral.com/?ref=fcc" rel="sponsored noopener noreferrer" target="_blank">
+            <svg role="img" class="partner-courses-logo" width="128" height="18" viewBox="0 0 1000 140.326" xmlns="http://www.w3.org/2000/svg" fill="currentColor" data-test-label="class-central-logo">
+    <title>Class Central</title>
+    <g>
+        <g>
+            <path d="M152.461,0H15.246A15.422,15.422,0,0,0,0,15.592V124.735a15.421,15.421,0,0,0,15.246,15.591H152.461a15.421,15.421,0,0,0,15.246-15.591V15.592A15.422,15.422,0,0,0,152.461,0Zm0,124.735H125.936v-7.986c0-2.5-1.532-4.535-3.422-4.535H91.71c-1.89,0-3.422,2.03-3.422,4.535v7.986H15.246V15.592H152.461Z"></path>
+            <path d="M63.585,91.937c7.34,0,13.14-1.721,18.305-6.432l-7.975-9.7a10.918,10.918,0,0,1-8.971,3.808c-6.343,0-11.055-5.8-11.055-13.05,0-7.068,4.531-13.049,11.418-13.049,3.806,0,6.524,1.54,9.243,4.17l7.611-9.878a27.133,27.133,0,0,0-18.213-6.616c-15.042,0-24.919,11.237-24.919,25.373C39.029,81.516,49.087,91.937,63.585,91.937Z"></path>
+            <path d="M110.1,91.937c7.34,0,13.14-1.721,18.305-6.432l-7.974-9.7a10.92,10.92,0,0,1-8.972,3.808c-6.343,0-11.055-5.8-11.055-13.05,0-7.068,4.531-13.049,11.418-13.049,3.806,0,6.524,1.54,9.243,4.17l7.611-9.878a27.131,27.131,0,0,0-18.213-6.616c-15.042,0-24.919,11.237-24.919,25.373C85.546,81.516,95.6,91.937,110.1,91.937Z"></path>
+        </g>
+        <g>
+            <path d="M266.762,105.755c-8.464,7.72-17.965,10.539-29.989,10.539-23.754,0-40.234-17.072-40.234-41.568,0-23.158,16.183-41.567,40.827-41.567A44.456,44.456,0,0,1,267.206,44L254.735,60.18c-4.456-4.308-8.909-6.83-15.143-6.83-11.283,0-18.706,9.8-18.706,21.376,0,11.879,7.72,21.38,18.11,21.38,6.238,0,10.1-1.485,14.7-6.237Z"></path>
+            <path d="M297.491,114.512H273.444V3.174h24.047Z"></path>
+            <path d="M355.983,114.512l-2.227-6.234c-4.748,6.086-13.064,8.016-20.932,8.016-14.846,0-28.8-9.5-28.8-25.681,0-19.3,18.261-25.388,34.441-25.388a61.4,61.4,0,0,1,13.657,1.634v-.593c0-9.205-3.563-14.994-14.546-14.994-8.912,0-16.483,3.267-23.606,6.83l-6.235-16.48a80.278,80.278,0,0,1,35.182-8.463c21.825,0,33.256,12.916,33.256,33.7v47.653Zm-3.86-34.144a44.386,44.386,0,0,0-9.5-1.334c-7.275,0-15.142,3.115-15.142,11.579,0,5.938,5.2,9.649,10.838,9.649s9.8-2.078,13.805-5.789Z"></path>
+            <path d="M433.18,58.547c-4.156-3.86-9.349-6.831-15.587-6.831-2.967,0-6.382,1.486-6.382,4.305,0,4.6,5.345,7.126,11.727,9.8,10.094,4.156,23.162,9.054,23.162,24.644,0,17.517-15.443,25.829-31.178,25.829-12.916,0-24.05-5.045-33.7-14.1l13.065-14.253c6.237,5.938,11.134,9.8,19.3,9.8,3.119,0,8.609-1.482,8.609-5.193,0-5.2-7.124-7.571-14.843-11.135-9.2-4.156-19.15-9.8-19.15-23.606,0-16.328,14.4-24.643,29.392-24.643,10.986,0,20.784,3.711,28.507,11.134Z"></path>
+            <path d="M500.287,58.547c-4.159-3.86-9.353-6.831-15.59-6.831-2.968,0-6.383,1.486-6.383,4.305,0,4.6,5.345,7.126,11.728,9.8,10.093,4.156,23.158,9.054,23.158,24.644,0,17.517-15.439,25.829-31.174,25.829-12.916,0-24.051-5.045-33.7-14.1L461.39,87.939c6.234,5.938,11.135,9.8,19.3,9.8,3.118,0,8.612-1.482,8.612-5.193,0-5.2-7.127-7.571-14.846-11.135-9.2-4.156-19.151-9.8-19.151-23.606,0-16.328,14.4-24.643,29.393-24.643,10.986,0,20.783,3.711,28.5,11.134Z"></path>
+            <path d="M613.111,105.755c-8.461,7.72-17.962,10.539-29.985,10.539-23.755,0-40.234-17.072-40.234-41.568,0-23.158,16.183-41.567,40.826-41.567A44.458,44.458,0,0,1,613.559,44L601.087,60.18c-4.452-4.308-8.908-6.83-15.142-6.83-11.283,0-18.706,9.8-18.706,21.376,0,11.879,7.719,21.38,18.113,21.38,6.234,0,10.094-1.485,14.7-6.237Z"></path>
+            <path d="M654.138,116.294c-23.606,0-40.53-16.18-40.53-40.379s17.52-42.756,40.678-42.756c22.417,0,39.042,15.442,39.042,36.67a72.249,72.249,0,0,1-1.037,10.835H637.955c1.633,9.949,8.016,16.628,17.816,16.628,10.243,0,14.547-4.3,19.744-11.431L690.953,96.4C681.3,109.763,671.507,116.294,654.138,116.294Zm14.843-51.365c-.445-8.908-6.383-13.361-13.954-13.361-9.353,0-14.1,5.493-16.18,13.361Z"></path>
+            <path d="M721.538,34.94l2.078,10.246A29.919,29.919,0,0,1,747.96,33.159c7.723,0,15.294,4.159,20.487,10.542,6.534,8.312,7.127,18.409,7.127,29.543v41.268H751.523V74.134c0-5.2,0-11.283-1.781-15.291s-5.49-5.493-9.5-5.493A17.871,17.871,0,0,0,725.4,61.662v52.85H701.347V34.94Z"></path>
+            <path d="M813.134,54.539v29.1a37.411,37.411,0,0,0,.447,7.126c.593,3.264,2.078,5.345,5.49,5.345a16.923,16.923,0,0,0,8.612-2.229l7.571,17.52c-5.641,3.264-13.805,4.9-20.487,4.9-12.916,0-21.969-7.275-24.643-18.558a56.043,56.043,0,0,1-1.038-12.32V54.539H780.03V34.94h9.056l4.453-17.072h19.6V34.94h19.6v19.6Z"></path>
+            <path d="M865.394,44.442c4.453-6.827,10.391-11.283,17.962-11.283a28.517,28.517,0,0,1,10.69,2.081l-5.938,19.891a16.257,16.257,0,0,0-7.571-1.781,16.459,16.459,0,0,0-13.509,7.275v53.887H842.977V34.94h20.339Z"></path>
+            <path d="M946.554,114.512l-2.23-6.234c-4.749,6.086-13.061,8.016-20.932,8.016-14.843,0-28.8-9.5-28.8-25.681,0-19.3,18.261-25.388,34.441-25.388a61.41,61.41,0,0,1,13.66,1.634v-.593c0-9.205-3.563-14.994-14.55-14.994-8.908,0-16.479,3.267-23.606,6.83L898.3,41.622a80.281,80.281,0,0,1,35.185-8.463c21.821,0,33.252,12.916,33.252,33.7v47.653Zm-3.86-34.144a44.42,44.42,0,0,0-9.5-1.334c-7.275,0-15.143,3.115-15.143,11.579,0,5.938,5.194,9.649,10.835,9.649s9.8-2.078,13.809-5.789Z"></path>
+            <path d="M1000,114.512H975.949V3.174H1000Z"></path>
+        </g>
+    </g>
+</svg>
+
+            <span class="sr-only">(opens in a new tab)</span>
+        </a>
+        <span class="partner-courses-disclosure-label">ADVERTISEMENT</span>
+    </div>
+
+            
+    
+    <ul class="partner-courses-list" role="list">
+        
+            <li>
+    <a class="partner-courses-course" href="https://www.classcentral.com/course/coursera-continuous-integration-and-continuous-delivery-ci-cd-59778?go=1&amp;ref=fcc" rel="sponsored noopener noreferrer" target="_blank">
+        
+            <span class="partner-courses-thumbnail">
+                <img src="https://cdn.classcentral.com/courses/6a929f9d6d599_cc_img_7bvva51mcrel7IaU3FS.jpg" alt="" loading="lazy" decoding="async">
+            </span>
+        
+        <span class="partner-courses-provider">On Coursera</span>
+        <span class="partner-courses-title">Continuous Integration and Continuous Delivery (CI/CD)</span>
+        
+            <span class="partner-courses-instructor">John Rofrano and Upkar Lidder</span>
+        
+        <span class="partner-courses-stats">
+            
+                <span class="partner-courses-stat partner-courses-rating">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2.5l2.9 6.4 6.9.7-5.2 4.7 1.5 6.8L12 17.6l-6.1 3.5 1.5-6.8-5.2-4.7 6.9-.7z"></path></svg>
+                    4.7<span class="sr-only"> out of 5 stars</span> <span class="partner-courses-rating-count" aria-hidden="true">(265)</span><span class="sr-only"> from 265 ratings</span>
+                </span>
+            
+            
+                <span class="partner-courses-stat">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 3" stroke-linecap="round"></path></svg>
+                    <span aria-hidden="true">5w</span>
+                    <span class="sr-only">5 weeks, 3 hours a week</span>
+                </span>
+            
+            
+                <span class="partner-courses-stat">Intermediate</span>
+            
+            
+                <span class="partner-courses-stat">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="5"></circle><path d="M8.5 12.5 7 21l5-2.5L17 21l-1.5-8.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                    Certificate
+                </span>
+            
+        </span>
+        <span class="partner-courses-cta">
+            View course
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"></path></svg>
+        </span>
+        <span class="sr-only">(opens in a new tab)</span>
+    </a>
+</li>
+        
+            <li>
+    <a class="partner-courses-course" href="https://www.classcentral.com/course/udemy-gitlab-ci-pipelines-ci-cd-and-devops-for-beginners-25775?go=1&amp;ref=fcc" rel="sponsored noopener noreferrer" target="_blank">
+        
+            <span class="partner-courses-thumbnail">
+                <img src="https://cdn.classcentral.com/courses/6a9172a07d159_cc_img_4p7rr2sqm7908QT4UJK.jpg" alt="" loading="lazy" decoding="async">
+            </span>
+        
+        <span class="partner-courses-provider">On Udemy</span>
+        <span class="partner-courses-title">GitLab CI/CD: Pipelines, CI/CD and DevOps for Beginners</span>
+        
+            <span class="partner-courses-instructor">Valentin Despa and Valentin Despa (Support)</span>
+        
+        <span class="partner-courses-stats">
+            
+                <span class="partner-courses-stat partner-courses-rating">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2.5l2.9 6.4 6.9.7-5.2 4.7 1.5 6.8L12 17.6l-6.1 3.5 1.5-6.8-5.2-4.7 6.9-.7z"></path></svg>
+                    4.6<span class="sr-only"> out of 5 stars</span> <span class="partner-courses-rating-count" aria-hidden="true">(25,608)</span><span class="sr-only"> from 25,608 ratings</span>
+                </span>
+            
+            
+                <span class="partner-courses-stat">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 3" stroke-linecap="round"></path></svg>
+                    <span aria-hidden="true">13h 51m</span>
+                    <span class="sr-only">13 hours 51 minutes</span>
+                </span>
+            
+            
+                <span class="partner-courses-stat">Beginner</span>
+            
+            
+                <span class="partner-courses-stat">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="5"></circle><path d="M8.5 12.5 7 21l5-2.5L17 21l-1.5-8.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                    Certificate
+                </span>
+            
+        </span>
+        <span class="partner-courses-cta">
+            View course
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"></path></svg>
+        </span>
+        <span class="sr-only">(opens in a new tab)</span>
+    </a>
+</li>
+        
+            <li>
+    <a class="partner-courses-course" href="https://www.classcentral.com/course/udemy-cicd-in-azure-databricks-using-azure-devops-404640?go=1&amp;ref=fcc" rel="sponsored noopener noreferrer" target="_blank">
+        
+            <span class="partner-courses-thumbnail">
+                <img src="https://d3f1iyfxxz8i1e.cloudfront.net/courses/course_image/63c0006e1055.jpg" alt="" loading="lazy" decoding="async">
+            </span>
+        
+        <span class="partner-courses-provider">On Udemy</span>
+        <span class="partner-courses-title">CI/CD in Azure Databricks using Azure DevOps</span>
+        
+            <span class="partner-courses-instructor">Mr. K Talks Tech</span>
+        
+        <span class="partner-courses-stats">
+            
+                <span class="partner-courses-stat partner-courses-rating">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2.5l2.9 6.4 6.9.7-5.2 4.7 1.5 6.8L12 17.6l-6.1 3.5 1.5-6.8-5.2-4.7 6.9-.7z"></path></svg>
+                    4.6<span class="sr-only"> out of 5 stars</span> <span class="partner-courses-rating-count" aria-hidden="true">(833)</span><span class="sr-only"> from 833 ratings</span>
+                </span>
+            
+            
+                <span class="partner-courses-stat">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 3" stroke-linecap="round"></path></svg>
+                    <span aria-hidden="true">2h 4m</span>
+                    <span class="sr-only">2 hours 4 minutes</span>
+                </span>
+            
+            
+                <span class="partner-courses-stat">Beginner</span>
+            
+            
+                <span class="partner-courses-stat">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="5"></circle><path d="M8.5 12.5 7 21l5-2.5L17 21l-1.5-8.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                    Certificate
+                </span>
+            
+        </span>
+        <span class="partner-courses-cta">
+            View course
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"></path></svg>
+        </span>
+        <span class="sr-only">(opens in a new tab)</span>
+    </a>
+</li>
+        
+            <li>
+    <a class="partner-courses-course" href="https://www.classcentral.com/course/udemy-introduction-to-continuous-integration-and-continuous-delivery-88819?go=1&amp;ref=fcc" rel="sponsored noopener noreferrer" target="_blank">
+        
+            <span class="partner-courses-thumbnail">
+                <img src="https://cdn.classcentral.com/courses/6a92031908d34_cc_img_19ifed7ine2s6ytE5Jb.jpg" alt="" loading="lazy" decoding="async">
+            </span>
+        
+        <span class="partner-courses-provider">On Udemy</span>
+        <span class="partner-courses-title">Introduction to Continuous Integration &amp; Continuous Delivery</span>
+        
+            <span class="partner-courses-instructor">Tim Buchalka, Tim Buchalka&#39;s Learn Programming Academy, Eduardo Rosas Osorno, and Robert Dwek</span>
+        
+        <span class="partner-courses-stats">
+            
+                <span class="partner-courses-stat partner-courses-rating">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2.5l2.9 6.4 6.9.7-5.2 4.7 1.5 6.8L12 17.6l-6.1 3.5 1.5-6.8-5.2-4.7 6.9-.7z"></path></svg>
+                    4.5<span class="sr-only"> out of 5 stars</span> <span class="partner-courses-rating-count" aria-hidden="true">(30,976)</span><span class="sr-only"> from 30,976 ratings</span>
+                </span>
+            
+            
+                <span class="partner-courses-stat">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 3" stroke-linecap="round"></path></svg>
+                    <span aria-hidden="true">2h 18m</span>
+                    <span class="sr-only">2 hours 18 minutes</span>
+                </span>
+            
+            
+                <span class="partner-courses-stat">Beginner</span>
+            
+            
+                <span class="partner-courses-stat">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="5"></circle><path d="M8.5 12.5 7 21l5-2.5L17 21l-1.5-8.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                    Certificate
+                </span>
+            
+        </span>
+        <span class="partner-courses-cta">
+            View course
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"></path></svg>
+        </span>
+        <span class="sr-only">(opens in a new tab)</span>
+    </a>
+</li>
+        
+    </ul>
+    
+        <a class="partner-courses-more" href="https://www.classcentral.com/subject/ci-cd?ref=fcc" rel="sponsored noopener noreferrer" target="_blank"><span>More CI/CD courses on Class Central <span aria-hidden="true">&rarr;</span></span><span class="sr-only">(opens in a new tab)</span></a>
+    
+
+        </div>
+    </section>
+
+                                        
+                                        
+                                    </div>
+                                
+                                    <div class="sidebar-segment" data-test-label="sidebar-segment">
+                                        
+                                            
+    <section class="partner-courses partner-courses-rail" aria-labelledby="partner-courses-label-rail-2" data-test-label="class-central-course-rail">
+        <p class="partner-courses-label" id="partner-courses-label-rail-2">Recommended courses from our partners<span class="sr-only"> (sidebar, 2 of 5)</span></p>
+        <div class="partner-courses-card">
+            
+    
+    <div class="partner-courses-disclosure">
+        <a class="partner-courses-logo-link" href="https://www.classcentral.com/?ref=fcc" rel="sponsored noopener noreferrer" target="_blank">
+            <svg role="img" class="partner-courses-logo" width="128" height="18" viewBox="0 0 1000 140.326" xmlns="http://www.w3.org/2000/svg" fill="currentColor" data-test-label="class-central-logo">
+    <title>Class Central</title>
+    <g>
+        <g>
+            <path d="M152.461,0H15.246A15.422,15.422,0,0,0,0,15.592V124.735a15.421,15.421,0,0,0,15.246,15.591H152.461a15.421,15.421,0,0,0,15.246-15.591V15.592A15.422,15.422,0,0,0,152.461,0Zm0,124.735H125.936v-7.986c0-2.5-1.532-4.535-3.422-4.535H91.71c-1.89,0-3.422,2.03-3.422,4.535v7.986H15.246V15.592H152.461Z"></path>
+            <path d="M63.585,91.937c7.34,0,13.14-1.721,18.305-6.432l-7.975-9.7a10.918,10.918,0,0,1-8.971,3.808c-6.343,0-11.055-5.8-11.055-13.05,0-7.068,4.531-13.049,11.418-13.049,3.806,0,6.524,1.54,9.243,4.17l7.611-9.878a27.133,27.133,0,0,0-18.213-6.616c-15.042,0-24.919,11.237-24.919,25.373C39.029,81.516,49.087,91.937,63.585,91.937Z"></path>
+            <path d="M110.1,91.937c7.34,0,13.14-1.721,18.305-6.432l-7.974-9.7a10.92,10.92,0,0,1-8.972,3.808c-6.343,0-11.055-5.8-11.055-13.05,0-7.068,4.531-13.049,11.418-13.049,3.806,0,6.524,1.54,9.243,4.17l7.611-9.878a27.131,27.131,0,0,0-18.213-6.616c-15.042,0-24.919,11.237-24.919,25.373C85.546,81.516,95.6,91.937,110.1,91.937Z"></path>
+        </g>
+        <g>
+            <path d="M266.762,105.755c-8.464,7.72-17.965,10.539-29.989,10.539-23.754,0-40.234-17.072-40.234-41.568,0-23.158,16.183-41.567,40.827-41.567A44.456,44.456,0,0,1,267.206,44L254.735,60.18c-4.456-4.308-8.909-6.83-15.143-6.83-11.283,0-18.706,9.8-18.706,21.376,0,11.879,7.72,21.38,18.11,21.38,6.238,0,10.1-1.485,14.7-6.237Z"></path>
+            <path d="M297.491,114.512H273.444V3.174h24.047Z"></path>
+            <path d="M355.983,114.512l-2.227-6.234c-4.748,6.086-13.064,8.016-20.932,8.016-14.846,0-28.8-9.5-28.8-25.681,0-19.3,18.261-25.388,34.441-25.388a61.4,61.4,0,0,1,13.657,1.634v-.593c0-9.205-3.563-14.994-14.546-14.994-8.912,0-16.483,3.267-23.606,6.83l-6.235-16.48a80.278,80.278,0,0,1,35.182-8.463c21.825,0,33.256,12.916,33.256,33.7v47.653Zm-3.86-34.144a44.386,44.386,0,0,0-9.5-1.334c-7.275,0-15.142,3.115-15.142,11.579,0,5.938,5.2,9.649,10.838,9.649s9.8-2.078,13.805-5.789Z"></path>
+            <path d="M433.18,58.547c-4.156-3.86-9.349-6.831-15.587-6.831-2.967,0-6.382,1.486-6.382,4.305,0,4.6,5.345,7.126,11.727,9.8,10.094,4.156,23.162,9.054,23.162,24.644,0,17.517-15.443,25.829-31.178,25.829-12.916,0-24.05-5.045-33.7-14.1l13.065-14.253c6.237,5.938,11.134,9.8,19.3,9.8,3.119,0,8.609-1.482,8.609-5.193,0-5.2-7.124-7.571-14.843-11.135-9.2-4.156-19.15-9.8-19.15-23.606,0-16.328,14.4-24.643,29.392-24.643,10.986,0,20.784,3.711,28.507,11.134Z"></path>
+            <path d="M500.287,58.547c-4.159-3.86-9.353-6.831-15.59-6.831-2.968,0-6.383,1.486-6.383,4.305,0,4.6,5.345,7.126,11.728,9.8,10.093,4.156,23.158,9.054,23.158,24.644,0,17.517-15.439,25.829-31.174,25.829-12.916,0-24.051-5.045-33.7-14.1L461.39,87.939c6.234,5.938,11.135,9.8,19.3,9.8,3.118,0,8.612-1.482,8.612-5.193,0-5.2-7.127-7.571-14.846-11.135-9.2-4.156-19.151-9.8-19.151-23.606,0-16.328,14.4-24.643,29.393-24.643,10.986,0,20.783,3.711,28.5,11.134Z"></path>
+            <path d="M613.111,105.755c-8.461,7.72-17.962,10.539-29.985,10.539-23.755,0-40.234-17.072-40.234-41.568,0-23.158,16.183-41.567,40.826-41.567A44.458,44.458,0,0,1,613.559,44L601.087,60.18c-4.452-4.308-8.908-6.83-15.142-6.83-11.283,0-18.706,9.8-18.706,21.376,0,11.879,7.719,21.38,18.113,21.38,6.234,0,10.094-1.485,14.7-6.237Z"></path>
+            <path d="M654.138,116.294c-23.606,0-40.53-16.18-40.53-40.379s17.52-42.756,40.678-42.756c22.417,0,39.042,15.442,39.042,36.67a72.249,72.249,0,0,1-1.037,10.835H637.955c1.633,9.949,8.016,16.628,17.816,16.628,10.243,0,14.547-4.3,19.744-11.431L690.953,96.4C681.3,109.763,671.507,116.294,654.138,116.294Zm14.843-51.365c-.445-8.908-6.383-13.361-13.954-13.361-9.353,0-14.1,5.493-16.18,13.361Z"></path>
+            <path d="M721.538,34.94l2.078,10.246A29.919,29.919,0,0,1,747.96,33.159c7.723,0,15.294,4.159,20.487,10.542,6.534,8.312,7.127,18.409,7.127,29.543v41.268H751.523V74.134c0-5.2,0-11.283-1.781-15.291s-5.49-5.493-9.5-5.493A17.871,17.871,0,0,0,725.4,61.662v52.85H701.347V34.94Z"></path>
+            <path d="M813.134,54.539v29.1a37.411,37.411,0,0,0,.447,7.126c.593,3.264,2.078,5.345,5.49,5.345a16.923,16.923,0,0,0,8.612-2.229l7.571,17.52c-5.641,3.264-13.805,4.9-20.487,4.9-12.916,0-21.969-7.275-24.643-18.558a56.043,56.043,0,0,1-1.038-12.32V54.539H780.03V34.94h9.056l4.453-17.072h19.6V34.94h19.6v19.6Z"></path>
+            <path d="M865.394,44.442c4.453-6.827,10.391-11.283,17.962-11.283a28.517,28.517,0,0,1,10.69,2.081l-5.938,19.891a16.257,16.257,0,0,0-7.571-1.781,16.459,16.459,0,0,0-13.509,7.275v53.887H842.977V34.94h20.339Z"></path>
+            <path d="M946.554,114.512l-2.23-6.234c-4.749,6.086-13.061,8.016-20.932,8.016-14.843,0-28.8-9.5-28.8-25.681,0-19.3,18.261-25.388,34.441-25.388a61.41,61.41,0,0,1,13.66,1.634v-.593c0-9.205-3.563-14.994-14.55-14.994-8.908,0-16.479,3.267-23.606,6.83L898.3,41.622a80.281,80.281,0,0,1,35.185-8.463c21.821,0,33.252,12.916,33.252,33.7v47.653Zm-3.86-34.144a44.42,44.42,0,0,0-9.5-1.334c-7.275,0-15.143,3.115-15.143,11.579,0,5.938,5.194,9.649,10.835,9.649s9.8-2.078,13.809-5.789Z"></path>
+            <path d="M1000,114.512H975.949V3.174H1000Z"></path>
+        </g>
+    </g>
+</svg>
+
+            <span class="sr-only">(opens in a new tab)</span>
+        </a>
+        <span class="partner-courses-disclosure-label">ADVERTISEMENT</span>
+    </div>
+
+            
+    
+    <ul class="partner-courses-list" role="list">
+        
+            <li>
+    <a class="partner-courses-course" href="https://www.classcentral.com/course/udemy-continuous-integration-and-continuous-delivery-for-ios-developers-398994?go=1&amp;ref=fcc" rel="sponsored noopener noreferrer" target="_blank">
+        
+            <span class="partner-courses-thumbnail">
+                <img src="https://cdn.classcentral.com/courses/6a92946758008_cc_img_othjrp5icirc87XYqnE.jpg" alt="" loading="lazy" decoding="async">
+            </span>
+        
+        <span class="partner-courses-provider">On Udemy</span>
+        <span class="partner-courses-title">Master CI/CD for iOS Developers</span>
+        
+            <span class="partner-courses-instructor">Tim Buchalka&#39;s Learn Programming Academy and Eduardo Rosas Osorno</span>
+        
+        <span class="partner-courses-stats">
+            
+                <span class="partner-courses-stat partner-courses-rating">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2.5l2.9 6.4 6.9.7-5.2 4.7 1.5 6.8L12 17.6l-6.1 3.5 1.5-6.8-5.2-4.7 6.9-.7z"></path></svg>
+                    4.4<span class="sr-only"> out of 5 stars</span> <span class="partner-courses-rating-count" aria-hidden="true">(651)</span><span class="sr-only"> from 651 ratings</span>
+                </span>
+            
+            
+                <span class="partner-courses-stat">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 3" stroke-linecap="round"></path></svg>
+                    <span aria-hidden="true">6h 48m</span>
+                    <span class="sr-only">6 hours 48 minutes</span>
+                </span>
+            
+            
+                <span class="partner-courses-stat">Beginner</span>
+            
+            
+                <span class="partner-courses-stat">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="5"></circle><path d="M8.5 12.5 7 21l5-2.5L17 21l-1.5-8.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                    Certificate
+                </span>
+            
+        </span>
+        <span class="partner-courses-cta">
+            View course
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"></path></svg>
+        </span>
+        <span class="sr-only">(opens in a new tab)</span>
+    </a>
+</li>
+        
+            <li>
+    <a class="partner-courses-course" href="https://www.classcentral.com/course/udemy-valaxy-devops-68716?go=1&amp;ref=fcc" rel="sponsored noopener noreferrer" target="_blank">
+        
+            <span class="partner-courses-thumbnail">
+                <img src="https://cdn.classcentral.com/courses/6a9048d346829_cc_img_kvblbeflb9e4bUaczuY.jpg" alt="" loading="lazy" decoding="async">
+            </span>
+        
+        <span class="partner-courses-provider">On Udemy</span>
+        <span class="partner-courses-title">DevOps CI/CD Project: Jenkins, Ansible and Kubernetes</span>
+        
+            <span class="partner-courses-instructor">AR Shankar</span>
+        
+        <span class="partner-courses-stats">
+            
+                <span class="partner-courses-stat partner-courses-rating">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2.5l2.9 6.4 6.9.7-5.2 4.7 1.5 6.8L12 17.6l-6.1 3.5 1.5-6.8-5.2-4.7 6.9-.7z"></path></svg>
+                    4.5<span class="sr-only"> out of 5 stars</span> <span class="partner-courses-rating-count" aria-hidden="true">(19,932)</span><span class="sr-only"> from 19,932 ratings</span>
+                </span>
+            
+            
+                <span class="partner-courses-stat">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 3" stroke-linecap="round"></path></svg>
+                    <span aria-hidden="true">6h 19m</span>
+                    <span class="sr-only">6 hours 19 minutes</span>
+                </span>
+            
+            
+                <span class="partner-courses-stat">Beginner</span>
+            
+            
+                <span class="partner-courses-stat">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="5"></circle><path d="M8.5 12.5 7 21l5-2.5L17 21l-1.5-8.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                    Certificate
+                </span>
+            
+        </span>
+        <span class="partner-courses-cta">
+            View course
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"></path></svg>
+        </span>
+        <span class="sr-only">(opens in a new tab)</span>
+    </a>
+</li>
+        
+            <li>
+    <a class="partner-courses-course" href="https://www.classcentral.com/course/coursera-introduction-to-machine-learning-in-production-43546?go=1&amp;ref=fcc" rel="sponsored noopener noreferrer" target="_blank">
+        
+            <span class="partner-courses-thumbnail">
+                <img src="https://cdn.classcentral.com/courses/6a92a57358f31_cc_img_s2pkjoc8clvjcuWzmaq.jpg" alt="" loading="lazy" decoding="async">
+            </span>
+        
+        <span class="partner-courses-provider">On Coursera</span>
+        <span class="partner-courses-title">Machine Learning in Production</span>
+        
+            <span class="partner-courses-instructor">Andrew Ng</span>
+        
+        <span class="partner-courses-stats">
+            
+                <span class="partner-courses-stat partner-courses-rating">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2.5l2.9 6.4 6.9.7-5.2 4.7 1.5 6.8L12 17.6l-6.1 3.5 1.5-6.8-5.2-4.7 6.9-.7z"></path></svg>
+                    4.8<span class="sr-only"> out of 5 stars</span> <span class="partner-courses-rating-count" aria-hidden="true">(3,372)</span><span class="sr-only"> from 3,372 ratings</span>
+                </span>
+            
+            
+                <span class="partner-courses-stat">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 3" stroke-linecap="round"></path></svg>
+                    <span aria-hidden="true">3w</span>
+                    <span class="sr-only">3 weeks, 4 hours a week</span>
+                </span>
+            
+            
+                <span class="partner-courses-stat">Intermediate</span>
+            
+            
+                <span class="partner-courses-stat">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="5"></circle><path d="M8.5 12.5 7 21l5-2.5L17 21l-1.5-8.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                    Certificate
+                </span>
+            
+        </span>
+        <span class="partner-courses-cta">
+            View course
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"></path></svg>
+        </span>
+        <span class="sr-only">(opens in a new tab)</span>
+    </a>
+</li>
+        
+            <li>
+    <a class="partner-courses-course" href="https://www.classcentral.com/course/coursera-codio-cicd-for-software-developers-182412?go=1&amp;ref=fcc" rel="sponsored noopener noreferrer" target="_blank">
+        
+            <span class="partner-courses-thumbnail">
+                <img src="https://cdn.classcentral.com/courses/6a929e6e3f1bb_cc_img_k2tada81ksl86gBQeDZ.jpg" alt="" loading="lazy" decoding="async">
+            </span>
+        
+        <span class="partner-courses-provider">On Coursera</span>
+        <span class="partner-courses-title">CI/CD for Software Developers</span>
+        
+            <span class="partner-courses-instructor">Chalece DeLaCoudray and Max Kraev</span>
+        
+        <span class="partner-courses-stats">
+            
+                <span class="partner-courses-stat partner-courses-rating">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2.5l2.9 6.4 6.9.7-5.2 4.7 1.5 6.8L12 17.6l-6.1 3.5 1.5-6.8-5.2-4.7 6.9-.7z"></path></svg>
+                    3.1<span class="sr-only"> out of 5 stars</span> <span class="partner-courses-rating-count" aria-hidden="true">(10)</span><span class="sr-only"> from 10 ratings</span>
+                </span>
+            
+            
+                <span class="partner-courses-stat">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 3" stroke-linecap="round"></path></svg>
+                    <span aria-hidden="true">3w</span>
+                    <span class="sr-only">3 weeks, 3 hours a week</span>
+                </span>
+            
+            
+                <span class="partner-courses-stat">Intermediate</span>
+            
+            
+                <span class="partner-courses-stat">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="5"></circle><path d="M8.5 12.5 7 21l5-2.5L17 21l-1.5-8.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                    Certificate
+                </span>
+            
+        </span>
+        <span class="partner-courses-cta">
+            View course
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"></path></svg>
+        </span>
+        <span class="sr-only">(opens in a new tab)</span>
+    </a>
+</li>
+        
+    </ul>
+    
+        <a class="partner-courses-more" href="https://www.classcentral.com/subject/ci-cd?ref=fcc" rel="sponsored noopener noreferrer" target="_blank"><span>More CI/CD courses on Class Central <span aria-hidden="true">&rarr;</span></span><span class="sr-only">(opens in a new tab)</span></a>
+    
+
+        </div>
+    </section>
+
+                                        
+                                        
+                                    </div>
+                                
+                                    <div class="sidebar-segment" data-test-label="sidebar-segment">
+                                        
+                                            
+    <section class="partner-courses partner-courses-rail" aria-labelledby="partner-courses-label-rail-3" data-test-label="class-central-course-rail">
+        <p class="partner-courses-label" id="partner-courses-label-rail-3">Recommended courses from our partners<span class="sr-only"> (sidebar, 3 of 5)</span></p>
+        <div class="partner-courses-card">
+            
+    
+    <div class="partner-courses-disclosure">
+        <a class="partner-courses-logo-link" href="https://www.classcentral.com/?ref=fcc" rel="sponsored noopener noreferrer" target="_blank">
+            <svg role="img" class="partner-courses-logo" width="128" height="18" viewBox="0 0 1000 140.326" xmlns="http://www.w3.org/2000/svg" fill="currentColor" data-test-label="class-central-logo">
+    <title>Class Central</title>
+    <g>
+        <g>
+            <path d="M152.461,0H15.246A15.422,15.422,0,0,0,0,15.592V124.735a15.421,15.421,0,0,0,15.246,15.591H152.461a15.421,15.421,0,0,0,15.246-15.591V15.592A15.422,15.422,0,0,0,152.461,0Zm0,124.735H125.936v-7.986c0-2.5-1.532-4.535-3.422-4.535H91.71c-1.89,0-3.422,2.03-3.422,4.535v7.986H15.246V15.592H152.461Z"></path>
+            <path d="M63.585,91.937c7.34,0,13.14-1.721,18.305-6.432l-7.975-9.7a10.918,10.918,0,0,1-8.971,3.808c-6.343,0-11.055-5.8-11.055-13.05,0-7.068,4.531-13.049,11.418-13.049,3.806,0,6.524,1.54,9.243,4.17l7.611-9.878a27.133,27.133,0,0,0-18.213-6.616c-15.042,0-24.919,11.237-24.919,25.373C39.029,81.516,49.087,91.937,63.585,91.937Z"></path>
+            <path d="M110.1,91.937c7.34,0,13.14-1.721,18.305-6.432l-7.974-9.7a10.92,10.92,0,0,1-8.972,3.808c-6.343,0-11.055-5.8-11.055-13.05,0-7.068,4.531-13.049,11.418-13.049,3.806,0,6.524,1.54,9.243,4.17l7.611-9.878a27.131,27.131,0,0,0-18.213-6.616c-15.042,0-24.919,11.237-24.919,25.373C85.546,81.516,95.6,91.937,110.1,91.937Z"></path>
+        </g>
+        <g>
+            <path d="M266.762,105.755c-8.464,7.72-17.965,10.539-29.989,10.539-23.754,0-40.234-17.072-40.234-41.568,0-23.158,16.183-41.567,40.827-41.567A44.456,44.456,0,0,1,267.206,44L254.735,60.18c-4.456-4.308-8.909-6.83-15.143-6.83-11.283,0-18.706,9.8-18.706,21.376,0,11.879,7.72,21.38,18.11,21.38,6.238,0,10.1-1.485,14.7-6.237Z"></path>
+            <path d="M297.491,114.512H273.444V3.174h24.047Z"></path>
+            <path d="M355.983,114.512l-2.227-6.234c-4.748,6.086-13.064,8.016-20.932,8.016-14.846,0-28.8-9.5-28.8-25.681,0-19.3,18.261-25.388,34.441-25.388a61.4,61.4,0,0,1,13.657,1.634v-.593c0-9.205-3.563-14.994-14.546-14.994-8.912,0-16.483,3.267-23.606,6.83l-6.235-16.48a80.278,80.278,0,0,1,35.182-8.463c21.825,0,33.256,12.916,33.256,33.7v47.653Zm-3.86-34.144a44.386,44.386,0,0,0-9.5-1.334c-7.275,0-15.142,3.115-15.142,11.579,0,5.938,5.2,9.649,10.838,9.649s9.8-2.078,13.805-5.789Z"></path>
+            <path d="M433.18,58.547c-4.156-3.86-9.349-6.831-15.587-6.831-2.967,0-6.382,1.486-6.382,4.305,0,4.6,5.345,7.126,11.727,9.8,10.094,4.156,23.162,9.054,23.162,24.644,0,17.517-15.443,25.829-31.178,25.829-12.916,0-24.05-5.045-33.7-14.1l13.065-14.253c6.237,5.938,11.134,9.8,19.3,9.8,3.119,0,8.609-1.482,8.609-5.193,0-5.2-7.124-7.571-14.843-11.135-9.2-4.156-19.15-9.8-19.15-23.606,0-16.328,14.4-24.643,29.392-24.643,10.986,0,20.784,3.711,28.507,11.134Z"></path>
+            <path d="M500.287,58.547c-4.159-3.86-9.353-6.831-15.59-6.831-2.968,0-6.383,1.486-6.383,4.305,0,4.6,5.345,7.126,11.728,9.8,10.093,4.156,23.158,9.054,23.158,24.644,0,17.517-15.439,25.829-31.174,25.829-12.916,0-24.051-5.045-33.7-14.1L461.39,87.939c6.234,5.938,11.135,9.8,19.3,9.8,3.118,0,8.612-1.482,8.612-5.193,0-5.2-7.127-7.571-14.846-11.135-9.2-4.156-19.151-9.8-19.151-23.606,0-16.328,14.4-24.643,29.393-24.643,10.986,0,20.783,3.711,28.5,11.134Z"></path>
+            <path d="M613.111,105.755c-8.461,7.72-17.962,10.539-29.985,10.539-23.755,0-40.234-17.072-40.234-41.568,0-23.158,16.183-41.567,40.826-41.567A44.458,44.458,0,0,1,613.559,44L601.087,60.18c-4.452-4.308-8.908-6.83-15.142-6.83-11.283,0-18.706,9.8-18.706,21.376,0,11.879,7.719,21.38,18.113,21.38,6.234,0,10.094-1.485,14.7-6.237Z"></path>
+            <path d="M654.138,116.294c-23.606,0-40.53-16.18-40.53-40.379s17.52-42.756,40.678-42.756c22.417,0,39.042,15.442,39.042,36.67a72.249,72.249,0,0,1-1.037,10.835H637.955c1.633,9.949,8.016,16.628,17.816,16.628,10.243,0,14.547-4.3,19.744-11.431L690.953,96.4C681.3,109.763,671.507,116.294,654.138,116.294Zm14.843-51.365c-.445-8.908-6.383-13.361-13.954-13.361-9.353,0-14.1,5.493-16.18,13.361Z"></path>
+            <path d="M721.538,34.94l2.078,10.246A29.919,29.919,0,0,1,747.96,33.159c7.723,0,15.294,4.159,20.487,10.542,6.534,8.312,7.127,18.409,7.127,29.543v41.268H751.523V74.134c0-5.2,0-11.283-1.781-15.291s-5.49-5.493-9.5-5.493A17.871,17.871,0,0,0,725.4,61.662v52.85H701.347V34.94Z"></path>
+            <path d="M813.134,54.539v29.1a37.411,37.411,0,0,0,.447,7.126c.593,3.264,2.078,5.345,5.49,5.345a16.923,16.923,0,0,0,8.612-2.229l7.571,17.52c-5.641,3.264-13.805,4.9-20.487,4.9-12.916,0-21.969-7.275-24.643-18.558a56.043,56.043,0,0,1-1.038-12.32V54.539H780.03V34.94h9.056l4.453-17.072h19.6V34.94h19.6v19.6Z"></path>
+            <path d="M865.394,44.442c4.453-6.827,10.391-11.283,17.962-11.283a28.517,28.517,0,0,1,10.69,2.081l-5.938,19.891a16.257,16.257,0,0,0-7.571-1.781,16.459,16.459,0,0,0-13.509,7.275v53.887H842.977V34.94h20.339Z"></path>
+            <path d="M946.554,114.512l-2.23-6.234c-4.749,6.086-13.061,8.016-20.932,8.016-14.843,0-28.8-9.5-28.8-25.681,0-19.3,18.261-25.388,34.441-25.388a61.41,61.41,0,0,1,13.66,1.634v-.593c0-9.205-3.563-14.994-14.55-14.994-8.908,0-16.479,3.267-23.606,6.83L898.3,41.622a80.281,80.281,0,0,1,35.185-8.463c21.821,0,33.252,12.916,33.252,33.7v47.653Zm-3.86-34.144a44.42,44.42,0,0,0-9.5-1.334c-7.275,0-15.143,3.115-15.143,11.579,0,5.938,5.194,9.649,10.835,9.649s9.8-2.078,13.809-5.789Z"></path>
+            <path d="M1000,114.512H975.949V3.174H1000Z"></path>
+        </g>
+    </g>
+</svg>
+
+            <span class="sr-only">(opens in a new tab)</span>
+        </a>
+        <span class="partner-courses-disclosure-label">ADVERTISEMENT</span>
+    </div>
+
+            
+    
+    <ul class="partner-courses-list" role="list">
+        
+            <li>
+    <a class="partner-courses-course" href="https://www.classcentral.com/course/datacamp-streamlined-data-ingestion-with-pandas-24427?go=1&amp;ref=fcc" rel="sponsored noopener noreferrer" target="_blank">
+        
+            <span class="partner-courses-thumbnail">
+                <img src="https://d3f1iyfxxz8i1e.cloudfront.net/courses/course_image/d69db15a97ed.png" alt="" loading="lazy" decoding="async">
+            </span>
+        
+        <span class="partner-courses-provider">On DataCamp</span>
+        <span class="partner-courses-title">Streamlined Data Ingestion with pandas</span>
+        
+            <span class="partner-courses-instructor">Amany Mahfouz</span>
+        
+        <span class="partner-courses-stats">
+            
+                <span class="partner-courses-stat partner-courses-rating">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2.5l2.9 6.4 6.9.7-5.2 4.7 1.5 6.8L12 17.6l-6.1 3.5 1.5-6.8-5.2-4.7 6.9-.7z"></path></svg>
+                    4.8<span class="sr-only"> out of 5 stars</span> <span class="partner-courses-rating-count" aria-hidden="true">(2,065)</span><span class="sr-only"> from 2,065 ratings</span>
+                </span>
+            
+            
+                <span class="partner-courses-stat">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 3" stroke-linecap="round"></path></svg>
+                    <span aria-hidden="true">4h</span>
+                    <span class="sr-only">4 hours</span>
+                </span>
+            
+            
+                <span class="partner-courses-stat">Intermediate</span>
+            
+            
+                <span class="partner-courses-stat">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="5"></circle><path d="M8.5 12.5 7 21l5-2.5L17 21l-1.5-8.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                    Certificate
+                </span>
+            
+        </span>
+        <span class="partner-courses-cta">
+            View course
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"></path></svg>
+        </span>
+        <span class="sr-only">(opens in a new tab)</span>
+    </a>
+</li>
+        
+            <li>
+    <a class="partner-courses-course" href="https://www.classcentral.com/course/datacamp-etl-and-elt-in-python-205172?go=1&amp;ref=fcc" rel="sponsored noopener noreferrer" target="_blank">
+        
+            <span class="partner-courses-thumbnail">
+                <img src="https://d3f1iyfxxz8i1e.cloudfront.net/courses/course_image/d00c836cc8e4.png" alt="" loading="lazy" decoding="async">
+            </span>
+        
+        <span class="partner-courses-provider">On DataCamp</span>
+        <span class="partner-courses-title">ETL and ELT in Python</span>
+        
+            <span class="partner-courses-instructor">Jake Roach</span>
+        
+        <span class="partner-courses-stats">
+            
+                <span class="partner-courses-stat partner-courses-rating">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2.5l2.9 6.4 6.9.7-5.2 4.7 1.5 6.8L12 17.6l-6.1 3.5 1.5-6.8-5.2-4.7 6.9-.7z"></path></svg>
+                    4.8<span class="sr-only"> out of 5 stars</span> <span class="partner-courses-rating-count" aria-hidden="true">(2,830)</span><span class="sr-only"> from 2,830 ratings</span>
+                </span>
+            
+            
+                <span class="partner-courses-stat">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 3" stroke-linecap="round"></path></svg>
+                    <span aria-hidden="true">4h</span>
+                    <span class="sr-only">4 hours</span>
+                </span>
+            
+            
+                <span class="partner-courses-stat">Beginner</span>
+            
+            
+                <span class="partner-courses-stat">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="5"></circle><path d="M8.5 12.5 7 21l5-2.5L17 21l-1.5-8.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                    Certificate
+                </span>
+            
+        </span>
+        <span class="partner-courses-cta">
+            View course
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"></path></svg>
+        </span>
+        <span class="sr-only">(opens in a new tab)</span>
+    </a>
+</li>
+        
+            <li>
+    <a class="partner-courses-course" href="https://www.classcentral.com/course/coursera-continuous-integration-and-continuous-delivery-ci-cd-59778?go=1&amp;ref=fcc" rel="sponsored noopener noreferrer" target="_blank">
+        
+            <span class="partner-courses-thumbnail">
+                <img src="https://cdn.classcentral.com/courses/6a929f9d6d599_cc_img_7bvva51mcrel7IaU3FS.jpg" alt="" loading="lazy" decoding="async">
+            </span>
+        
+        <span class="partner-courses-provider">On Coursera</span>
+        <span class="partner-courses-title">Continuous Integration and Continuous Delivery (CI/CD)</span>
+        
+            <span class="partner-courses-instructor">John Rofrano and Upkar Lidder</span>
+        
+        <span class="partner-courses-stats">
+            
+                <span class="partner-courses-stat partner-courses-rating">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2.5l2.9 6.4 6.9.7-5.2 4.7 1.5 6.8L12 17.6l-6.1 3.5 1.5-6.8-5.2-4.7 6.9-.7z"></path></svg>
+                    4.7<span class="sr-only"> out of 5 stars</span> <span class="partner-courses-rating-count" aria-hidden="true">(265)</span><span class="sr-only"> from 265 ratings</span>
+                </span>
+            
+            
+                <span class="partner-courses-stat">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 3" stroke-linecap="round"></path></svg>
+                    <span aria-hidden="true">5w</span>
+                    <span class="sr-only">5 weeks, 3 hours a week</span>
+                </span>
+            
+            
+                <span class="partner-courses-stat">Intermediate</span>
+            
+            
+                <span class="partner-courses-stat">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="5"></circle><path d="M8.5 12.5 7 21l5-2.5L17 21l-1.5-8.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                    Certificate
+                </span>
+            
+        </span>
+        <span class="partner-courses-cta">
+            View course
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"></path></svg>
+        </span>
+        <span class="sr-only">(opens in a new tab)</span>
+    </a>
+</li>
+        
+            <li>
+    <a class="partner-courses-course" href="https://www.classcentral.com/course/udemy-gitlab-ci-pipelines-ci-cd-and-devops-for-beginners-25775?go=1&amp;ref=fcc" rel="sponsored noopener noreferrer" target="_blank">
+        
+            <span class="partner-courses-thumbnail">
+                <img src="https://cdn.classcentral.com/courses/6a9172a07d159_cc_img_4p7rr2sqm7908QT4UJK.jpg" alt="" loading="lazy" decoding="async">
+            </span>
+        
+        <span class="partner-courses-provider">On Udemy</span>
+        <span class="partner-courses-title">GitLab CI/CD: Pipelines, CI/CD and DevOps for Beginners</span>
+        
+            <span class="partner-courses-instructor">Valentin Despa and Valentin Despa (Support)</span>
+        
+        <span class="partner-courses-stats">
+            
+                <span class="partner-courses-stat partner-courses-rating">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2.5l2.9 6.4 6.9.7-5.2 4.7 1.5 6.8L12 17.6l-6.1 3.5 1.5-6.8-5.2-4.7 6.9-.7z"></path></svg>
+                    4.6<span class="sr-only"> out of 5 stars</span> <span class="partner-courses-rating-count" aria-hidden="true">(25,608)</span><span class="sr-only"> from 25,608 ratings</span>
+                </span>
+            
+            
+                <span class="partner-courses-stat">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 3" stroke-linecap="round"></path></svg>
+                    <span aria-hidden="true">13h 51m</span>
+                    <span class="sr-only">13 hours 51 minutes</span>
+                </span>
+            
+            
+                <span class="partner-courses-stat">Beginner</span>
+            
+            
+                <span class="partner-courses-stat">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="5"></circle><path d="M8.5 12.5 7 21l5-2.5L17 21l-1.5-8.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                    Certificate
+                </span>
+            
+        </span>
+        <span class="partner-courses-cta">
+            View course
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"></path></svg>
+        </span>
+        <span class="sr-only">(opens in a new tab)</span>
+    </a>
+</li>
+        
+    </ul>
+    
+        <a class="partner-courses-more" href="https://www.classcentral.com/subject/ci-cd?ref=fcc" rel="sponsored noopener noreferrer" target="_blank"><span>More CI/CD courses on Class Central <span aria-hidden="true">&rarr;</span></span><span class="sr-only">(opens in a new tab)</span></a>
+    
+
+        </div>
+    </section>
+
+                                        
+                                        
+                                    </div>
+                                
+                                    <div class="sidebar-segment" data-test-label="sidebar-segment">
+                                        
+                                            
+    <section class="partner-courses partner-courses-rail" aria-labelledby="partner-courses-label-rail-4" data-test-label="class-central-course-rail">
+        <p class="partner-courses-label" id="partner-courses-label-rail-4">Recommended courses from our partners<span class="sr-only"> (sidebar, 4 of 5)</span></p>
+        <div class="partner-courses-card">
+            
+    
+    <div class="partner-courses-disclosure">
+        <a class="partner-courses-logo-link" href="https://www.classcentral.com/?ref=fcc" rel="sponsored noopener noreferrer" target="_blank">
+            <svg role="img" class="partner-courses-logo" width="128" height="18" viewBox="0 0 1000 140.326" xmlns="http://www.w3.org/2000/svg" fill="currentColor" data-test-label="class-central-logo">
+    <title>Class Central</title>
+    <g>
+        <g>
+            <path d="M152.461,0H15.246A15.422,15.422,0,0,0,0,15.592V124.735a15.421,15.421,0,0,0,15.246,15.591H152.461a15.421,15.421,0,0,0,15.246-15.591V15.592A15.422,15.422,0,0,0,152.461,0Zm0,124.735H125.936v-7.986c0-2.5-1.532-4.535-3.422-4.535H91.71c-1.89,0-3.422,2.03-3.422,4.535v7.986H15.246V15.592H152.461Z"></path>
+            <path d="M63.585,91.937c7.34,0,13.14-1.721,18.305-6.432l-7.975-9.7a10.918,10.918,0,0,1-8.971,3.808c-6.343,0-11.055-5.8-11.055-13.05,0-7.068,4.531-13.049,11.418-13.049,3.806,0,6.524,1.54,9.243,4.17l7.611-9.878a27.133,27.133,0,0,0-18.213-6.616c-15.042,0-24.919,11.237-24.919,25.373C39.029,81.516,49.087,91.937,63.585,91.937Z"></path>
+            <path d="M110.1,91.937c7.34,0,13.14-1.721,18.305-6.432l-7.974-9.7a10.92,10.92,0,0,1-8.972,3.808c-6.343,0-11.055-5.8-11.055-13.05,0-7.068,4.531-13.049,11.418-13.049,3.806,0,6.524,1.54,9.243,4.17l7.611-9.878a27.131,27.131,0,0,0-18.213-6.616c-15.042,0-24.919,11.237-24.919,25.373C85.546,81.516,95.6,91.937,110.1,91.937Z"></path>
+        </g>
+        <g>
+            <path d="M266.762,105.755c-8.464,7.72-17.965,10.539-29.989,10.539-23.754,0-40.234-17.072-40.234-41.568,0-23.158,16.183-41.567,40.827-41.567A44.456,44.456,0,0,1,267.206,44L254.735,60.18c-4.456-4.308-8.909-6.83-15.143-6.83-11.283,0-18.706,9.8-18.706,21.376,0,11.879,7.72,21.38,18.11,21.38,6.238,0,10.1-1.485,14.7-6.237Z"></path>
+            <path d="M297.491,114.512H273.444V3.174h24.047Z"></path>
+            <path d="M355.983,114.512l-2.227-6.234c-4.748,6.086-13.064,8.016-20.932,8.016-14.846,0-28.8-9.5-28.8-25.681,0-19.3,18.261-25.388,34.441-25.388a61.4,61.4,0,0,1,13.657,1.634v-.593c0-9.205-3.563-14.994-14.546-14.994-8.912,0-16.483,3.267-23.606,6.83l-6.235-16.48a80.278,80.278,0,0,1,35.182-8.463c21.825,0,33.256,12.916,33.256,33.7v47.653Zm-3.86-34.144a44.386,44.386,0,0,0-9.5-1.334c-7.275,0-15.142,3.115-15.142,11.579,0,5.938,5.2,9.649,10.838,9.649s9.8-2.078,13.805-5.789Z"></path>
+            <path d="M433.18,58.547c-4.156-3.86-9.349-6.831-15.587-6.831-2.967,0-6.382,1.486-6.382,4.305,0,4.6,5.345,7.126,11.727,9.8,10.094,4.156,23.162,9.054,23.162,24.644,0,17.517-15.443,25.829-31.178,25.829-12.916,0-24.05-5.045-33.7-14.1l13.065-14.253c6.237,5.938,11.134,9.8,19.3,9.8,3.119,0,8.609-1.482,8.609-5.193,0-5.2-7.124-7.571-14.843-11.135-9.2-4.156-19.15-9.8-19.15-23.606,0-16.328,14.4-24.643,29.392-24.643,10.986,0,20.784,3.711,28.507,11.134Z"></path>
+            <path d="M500.287,58.547c-4.159-3.86-9.353-6.831-15.59-6.831-2.968,0-6.383,1.486-6.383,4.305,0,4.6,5.345,7.126,11.728,9.8,10.093,4.156,23.158,9.054,23.158,24.644,0,17.517-15.439,25.829-31.174,25.829-12.916,0-24.051-5.045-33.7-14.1L461.39,87.939c6.234,5.938,11.135,9.8,19.3,9.8,3.118,0,8.612-1.482,8.612-5.193,0-5.2-7.127-7.571-14.846-11.135-9.2-4.156-19.151-9.8-19.151-23.606,0-16.328,14.4-24.643,29.393-24.643,10.986,0,20.783,3.711,28.5,11.134Z"></path>
+            <path d="M613.111,105.755c-8.461,7.72-17.962,10.539-29.985,10.539-23.755,0-40.234-17.072-40.234-41.568,0-23.158,16.183-41.567,40.826-41.567A44.458,44.458,0,0,1,613.559,44L601.087,60.18c-4.452-4.308-8.908-6.83-15.142-6.83-11.283,0-18.706,9.8-18.706,21.376,0,11.879,7.719,21.38,18.113,21.38,6.234,0,10.094-1.485,14.7-6.237Z"></path>
+            <path d="M654.138,116.294c-23.606,0-40.53-16.18-40.53-40.379s17.52-42.756,40.678-42.756c22.417,0,39.042,15.442,39.042,36.67a72.249,72.249,0,0,1-1.037,10.835H637.955c1.633,9.949,8.016,16.628,17.816,16.628,10.243,0,14.547-4.3,19.744-11.431L690.953,96.4C681.3,109.763,671.507,116.294,654.138,116.294Zm14.843-51.365c-.445-8.908-6.383-13.361-13.954-13.361-9.353,0-14.1,5.493-16.18,13.361Z"></path>
+            <path d="M721.538,34.94l2.078,10.246A29.919,29.919,0,0,1,747.96,33.159c7.723,0,15.294,4.159,20.487,10.542,6.534,8.312,7.127,18.409,7.127,29.543v41.268H751.523V74.134c0-5.2,0-11.283-1.781-15.291s-5.49-5.493-9.5-5.493A17.871,17.871,0,0,0,725.4,61.662v52.85H701.347V34.94Z"></path>
+            <path d="M813.134,54.539v29.1a37.411,37.411,0,0,0,.447,7.126c.593,3.264,2.078,5.345,5.49,5.345a16.923,16.923,0,0,0,8.612-2.229l7.571,17.52c-5.641,3.264-13.805,4.9-20.487,4.9-12.916,0-21.969-7.275-24.643-18.558a56.043,56.043,0,0,1-1.038-12.32V54.539H780.03V34.94h9.056l4.453-17.072h19.6V34.94h19.6v19.6Z"></path>
+            <path d="M865.394,44.442c4.453-6.827,10.391-11.283,17.962-11.283a28.517,28.517,0,0,1,10.69,2.081l-5.938,19.891a16.257,16.257,0,0,0-7.571-1.781,16.459,16.459,0,0,0-13.509,7.275v53.887H842.977V34.94h20.339Z"></path>
+            <path d="M946.554,114.512l-2.23-6.234c-4.749,6.086-13.061,8.016-20.932,8.016-14.843,0-28.8-9.5-28.8-25.681,0-19.3,18.261-25.388,34.441-25.388a61.41,61.41,0,0,1,13.66,1.634v-.593c0-9.205-3.563-14.994-14.55-14.994-8.908,0-16.479,3.267-23.606,6.83L898.3,41.622a80.281,80.281,0,0,1,35.185-8.463c21.821,0,33.252,12.916,33.252,33.7v47.653Zm-3.86-34.144a44.42,44.42,0,0,0-9.5-1.334c-7.275,0-15.143,3.115-15.143,11.579,0,5.938,5.194,9.649,10.835,9.649s9.8-2.078,13.809-5.789Z"></path>
+            <path d="M1000,114.512H975.949V3.174H1000Z"></path>
+        </g>
+    </g>
+</svg>
+
+            <span class="sr-only">(opens in a new tab)</span>
+        </a>
+        <span class="partner-courses-disclosure-label">ADVERTISEMENT</span>
+    </div>
+
+            
+    
+    <ul class="partner-courses-list" role="list">
+        
+            <li>
+    <a class="partner-courses-course" href="https://www.classcentral.com/course/udemy-cicd-in-azure-databricks-using-azure-devops-404640?go=1&amp;ref=fcc" rel="sponsored noopener noreferrer" target="_blank">
+        
+            <span class="partner-courses-thumbnail">
+                <img src="https://d3f1iyfxxz8i1e.cloudfront.net/courses/course_image/63c0006e1055.jpg" alt="" loading="lazy" decoding="async">
+            </span>
+        
+        <span class="partner-courses-provider">On Udemy</span>
+        <span class="partner-courses-title">CI/CD in Azure Databricks using Azure DevOps</span>
+        
+            <span class="partner-courses-instructor">Mr. K Talks Tech</span>
+        
+        <span class="partner-courses-stats">
+            
+                <span class="partner-courses-stat partner-courses-rating">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2.5l2.9 6.4 6.9.7-5.2 4.7 1.5 6.8L12 17.6l-6.1 3.5 1.5-6.8-5.2-4.7 6.9-.7z"></path></svg>
+                    4.6<span class="sr-only"> out of 5 stars</span> <span class="partner-courses-rating-count" aria-hidden="true">(833)</span><span class="sr-only"> from 833 ratings</span>
+                </span>
+            
+            
+                <span class="partner-courses-stat">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 3" stroke-linecap="round"></path></svg>
+                    <span aria-hidden="true">2h 4m</span>
+                    <span class="sr-only">2 hours 4 minutes</span>
+                </span>
+            
+            
+                <span class="partner-courses-stat">Beginner</span>
+            
+            
+                <span class="partner-courses-stat">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="5"></circle><path d="M8.5 12.5 7 21l5-2.5L17 21l-1.5-8.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                    Certificate
+                </span>
+            
+        </span>
+        <span class="partner-courses-cta">
+            View course
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"></path></svg>
+        </span>
+        <span class="sr-only">(opens in a new tab)</span>
+    </a>
+</li>
+        
+            <li>
+    <a class="partner-courses-course" href="https://www.classcentral.com/course/udemy-introduction-to-continuous-integration-and-continuous-delivery-88819?go=1&amp;ref=fcc" rel="sponsored noopener noreferrer" target="_blank">
+        
+            <span class="partner-courses-thumbnail">
+                <img src="https://cdn.classcentral.com/courses/6a92031908d34_cc_img_19ifed7ine2s6ytE5Jb.jpg" alt="" loading="lazy" decoding="async">
+            </span>
+        
+        <span class="partner-courses-provider">On Udemy</span>
+        <span class="partner-courses-title">Introduction to Continuous Integration &amp; Continuous Delivery</span>
+        
+            <span class="partner-courses-instructor">Tim Buchalka, Tim Buchalka&#39;s Learn Programming Academy, Eduardo Rosas Osorno, and Robert Dwek</span>
+        
+        <span class="partner-courses-stats">
+            
+                <span class="partner-courses-stat partner-courses-rating">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2.5l2.9 6.4 6.9.7-5.2 4.7 1.5 6.8L12 17.6l-6.1 3.5 1.5-6.8-5.2-4.7 6.9-.7z"></path></svg>
+                    4.5<span class="sr-only"> out of 5 stars</span> <span class="partner-courses-rating-count" aria-hidden="true">(30,976)</span><span class="sr-only"> from 30,976 ratings</span>
+                </span>
+            
+            
+                <span class="partner-courses-stat">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 3" stroke-linecap="round"></path></svg>
+                    <span aria-hidden="true">2h 18m</span>
+                    <span class="sr-only">2 hours 18 minutes</span>
+                </span>
+            
+            
+                <span class="partner-courses-stat">Beginner</span>
+            
+            
+                <span class="partner-courses-stat">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="5"></circle><path d="M8.5 12.5 7 21l5-2.5L17 21l-1.5-8.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                    Certificate
+                </span>
+            
+        </span>
+        <span class="partner-courses-cta">
+            View course
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"></path></svg>
+        </span>
+        <span class="sr-only">(opens in a new tab)</span>
+    </a>
+</li>
+        
+            <li>
+    <a class="partner-courses-course" href="https://www.classcentral.com/course/udemy-continuous-integration-and-continuous-delivery-for-ios-developers-398994?go=1&amp;ref=fcc" rel="sponsored noopener noreferrer" target="_blank">
+        
+            <span class="partner-courses-thumbnail">
+                <img src="https://cdn.classcentral.com/courses/6a92946758008_cc_img_othjrp5icirc87XYqnE.jpg" alt="" loading="lazy" decoding="async">
+            </span>
+        
+        <span class="partner-courses-provider">On Udemy</span>
+        <span class="partner-courses-title">Master CI/CD for iOS Developers</span>
+        
+            <span class="partner-courses-instructor">Tim Buchalka&#39;s Learn Programming Academy and Eduardo Rosas Osorno</span>
+        
+        <span class="partner-courses-stats">
+            
+                <span class="partner-courses-stat partner-courses-rating">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2.5l2.9 6.4 6.9.7-5.2 4.7 1.5 6.8L12 17.6l-6.1 3.5 1.5-6.8-5.2-4.7 6.9-.7z"></path></svg>
+                    4.4<span class="sr-only"> out of 5 stars</span> <span class="partner-courses-rating-count" aria-hidden="true">(651)</span><span class="sr-only"> from 651 ratings</span>
+                </span>
+            
+            
+                <span class="partner-courses-stat">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 3" stroke-linecap="round"></path></svg>
+                    <span aria-hidden="true">6h 48m</span>
+                    <span class="sr-only">6 hours 48 minutes</span>
+                </span>
+            
+            
+                <span class="partner-courses-stat">Beginner</span>
+            
+            
+                <span class="partner-courses-stat">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="5"></circle><path d="M8.5 12.5 7 21l5-2.5L17 21l-1.5-8.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                    Certificate
+                </span>
+            
+        </span>
+        <span class="partner-courses-cta">
+            View course
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"></path></svg>
+        </span>
+        <span class="sr-only">(opens in a new tab)</span>
+    </a>
+</li>
+        
+            <li>
+    <a class="partner-courses-course" href="https://www.classcentral.com/course/udemy-valaxy-devops-68716?go=1&amp;ref=fcc" rel="sponsored noopener noreferrer" target="_blank">
+        
+            <span class="partner-courses-thumbnail">
+                <img src="https://cdn.classcentral.com/courses/6a9048d346829_cc_img_kvblbeflb9e4bUaczuY.jpg" alt="" loading="lazy" decoding="async">
+            </span>
+        
+        <span class="partner-courses-provider">On Udemy</span>
+        <span class="partner-courses-title">DevOps CI/CD Project: Jenkins, Ansible and Kubernetes</span>
+        
+            <span class="partner-courses-instructor">AR Shankar</span>
+        
+        <span class="partner-courses-stats">
+            
+                <span class="partner-courses-stat partner-courses-rating">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2.5l2.9 6.4 6.9.7-5.2 4.7 1.5 6.8L12 17.6l-6.1 3.5 1.5-6.8-5.2-4.7 6.9-.7z"></path></svg>
+                    4.5<span class="sr-only"> out of 5 stars</span> <span class="partner-courses-rating-count" aria-hidden="true">(19,932)</span><span class="sr-only"> from 19,932 ratings</span>
+                </span>
+            
+            
+                <span class="partner-courses-stat">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 3" stroke-linecap="round"></path></svg>
+                    <span aria-hidden="true">6h 19m</span>
+                    <span class="sr-only">6 hours 19 minutes</span>
+                </span>
+            
+            
+                <span class="partner-courses-stat">Beginner</span>
+            
+            
+                <span class="partner-courses-stat">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="5"></circle><path d="M8.5 12.5 7 21l5-2.5L17 21l-1.5-8.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                    Certificate
+                </span>
+            
+        </span>
+        <span class="partner-courses-cta">
+            View course
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"></path></svg>
+        </span>
+        <span class="sr-only">(opens in a new tab)</span>
+    </a>
+</li>
+        
+    </ul>
+    
+        <a class="partner-courses-more" href="https://www.classcentral.com/subject/ci-cd?ref=fcc" rel="sponsored noopener noreferrer" target="_blank"><span>More CI/CD courses on Class Central <span aria-hidden="true">&rarr;</span></span><span class="sr-only">(opens in a new tab)</span></a>
+    
+
+        </div>
+    </section>
+
+                                        
+                                        
+                                    </div>
+                                
+                                    <div class="sidebar-segment" data-test-label="sidebar-segment">
+                                        
+                                            
+    <section class="partner-courses partner-courses-rail" aria-labelledby="partner-courses-label-rail-5" data-test-label="class-central-course-rail">
+        <p class="partner-courses-label" id="partner-courses-label-rail-5">Recommended courses from our partners<span class="sr-only"> (sidebar, 5 of 5)</span></p>
+        <div class="partner-courses-card">
+            
+    
+    <div class="partner-courses-disclosure">
+        <a class="partner-courses-logo-link" href="https://www.classcentral.com/?ref=fcc" rel="sponsored noopener noreferrer" target="_blank">
+            <svg role="img" class="partner-courses-logo" width="128" height="18" viewBox="0 0 1000 140.326" xmlns="http://www.w3.org/2000/svg" fill="currentColor" data-test-label="class-central-logo">
+    <title>Class Central</title>
+    <g>
+        <g>
+            <path d="M152.461,0H15.246A15.422,15.422,0,0,0,0,15.592V124.735a15.421,15.421,0,0,0,15.246,15.591H152.461a15.421,15.421,0,0,0,15.246-15.591V15.592A15.422,15.422,0,0,0,152.461,0Zm0,124.735H125.936v-7.986c0-2.5-1.532-4.535-3.422-4.535H91.71c-1.89,0-3.422,2.03-3.422,4.535v7.986H15.246V15.592H152.461Z"></path>
+            <path d="M63.585,91.937c7.34,0,13.14-1.721,18.305-6.432l-7.975-9.7a10.918,10.918,0,0,1-8.971,3.808c-6.343,0-11.055-5.8-11.055-13.05,0-7.068,4.531-13.049,11.418-13.049,3.806,0,6.524,1.54,9.243,4.17l7.611-9.878a27.133,27.133,0,0,0-18.213-6.616c-15.042,0-24.919,11.237-24.919,25.373C39.029,81.516,49.087,91.937,63.585,91.937Z"></path>
+            <path d="M110.1,91.937c7.34,0,13.14-1.721,18.305-6.432l-7.974-9.7a10.92,10.92,0,0,1-8.972,3.808c-6.343,0-11.055-5.8-11.055-13.05,0-7.068,4.531-13.049,11.418-13.049,3.806,0,6.524,1.54,9.243,4.17l7.611-9.878a27.131,27.131,0,0,0-18.213-6.616c-15.042,0-24.919,11.237-24.919,25.373C85.546,81.516,95.6,91.937,110.1,91.937Z"></path>
+        </g>
+        <g>
+            <path d="M266.762,105.755c-8.464,7.72-17.965,10.539-29.989,10.539-23.754,0-40.234-17.072-40.234-41.568,0-23.158,16.183-41.567,40.827-41.567A44.456,44.456,0,0,1,267.206,44L254.735,60.18c-4.456-4.308-8.909-6.83-15.143-6.83-11.283,0-18.706,9.8-18.706,21.376,0,11.879,7.72,21.38,18.11,21.38,6.238,0,10.1-1.485,14.7-6.237Z"></path>
+            <path d="M297.491,114.512H273.444V3.174h24.047Z"></path>
+            <path d="M355.983,114.512l-2.227-6.234c-4.748,6.086-13.064,8.016-20.932,8.016-14.846,0-28.8-9.5-28.8-25.681,0-19.3,18.261-25.388,34.441-25.388a61.4,61.4,0,0,1,13.657,1.634v-.593c0-9.205-3.563-14.994-14.546-14.994-8.912,0-16.483,3.267-23.606,6.83l-6.235-16.48a80.278,80.278,0,0,1,35.182-8.463c21.825,0,33.256,12.916,33.256,33.7v47.653Zm-3.86-34.144a44.386,44.386,0,0,0-9.5-1.334c-7.275,0-15.142,3.115-15.142,11.579,0,5.938,5.2,9.649,10.838,9.649s9.8-2.078,13.805-5.789Z"></path>
+            <path d="M433.18,58.547c-4.156-3.86-9.349-6.831-15.587-6.831-2.967,0-6.382,1.486-6.382,4.305,0,4.6,5.345,7.126,11.727,9.8,10.094,4.156,23.162,9.054,23.162,24.644,0,17.517-15.443,25.829-31.178,25.829-12.916,0-24.05-5.045-33.7-14.1l13.065-14.253c6.237,5.938,11.134,9.8,19.3,9.8,3.119,0,8.609-1.482,8.609-5.193,0-5.2-7.124-7.571-14.843-11.135-9.2-4.156-19.15-9.8-19.15-23.606,0-16.328,14.4-24.643,29.392-24.643,10.986,0,20.784,3.711,28.507,11.134Z"></path>
+            <path d="M500.287,58.547c-4.159-3.86-9.353-6.831-15.59-6.831-2.968,0-6.383,1.486-6.383,4.305,0,4.6,5.345,7.126,11.728,9.8,10.093,4.156,23.158,9.054,23.158,24.644,0,17.517-15.439,25.829-31.174,25.829-12.916,0-24.051-5.045-33.7-14.1L461.39,87.939c6.234,5.938,11.135,9.8,19.3,9.8,3.118,0,8.612-1.482,8.612-5.193,0-5.2-7.127-7.571-14.846-11.135-9.2-4.156-19.151-9.8-19.151-23.606,0-16.328,14.4-24.643,29.393-24.643,10.986,0,20.783,3.711,28.5,11.134Z"></path>
+            <path d="M613.111,105.755c-8.461,7.72-17.962,10.539-29.985,10.539-23.755,0-40.234-17.072-40.234-41.568,0-23.158,16.183-41.567,40.826-41.567A44.458,44.458,0,0,1,613.559,44L601.087,60.18c-4.452-4.308-8.908-6.83-15.142-6.83-11.283,0-18.706,9.8-18.706,21.376,0,11.879,7.719,21.38,18.113,21.38,6.234,0,10.094-1.485,14.7-6.237Z"></path>
+            <path d="M654.138,116.294c-23.606,0-40.53-16.18-40.53-40.379s17.52-42.756,40.678-42.756c22.417,0,39.042,15.442,39.042,36.67a72.249,72.249,0,0,1-1.037,10.835H637.955c1.633,9.949,8.016,16.628,17.816,16.628,10.243,0,14.547-4.3,19.744-11.431L690.953,96.4C681.3,109.763,671.507,116.294,654.138,116.294Zm14.843-51.365c-.445-8.908-6.383-13.361-13.954-13.361-9.353,0-14.1,5.493-16.18,13.361Z"></path>
+            <path d="M721.538,34.94l2.078,10.246A29.919,29.919,0,0,1,747.96,33.159c7.723,0,15.294,4.159,20.487,10.542,6.534,8.312,7.127,18.409,7.127,29.543v41.268H751.523V74.134c0-5.2,0-11.283-1.781-15.291s-5.49-5.493-9.5-5.493A17.871,17.871,0,0,0,725.4,61.662v52.85H701.347V34.94Z"></path>
+            <path d="M813.134,54.539v29.1a37.411,37.411,0,0,0,.447,7.126c.593,3.264,2.078,5.345,5.49,5.345a16.923,16.923,0,0,0,8.612-2.229l7.571,17.52c-5.641,3.264-13.805,4.9-20.487,4.9-12.916,0-21.969-7.275-24.643-18.558a56.043,56.043,0,0,1-1.038-12.32V54.539H780.03V34.94h9.056l4.453-17.072h19.6V34.94h19.6v19.6Z"></path>
+            <path d="M865.394,44.442c4.453-6.827,10.391-11.283,17.962-11.283a28.517,28.517,0,0,1,10.69,2.081l-5.938,19.891a16.257,16.257,0,0,0-7.571-1.781,16.459,16.459,0,0,0-13.509,7.275v53.887H842.977V34.94h20.339Z"></path>
+            <path d="M946.554,114.512l-2.23-6.234c-4.749,6.086-13.061,8.016-20.932,8.016-14.843,0-28.8-9.5-28.8-25.681,0-19.3,18.261-25.388,34.441-25.388a61.41,61.41,0,0,1,13.66,1.634v-.593c0-9.205-3.563-14.994-14.55-14.994-8.908,0-16.479,3.267-23.606,6.83L898.3,41.622a80.281,80.281,0,0,1,35.185-8.463c21.821,0,33.252,12.916,33.252,33.7v47.653Zm-3.86-34.144a44.42,44.42,0,0,0-9.5-1.334c-7.275,0-15.143,3.115-15.143,11.579,0,5.938,5.194,9.649,10.835,9.649s9.8-2.078,13.809-5.789Z"></path>
+            <path d="M1000,114.512H975.949V3.174H1000Z"></path>
+        </g>
+    </g>
+</svg>
+
+            <span class="sr-only">(opens in a new tab)</span>
+        </a>
+        <span class="partner-courses-disclosure-label">ADVERTISEMENT</span>
+    </div>
+
+            
+    
+    <ul class="partner-courses-list" role="list">
+        
+            <li>
+    <a class="partner-courses-course" href="https://www.classcentral.com/course/coursera-introduction-to-machine-learning-in-production-43546?go=1&amp;ref=fcc" rel="sponsored noopener noreferrer" target="_blank">
+        
+            <span class="partner-courses-thumbnail">
+                <img src="https://cdn.classcentral.com/courses/6a92a57358f31_cc_img_s2pkjoc8clvjcuWzmaq.jpg" alt="" loading="lazy" decoding="async">
+            </span>
+        
+        <span class="partner-courses-provider">On Coursera</span>
+        <span class="partner-courses-title">Machine Learning in Production</span>
+        
+            <span class="partner-courses-instructor">Andrew Ng</span>
+        
+        <span class="partner-courses-stats">
+            
+                <span class="partner-courses-stat partner-courses-rating">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2.5l2.9 6.4 6.9.7-5.2 4.7 1.5 6.8L12 17.6l-6.1 3.5 1.5-6.8-5.2-4.7 6.9-.7z"></path></svg>
+                    4.8<span class="sr-only"> out of 5 stars</span> <span class="partner-courses-rating-count" aria-hidden="true">(3,372)</span><span class="sr-only"> from 3,372 ratings</span>
+                </span>
+            
+            
+                <span class="partner-courses-stat">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 3" stroke-linecap="round"></path></svg>
+                    <span aria-hidden="true">3w</span>
+                    <span class="sr-only">3 weeks, 4 hours a week</span>
+                </span>
+            
+            
+                <span class="partner-courses-stat">Intermediate</span>
+            
+            
+                <span class="partner-courses-stat">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="5"></circle><path d="M8.5 12.5 7 21l5-2.5L17 21l-1.5-8.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                    Certificate
+                </span>
+            
+        </span>
+        <span class="partner-courses-cta">
+            View course
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"></path></svg>
+        </span>
+        <span class="sr-only">(opens in a new tab)</span>
+    </a>
+</li>
+        
+            <li>
+    <a class="partner-courses-course" href="https://www.classcentral.com/course/coursera-codio-cicd-for-software-developers-182412?go=1&amp;ref=fcc" rel="sponsored noopener noreferrer" target="_blank">
+        
+            <span class="partner-courses-thumbnail">
+                <img src="https://cdn.classcentral.com/courses/6a929e6e3f1bb_cc_img_k2tada81ksl86gBQeDZ.jpg" alt="" loading="lazy" decoding="async">
+            </span>
+        
+        <span class="partner-courses-provider">On Coursera</span>
+        <span class="partner-courses-title">CI/CD for Software Developers</span>
+        
+            <span class="partner-courses-instructor">Chalece DeLaCoudray and Max Kraev</span>
+        
+        <span class="partner-courses-stats">
+            
+                <span class="partner-courses-stat partner-courses-rating">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2.5l2.9 6.4 6.9.7-5.2 4.7 1.5 6.8L12 17.6l-6.1 3.5 1.5-6.8-5.2-4.7 6.9-.7z"></path></svg>
+                    3.1<span class="sr-only"> out of 5 stars</span> <span class="partner-courses-rating-count" aria-hidden="true">(10)</span><span class="sr-only"> from 10 ratings</span>
+                </span>
+            
+            
+                <span class="partner-courses-stat">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 3" stroke-linecap="round"></path></svg>
+                    <span aria-hidden="true">3w</span>
+                    <span class="sr-only">3 weeks, 3 hours a week</span>
+                </span>
+            
+            
+                <span class="partner-courses-stat">Intermediate</span>
+            
+            
+                <span class="partner-courses-stat">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="5"></circle><path d="M8.5 12.5 7 21l5-2.5L17 21l-1.5-8.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                    Certificate
+                </span>
+            
+        </span>
+        <span class="partner-courses-cta">
+            View course
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"></path></svg>
+        </span>
+        <span class="sr-only">(opens in a new tab)</span>
+    </a>
+</li>
+        
+            <li>
+    <a class="partner-courses-course" href="https://www.classcentral.com/course/datacamp-streamlined-data-ingestion-with-pandas-24427?go=1&amp;ref=fcc" rel="sponsored noopener noreferrer" target="_blank">
+        
+            <span class="partner-courses-thumbnail">
+                <img src="https://d3f1iyfxxz8i1e.cloudfront.net/courses/course_image/d69db15a97ed.png" alt="" loading="lazy" decoding="async">
+            </span>
+        
+        <span class="partner-courses-provider">On DataCamp</span>
+        <span class="partner-courses-title">Streamlined Data Ingestion with pandas</span>
+        
+            <span class="partner-courses-instructor">Amany Mahfouz</span>
+        
+        <span class="partner-courses-stats">
+            
+                <span class="partner-courses-stat partner-courses-rating">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2.5l2.9 6.4 6.9.7-5.2 4.7 1.5 6.8L12 17.6l-6.1 3.5 1.5-6.8-5.2-4.7 6.9-.7z"></path></svg>
+                    4.8<span class="sr-only"> out of 5 stars</span> <span class="partner-courses-rating-count" aria-hidden="true">(2,065)</span><span class="sr-only"> from 2,065 ratings</span>
+                </span>
+            
+            
+                <span class="partner-courses-stat">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 3" stroke-linecap="round"></path></svg>
+                    <span aria-hidden="true">4h</span>
+                    <span class="sr-only">4 hours</span>
+                </span>
+            
+            
+                <span class="partner-courses-stat">Intermediate</span>
+            
+            
+                <span class="partner-courses-stat">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="5"></circle><path d="M8.5 12.5 7 21l5-2.5L17 21l-1.5-8.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                    Certificate
+                </span>
+            
+        </span>
+        <span class="partner-courses-cta">
+            View course
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"></path></svg>
+        </span>
+        <span class="sr-only">(opens in a new tab)</span>
+    </a>
+</li>
+        
+            <li>
+    <a class="partner-courses-course" href="https://www.classcentral.com/course/datacamp-etl-and-elt-in-python-205172?go=1&amp;ref=fcc" rel="sponsored noopener noreferrer" target="_blank">
+        
+            <span class="partner-courses-thumbnail">
+                <img src="https://d3f1iyfxxz8i1e.cloudfront.net/courses/course_image/d00c836cc8e4.png" alt="" loading="lazy" decoding="async">
+            </span>
+        
+        <span class="partner-courses-provider">On DataCamp</span>
+        <span class="partner-courses-title">ETL and ELT in Python</span>
+        
+            <span class="partner-courses-instructor">Jake Roach</span>
+        
+        <span class="partner-courses-stats">
+            
+                <span class="partner-courses-stat partner-courses-rating">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2.5l2.9 6.4 6.9.7-5.2 4.7 1.5 6.8L12 17.6l-6.1 3.5 1.5-6.8-5.2-4.7 6.9-.7z"></path></svg>
+                    4.8<span class="sr-only"> out of 5 stars</span> <span class="partner-courses-rating-count" aria-hidden="true">(2,830)</span><span class="sr-only"> from 2,830 ratings</span>
+                </span>
+            
+            
+                <span class="partner-courses-stat">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 3" stroke-linecap="round"></path></svg>
+                    <span aria-hidden="true">4h</span>
+                    <span class="sr-only">4 hours</span>
+                </span>
+            
+            
+                <span class="partner-courses-stat">Beginner</span>
+            
+            
+                <span class="partner-courses-stat">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="5"></circle><path d="M8.5 12.5 7 21l5-2.5L17 21l-1.5-8.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                    Certificate
+                </span>
+            
+        </span>
+        <span class="partner-courses-cta">
+            View course
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"></path></svg>
+        </span>
+        <span class="sr-only">(opens in a new tab)</span>
+    </a>
+</li>
+        
+    </ul>
+    
+        <a class="partner-courses-more" href="https://www.classcentral.com/subject/ci-cd?ref=fcc" rel="sponsored noopener noreferrer" target="_blank"><span>More CI/CD courses on Class Central <span aria-hidden="true">&rarr;</span></span><span class="sr-only">(opens in a new tab)</span></a>
+    
+
+        </div>
+    </section>
+
+                                        
+                                        
+                                    </div>
+                                
+                            </div>
+                        
+                    </div>
+                    <hr>
+                    
+                        <div class="post-full-author-header" data-test-label="author-header-with-bio">
+                            
+                                
+    
+    
+    
+
+    <section class="author-card" data-test-label="author-card">
+        
+            
+    <img srcset="https://cdn.hashnode.com/uploads/avatars/64a1e3d1e16902f78ec7f9c0/85b3b32b-fbb8-491b-bddf-97c9e50e8c67.jpg 60w" sizes="60px" src="https://cdn.hashnode.com/uploads/avatars/64a1e3d1e16902f78ec7f9c0/85b3b32b-fbb8-491b-bddf-97c9e50e8c67.jpg" class="author-profile-image" alt="Yemi Ojedapo" width="901" height="1600" onerror="this.style.display='none'" loading="lazy" data-test-label="profile-image">
+  
+        
+
+        <section class="author-card-content ">
+            <span class="author-card-name">
+                <a href="/news/author/Hyemiie/" data-test-label="profile-link">
+                    
+                        Yemi Ojedapo
+                    
+                </a>
+            </span>
+            
+                
+                    <p data-test-label="default-bio">
+                        Read <a href="/news/author/Hyemiie/">more posts</a>.
+                    </p>
+                
+            
+        </section>
+    </section>
+
+                            
+                        </div>
+                        <hr>
+                    
+
+                    
+                    
+                        
+    
+
+
+<p data-test-label="social-row-cta" class="social-row">
+    If this article was helpful, <button id="tweet-btn" class="cta-button" data-test-label="tweet-button">share it</button>.
+</p>
+
+
+    
+    <script>document.addEventListener("DOMContentLoaded",()=>{const t=document.getElementById("tweet-btn"),e=window.location,n="Schema%20Drift%20vs.%20Semantic%20Drift%20in%20Data%20Pipelines".replace(/&#39;/g,"%27"),o="",i="",r=Boolean("");let a;if(r&&(o||i)){const t={originalPostAuthor:"",currentPostAuthor:"Yemi Ojedapo"};a=encodeURIComponent(`Thank you ${o||t.originalPostAuthor} for writing this helpful article, and ${i||t.currentPostAuthor} for translating it.`)}else!r&&i&&(a=encodeURIComponent(`Thank you ${i} for writing this helpful article.`));const s=`window.open(\n    '${a?`https://x.com/intent/post?text=${a}%0A%0A${n}%0A%0A${e}`:`https://x.com/intent/post?text=${n}%0A%0A${e}`}',\n    'share-twitter',\n    'width=550, height=235'\n  ); return false;`;t.setAttribute("onclick",s)});</script>
+
+
+                        
+
+<div class="learn-cta-row" data-test-label="learn-cta-row">
+    <p>
+        Learn to code for free. freeCodeCamp's open source curriculum has helped more than 40,000 people get jobs as developers. <a href="https://www.freecodecamp.org/learn" class="cta-button" id="learn-to-code-cta" rel="noopener noreferrer" target="_blank">Get started</a>
+    </p>
+</div>
+
+                    
+                </section>
+                
+                    
+                        
+                        
+    <section class="partner-courses partner-courses-banner" aria-labelledby="partner-courses-label-banner" data-test-label="class-central-course-banner">
+        <p class="partner-courses-label" id="partner-courses-label-banner">Recommended courses from our partners</p>
+        <div class="partner-courses-card">
+            
+    
+    <div class="partner-courses-disclosure">
+        <a class="partner-courses-logo-link" href="https://www.classcentral.com/?ref=fcc" rel="sponsored noopener noreferrer" target="_blank">
+            <svg role="img" class="partner-courses-logo" width="128" height="18" viewBox="0 0 1000 140.326" xmlns="http://www.w3.org/2000/svg" fill="currentColor" data-test-label="class-central-logo">
+    <title>Class Central</title>
+    <g>
+        <g>
+            <path d="M152.461,0H15.246A15.422,15.422,0,0,0,0,15.592V124.735a15.421,15.421,0,0,0,15.246,15.591H152.461a15.421,15.421,0,0,0,15.246-15.591V15.592A15.422,15.422,0,0,0,152.461,0Zm0,124.735H125.936v-7.986c0-2.5-1.532-4.535-3.422-4.535H91.71c-1.89,0-3.422,2.03-3.422,4.535v7.986H15.246V15.592H152.461Z"></path>
+            <path d="M63.585,91.937c7.34,0,13.14-1.721,18.305-6.432l-7.975-9.7a10.918,10.918,0,0,1-8.971,3.808c-6.343,0-11.055-5.8-11.055-13.05,0-7.068,4.531-13.049,11.418-13.049,3.806,0,6.524,1.54,9.243,4.17l7.611-9.878a27.133,27.133,0,0,0-18.213-6.616c-15.042,0-24.919,11.237-24.919,25.373C39.029,81.516,49.087,91.937,63.585,91.937Z"></path>
+            <path d="M110.1,91.937c7.34,0,13.14-1.721,18.305-6.432l-7.974-9.7a10.92,10.92,0,0,1-8.972,3.808c-6.343,0-11.055-5.8-11.055-13.05,0-7.068,4.531-13.049,11.418-13.049,3.806,0,6.524,1.54,9.243,4.17l7.611-9.878a27.131,27.131,0,0,0-18.213-6.616c-15.042,0-24.919,11.237-24.919,25.373C85.546,81.516,95.6,91.937,110.1,91.937Z"></path>
+        </g>
+        <g>
+            <path d="M266.762,105.755c-8.464,7.72-17.965,10.539-29.989,10.539-23.754,0-40.234-17.072-40.234-41.568,0-23.158,16.183-41.567,40.827-41.567A44.456,44.456,0,0,1,267.206,44L254.735,60.18c-4.456-4.308-8.909-6.83-15.143-6.83-11.283,0-18.706,9.8-18.706,21.376,0,11.879,7.72,21.38,18.11,21.38,6.238,0,10.1-1.485,14.7-6.237Z"></path>
+            <path d="M297.491,114.512H273.444V3.174h24.047Z"></path>
+            <path d="M355.983,114.512l-2.227-6.234c-4.748,6.086-13.064,8.016-20.932,8.016-14.846,0-28.8-9.5-28.8-25.681,0-19.3,18.261-25.388,34.441-25.388a61.4,61.4,0,0,1,13.657,1.634v-.593c0-9.205-3.563-14.994-14.546-14.994-8.912,0-16.483,3.267-23.606,6.83l-6.235-16.48a80.278,80.278,0,0,1,35.182-8.463c21.825,0,33.256,12.916,33.256,33.7v47.653Zm-3.86-34.144a44.386,44.386,0,0,0-9.5-1.334c-7.275,0-15.142,3.115-15.142,11.579,0,5.938,5.2,9.649,10.838,9.649s9.8-2.078,13.805-5.789Z"></path>
+            <path d="M433.18,58.547c-4.156-3.86-9.349-6.831-15.587-6.831-2.967,0-6.382,1.486-6.382,4.305,0,4.6,5.345,7.126,11.727,9.8,10.094,4.156,23.162,9.054,23.162,24.644,0,17.517-15.443,25.829-31.178,25.829-12.916,0-24.05-5.045-33.7-14.1l13.065-14.253c6.237,5.938,11.134,9.8,19.3,9.8,3.119,0,8.609-1.482,8.609-5.193,0-5.2-7.124-7.571-14.843-11.135-9.2-4.156-19.15-9.8-19.15-23.606,0-16.328,14.4-24.643,29.392-24.643,10.986,0,20.784,3.711,28.507,11.134Z"></path>
+            <path d="M500.287,58.547c-4.159-3.86-9.353-6.831-15.59-6.831-2.968,0-6.383,1.486-6.383,4.305,0,4.6,5.345,7.126,11.728,9.8,10.093,4.156,23.158,9.054,23.158,24.644,0,17.517-15.439,25.829-31.174,25.829-12.916,0-24.051-5.045-33.7-14.1L461.39,87.939c6.234,5.938,11.135,9.8,19.3,9.8,3.118,0,8.612-1.482,8.612-5.193,0-5.2-7.127-7.571-14.846-11.135-9.2-4.156-19.151-9.8-19.151-23.606,0-16.328,14.4-24.643,29.393-24.643,10.986,0,20.783,3.711,28.5,11.134Z"></path>
+            <path d="M613.111,105.755c-8.461,7.72-17.962,10.539-29.985,10.539-23.755,0-40.234-17.072-40.234-41.568,0-23.158,16.183-41.567,40.826-41.567A44.458,44.458,0,0,1,613.559,44L601.087,60.18c-4.452-4.308-8.908-6.83-15.142-6.83-11.283,0-18.706,9.8-18.706,21.376,0,11.879,7.719,21.38,18.113,21.38,6.234,0,10.094-1.485,14.7-6.237Z"></path>
+            <path d="M654.138,116.294c-23.606,0-40.53-16.18-40.53-40.379s17.52-42.756,40.678-42.756c22.417,0,39.042,15.442,39.042,36.67a72.249,72.249,0,0,1-1.037,10.835H637.955c1.633,9.949,8.016,16.628,17.816,16.628,10.243,0,14.547-4.3,19.744-11.431L690.953,96.4C681.3,109.763,671.507,116.294,654.138,116.294Zm14.843-51.365c-.445-8.908-6.383-13.361-13.954-13.361-9.353,0-14.1,5.493-16.18,13.361Z"></path>
+            <path d="M721.538,34.94l2.078,10.246A29.919,29.919,0,0,1,747.96,33.159c7.723,0,15.294,4.159,20.487,10.542,6.534,8.312,7.127,18.409,7.127,29.543v41.268H751.523V74.134c0-5.2,0-11.283-1.781-15.291s-5.49-5.493-9.5-5.493A17.871,17.871,0,0,0,725.4,61.662v52.85H701.347V34.94Z"></path>
+            <path d="M813.134,54.539v29.1a37.411,37.411,0,0,0,.447,7.126c.593,3.264,2.078,5.345,5.49,5.345a16.923,16.923,0,0,0,8.612-2.229l7.571,17.52c-5.641,3.264-13.805,4.9-20.487,4.9-12.916,0-21.969-7.275-24.643-18.558a56.043,56.043,0,0,1-1.038-12.32V54.539H780.03V34.94h9.056l4.453-17.072h19.6V34.94h19.6v19.6Z"></path>
+            <path d="M865.394,44.442c4.453-6.827,10.391-11.283,17.962-11.283a28.517,28.517,0,0,1,10.69,2.081l-5.938,19.891a16.257,16.257,0,0,0-7.571-1.781,16.459,16.459,0,0,0-13.509,7.275v53.887H842.977V34.94h20.339Z"></path>
+            <path d="M946.554,114.512l-2.23-6.234c-4.749,6.086-13.061,8.016-20.932,8.016-14.843,0-28.8-9.5-28.8-25.681,0-19.3,18.261-25.388,34.441-25.388a61.41,61.41,0,0,1,13.66,1.634v-.593c0-9.205-3.563-14.994-14.55-14.994-8.908,0-16.479,3.267-23.606,6.83L898.3,41.622a80.281,80.281,0,0,1,35.185-8.463c21.821,0,33.252,12.916,33.252,33.7v47.653Zm-3.86-34.144a44.42,44.42,0,0,0-9.5-1.334c-7.275,0-15.143,3.115-15.143,11.579,0,5.938,5.194,9.649,10.835,9.649s9.8-2.078,13.809-5.789Z"></path>
+            <path d="M1000,114.512H975.949V3.174H1000Z"></path>
+        </g>
+    </g>
+</svg>
+
+            <span class="sr-only">(opens in a new tab)</span>
+        </a>
+        <span class="partner-courses-disclosure-label">ADVERTISEMENT</span>
+    </div>
+
+            
+    
+    <ul class="partner-courses-list" role="list">
+        
+            <li>
+    <a class="partner-courses-course" href="https://www.classcentral.com/course/coursera-continuous-integration-and-continuous-delivery-ci-cd-59778?go=1&amp;ref=fcc" rel="sponsored noopener noreferrer" target="_blank">
+        
+            <span class="partner-courses-thumbnail">
+                <img src="https://cdn.classcentral.com/courses/6a929f9d6d599_cc_img_7bvva51mcrel7IaU3FS.jpg" alt="" loading="lazy" decoding="async">
+            </span>
+        
+        <span class="partner-courses-provider">On Coursera</span>
+        <span class="partner-courses-title">Continuous Integration and Continuous Delivery (CI/CD)</span>
+        
+            <span class="partner-courses-instructor">John Rofrano and Upkar Lidder</span>
+        
+        <span class="partner-courses-stats">
+            
+                <span class="partner-courses-stat partner-courses-rating">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2.5l2.9 6.4 6.9.7-5.2 4.7 1.5 6.8L12 17.6l-6.1 3.5 1.5-6.8-5.2-4.7 6.9-.7z"></path></svg>
+                    4.7<span class="sr-only"> out of 5 stars</span> <span class="partner-courses-rating-count" aria-hidden="true">(265)</span><span class="sr-only"> from 265 ratings</span>
+                </span>
+            
+            
+                <span class="partner-courses-stat">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 3" stroke-linecap="round"></path></svg>
+                    <span aria-hidden="true">5w</span>
+                    <span class="sr-only">5 weeks, 3 hours a week</span>
+                </span>
+            
+            
+                <span class="partner-courses-stat">Intermediate</span>
+            
+            
+                <span class="partner-courses-stat">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="5"></circle><path d="M8.5 12.5 7 21l5-2.5L17 21l-1.5-8.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                    Certificate
+                </span>
+            
+        </span>
+        <span class="partner-courses-cta">
+            View course
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"></path></svg>
+        </span>
+        <span class="sr-only">(opens in a new tab)</span>
+    </a>
+</li>
+        
+            <li>
+    <a class="partner-courses-course" href="https://www.classcentral.com/course/udemy-gitlab-ci-pipelines-ci-cd-and-devops-for-beginners-25775?go=1&amp;ref=fcc" rel="sponsored noopener noreferrer" target="_blank">
+        
+            <span class="partner-courses-thumbnail">
+                <img src="https://cdn.classcentral.com/courses/6a9172a07d159_cc_img_4p7rr2sqm7908QT4UJK.jpg" alt="" loading="lazy" decoding="async">
+            </span>
+        
+        <span class="partner-courses-provider">On Udemy</span>
+        <span class="partner-courses-title">GitLab CI/CD: Pipelines, CI/CD and DevOps for Beginners</span>
+        
+            <span class="partner-courses-instructor">Valentin Despa and Valentin Despa (Support)</span>
+        
+        <span class="partner-courses-stats">
+            
+                <span class="partner-courses-stat partner-courses-rating">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2.5l2.9 6.4 6.9.7-5.2 4.7 1.5 6.8L12 17.6l-6.1 3.5 1.5-6.8-5.2-4.7 6.9-.7z"></path></svg>
+                    4.6<span class="sr-only"> out of 5 stars</span> <span class="partner-courses-rating-count" aria-hidden="true">(25,608)</span><span class="sr-only"> from 25,608 ratings</span>
+                </span>
+            
+            
+                <span class="partner-courses-stat">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 3" stroke-linecap="round"></path></svg>
+                    <span aria-hidden="true">13h 51m</span>
+                    <span class="sr-only">13 hours 51 minutes</span>
+                </span>
+            
+            
+                <span class="partner-courses-stat">Beginner</span>
+            
+            
+                <span class="partner-courses-stat">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="5"></circle><path d="M8.5 12.5 7 21l5-2.5L17 21l-1.5-8.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                    Certificate
+                </span>
+            
+        </span>
+        <span class="partner-courses-cta">
+            View course
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"></path></svg>
+        </span>
+        <span class="sr-only">(opens in a new tab)</span>
+    </a>
+</li>
+        
+            <li>
+    <a class="partner-courses-course" href="https://www.classcentral.com/course/udemy-cicd-in-azure-databricks-using-azure-devops-404640?go=1&amp;ref=fcc" rel="sponsored noopener noreferrer" target="_blank">
+        
+            <span class="partner-courses-thumbnail">
+                <img src="https://d3f1iyfxxz8i1e.cloudfront.net/courses/course_image/63c0006e1055.jpg" alt="" loading="lazy" decoding="async">
+            </span>
+        
+        <span class="partner-courses-provider">On Udemy</span>
+        <span class="partner-courses-title">CI/CD in Azure Databricks using Azure DevOps</span>
+        
+            <span class="partner-courses-instructor">Mr. K Talks Tech</span>
+        
+        <span class="partner-courses-stats">
+            
+                <span class="partner-courses-stat partner-courses-rating">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2.5l2.9 6.4 6.9.7-5.2 4.7 1.5 6.8L12 17.6l-6.1 3.5 1.5-6.8-5.2-4.7 6.9-.7z"></path></svg>
+                    4.6<span class="sr-only"> out of 5 stars</span> <span class="partner-courses-rating-count" aria-hidden="true">(833)</span><span class="sr-only"> from 833 ratings</span>
+                </span>
+            
+            
+                <span class="partner-courses-stat">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 3" stroke-linecap="round"></path></svg>
+                    <span aria-hidden="true">2h 4m</span>
+                    <span class="sr-only">2 hours 4 minutes</span>
+                </span>
+            
+            
+                <span class="partner-courses-stat">Beginner</span>
+            
+            
+                <span class="partner-courses-stat">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="5"></circle><path d="M8.5 12.5 7 21l5-2.5L17 21l-1.5-8.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                    Certificate
+                </span>
+            
+        </span>
+        <span class="partner-courses-cta">
+            View course
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"></path></svg>
+        </span>
+        <span class="sr-only">(opens in a new tab)</span>
+    </a>
+</li>
+        
+            <li>
+    <a class="partner-courses-course" href="https://www.classcentral.com/course/udemy-introduction-to-continuous-integration-and-continuous-delivery-88819?go=1&amp;ref=fcc" rel="sponsored noopener noreferrer" target="_blank">
+        
+            <span class="partner-courses-thumbnail">
+                <img src="https://cdn.classcentral.com/courses/6a92031908d34_cc_img_19ifed7ine2s6ytE5Jb.jpg" alt="" loading="lazy" decoding="async">
+            </span>
+        
+        <span class="partner-courses-provider">On Udemy</span>
+        <span class="partner-courses-title">Introduction to Continuous Integration &amp; Continuous Delivery</span>
+        
+            <span class="partner-courses-instructor">Tim Buchalka, Tim Buchalka&#39;s Learn Programming Academy, Eduardo Rosas Osorno, and Robert Dwek</span>
+        
+        <span class="partner-courses-stats">
+            
+                <span class="partner-courses-stat partner-courses-rating">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2.5l2.9 6.4 6.9.7-5.2 4.7 1.5 6.8L12 17.6l-6.1 3.5 1.5-6.8-5.2-4.7 6.9-.7z"></path></svg>
+                    4.5<span class="sr-only"> out of 5 stars</span> <span class="partner-courses-rating-count" aria-hidden="true">(30,976)</span><span class="sr-only"> from 30,976 ratings</span>
+                </span>
+            
+            
+                <span class="partner-courses-stat">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 3" stroke-linecap="round"></path></svg>
+                    <span aria-hidden="true">2h 18m</span>
+                    <span class="sr-only">2 hours 18 minutes</span>
+                </span>
+            
+            
+                <span class="partner-courses-stat">Beginner</span>
+            
+            
+                <span class="partner-courses-stat">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="5"></circle><path d="M8.5 12.5 7 21l5-2.5L17 21l-1.5-8.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                    Certificate
+                </span>
+            
+        </span>
+        <span class="partner-courses-cta">
+            View course
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"></path></svg>
+        </span>
+        <span class="sr-only">(opens in a new tab)</span>
+    </a>
+</li>
+        
+    </ul>
+    
+        <a class="partner-courses-more" href="https://www.classcentral.com/subject/ci-cd?ref=fcc" rel="sponsored noopener noreferrer" target="_blank"><span>More CI/CD courses on Class Central <span aria-hidden="true">&rarr;</span></span><span class="sr-only">(opens in a new tab)</span></a>
+    
+
+        </div>
+    </section>
+
+                    
+                
+            </article>
+        </div>
+    </main>
+
+
+            
+
+
+<footer class="site-footer">
+    <div class="footer-top">
+        <div class="footer-desc-col">
+            <p data-test-label="tax-exempt-status">freeCodeCamp is a donor-supported tax-exempt 501(c)(3) charity organization (United States Federal Tax Identification Number: 82-0779546)</p>
+            <p data-test-label="mission-statement">Our mission: to help people learn to code for free. We accomplish this by creating thousands of videos, articles, and interactive coding lessons - all freely available to the public.</p>
+            <p data-test-label="donation-initiatives">Donations to freeCodeCamp go toward our education initiatives, and help pay for servers, services, and staff.</p>
+            <p class="footer-donation" data-test-label="donate-text">
+                You can <a href="https://www.freecodecamp.org/donate/" class="inline" rel="noopener noreferrer" target="_blank">make a tax-deductible donation here</a>.
+            </p>
+        </div>
+        <div class="trending-guides" data-test-label="trending-guides">
+            <h2 id="trending-guides" class="col-header">Trending Books and Handbooks</h2>
+            <ul class="trending-guides-articles" aria-labelledby="trending-guides">
+                <li>
+                    <a href="https://www.freecodecamp.org/news/build-consume-and-document-a-rest-api/" rel="noopener noreferrer" target="_blank">REST APIs
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.freecodecamp.org/news/how-to-write-clean-code/" rel="noopener noreferrer" target="_blank">Clean Code
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.freecodecamp.org/news/learn-typescript-with-react-handbook/" rel="noopener noreferrer" target="_blank">TypeScript
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.freecodecamp.org/news/learn-javascript-for-beginners/" rel="noopener noreferrer" target="_blank">JavaScript
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.freecodecamp.org/news/how-to-build-an-ai-chatbot-with-redis-python-and-gpt/" rel="noopener noreferrer" target="_blank">AI Chatbots
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.freecodecamp.org/news/command-line-for-beginners/" rel="noopener noreferrer" target="_blank">Command Line
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.freecodecamp.org/news/building-consuming-and-documenting-a-graphql-api/" rel="noopener noreferrer" target="_blank">GraphQL APIs
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.freecodecamp.org/news/complete-guide-to-css-transform-functions-and-properties/" rel="noopener noreferrer" target="_blank">CSS Transforms
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.freecodecamp.org/news/how-to-build-scalable-access-control-for-your-web-app/" rel="noopener noreferrer" target="_blank">Access Control
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.freecodecamp.org/news/rest-api-design-best-practices-build-a-rest-api/" rel="noopener noreferrer" target="_blank">REST API Design
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.freecodecamp.org/news/the-php-handbook/" rel="noopener noreferrer" target="_blank">PHP
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.freecodecamp.org/news/the-java-handbook/" rel="noopener noreferrer" target="_blank">Java
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.freecodecamp.org/news/learn-linux-for-beginners-book-basic-to-advanced/" rel="noopener noreferrer" target="_blank">Linux
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.freecodecamp.org/news/react-for-beginners-handbook/" rel="noopener noreferrer" target="_blank">React
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.freecodecamp.org/news/learn-continuous-integration-delivery-and-deployment/" rel="noopener noreferrer" target="_blank">CI/CD
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.freecodecamp.org/news/the-docker-handbook/" rel="noopener noreferrer" target="_blank">Docker
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.freecodecamp.org/news/learn-golang-handbook/" rel="noopener noreferrer" target="_blank">Golang
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.freecodecamp.org/news/the-python-handbook/" rel="noopener noreferrer" target="_blank">Python
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.freecodecamp.org/news/get-started-with-nodejs/" rel="noopener noreferrer" target="_blank">Node.js
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.freecodecamp.org/news/build-crud-operations-with-dotnet-core-handbook/" rel="noopener noreferrer" target="_blank">Todo APIs
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.freecodecamp.org/news/how-to-use-classes-in-javascript-handbook/" rel="noopener noreferrer" target="_blank">JavaScript Classes
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.freecodecamp.org/news/front-end-javascript-development-react-angular-vue-compared/" rel="noopener noreferrer" target="_blank">Front-End Libraries
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.freecodecamp.org/news/the-express-handbook/" rel="noopener noreferrer" target="_blank">Express and Node.js
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.freecodecamp.org/news/python-code-examples-sample-script-coding-tutorial-for-beginners/" rel="noopener noreferrer" target="_blank">Python Code Examples
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.freecodecamp.org/news/clustering-in-python-a-machine-learning-handbook/" rel="noopener noreferrer" target="_blank">Clustering in Python
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.freecodecamp.org/news/an-introduction-to-software-architecture-patterns/" rel="noopener noreferrer" target="_blank">Software Architecture
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.freecodecamp.org/news/what-is-programming-tutorial-for-beginners/" rel="noopener noreferrer" target="_blank">Programming Fundamentals
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.freecodecamp.org/news/learn-to-code-book/" rel="noopener noreferrer" target="_blank">Coding Career Preparation
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.freecodecamp.org/news/become-a-full-stack-developer-and-get-a-job/" rel="noopener noreferrer" target="_blank">Full-Stack Developer Guide
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.freecodecamp.org/news/learn-python-for-javascript-developers-handbook/" rel="noopener noreferrer" target="_blank">Python for JavaScript Devs
+                    </a>
+                </li>
+            </ul>
+            <div class="spacer" style="padding: 15px 0;"></div>
+            <div>
+                <h2 id="mobile-app" class="col-header">
+                    Mobile App
+                </h2>
+                <div class="min-h-[1px] px-[15px] md:w-2/3 md:ml-[16.6%]">
+                    <ul aria-labelledby="mobile-app" class="mobile-app-container">
+                        <li>
+                            <a href="https://apps.apple.com/us/app/freecodecamp/id6446908151?itsct=apps_box_link&itscg=30200" rel="noopener noreferrer" target="_blank">
+                                <img src="https://cdn.freecodecamp.org/platform/universal/apple-store-badge.svg" lang="en" alt="Download on the App Store">
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://play.google.com/store/apps/details?id=org.freecodecamp" rel="noopener noreferrer" target="_blank">
+                                <img src="https://cdn.freecodecamp.org/platform/universal/google-play-badge.svg" lang="en" alt="Get it on Google Play">
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <h2 class="col-header" data-test-label="our-nonprofit">Our Charity</h2>
+        <div class="our-nonprofit">
+
+            <a href="https://hashnode.com/" rel="noopener noreferrer" target="_blank" data-test-label="powered-by">
+                Publication powered by Hashnode
+            </a>
+            <a href="https://www.freecodecamp.org/news/about/" rel="noopener noreferrer" target="_blank" data-test-label="about">
+                About
+            </a>
+            <a href="https://www.linkedin.com/school/free-code-camp/people/" rel="noopener noreferrer" target="_blank" data-test-label="alumni">
+                Alumni Network
+            </a>
+            <a href="https://github.com/freeCodeCamp/" rel="noopener noreferrer" target="_blank" data-test-label="open-source">
+                Open Source
+            </a>
+            <a href="https://www.freecodecamp.org/news/shop/" rel="noopener noreferrer" target="_blank" data-test-label="shop">
+                Shop
+            </a>
+            <a href="https://www.freecodecamp.org/news/support/" rel="noopener noreferrer" target="_blank" data-test-label="support">
+                Support
+            </a>
+            <a href="https://www.freecodecamp.org/news/sponsors/" rel="noopener noreferrer" target="_blank" data-test-label="sponsors">
+                Sponsors
+            </a>
+            <a href="https://www.freecodecamp.org/news/academic-honesty-policy/" rel="noopener noreferrer" target="_blank" data-test-label="honesty">
+                Academic Honesty
+            </a>
+            <a href="https://www.freecodecamp.org/news/code-of-conduct/" rel="noopener noreferrer" target="_blank" data-test-label="coc">
+                Code of Conduct
+            </a>
+            <a href="https://www.freecodecamp.org/news/privacy-policy/" rel="noopener noreferrer" target="_blank" data-test-label="privacy">
+                Privacy Policy
+            </a>
+            <a href="https://www.freecodecamp.org/news/terms-of-service/" rel="noopener noreferrer" target="_blank" data-test-label="tos">
+                Terms of Service
+            </a>
+            <a href="https://www.freecodecamp.org/news/copyright-policy/" rel="noopener noreferrer" target="_blank" data-test-label="copyright">
+                Copyright Policy
+            </a>
+        </div>
+    </div>
+</footer>
+
+        </div>
+
+        
+        
+        
+
+        
+        
+    </body>
+</html>

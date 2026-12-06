@@ -1,0 +1,368 @@
+{
+ "status": "FROZEN 2026-11-19 by orchestrator (Fable review d011306; owner go 2026-11-18 + data option (a) 2026-11-19); deviation E1-D1 (history list absolute paths; harness-only, before any episode)",
+ "experiment": "E1 (milestone M2) of dcert, PRODUCT_PLAN 5.3",
+ "doc": "PREREG_E1_DRAFT.md (human text; its sha256 is recorded at freeze under doc_sha256)",
+ "owner_approval": "Owner approved running E1 on CPU on 2026-11-18 AFTER the prereg is reviewed by Fable and frozen. Neither the preparing agent nor the reviewer ran any scored evaluation, downloaded data, or created APPROVED_e1.",
+ "approval_file": "lines/SCHEMA-DRIFT/dcert/results/e1/APPROVED_e1",
+ "approval_rule": "created by the owner/supervisor only (an empty file) after the freeze; scripts/run_e1.sh and `dcert-e1 run` exit 4 without it; `score` needs none (reads jsonl only)",
+ "data": {
+  "off": {
+   "dataset": "openfoodfacts/product-database (Hugging Face), file food.parquet",
+   "license": "Open Database License (database) + Database Contents License (contents) + CC BY-SA (images, not used); HF metadata lists agpl-3.0 and odbl. UNVERIFIED beyond the dataset card text read on 2026-11-18",
+   "snapshots": {
+    "off_h0": {
+     "role": "calibration (history) pair partner: h0 -> a",
+     "revision": "3dc10b5483b8401e25390ef71b0391726137643d",
+     "committed": "2026-09-23T18:38:06Z",
+     "file_bytes": 7887793389,
+     "upstream_lfs_sha256": "138d64179619ea7d861ae8ed35ec53872b8e7cb3d594ea4fccdb531ddb373534",
+     "rows": 4755575,
+     "est_transfer_bytes": 348000000
+    },
+    "off_a": {
+     "role": "reference (old) delivery",
+     "revision": "d8315cc6460f77319e1b211c212f4266de6b746a",
+     "committed": "2026-10-21T10:04:18Z",
+     "file_bytes": 7971858382,
+     "upstream_lfs_sha256": "ea82f156e0a5823d79009f7a61bbd09ec1cea36f0ebf2dabff86a44e69a75171",
+     "rows": 4826073,
+     "est_transfer_bytes": 355200000
+    },
+    "off_b": {
+     "role": "new delivery (real revisions between a and b are the hard negatives)",
+     "revision": "09cc74034e7cb41b2f84c348e0dd5f4096aafa53",
+     "committed": "2026-11-17T11:12:55Z",
+     "file_bytes": 8057404711,
+     "upstream_lfs_sha256": "9de6c4f437bb70eb1bc3646af0332a42758c693443283a0864c1e18e045cada8",
+     "rows": 4918257,
+     "est_transfer_bytes": 369400000
+    }
+   },
+   "gap_days": {
+    "h0_to_a": 27.6,
+    "a_to_b": 27.1
+   },
+   "fetch": "scripts/e1_prep_off.py: DuckDB httpfs range reads of the needed column chunks only (code, nutriments.name, nutriments.100g, created_t, last_modified_t, 5 count columns, 3 grade columns) -> derived Parquet (hash buckets 0..9 of 64), no raw file stored; est. total transfer 1.07 GB for the three snapshots",
+   "derived_files": [
+    "data/e1/off_h0.parquet",
+    "data/e1/off_a.parquet",
+    "data/e1/off_b.parquet"
+   ]
+  },
+  "tlc": {
+   "dataset": "NYC TLC yellow taxi trip records (monthly Parquet, CloudFront host d37ci6vzurychx.cloudfront.net)",
+   "license": "no explicit licence found on the TLC page (data provided by technology providers, no accuracy representation); NYC Open Data terms of use apply. UNVERIFIED",
+   "files": "yellow_tripdata_{2015..2025}-01.parquet and 2026-01 (12 files)",
+   "est_bytes": 1070000000,
+   "role": "descriptive only: real schema evolution inventory (no row key => no witnesses => tier A unavailable); never pooled with OFF or injected results",
+   "fetch": "scripts/e1_fetch_tlc.py (HEAD-size cap check first; exit 42 over cap)"
+  },
+  "total_download_cap_bytes": 5000000000,
+  "total_download_estimate_bytes": 2150000000,
+  "disk_rule": "derived files are small (tens of MB each); no raw download is kept; TLC raw files (1.07 GB) are deleted after tlc_schema_diff.json is written and the manifest sha256 is verified (keep-disk-light)"
+ },
+ "data_sha256": {
+  "off_h0": "8c043561f173bcaec3ca833789ed577d3348f5c78cec4642b58aef4646e92957",
+  "off_a": "802f45bb76b56e7f20299c5a035930d26460bbd9c73f0103fb96462037677305",
+  "off_b": "b1cdab92023bfe946741d7538089efc98e4a23b0b8843c99d92692bdf1107b38",
+  "tlc_manifest": "6dd1280f1f5b9757d22e70e87c9e1d3c9f9266774a356df1b2ffa54469625bc6"
+ },
+ "budget": {
+  "cpu_wall_cap_s": 7200,
+  "lock": "nice -n 15 flock /home/user/research/cpucompute.lock (symlink to /home/user/flyproj/.orchestra/cpucompute.lock; applied by scripts/run_e1.sh; the binary refuses without DCERT_E1_LOCKED=1)",
+  "threads": "cargo -j 2, DuckDB threads=2, ONE lock holder starting 4 shard processes (--shard k/4)",
+  "projection_rule": "each shard projects after its 30th injection job (ablation job = 3 primary jobs, full-width job = 5; time of earlier invocations included); > cap => exit 6, nothing more started in that shard",
+  "hard_cap": "exit 42 when a shard's cumulative job time (all invocations, from its jsonl) >= cap; a rerun stops again; raising the cap is an owner decision logged in DECISIONS before the rerun",
+  "phase_order": "e0 (60) -> null (5) -> inj (705) -> full (141, seed 1, 33 columns) -> abl (141, seed 1)",
+  "measured_synthetic_job_cost_s": {
+   "primary_inj": 7,
+   "full_width": 35,
+   "ablation": 18,
+   "null_episode": 270,
+   "serial_total": 14000,
+   "wall_4_shards": 3600,
+   "note": "synthetic dense columns at the real shape (77k-row bucket); real data unknown until the 30-job projection"
+  }
+ },
+ "resumability": "episodes.s<k>of<n>.jsonl per shard, append-only, one line per job (job id = resume key; abl|<id>, full|<id>); a rerun skips ids finished in ANY episodes*.jsonl of results/e1; verdict_e1.json is a pure function of all episodes*.jsonl + optional adjudication_e1.json",
+ "exit_codes": {
+  "0": "done (verdict written; label PASS or MIXED)",
+  "2": "usage / tests / error",
+  "3": "partial (jobs remain, or verdict INCOMPLETE)",
+  "4": "no approval file",
+  "5": "not FROZEN, params / code sha256 / data sha256 mismatch",
+  "6": "projected over the CPU budget",
+  "7": "instrument invalid (controls failed)",
+  "42": "STOP: hard cap reached, or a KILL criterion fired in `score`"
+ },
+ "commands": {
+  "prep": [
+   "python3 scripts/e1_prep_off.py --src https://huggingface.co/datasets/openfoodfacts/product-database/resolve/<revision>/food.parquet --out data/e1/off_<x>.parquet --manifest data/e1/off_<x>.manifest.json (x in h0,a,b)",
+   "python3 scripts/e1_fetch_tlc.py --dir data/e1/tlc",
+   "dcert-e1 tlc-schema"
+  ],
+  "run": "scripts/run_e1.sh   (4 shards, phases e0,null,inj,full,abl; scores at the end; manual: dcert-e1 score --results results/e1)",
+  "tests": "cargo test --release -j 2 --workspace (synthetic only; 46 tests green on 2026-11-18 after the review edits)"
+ },
+ "adjudication": {
+  "file": "results/e1/adjudication_e1.json",
+  "format": {
+   "documented_upstream_changes": [
+    "<column>@s<seed>"
+   ],
+   "evidence": [
+    {
+     "entry": "<column>@s<seed>",
+     "n": "int",
+     "changed": "int",
+     "source_url": "...",
+     "fetched": "date",
+     "quote": "..."
+    }
+   ]
+  },
+  "rule": "MECHANICAL, fixed 2026-11-18 (no human adjudicator). An entry is allowed only if BOTH: (M) among products of the seed's null buckets present in off_a and off_b with identical last_modified_t and non-null a-value of the column, n >= 100 and >= 50% have a different b-value; (D) a public Open Food Facts source dated between snapshot h0 and b + 14 days names a change of that field (snapshot with URL + fetch date + quote under evidence/). Default: nothing excused.",
+  "sql_M": "SELECT count(*) n, sum(CASE WHEN a.c IS DISTINCT FROM b.c THEN 1 ELSE 0 END) changed FROM off_a a JOIN off_b b USING (code) WHERE a._bucket IN (<null buckets of the seed>) AND a.last_modified_t = b.last_modified_t AND a.c IS NOT NULL",
+  "who": "an independent fresh-context agent (not the drafter, not the reviewer); computes (M) for ALL 33 columns x 5 seeds, searches (D) only for columns passing (M); no access to results/e1/episodes.jsonl, verdict_e1.json or run.log; any time after the freeze",
+  "applies_to": "dcert KILL-1 (null episodes and non-target columns of injection episodes) and, symmetrically, the naive arms' repairs on null columns (KILL-5)"
+ },
+ "approved_by_fable": "THRESHOLD-LOCKED 2026-11-18 with must-fixes R-01..R-08 applied (dcert/DECISIONS.md D-07); freeze is the orchestrator's act after data hashes are filled",
+ "frozen_commit": null,
+ "params": {
+  "ablation_seeds": 1,
+  "ablations": [
+   "no_envelope",
+   "no_coverage",
+   "no_uniqueness",
+   "no_replay"
+  ],
+  "cap_secs": 7200,
+  "cats": [
+   "nutriscore_grade",
+   "nova_group",
+   "environmental_score_grade"
+  ],
+  "context_columns": 5,
+  "counts": [
+   "ingredients_n",
+   "additives_n",
+   "scans_n",
+   "unique_scans_n",
+   "nutriscore_score"
+  ],
+  "date": "created_date",
+  "e0_best_suite_silent_wrong": 0.1111111111111111,
+  "families": [
+   "D1",
+   "D2",
+   "D3",
+   "D4",
+   "D5",
+   "D6",
+   "D7",
+   "D8",
+   "D9",
+   "O1",
+   "O2",
+   "O3",
+   "O4"
+  ],
+  "gen_total_cols_min": 30,
+  "inj_buckets_per_seed": 1,
+  "inj_cat": [
+   "nutriscore_grade",
+   "nova_group",
+   "environmental_score_grade"
+  ],
+  "inj_date": "created_date",
+  "inj_num": [
+   "energy_kcal_100g",
+   "fat_100g",
+   "sugars_100g",
+   "proteins_100g",
+   "salt_100g",
+   "carbohydrates_100g",
+   "saturated_fat_100g",
+   "fiber_100g",
+   "sodium_100g",
+   "calcium_100g",
+   "iron_100g",
+   "ingredients_n"
+  ],
+  "key": "code",
+  "m_min": 100,
+  "naive_tau": 0.05,
+  "null_buckets_per_seed": 2,
+  "nutrients": [
+   "energy_kcal_100g",
+   "energy_kj_100g",
+   "fat_100g",
+   "saturated_fat_100g",
+   "trans_fat_100g",
+   "cholesterol_100g",
+   "carbohydrates_100g",
+   "sugars_100g",
+   "fiber_100g",
+   "proteins_100g",
+   "salt_100g",
+   "sodium_100g",
+   "calcium_100g",
+   "iron_100g",
+   "vitamin_c_100g",
+   "vitamin_a_100g",
+   "potassium_100g",
+   "alcohol_100g",
+   "monounsaturated_fat_100g",
+   "polyunsaturated_fat_100g",
+   "starch_100g",
+   "polyols_100g",
+   "vitamin_d_100g",
+   "magnesium_100g"
+  ],
+  "power_m": 299,
+  "project_after_jobs": 30,
+  "q_read": [
+   "nutriscore_grade",
+   "nova_group",
+   "created_date",
+   "energy_kcal_100g",
+   "fat_100g",
+   "sugars_100g",
+   "proteins_100g",
+   "salt_100g",
+   "carbohydrates_100g"
+  ],
+  "q_sql": "select nutriscore_grade g, sum(energy_kcal_100g) e, sum(fat_100g) f, count(*) n from batch group by 1;\nselect nova_group g, sum(sugars_100g) s, sum(proteins_100g) p from batch group by 1;\nselect year(created_date) y, sum(salt_100g) s, sum(carbohydrates_100g) c from batch group by 1;\n",
+  "qq_flag_log": 0.02,
+  "review": {
+   "e0_report_wrong": [
+    "D1_rename",
+    "D2_unit_satang",
+    "D3_ce_to_be",
+    "D4_status_remap",
+    "D8_rename_unit",
+    "D9_gross_to_net"
+   ],
+   "full_width_seeds": 1,
+   "min_in_algebra_n": 200,
+   "min_touched_share": 0.005,
+   "naive_tau_sens": 0.01,
+   "proj_w_abl": 3.0,
+   "proj_w_full": 5.0,
+   "shards": 4
+  },
+  "scale_k_by_seed": [
+   2,
+   3,
+   -2,
+   3,
+   2
+  ],
+  "seeds": 5,
+  "silent_rel": 0.01,
+  "swap_pairs": [
+   [
+    "fat_100g",
+    "proteins_100g"
+   ],
+   [
+    "sugars_100g",
+    "carbohydrates_100g"
+   ],
+   [
+    "salt_100g",
+    "sodium_100g"
+   ],
+   [
+    "saturated_fat_100g",
+    "fiber_100g"
+   ],
+   [
+    "calcium_100g",
+    "iron_100g"
+   ],
+   [
+    "energy_kcal_100g",
+    "energy_kj_100g"
+   ]
+  ],
+  "thresholds": {
+   "ci_alpha": 0.05,
+   "kill3_false_quarantine": 0.25,
+   "kill4_oa_repaired": 0.01,
+   "kill5_coverage_gap_points": 5.0,
+   "pass1_coverage": 0.7,
+   "pass2_e0": 60,
+   "pass3_columns": 30,
+   "pass4_false_quarantine": 0.1
+  }
+ },
+ "code_sha256": {
+  "Cargo.lock": "84369ed7d6eb106f8432411115cbb1daf53e0dd9b53aca3cb9b9f4e4f5b6a33d",
+  "Cargo.toml": "1b3b3559da7ec6581d0a6a2c6d6f9717bd269873b1df9e994972d49453e9a181",
+  "crates/dc-cli/Cargo.toml": "ab1c2070b7e903a5224d3cc73fff2fe8dbd73000b715f61922c10ae3964a9e1b",
+  "crates/dc-cli/src/bench.rs": "fd61fae847a6eb210d4a4969fadc7622eee834a2f9ee82b8b7c84c1806a93e6d",
+  "crates/dc-cli/src/bin/dcert_e1.rs": "fdcce5642eeaf9c2118e9ac1f269679f6f4f6ef0724a69469a4fe8749d49a8bd",
+  "crates/dc-cli/src/e1/eval.rs": "3e78adaea7bac757036e7d6d8595266a9fe4183d9d46cdf8ebea4595453e2ac8",
+  "crates/dc-cli/src/e1/inject.rs": "99558b99b5c714366dbaaf4004b7d4ba62b00d1c168391403e48bbcf1c3c2c5b",
+  "crates/dc-cli/src/e1/mod.rs": "d0748c41ad6a1991ab8a659b6d228a978e06d656d3e57986a63d7d0596637a73",
+  "crates/dc-cli/src/e1/runner.rs": "16770a28100ea1a8c1725bec3bb9776786fd87e1378d35f59e9eff4248d164ab",
+  "crates/dc-cli/src/e1/score.rs": "3f1b4b86f8aae9865af89ab860021b69f8f08a8b70fac89e26f998b25c60f641",
+  "crates/dc-cli/src/e1/sha256.rs": "ef1bc28884ef55429876132445098ae5d131697b8fd48ac201dfc1e6d94dcd50",
+  "crates/dc-cli/src/e1/synth.rs": "4cbde13f05041b8a84a0291dad033c885ca53615c8d2e65468eb1b68b99971e7",
+  "crates/dc-cli/src/lib.rs": "89307be728a92b21f5e8b990899978205e67820b261114895a3a740376a63df1",
+  "crates/dc-cli/tests/e1_synth.rs": "bbac678824d18939decc8cc3cab2b809891a15d2a74117748ffa225c26f71983",
+  "crates/dc-core/src/lib.rs": "4e30996a01e7fd0cca24db90fe1202a448c8c6b1fcb6d2a0af614f19e2560954",
+  "crates/dc-core/src/transform.rs": "9de99f00655bf8c67313b2d78c6a04e6f2489fcf295ace9775d42742afff6a62",
+  "crates/dc-core/src/verdict.rs": "24e09c0f19e702f0bb158fe40660edd6011e766a2fa3145c03776aa6714ea88e",
+  "crates/dc-engine/src/fit.rs": "484af3c15489343b51d7939320c9afa07c90c79cfe27836fb45718722712903d",
+  "crates/dc-engine/src/lib.rs": "a3fa2f4797d1754f5e54b6520a26568d04ee653b0294f7a5ca650ae00520a781",
+  "crates/dc-engine/src/naive.rs": "cec08f4d6b339527286aa9727b473e05225c15ed3609480453f2eea6961a0a42",
+  "crates/dc-engine/src/pipeline.rs": "be0c49fd671c46e381aacae8e3c97ce7b41b86efbef680db4fa7dd70ec4a744a",
+  "crates/dc-engine/src/replay.rs": "5e43254bcb4cccbbfc42f8eb6bd1fd78b6c0dd975865735c8313cf087073088e",
+  "crates/dc-engine/src/stats.rs": "316650c02c4889552b04b7f4d367f9a82c806cd87de74e79f3dc5367bb726597",
+  "crates/dc-gen/src/lib.rs": "c4655e0e7ff202ea925d0cd1cfe838597a62f2835bb7d48e5c5889314c38ecec",
+  "crates/dc-io/src/lib.rs": "97d615c425f44ed0f9877516271d508547b937a43cfcd2217cbaec5c6603efdf",
+  "scripts/e1_fetch_tlc.py": "e238b1abd37a58fa763af6105dbadb5f6280ee9794022ac7f560a183fe1fcba9",
+  "scripts/e1_prep_off.py": "2328efd080a28a94cbe8862451cb70a88af16ffdb513f0341ba063dd2a30883c",
+  "scripts/run_e1.sh": "0dbf40b6eb690f99edd66d028e544b0b2711f2ffd5574179b09b8ec34c1e937f"
+ },
+ "code_sha256_note": "paths relative to lines/SCHEMA-DRIFT/dcert/; scripts/e1_build_prereg.py is excluded (it writes this block)",
+ "doc_sha256": "ad050119958b2ef433a30a68d10a11b1cc53fbb46f73125e9fea6558e2e34167",
+ "kill_pass_as_locked": {
+  "KILL-1": "any unexcused REPAIR on a real untouched column: null episodes (both modes) + non-target columns of injection episodes (primary + full-width)",
+  "KILL-2": "in-algebra wrong repairs (not Q-equivalent) > 0, primary + full-width",
+  "KILL-3": "false quarantine in strict ALL mode on null columns > 0.25",
+  "KILL-4": "O1-O4 target REPAIR rate > 0.01 on the primary arm or on the full-width arm, or any REPAIR of a D7/D9 target",
+  "KILL-5": "for either naive arm (tau 0.05, 0.01): 0 in-algebra wrong repairs AND 0 unexcused repairs on null columns AND O1-O4 repaired <= 0.01 (both arms) AND coverage_naive >= coverage_dcert - 5 points (one-sided)",
+  "KILL-6": "dcert silent corruption on in-algebra positives > 0 (primary + full-width) OR dcert PASS in any seed on any E0 drift type with a wrong report (D1,D2,D3,D4,D8,D9) OR dcert silent rate over Q-read positives on OFF >= 1/9",
+  "PASS-1": "column-level coverage >= 0.70 with >= 200 non-no-op in-algebra positives",
+  "PASS-2": "E0 60/60 and 0 wrong repairs",
+  "PASS-3": ">= 30 of 33 columns with >= 299 informative witnesses in the seed-1 null episode",
+  "PASS-4": "false quarantine <= 0.10",
+  "controls": "self-pair all PASS; unpaired QQ flags both E0 D9 and H1 in 5/5 seeds; every null episode has >= 0.5% witnesses with changed last_modified_t",
+  "label": "INCOMPLETE > INSTRUMENT-INVALID > STOP (any KILL) > PASS (all PASS) > MIXED"
+ },
+ "reviewer_priors_2026-11-18": {
+  "KILL-1": 0.07,
+  "KILL-2": 0.08,
+  "KILL-3": 0.2,
+  "KILL-4": 0.04,
+  "KILL-5": 0.4,
+  "KILL-5_not_fired_but_scope_injected_OA_only": 0.2,
+  "KILL-6": 0.08,
+  "PASS-1": 0.5,
+  "PASS-2": 0.95,
+  "PASS-3": 0.55,
+  "PASS-4": 0.4,
+  "controls_valid": 0.92,
+  "projection_over_cap_exit_6": 0.35,
+  "label": {
+   "STOP": 0.52,
+   "MIXED": 0.3,
+   "PASS": 0.1,
+   "INSTRUMENT-INVALID": 0.08
+  },
+  "note": "recorded before any download; probability that the event occurs"
+ }
+}

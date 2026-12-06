@@ -1,0 +1,122 @@
+{
+ "D0_clean": {
+  "total_rel_err": 0.0,
+  "max_month_abs_rel_err": 0.0,
+  "agg_wrong_gt1pct": false,
+  "legit_change": false,
+  "total": 138901825.22999996,
+  "truth_total": 138901825.22999996,
+  "rows": 60000,
+  "report_error": null
+ },
+ "D1_rename": {
+  "total_rel_err": -1.0,
+  "max_month_abs_rel_err": 1.0,
+  "agg_wrong_gt1pct": true,
+  "legit_change": false,
+  "total": 0,
+  "truth_total": 138901825.22999996,
+  "rows": 60000,
+  "report_error": null
+ },
+ "D2_unit_satang": {
+  "total_rel_err": 99.00000000000003,
+  "max_month_abs_rel_err": 99.00000000000037,
+  "agg_wrong_gt1pct": true,
+  "legit_change": false,
+  "total": 13890182523.0,
+  "truth_total": 138901825.22999996,
+  "rows": 60000,
+  "report_error": null
+ },
+ "D3_ce_to_be": {
+  "total_rel_err": -1.0,
+  "max_month_abs_rel_err": 1.0,
+  "agg_wrong_gt1pct": true,
+  "legit_change": false,
+  "total": 0,
+  "truth_total": 138901825.22999996,
+  "rows": 60000,
+  "report_error": null
+ },
+ "D4_status_remap": {
+  "total_rel_err": -1.0,
+  "max_month_abs_rel_err": 1.0,
+  "agg_wrong_gt1pct": true,
+  "legit_change": false,
+  "total": 0,
+  "truth_total": 138901825.22999996,
+  "rows": 60000,
+  "report_error": null
+ },
+ "D5_null_sentinel": {
+  "total_rel_err": -4.067621135031504e-05,
+  "max_month_abs_rel_err": 4.9013334400943134e-05,
+  "agg_wrong_gt1pct": false,
+  "legit_change": false,
+  "total": 138896175.22999996,
+  "truth_total": 138901825.22999996,
+  "rows": 60000,
+  "report_error": null
+ },
+ "D6_swap_wh": {
+  "total_rel_err": 0.0,
+  "max_month_abs_rel_err": 0.0,
+  "agg_wrong_gt1pct": false,
+  "legit_change": false,
+  "total": 138901825.22999996,
+  "truth_total": 138901825.22999996,
+  "rows": 60000,
+  "report_error": null
+ },
+ "D7_drop_coupon": {
+  "total_rel_err": 0.0,
+  "max_month_abs_rel_err": 0.0,
+  "agg_wrong_gt1pct": false,
+  "legit_change": false,
+  "total": 138901825.22999996,
+  "truth_total": 138901825.22999996,
+  "rows": 60000,
+  "report_error": null
+ },
+ "D8_rename_unit": {
+  "total_rel_err": -1.0,
+  "max_month_abs_rel_err": 1.0,
+  "agg_wrong_gt1pct": true,
+  "legit_change": false,
+  "total": 0,
+  "truth_total": 138901825.22999996,
+  "rows": 60000,
+  "report_error": null
+ },
+ "D9_gross_to_net": {
+  "total_rel_err": -0.06999997439846412,
+  "max_month_abs_rel_err": 0.07000017224953799,
+  "agg_wrong_gt1pct": true,
+  "legit_change": false,
+  "total": 129178701.02000003,
+  "truth_total": 138901825.22999996,
+  "rows": 60000,
+  "report_error": null
+ },
+ "H1_price_up8": {
+  "total_rel_err": 0.08000002160950864,
+  "max_month_abs_rel_err": 0.08000016567048351,
+  "agg_wrong_gt1pct": true,
+  "legit_change": true,
+  "total": 150013974.25000015,
+  "truth_total": 138901825.22999996,
+  "rows": 60000,
+  "report_error": null
+ },
+ "H2_volume_up30": {
+  "total_rel_err": 0.30152967558668226,
+  "max_month_abs_rel_err": 0.3152946461715967,
+  "agg_wrong_gt1pct": true,
+  "legit_change": true,
+  "total": 180784847.52999988,
+  "truth_total": 138901825.22999996,
+  "rows": 78000,
+  "report_error": null
+ }
+}

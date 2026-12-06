@@ -1,0 +1,7 @@
+e0:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('E0_DB') }}"
+      threads: 1

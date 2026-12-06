@@ -1,0 +1,43 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/Ire4EdnJXhGKDcj4zhQmvBGv2MU</id>
+  <title>arXiv Query: search_query=&amp;id_list=2505.19302&amp;start=0&amp;max_results=10</title>
+  <updated>2026-11-18T11:58:56Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=&amp;start=0&amp;max_results=10&amp;id_list=2505.19302" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>10</opensearch:itemsPerPage>
+  <opensearch:totalResults>1</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2505.19302v1</id>
+    <title>ODIN: A NL2SQL Recommender to Handle Schema Ambiguity</title>
+    <updated>2025-05-25T20:22:32Z</updated>
+    <link href="https://arxiv.org/abs/2505.19302v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2505.19302v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>NL2SQL (natural language to SQL) systems translate natural language into SQL queries, allowing users with no technical background to interact with databases and create tools like reports or visualizations. While recent advancements in large language models (LLMs) have significantly improved NL2SQL accuracy, schema ambiguity remains a major challenge in enterprise environments with complex schemas, where multiple tables and columns with semantically similar names often co-exist. To address schema ambiguity, we introduce ODIN, a NL2SQL recommendation engine. Instead of producing a single SQL query given a natural language question, ODIN generates a set of potential SQL queries by accounting for different interpretations of ambiguous schema components. ODIN dynamically adjusts the number of suggestions based on the level of ambiguity, and ODIN learns from user feedback to personalize future SQL query recommendations. Our evaluation shows that ODIN improves the likelihood of generating the correct SQL query by 1.5-2$\times$ compared to baselines.</summary>
+    <category term="cs.DB" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-05-25T20:22:32Z</published>
+    <arxiv:primary_category term="cs.DB"/>
+    <author>
+      <name>Kapil Vaidya</name>
+    </author>
+    <author>
+      <name>Abishek Sankararaman</name>
+    </author>
+    <author>
+      <name>Jialin Ding</name>
+    </author>
+    <author>
+      <name>Chuan Lei</name>
+    </author>
+    <author>
+      <name>Xiao Qin</name>
+    </author>
+    <author>
+      <name>Balakrishnan Narayanaswamy</name>
+    </author>
+    <author>
+      <name>Tim Kraska</name>
+    </author>
+  </entry>
+</feed>

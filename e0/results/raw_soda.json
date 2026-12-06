@@ -1,0 +1,1390 @@
+{
+ "D0_clean|Soda-S1": [
+  {
+   "check": "row_count between 30000 and 120000",
+   "status": "pass",
+   "detail": "60000"
+  },
+  {
+   "check": "missing_count(order_id) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "duplicate_count(order_id) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "missing_count(order_date) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "missing_count(customer_id) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "invalid_count(status_code) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "invalid_count(price) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "invalid_count(qty) = 0",
+   "status": "pass",
+   "detail": "0"
+  }
+ ],
+ "D0_clean|Soda-S3": [
+  {
+   "check": "row_count between 30000 and 120000",
+   "status": "pass",
+   "detail": "60000"
+  },
+  {
+   "check": "Schema Check",
+   "status": "pass",
+   "detail": "{'blocks': [{'type': 'csv', 'text': 'Column,Type\\norder_id,bigint\\norder_date,date\\ncustomer_id,bigi"
+  },
+  {
+   "check": "order_date_in_2025",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "revenue_2025 between 122959071.28800066 and 184438606.93200096",
+   "status": "pass",
+   "detail": "154977041.86999893"
+  },
+  {
+   "check": "missing_count(order_id) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "duplicate_count(order_id) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "missing_count(order_date) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "missing_count(customer_id) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "invalid_count(status_code) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "invalid_count(price) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "missing_percent(price) <= 5",
+   "status": "pass",
+   "detail": "1.97"
+  },
+  {
+   "check": "invalid_count(qty) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "missing_percent(coupon_code) between 50 and 70",
+   "status": "pass",
+   "detail": "60.18"
+  },
+  {
+   "check": "invalid_count(coupon_code) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "missing_percent(width) <= 10",
+   "status": "pass",
+   "detail": "4.83"
+  },
+  {
+   "check": "invalid_count(width) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "missing_percent(height) <= 10",
+   "status": "pass",
+   "detail": "5.17"
+  },
+  {
+   "check": "invalid_count(height) = 0",
+   "status": "pass",
+   "detail": "0"
+  }
+ ],
+ "D1_rename|Soda-S1": [
+  {
+   "check": "row_count between 30000 and 120000",
+   "status": "pass",
+   "detail": "60000"
+  },
+  {
+   "check": "missing_count(order_id) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "duplicate_count(order_id) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "missing_count(order_date) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "missing_count(customer_id) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "invalid_count(status_code) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "invalid_count(price) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "invalid_count(qty) = 0",
+   "status": "pass",
+   "detail": "0"
+  }
+ ],
+ "D1_rename|Soda-S3": [
+  {
+   "check": "row_count between 30000 and 120000",
+   "status": "pass",
+   "detail": "60000"
+  },
+  {
+   "check": "Schema Check",
+   "status": "pass",
+   "detail": "{'blocks': [{'type': 'csv', 'text': 'Column,Type\\norder_id,bigint\\norder_date,date\\ncustomer_id,bigi"
+  },
+  {
+   "check": "order_date_in_2025",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "missing_count(order_id) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "duplicate_count(order_id) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "missing_count(order_date) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "missing_count(customer_id) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "invalid_count(status_code) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "invalid_count(price) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "missing_percent(price) <= 5",
+   "status": "fail",
+   "detail": "100.0"
+  },
+  {
+   "check": "invalid_count(qty) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "missing_percent(coupon_code) between 50 and 70",
+   "status": "pass",
+   "detail": "60.18"
+  },
+  {
+   "check": "invalid_count(coupon_code) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "missing_percent(width) <= 10",
+   "status": "pass",
+   "detail": "4.83"
+  },
+  {
+   "check": "invalid_count(width) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "missing_percent(height) <= 10",
+   "status": "pass",
+   "detail": "5.17"
+  },
+  {
+   "check": "invalid_count(height) = 0",
+   "status": "pass",
+   "detail": "0"
+  }
+ ],
+ "D2_unit_satang|Soda-S1": [
+  {
+   "check": "row_count between 30000 and 120000",
+   "status": "pass",
+   "detail": "60000"
+  },
+  {
+   "check": "missing_count(order_id) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "duplicate_count(order_id) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "missing_count(order_date) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "missing_count(customer_id) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "invalid_count(status_code) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "invalid_count(price) = 0",
+   "status": "fail",
+   "detail": "6709"
+  },
+  {
+   "check": "invalid_count(qty) = 0",
+   "status": "pass",
+   "detail": "0"
+  }
+ ],
+ "D2_unit_satang|Soda-S3": [
+  {
+   "check": "row_count between 30000 and 120000",
+   "status": "pass",
+   "detail": "60000"
+  },
+  {
+   "check": "Schema Check",
+   "status": "pass",
+   "detail": "{'blocks': [{'type': 'csv', 'text': 'Column,Type\\norder_id,bigint\\norder_date,date\\ncustomer_id,bigi"
+  },
+  {
+   "check": "order_date_in_2025",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "revenue_2025 between 122959071.28800066 and 184438606.93200096",
+   "status": "fail",
+   "detail": "15497704187.0"
+  },
+  {
+   "check": "missing_count(order_id) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "duplicate_count(order_id) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "missing_count(order_date) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "missing_count(customer_id) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "invalid_count(status_code) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "invalid_count(price) = 0",
+   "status": "fail",
+   "detail": "6709"
+  },
+  {
+   "check": "missing_percent(price) <= 5",
+   "status": "pass",
+   "detail": "1.97"
+  },
+  {
+   "check": "invalid_count(qty) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "missing_percent(coupon_code) between 50 and 70",
+   "status": "pass",
+   "detail": "60.18"
+  },
+  {
+   "check": "invalid_count(coupon_code) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "missing_percent(width) <= 10",
+   "status": "pass",
+   "detail": "4.83"
+  },
+  {
+   "check": "invalid_count(width) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "missing_percent(height) <= 10",
+   "status": "pass",
+   "detail": "5.17"
+  },
+  {
+   "check": "invalid_count(height) = 0",
+   "status": "pass",
+   "detail": "0"
+  }
+ ],
+ "D3_ce_to_be|Soda-S1": [
+  {
+   "check": "row_count between 30000 and 120000",
+   "status": "pass",
+   "detail": "60000"
+  },
+  {
+   "check": "missing_count(order_id) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "duplicate_count(order_id) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "missing_count(order_date) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "missing_count(customer_id) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "invalid_count(status_code) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "invalid_count(price) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "invalid_count(qty) = 0",
+   "status": "pass",
+   "detail": "0"
+  }
+ ],
+ "D3_ce_to_be|Soda-S3": [
+  {
+   "check": "row_count between 30000 and 120000",
+   "status": "pass",
+   "detail": "60000"
+  },
+  {
+   "check": "Schema Check",
+   "status": "pass",
+   "detail": "{'blocks': [{'type': 'csv', 'text': 'Column,Type\\norder_id,bigint\\norder_date,date\\ncustomer_id,bigi"
+  },
+  {
+   "check": "order_date_in_2025",
+   "status": "fail",
+   "detail": "60000"
+  },
+  {
+   "check": "missing_count(order_id) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "duplicate_count(order_id) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "missing_count(order_date) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "missing_count(customer_id) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "invalid_count(status_code) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "invalid_count(price) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "missing_percent(price) <= 5",
+   "status": "pass",
+   "detail": "1.97"
+  },
+  {
+   "check": "invalid_count(qty) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "missing_percent(coupon_code) between 50 and 70",
+   "status": "pass",
+   "detail": "60.18"
+  },
+  {
+   "check": "invalid_count(coupon_code) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "missing_percent(width) <= 10",
+   "status": "pass",
+   "detail": "4.83"
+  },
+  {
+   "check": "invalid_count(width) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "missing_percent(height) <= 10",
+   "status": "pass",
+   "detail": "5.17"
+  },
+  {
+   "check": "invalid_count(height) = 0",
+   "status": "pass",
+   "detail": "0"
+  }
+ ],
+ "D4_status_remap|Soda-S1": [
+  {
+   "check": "__suite__",
+   "status": "error",
+   "detail": "ERROR  | Query execution error in 40.ddb.batch.aggregation[0]: Conversion Error: Could not convert string 'paid' to INT32\nLINE 6: ...T(*),\n  COUNT(CASE WHEN order_id IS NULL THEN 1 END),\n  COUNT(CASE WHEN order_date IS NULL THEN 1 END),\n  COUNT(CASE WHEN customer_id IS NULL THEN 1 END),\n  COUNT(CASE"
+  }
+ ],
+ "D4_status_remap|Soda-S3": [
+  {
+   "check": "__suite__",
+   "status": "error",
+   "detail": "ERROR  | Query execution error in 42.ddb.batch.aggregation[0]: Conversion Error: Could not convert string 'paid' to INT32\nLINE 8: ...T(*),\n  COUNT(CASE WHEN order_date < DATE '2025-01-01' OR order_date > DATE '2025-12-31' THEN 1 END),\n  SUM(CASE WHEN order_date BETWEEN DATE '2025-01-01' AND DATE '20"
+  }
+ ],
+ "D5_null_sentinel|Soda-S1": [
+  {
+   "check": "row_count between 30000 and 120000",
+   "status": "pass",
+   "detail": "60000"
+  },
+  {
+   "check": "missing_count(order_id) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "duplicate_count(order_id) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "missing_count(order_date) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "missing_count(customer_id) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "invalid_count(status_code) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "invalid_count(price) = 0",
+   "status": "fail",
+   "detail": "1181"
+  },
+  {
+   "check": "invalid_count(qty) = 0",
+   "status": "pass",
+   "detail": "0"
+  }
+ ],
+ "D5_null_sentinel|Soda-S3": [
+  {
+   "check": "row_count between 30000 and 120000",
+   "status": "pass",
+   "detail": "60000"
+  },
+  {
+   "check": "Schema Check",
+   "status": "pass",
+   "detail": "{'blocks': [{'type': 'csv', 'text': 'Column,Type\\norder_id,bigint\\norder_date,date\\ncustomer_id,bigi"
+  },
+  {
+   "check": "order_date_in_2025",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "revenue_2025 between 122959071.28800066 and 184438606.93200096",
+   "status": "pass",
+   "detail": "154970679.86999893"
+  },
+  {
+   "check": "missing_count(order_id) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "duplicate_count(order_id) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "missing_count(order_date) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "missing_count(customer_id) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "invalid_count(status_code) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "invalid_count(price) = 0",
+   "status": "fail",
+   "detail": "1181"
+  },
+  {
+   "check": "missing_percent(price) <= 5",
+   "status": "pass",
+   "detail": "0.0"
+  },
+  {
+   "check": "invalid_count(qty) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "missing_percent(coupon_code) between 50 and 70",
+   "status": "fail",
+   "detail": "0.0"
+  },
+  {
+   "check": "invalid_count(coupon_code) = 0",
+   "status": "fail",
+   "detail": "36109"
+  },
+  {
+   "check": "missing_percent(width) <= 10",
+   "status": "pass",
+   "detail": "0.0"
+  },
+  {
+   "check": "invalid_count(width) = 0",
+   "status": "fail",
+   "detail": "2900"
+  },
+  {
+   "check": "missing_percent(height) <= 10",
+   "status": "pass",
+   "detail": "0.0"
+  },
+  {
+   "check": "invalid_count(height) = 0",
+   "status": "fail",
+   "detail": "3104"
+  }
+ ],
+ "D6_swap_wh|Soda-S1": [
+  {
+   "check": "row_count between 30000 and 120000",
+   "status": "pass",
+   "detail": "60000"
+  },
+  {
+   "check": "missing_count(order_id) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "duplicate_count(order_id) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "missing_count(order_date) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "missing_count(customer_id) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "invalid_count(status_code) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "invalid_count(price) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "invalid_count(qty) = 0",
+   "status": "pass",
+   "detail": "0"
+  }
+ ],
+ "D6_swap_wh|Soda-S3": [
+  {
+   "check": "row_count between 30000 and 120000",
+   "status": "pass",
+   "detail": "60000"
+  },
+  {
+   "check": "Schema Check",
+   "status": "pass",
+   "detail": "{'blocks': [{'type': 'csv', 'text': 'Column,Type\\norder_id,bigint\\norder_date,date\\ncustomer_id,bigi"
+  },
+  {
+   "check": "order_date_in_2025",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "revenue_2025 between 122959071.28800066 and 184438606.93200096",
+   "status": "pass",
+   "detail": "154977041.86999893"
+  },
+  {
+   "check": "missing_count(order_id) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "duplicate_count(order_id) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "missing_count(order_date) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "missing_count(customer_id) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "invalid_count(status_code) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "invalid_count(price) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "missing_percent(price) <= 5",
+   "status": "pass",
+   "detail": "1.97"
+  },
+  {
+   "check": "invalid_count(qty) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "missing_percent(coupon_code) between 50 and 70",
+   "status": "pass",
+   "detail": "60.18"
+  },
+  {
+   "check": "invalid_count(coupon_code) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "missing_percent(width) <= 10",
+   "status": "pass",
+   "detail": "5.17"
+  },
+  {
+   "check": "invalid_count(width) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "missing_percent(height) <= 10",
+   "status": "pass",
+   "detail": "4.83"
+  },
+  {
+   "check": "invalid_count(height) = 0",
+   "status": "pass",
+   "detail": "0"
+  }
+ ],
+ "D7_drop_coupon|Soda-S1": [
+  {
+   "check": "row_count between 30000 and 120000",
+   "status": "pass",
+   "detail": "60000"
+  },
+  {
+   "check": "missing_count(order_id) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "duplicate_count(order_id) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "missing_count(order_date) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "missing_count(customer_id) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "invalid_count(status_code) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "invalid_count(price) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "invalid_count(qty) = 0",
+   "status": "pass",
+   "detail": "0"
+  }
+ ],
+ "D7_drop_coupon|Soda-S3": [
+  {
+   "check": "__suite__",
+   "status": "error",
+   "detail": "ERROR  | Query execution error in 66.ddb.batch.aggregation[0]: Binder Error: Referenced column \"coupon_code\" not found in FROM clause!\nCandidate bindings: \"batch.price\"\nLINE 12:   COUNT(CASE WHEN coupon_code IS NULL THEN 1 END),\n                           ^\nSELECT \n  COUNT(*),\n  COUNT(CASE WHEN orde"
+  }
+ ],
+ "D8_rename_unit|Soda-S1": [
+  {
+   "check": "row_count between 30000 and 120000",
+   "status": "pass",
+   "detail": "60000"
+  },
+  {
+   "check": "missing_count(order_id) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "duplicate_count(order_id) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "missing_count(order_date) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "missing_count(customer_id) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "invalid_count(status_code) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "invalid_count(price) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "invalid_count(qty) = 0",
+   "status": "pass",
+   "detail": "0"
+  }
+ ],
+ "D8_rename_unit|Soda-S3": [
+  {
+   "check": "row_count between 30000 and 120000",
+   "status": "pass",
+   "detail": "60000"
+  },
+  {
+   "check": "Schema Check",
+   "status": "pass",
+   "detail": "{'blocks': [{'type': 'csv', 'text': 'Column,Type\\norder_id,bigint\\norder_date,date\\ncustomer_id,bigi"
+  },
+  {
+   "check": "order_date_in_2025",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "missing_count(order_id) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "duplicate_count(order_id) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "missing_count(order_date) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "missing_count(customer_id) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "invalid_count(status_code) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "invalid_count(price) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "missing_percent(price) <= 5",
+   "status": "fail",
+   "detail": "100.0"
+  },
+  {
+   "check": "invalid_count(qty) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "missing_percent(coupon_code) between 50 and 70",
+   "status": "pass",
+   "detail": "60.18"
+  },
+  {
+   "check": "invalid_count(coupon_code) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "missing_percent(width) <= 10",
+   "status": "pass",
+   "detail": "4.83"
+  },
+  {
+   "check": "invalid_count(width) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "missing_percent(height) <= 10",
+   "status": "pass",
+   "detail": "5.17"
+  },
+  {
+   "check": "invalid_count(height) = 0",
+   "status": "pass",
+   "detail": "0"
+  }
+ ],
+ "D9_gross_to_net|Soda-S1": [
+  {
+   "check": "row_count between 30000 and 120000",
+   "status": "pass",
+   "detail": "60000"
+  },
+  {
+   "check": "missing_count(order_id) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "duplicate_count(order_id) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "missing_count(order_date) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "missing_count(customer_id) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "invalid_count(status_code) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "invalid_count(price) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "invalid_count(qty) = 0",
+   "status": "pass",
+   "detail": "0"
+  }
+ ],
+ "D9_gross_to_net|Soda-S3": [
+  {
+   "check": "row_count between 30000 and 120000",
+   "status": "pass",
+   "detail": "60000"
+  },
+  {
+   "check": "Schema Check",
+   "status": "pass",
+   "detail": "{'blocks': [{'type': 'csv', 'text': 'Column,Type\\norder_id,bigint\\norder_date,date\\ncustomer_id,bigi"
+  },
+  {
+   "check": "order_date_in_2025",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "revenue_2025 between 122959071.28800066 and 184438606.93200096",
+   "status": "pass",
+   "detail": "144128652.32000002"
+  },
+  {
+   "check": "missing_count(order_id) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "duplicate_count(order_id) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "missing_count(order_date) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "missing_count(customer_id) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "invalid_count(status_code) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "invalid_count(price) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "missing_percent(price) <= 5",
+   "status": "pass",
+   "detail": "1.97"
+  },
+  {
+   "check": "invalid_count(qty) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "missing_percent(coupon_code) between 50 and 70",
+   "status": "pass",
+   "detail": "60.18"
+  },
+  {
+   "check": "invalid_count(coupon_code) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "missing_percent(width) <= 10",
+   "status": "pass",
+   "detail": "4.83"
+  },
+  {
+   "check": "invalid_count(width) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "missing_percent(height) <= 10",
+   "status": "pass",
+   "detail": "5.17"
+  },
+  {
+   "check": "invalid_count(height) = 0",
+   "status": "pass",
+   "detail": "0"
+  }
+ ],
+ "H1_price_up8|Soda-S1": [
+  {
+   "check": "row_count between 30000 and 120000",
+   "status": "pass",
+   "detail": "60000"
+  },
+  {
+   "check": "missing_count(order_id) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "duplicate_count(order_id) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "missing_count(order_date) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "missing_count(customer_id) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "invalid_count(status_code) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "invalid_count(price) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "invalid_count(qty) = 0",
+   "status": "pass",
+   "detail": "0"
+  }
+ ],
+ "H1_price_up8|Soda-S3": [
+  {
+   "check": "row_count between 30000 and 120000",
+   "status": "pass",
+   "detail": "60000"
+  },
+  {
+   "check": "Schema Check",
+   "status": "pass",
+   "detail": "{'blocks': [{'type': 'csv', 'text': 'Column,Type\\norder_id,bigint\\norder_date,date\\ncustomer_id,bigi"
+  },
+  {
+   "check": "order_date_in_2025",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "revenue_2025 between 122959071.28800066 and 184438606.93200096",
+   "status": "pass",
+   "detail": "167375210.149998"
+  },
+  {
+   "check": "missing_count(order_id) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "duplicate_count(order_id) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "missing_count(order_date) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "missing_count(customer_id) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "invalid_count(status_code) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "invalid_count(price) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "missing_percent(price) <= 5",
+   "status": "pass",
+   "detail": "1.97"
+  },
+  {
+   "check": "invalid_count(qty) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "missing_percent(coupon_code) between 50 and 70",
+   "status": "pass",
+   "detail": "60.18"
+  },
+  {
+   "check": "invalid_count(coupon_code) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "missing_percent(width) <= 10",
+   "status": "pass",
+   "detail": "4.83"
+  },
+  {
+   "check": "invalid_count(width) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "missing_percent(height) <= 10",
+   "status": "pass",
+   "detail": "5.17"
+  },
+  {
+   "check": "invalid_count(height) = 0",
+   "status": "pass",
+   "detail": "0"
+  }
+ ],
+ "H2_volume_up30|Soda-S1": [
+  {
+   "check": "row_count between 30000 and 120000",
+   "status": "pass",
+   "detail": "78000"
+  },
+  {
+   "check": "missing_count(order_id) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "duplicate_count(order_id) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "missing_count(order_date) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "missing_count(customer_id) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "invalid_count(status_code) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "invalid_count(price) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "invalid_count(qty) = 0",
+   "status": "pass",
+   "detail": "0"
+  }
+ ],
+ "H2_volume_up30|Soda-S3": [
+  {
+   "check": "row_count between 30000 and 120000",
+   "status": "pass",
+   "detail": "78000"
+  },
+  {
+   "check": "Schema Check",
+   "status": "pass",
+   "detail": "{'blocks': [{'type': 'csv', 'text': 'Column,Type\\norder_id,bigint\\norder_date,date\\ncustomer_id,bigi"
+  },
+  {
+   "check": "order_date_in_2025",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "revenue_2025 between 122959071.28800066 and 184438606.93200096",
+   "status": "fail",
+   "detail": "201350328.35999772"
+  },
+  {
+   "check": "missing_count(order_id) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "duplicate_count(order_id) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "missing_count(order_date) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "missing_count(customer_id) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "invalid_count(status_code) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "invalid_count(price) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "missing_percent(price) <= 5",
+   "status": "pass",
+   "detail": "1.95"
+  },
+  {
+   "check": "invalid_count(qty) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "missing_percent(coupon_code) between 50 and 70",
+   "status": "pass",
+   "detail": "60.21"
+  },
+  {
+   "check": "invalid_count(coupon_code) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "missing_percent(width) <= 10",
+   "status": "pass",
+   "detail": "4.86"
+  },
+  {
+   "check": "invalid_count(width) = 0",
+   "status": "pass",
+   "detail": "0"
+  },
+  {
+   "check": "missing_percent(height) <= 10",
+   "status": "pass",
+   "detail": "5.15"
+  },
+  {
+   "check": "invalid_count(height) = 0",
+   "status": "pass",
+   "detail": "0"
+  }
+ ]
+}

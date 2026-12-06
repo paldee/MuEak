@@ -1,0 +1,645 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage{amssymb}
+\usepackage{fontspec}
+\usepackage[a4paper,margin=19mm]{geometry}
+\setmainfont{Garuda}[Extension=.otf,UprightFont=*,BoldFont=*-Bold,ItalicFont=*-Oblique,BoldItalicFont=*-BoldOblique,Path=/home/user/.TinyTeX/texmf-dist/fonts/opentype/public/fonts-tlwg/]
+\setmonofont{TlwgMono}[Extension=.otf,UprightFont=*,BoldFont=*-Bold,ItalicFont=*-Oblique,BoldItalicFont=*-BoldOblique,Path=/home/user/.TinyTeX/texmf-dist/fonts/opentype/public/fonts-tlwg/,Scale=0.88]
+\XeTeXlinebreaklocale "th"
+\XeTeXlinebreakskip=0pt plus 1pt
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{framed}
+\usepackage{enumitem}
+\usepackage{url}
+\usepackage{array,longtable,booktabs}
+\usepackage{float}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric,fit,calc,decorations.pathreplacing,backgrounds}
+\usepackage[hidelinks,unicode]{hyperref}
+\urlstyle{tt}
+\makeatletter\g@addto@macro\UrlBreaks{\do\-\do\_\do\=\do\?\do\&}\g@addto@macro\UrlBigBreaks{\do\-}\makeatother
+\Urlmuskip=0mu plus 1mu\relax
+\setlist{nosep,leftmargin=1.4em,itemsep=2pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\linespread{1.15}
+\setlength{\emergencystretch}{4em}
+\sloppy
+\setcounter{tocdepth}{1}
+\definecolor{keyc}{HTML}{FFF4CC}
+\definecolor{exc}{HTML}{E3F0FB}
+\definecolor{warnc}{HTML}{FBE3E0}
+\definecolor{okc}{HTML}{CDEBC8}
+\definecolor{bad}{HTML}{F2A29A}
+\definecolor{caught}{HTML}{CDEBC8}
+\definecolor{falarm}{HTML}{F7C98B}
+\definecolor{errc}{HTML}{F3E7A0}
+\definecolor{boxb}{HTML}{DCEBFA}
+\definecolor{boxg}{HTML}{DDF1DA}
+\definecolor{boxr}{HTML}{F9DAD6}
+\definecolor{boxy}{HTML}{FFF1C2}
+\newenvironment{keybox}[1]{\colorlet{shadecolor}{keyc}\begin{shaded}\textbf{#1}\par}{\end{shaded}}
+\newenvironment{exbox}[1]{\colorlet{shadecolor}{exc}\begin{shaded}\textbf{#1}\par}{\end{shaded}}
+\newenvironment{warnbox}[1]{\colorlet{shadecolor}{warnc}\begin{shaded}\textbf{#1}\par}{\end{shaded}}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\src}[1]{\par\vspace{2pt}{\footnotesize\color{gray}\textbf{แหล่งที่มา:} #1}}
+\newcommand{\est}{\textit{(ประมาณการ)}}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\tikzset{
+  bx/.style={draw,rounded corners=3pt,align=center,inner sep=4pt,font=\small},
+  arr/.style={-{Stealth[length=2.5mm]},thick},
+  lbl/.style={font=\footnotesize,align=center}
+}
+\title{\textbf{Schema Drift ใน Data Pipeline}\\[2pt]\large ปัญหาที่ข้อมูลผิดโดยไม่มีใครรู้ และแนวทาง \code{dcert} ของเรา\\\normalsize คู่มือฉบับเริ่มต้น \quad สายงาน SCHEMA-DRIFT \quad 18 พฤศจิกายน 2026}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2.5em}
+\begin{center}\footnotesize เอกสารนี้ใช้เฉพาะข้อมูลที่อยู่ในโฟลเดอร์ของสายงาน (landscape จากเพื่อน (data engineer), evidence ledger, ผลทดลอง E0, ดีไซน์ของ Fable, novelty audit, product plan) \\ \textbf{ตัวเลขทุกตัวมาจากไฟล์เหล่านั้น} ส่วนที่ยังไม่ตรวจสอบจะระบุไว้ว่า ``ยังไม่ยืนยัน''\end{center}
+
+\section{สรุปหน้าเดียว}
+\begin{keybox}{ปัญหาคืออะไร}
+ข้อมูลที่เราดึงมาจากที่อื่น (แอป, API ของบริษัทอื่น, ไฟล์จากหน่วยงานอื่น) บางวัน \textbf{เปลี่ยนรูปหรือเปลี่ยนความหมายเงียบ ๆ} เช่น คอลัมน์ \code{price} ถูกเปลี่ยนชื่อ, ราคาเปลี่ยนจากบาทเป็นสตางค์, ปีเปลี่ยนจาก ค.ศ. เป็น พ.ศ. ระบบ pipeline ปลายทางมัก \textbf{ไม่ล้ม} และเครื่องมือตรวจคุณภาพข้อมูลหลายตัวก็ \textbf{ผ่านหมด} แต่ตัวเลขในรายงานผิดไปแล้ว (ในการทดลองของเรา ยอดรวมหายไป 100\% หรือสูงขึ้น 9{,}900\%)
+\end{keybox}
+\begin{exbox}{เราจะทำอะไร}
+สร้างเครื่องมือชื่อทำงาน \code{dcert} (เขียนด้วย Rust) วางเป็น ``ด่าน'' ระหว่างข้อมูลชุดเก่ากับชุดใหม่ มันจะตอบหนึ่งในสามคำตอบ: \textbf{PASS} (เปลี่ยนตามธุรกิจจริง ปล่อยผ่าน), \textbf{REPAIR} (รู้แน่ชัดว่าเปลี่ยนอะไร แก้ให้ผ่าน SQL view), \textbf{QUARANTINE} (ไม่แน่ใจพอ กักไว้พร้อมบอกว่ายังเป็นไปได้กี่แบบ) จุดขายคือ \textbf{``ไม่แก้ถ้าไม่แน่ใจ''} เพราะแก้ผิดอันตรายกว่าไม่แก้
+\end{exbox}
+\begin{keybox}{ทำไมน่าสนใจ}
+(1) เราวัดเองแล้วว่าชุดตรวจแบบทั่วไปพลาด 6 จาก 9 แบบของ drift; (2) ชุดที่ไวขึ้นก็ตื่นตูมกับการเปลี่ยนจริง; (3) เครื่องมือที่มีอยู่ส่วนใหญ่ ``เตือน'' หรือ ``เดาคำอธิบาย'' แต่ไม่ได้ \textbf{รับประกันว่าการแก้ปลอดภัย}; (4) ยังไม่พบ benchmark สาธารณะที่ใช้การแก้ไขข้อมูลจริงเป็นกรณีที่ ``ห้ามแก้'' (ระดับ search-level)
+\end{keybox}
+\begin{warnbox}{สถานะตอนนี้ (ซื่อตรง)}
+เสร็จแล้ว: ตรวจหลักฐาน 27 ข้ออ้าง (19 ยืนยันกับแหล่ง, 5 พูดเกินจริง, 0 ขัดแย้ง, 3 ยังไม่ตรวจ), ทดลอง E0 เสร็จ, มีดีไซน์, novelty audit, และแผนผลิตภัณฑ์ \textbf{ยังไม่ได้เขียนโค้ด \code{dcert}} ทุกตัวเลขประสิทธิภาพของมันเป็น \textbf{เป้าหมาย ไม่ใช่ผลวัด} สิ่งที่ audit บอกตรง ๆ: ส่วน ``หาว่าเปลี่ยนอะไร'' มีงานคนอื่นทำแล้ว (Affidavit, Explain-Da-V) ส่วนที่ยังเป็นของเราคือ \textbf{การรับรองความปลอดภัยก่อนแก้อัตโนมัติ} และ benchmark; เจ้าของโครงการยังต้องเลือกทิศทางสุดท้าย
+\end{warnbox}
+
+\clearpage
+\renewcommand{\contentsname}{สารบัญ}
+{\small\tableofcontents}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{พื้นฐานที่ต้องรู้ก่อน}
+สมมติว่าไม่เคยได้ยินเรื่องนี้มาก่อน เริ่มจากคำสำคัญไม่กี่คำ แต่ละคำมีเปรียบเทียบกับชีวิตประจำวัน
+
+\subsection{Data pipeline, upstream, downstream}
+\textbf{Data pipeline} คือสายพานที่ลำเลียงข้อมูลจากที่หนึ่งไปอีกที่หนึ่ง และแปลงรูประหว่างทาง เหมือนสายพานในโรงงานบรรจุขวด: วัตถุดิบเข้าต้นสาย ผ่านเครื่องล้าง เครื่องบรรจุ แล้วออกปลายสายเป็นสินค้า
+
+ในโลกข้อมูล ต้นสายคือ \textbf{source} (ฐานข้อมูลของแอป, API ของ vendor, ไฟล์ CSV จากหน่วยงานอื่น) ปลายสายคือ \textbf{sink} เช่น warehouse และรายงาน
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[node distance=7mm]
+\node[bx,fill=boxy] (s) {แหล่งข้อมูล\\(source)\\แอป / API / ไฟล์};
+\node[bx,fill=boxb,right=of s] (e) {ดึง\\(extract)};
+\node[bx,fill=boxb,right=of e] (t) {แปลง\\(transform)};
+\node[bx,fill=boxb,right=of t] (w) {Warehouse\\(คลังข้อมูล)};
+\node[bx,fill=boxg,right=of w] (r) {รายงาน\\/ dashboard};
+\foreach \a/\b in {s/e,e/t,t/w,w/r} \draw[arr] (\a) -- (\b);
+\draw[decorate,decoration={brace,amplitude=5pt,mirror}] (s.south west)+(0,-2pt) -- ($(s.south east)+(0,-2pt)$) node[midway,below=6pt,lbl] {ต้นน้ำ (upstream)\\เจ้าของคนอื่น เราสั่งไม่ได้};
+\draw[decorate,decoration={brace,amplitude=5pt,mirror}] ($(e.south west)+(0,-2pt)$) -- ($(r.south east)+(0,-2pt)$) node[midway,below=6pt,lbl] {ปลายน้ำ (downstream)\\ทีมข้อมูลของเรา รับผิดชอบความถูกต้อง};
+\end{tikzpicture}
+\caption{สายพานข้อมูล: ปัญหาเกิดเพราะต้นน้ำเปลี่ยนได้โดยปลายน้ำไม่รู้}
+\end{figure}
+\textbf{Upstream (ต้นน้ำ)} คือฝั่งที่ผลิตข้อมูล \textbf{Downstream (ปลายน้ำ)} คือฝั่งที่ใช้ข้อมูล ทีมข้อมูลมักอยู่ปลายน้ำ และ \textbf{ควบคุมต้นน้ำไม่ได้} เหมือนร้านอาหารที่ซื้อวัตถุดิบจากซัพพลายเออร์: ถ้าซัพพลายเออร์เปลี่ยนจากขาย ``กิโลกรัม'' เป็น ``ปอนด์'' โดยไม่บอก ครัวก็ทำอาหารผิดสูตรโดยไม่รู้ตัว นี่คือรากของปัญหาทั้งเรื่อง
+
+\subsection{Schema กับ semantics}
+\textbf{Schema} คือ ``หัวตาราง'' ที่บอกว่ามีคอลัมน์อะไรบ้าง ชื่ออะไร ชนิดอะไร (ตัวเลข ข้อความ วันที่) และกฎบางข้อ (ว่างได้ไหม ซ้ำได้ไหม) เปรียบเหมือน \textbf{ช่องในแบบฟอร์ม}: ช่อง ``ราคา'' รับตัวเลขได้
+
+\textbf{Semantics (ความหมาย)} คือสิ่งที่ schema \textbf{ไม่ได้บอก}: ราคานั้นเป็นหน่วย \textit{บาท} หรือ \textit{สตางค์}? รวมภาษีไหม? ปีเป็น ค.ศ. หรือ พ.ศ.? ความหมายมักอยู่ในหัวคนหรือเอกสารที่ไม่ได้อัปเดต เปรียบเหมือนแบบฟอร์มที่เขียนว่า ``ส่วนสูง'' แต่ไม่บอกว่าเป็นเซนติเมตรหรือนิ้ว ช่องยังเป็นตัวเลขเหมือนเดิม แต่ความหมายเปลี่ยนได้โดย schema ไม่ขยับ
+
+\subsection{Warehouse และ table format}
+\textbf{Data warehouse} คือ ``คลังกลาง'' ที่เก็บข้อมูลที่ผ่านการจัดระเบียบแล้ว ให้นักวิเคราะห์ถามด้วย SQL เหมือนห้องสมุดที่เรียงหนังสือไว้ให้ค้นง่าย \textbf{Lakehouse / table format} (Iceberg, Delta, Hudi) เป็นรูปแบบเก็บตารางสมัยใหม่ ที่ย้อนดูเวอร์ชันเก่าได้ (time travel) และเปลี่ยน schema ได้ง่าย แต่ \textbf{ไม่ได้ตัดสินว่าการเปลี่ยนนั้นถูกหรือผิด}
+
+\subsection{Data quality check}
+\textbf{Data quality check} คือด่านตรวจคุณภาพ เหมือน QC ในโรงงาน: ``ราคาต้องอยู่ระหว่าง 0 ถึง 3000'', ``ห้ามว่าง'', ``สถานะต้องเป็น 1, 2 หรือ 3'' เครื่องมือยอดนิยมคือ Great Expectations (GE), Soda, dbt tests, pandera, Deequ, TFDV ข้อสังเกตสำคัญ: ส่วนใหญ่ \textbf{เป็นกฎที่คนเขียน และผูกกับชื่อคอลัมน์} ถ้าชื่อเปลี่ยนไป กฎก็เหมือน QC ที่ตรวจ ``ช่อง 3'' ทั้งที่ของไปอยู่ ``ช่อง 4'' แล้ว
+
+\begin{exbox}{สรุปคำศัพท์ในหัวข้อนี้}
+\begin{tabular}{@{}p{3.3cm}p{11.5cm}@{}}
+source / sink & จุดเริ่มต้น / จุดปลายของข้อมูล\\
+upstream / downstream & ต้นน้ำ (ผู้ผลิต) / ปลายน้ำ (ผู้ใช้) ทีมเราอยู่ปลายน้ำ\\
+schema & ชื่อ ชนิด ข้อจำกัดของคอลัมน์ ``รูปร่าง'' ของตาราง\\
+semantics & ความหมายจริงของค่า (หน่วย ปฏิทิน นิยาม) schema ไม่ได้บอก\\
+data quality check & กฎตรวจข้อมูลที่คนเขียนไว้\\
+\end{tabular}
+\end{exbox}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{ปัญหาเกิดจากอะไรบ้าง}
+\subsection{Schema drift และ semantic drift คืออะไร}
+\textbf{Schema drift} คือโครงสร้างหรือความหมายของข้อมูลต้นทางเปลี่ยนไปจากที่ปลายทางคาดหวัง โดยปลายทางไม่ได้ถูกแจ้งหรือไม่ได้ตัดสินใจเปลี่ยน แบ่งคร่าว ๆ เป็นสองกลุ่ม
+
+\begin{itemize}
+\item \textbf{เปลี่ยนโครงสร้าง} (structural): เปลี่ยนชื่อคอลัมน์ (rename), ลบคอลัมน์, สลับค่าสองคอลัมน์ schema ยังเห็นร่องรอย
+\item \textbf{เปลี่ยนความหมาย} (semantic drift): เปลี่ยนหน่วย, ปฏิทิน, รหัสหมวดหมู่, ตัวแทนค่าว่าง, นิยามทางธุรกิจ ชื่อและชนิดเหมือนเดิม จึง \textbf{แทบไม่มีร่องรอยใน schema}
+\end{itemize}
+
+\subsection{ตัวอย่างจากร้านสมมติ ShopThai}
+ร้าน ShopThai ส่งตาราง \code{orders} ให้ทีมข้อมูล มีคอลัมน์ \code{order\_date}, \code{price}, \code{qty}, \code{status\_code}, \code{coupon\_code}, \code{width}, \code{height} ต่อไปนี้คือเหตุการณ์ที่ต้นน้ำเปลี่ยนโดยไม่บอก (ตัวอย่างมาจาก landscape ของเพื่อนและ drift 9 แบบที่เราใช้ทดลองใน E0)
+
+\begin{longtable}{@{}p{3.4cm}p{4.6cm}p{6.8cm}@{}}
+\toprule \textbf{เหตุการณ์} & \textbf{เกิดอะไร} & \textbf{ผลต่อรายงาน}\\\midrule\endhead
+rename \code{price} $\to$ \code{unit\_price} & ปลายทางรับคอลัมน์ใหม่เอง คอลัมน์ \code{price} เดิมกลายเป็น NULL ทั้งคอลัมน์ & \code{SUM(price)} ข้าม NULL จึงได้ 0 หรือตกฮวบ ไม่มีอะไรล้ม\\
+บาท $\to$ สตางค์ (หน่วย) & ชื่อและชนิดเดิม ค่าคูณ 100 & ยอดสูงขึ้น 100 เท่า schema ไม่เปลี่ยน\\
+ค.ศ. $\to$ พ.ศ. (+543) & ชนิดยังเป็นวันที่ & ตัวกรอง ``ปี 2025'' ไม่เจอแถวเลย\\
+recode สถานะ & รหัส \code{1,2,3} $\to$ ข้อความ \code{"paid","pending",\ldots} & เงื่อนไข \code{status=1} ไม่ตรงกับอะไรเลย\\
+ตัวแทนค่าว่าง & \code{NULL} $\to$ \code{-1} หรือ \code{"N/A"} & ค่าเฉลี่ยถูกลากด้วย $-1$ หรือพัง\\
+สลับ \code{width}$\leftrightarrow$\code{height} & ค่าสองคอลัมน์ไขว้กัน & ทั้งสองคอลัมน์ยังดู ``สมเหตุสมผล''\\
+gross $\to$ net & \code{price} จากราคารวมเป็นราคาสุทธิ (ในการทดลอง: คูณ 0.93) & รายได้ต่ำลง 7\% ไม่มีกฎไหนเห็นผิดปกติ\\
+ลบ \code{coupon\_code} & งานที่อ้างคอลัมน์นี้ล้ม & \textbf{เสียงดัง} ข้อมูลหยุดแต่ไม่ผิด\\\bottomrule
+\end{longtable}
+เหตุการณ์ที่อันตรายที่สุดคือแบบที่ \textbf{ไม่มีอะไรล้ม} ถ้าอะไรล้ม คนจะรู้และแก้ แต่ถ้าทุกอย่างเขียวหมดและรายงานผิด ข้อมูลผิดจะไหลเข้าสู่การตัดสินใจจริง (การเงิน งบประมาณ รายงานลูกค้า)
+
+\subsection{ทำไมความเสียหายถึง ``เงียบ''}
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+% before
+\node[font=\footnotesize\bfseries] at (0,2.35) {วันก่อน (ปกติ)};
+\foreach \i/\p in {0/100,1/250,2/80}{
+ \node[draw,minimum width=1.7cm,minimum height=0.55cm,font=\footnotesize] at (0,1.75-0.55*\i) {\code{price} = \p};}
+\node[font=\footnotesize] at (0,0.05) {\code{SUM(price)} = 430};
+% after
+\node[font=\footnotesize\bfseries] at (6.1,2.35) {วันนี้ (ต้นน้ำ rename)};
+\node[font=\scriptsize\bfseries] at (5.1,2.0) {\code{price}};
+\node[font=\scriptsize\bfseries] at (7.2,2.0) {\code{unit\_price}};
+\foreach \i/\p in {0/100,1/250,2/80}{
+ \node[draw,fill=boxr,minimum width=1.5cm,minimum height=0.55cm,font=\footnotesize] at (5.1,1.5-0.55*\i) {NULL};
+ \node[draw,minimum width=1.5cm,minimum height=0.55cm,font=\footnotesize] at (7.2,1.5-0.55*\i) {\p};}
+\node[font=\footnotesize] at (6.1,-0.28) {\code{SUM(price)} = 0 \quad(SUM ข้าม NULL)};
+\draw[arr] (1.5,1.0) -- (3.6,1.0);
+\node[lbl] at (2.55,1.45) {ต้นน้ำเปลี่ยนชื่อ};
+\node[bx,fill=boxg,text width=3.3cm,font=\footnotesize] at (11.2,1.55) {pipeline: ผ่าน ไม่มี error};
+\node[bx,fill=boxg,text width=3.3cm,font=\footnotesize] at (11.2,0.55) {GE / dbt: ผ่าน (ดูแค่ช่วงของค่า)};
+\node[bx,fill=boxr,text width=3.3cm,font=\footnotesize] at (11.2,-0.45) {รายงานยอดขาย = 0 (ผิด)};
+\end{tikzpicture}
+\caption{rename แล้ว \code{SUM} กลายเป็น 0 โดยไม่มีสัญญาณเตือน}
+\end{figure}
+
+เหตุผลหลักห้าข้อ (จาก landscape และผลทดลองของเรา):
+\begin{enumerate}
+\item \textbf{รับ schema ใหม่อัตโนมัติ (permissive ingestion)}: ระบบตั้งให้เพิ่มคอลัมน์ใหม่เอง จึงไม่ล่ม แต่คอลัมน์เก่าว่างไปเฉย ๆ
+\item \textbf{Vacuous pass (ผ่านแบบว่างเปล่า)}: กฎ ``ทุกแถวที่มีค่าต้องอยู่ในช่วง X'' จะผ่านเสมอถ้า \textbf{ไม่มีแถวที่มีค่า} เหมือนครูตรวจ ``นักเรียนที่มาสอบทุกคนต้องได้ไม่เกิน 100'' แล้วไม่มีใครมาสอบเลย ก็ถือว่าผ่าน เครื่องมือหลายตัวข้าม NULL เป็นค่าเริ่มต้น (E0 ยืนยันกลไกนี้ใน GE, dbt, Soda: ดูหัวข้อ \ref{sec:e0})
+\item \textbf{กฎผูกกับชื่อคอลัมน์}: เปลี่ยนชื่อแล้วกฎเก่าตรวจ 0 แถว (ไม่ fail) หรือ error แล้วแต่วิธีเขียน
+\item \textbf{ไม่มีกฎระดับรายงาน}: ยอดรวมผิดแต่ไม่มีใครตรวจยอดรวม
+\item \textbf{ต้นทุนไม่สมมาตรของการแก้อัตโนมัติ}: ถ้าไม่แก้ pipeline หยุด (เสียเวลา แต่ข้อมูลถูก); แก้ถูก = ดีที่สุด; \textbf{แก้ผิด = ข้อมูลเสียที่ดูเหมือนถูก} อันตรายสุด
+\end{enumerate}
+
+\begin{center}\small
+\begin{tabular}{@{}p{2.4cm}p{5.8cm}p{6.2cm}@{}}
+\toprule & \textbf{เสียงดัง (loud)} & \textbf{เงียบ (silent)}\\\midrule
+อาการ & job ล้ม แจ้งเตือน & ทุกอย่างดูปกติ\\
+ความเสียหาย & จำกัด (ข้อมูลหยุด ไม่ผิด) & สะสม (ข้อมูลผิดไหลเข้า)\\
+ตัวอย่าง & ลบคอลัมน์ที่ปลายน้ำอ้างอยู่ & rename แล้วคอลัมน์เก่าว่าง, เปลี่ยนหน่วย\\\bottomrule
+\end{tabular}\end{center}
+
+\subsection{Drift vs การเปลี่ยนตามความจริง (hard negative)}
+มีข้อมูลอีกสองแบบที่เปลี่ยนไปเหมือนกัน แต่ \textbf{ไม่ใช่ปัญหา}:
+\begin{itemize}
+\item \textbf{Data drift}: การกระจายของค่าเปลี่ยนตามความจริง เช่น ราคาขึ้นจริง 8\% หรือยอดขายโต 30\%
+\item \textbf{Concept drift}: ความสัมพันธ์ที่โมเดล ML เรียนไว้เปลี่ยน (ไม่ใช่เป้าหมายของงานนี้)
+\end{itemize}
+ปัญหาคือ ในกราฟ ค่าเฉลี่ยกระโดดเหมือนกันหมด แต่การรับมือ \textbf{ตรงข้ามกัน}: ราคาขึ้นจริง ``ห้ามแก้'' ส่วนหน่วยเปลี่ยน ``ต้องแก้'' กรณีแรกในงานประเมินเรียกว่า \textbf{hard negative} (ตัวอย่างที่ดูเหมือนปัญหาแต่ไม่ใช่ ใช้ทดสอบว่าเครื่องมือไม่ตื่นตูม)
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+\node[bx,fill=boxy,minimum width=3.6cm] (a) at (0,0) {\textbf{ค่าเฉลี่ยของ} \code{price}\\\textbf{กระโดดเมื่อวันนี้}};
+\node[bx,fill=boxg,minimum width=3.9cm] (b) at (6.3,1.65) {ราคาขึ้นจริง +8\%\\(\textit{ขายของที่แพงขึ้น})};
+\node[bx,fill=boxb,minimum width=3.9cm] (c) at (6.3,0) {ต้นน้ำเปลี่ยนหน่วย $\times$100\\(\textit{ชื่อและชนิดเหมือนเดิม})};
+\node[bx,fill=boxr,minimum width=3.9cm] (d) at (6.3,-1.65) {นิยามเปลี่ยน gross $\to$ net\\(\textit{คูณ 0.93})};
+\foreach \x in {b,c,d} \draw[arr] (a) -- (\x);
+\node[bx,draw=green!50!black,fill=white] at (11.9,1.65) {ห้ามแก้\\= PASS};
+\node[bx,draw=blue!60!black,fill=white] at (11.9,0) {แก้ได้\\= REPAIR};
+\node[bx,draw=red!60!black,fill=white] at (11.9,-1.65) {หยุดและให้คนดู\\= QUARANTINE};
+\foreach \y in {1.65,0,-1.65} \draw[arr] (8.3,\y) -- (10.7,\y);
+\end{tikzpicture}
+\caption{กราฟหน้าตาเดียวกัน แต่สามสาเหตุต้องการปฏิกิริยาต่างกัน (ใช้ ``ป้าย'' ของเรา ส่วนเครื่องมือ E0 มีแค่ผ่าน/ไม่ผ่าน)}
+\end{figure}
+
+\subsection{ตาราง drift ที่เราใช้เป็นกรอบ}
+\begin{center}\small
+\begin{tabular}{@{}p{2.6cm}p{5.6cm}p{6.2cm}@{}}
+\toprule \textbf{กลุ่ม} & \textbf{ตัวอย่าง} & \textbf{สังเกตจากอะไร}\\\midrule
+ไม่อันตราย & เพิ่มคอลัมน์ nullable, ขยายชนิด int$\to$bigint & ดู schema พอ ไม่ควรแจ้งเตือน\\
+โครงสร้าง & ลบคอลัมน์, rename, สลับค่า \code{width}$\leftrightarrow$\code{height} & schema (rename เห็นเป็นลบ+เพิ่ม) หรือต้องดูค่า\\
+ความหมาย & หน่วย, ค.ศ.$\to$พ.ศ., เขตเวลา, recode, NULL$\to-1$ & ต้องดูค่า schema ไม่เปลี่ยน\\
+ซ้อนกัน & rename + หน่วยพร้อมกัน & ยากมาก\\
+ชื่อเดิม ความหมายเปลี่ยน & \code{revenue} จากรวมเป็นสุทธิหลังภาษี & บางกรณี \textbf{ไม่มีสัญญาณในข้อมูลเลย}\\\bottomrule
+\end{tabular}\end{center}
+หมายเหตุจากแหล่ง: การจัดหมวดนี้เป็นของผู้ช่วยที่รวบรวม landscape ไม่ใช่มาตรฐานของวงการ (ยืมคำศัพท์ SMO จากงาน PRISM)
+
+\src{\code{inputs/SCHEMA\_DRIFT\_landscape\_2026-11-18.md} \S3--\S6; \code{e0/RESULTS\_E0.md}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{หลักฐานว่าปัญหามีจริง}
+\subsection{สิ่งที่มี และสิ่งที่ไม่มี (ตรงไปตรงมา)}
+\textbf{สิ่งที่มี}
+\begin{itemize}
+\item Vassiliadis และคณะ (ICDE 2021) ศึกษา 195 โปรเจกต์โอเพนซอร์สที่มีประวัติ schema ข้อค้นพบหลักตาม ledger: \textbf{โปรเจกต์ส่วนใหญ่แทบไม่เปลี่ยน schema เลย} บางกลุ่มเปลี่ยนเป็นช่วง ๆ (landscape เดิมสรุปว่า ``เปลี่ยนเป็นระลอก'' ซึ่ง ledger ตัดสินว่า \textbf{พูดเกิน}) และเป็น schema ของแอปโอเพนซอร์ส ไม่ใช่ pipeline องค์กร ไม่ได้วัดความเสียหายปลายน้ำ
+\item MediaWiki มี 171 เวอร์ชัน schema ในช่วง 4 ปี 7 เดือน (Curino et al., ICEIS 2008) กรณีเดียว เก่า
+\item arXiv 2407.09885 (Yamanaka et al., SBBD 2024): ศึกษาข้อมูลเปิดสำมะโนโรงเรียนบราซิล 12 ปี ใช้ KS test จับคู่คอลัมน์ข้ามเวอร์ชันถูก $\sim$90\% ledger แก้ว่า \textbf{ไม่ใช่ case study ของ pipeline} (ตามที่ landscape เขียน) แต่เป็นข้อมูลจริงที่มีหลายเวอร์ชัน ซึ่งเกี่ยวข้องกับเรามากกว่าที่คิด
+\item บล็อกและชุมชน: ``vendor เปลี่ยนชื่อคอลัมน์เงียบ ๆ'' เป็นเรื่องซ้ำซาก แต่ไม่ใช่งานวิจัย
+\item บล็อก freeCodeCamp (2026-11-13): ทดลองเล่น ๆ ฉีด drift 9 แบบ พบว่า 3 ใน 9 ไม่ทำให้ schema เปลี่ยนเลย (เป็นหลักฐานระดับบล็อก)
+\end{itemize}
+\begin{warnbox}{สิ่งที่ \textbf{ไม่มี}}
+\begin{enumerate}
+\item \textbf{ไม่มีตัวเลขความถี่ที่เชื่อถือได้} ว่าองค์กรจริงเจอ silent drift บ่อยแค่ไหน เสียหายเท่าไร (ช่องว่าง G1 ยังเปิดอยู่ในระดับ search-level)
+\item semantic drift (หน่วย ปฏิทิน นิยาม) มีแต่ตัวอย่างสมมติและเรื่องเล่า ไม่พบชุดข้อมูลสาธารณะที่มีเหตุการณ์จริงพร้อมเฉลย
+\item ตัวเลขจาก vendor (เช่น มีผู้ขายเครื่องมืออ้างว่า 53\% ของกำลังคนองค์กรใหญ่ใช้ดูแล pipeline) \textbf{มีผลประโยชน์ทับซ้อน} เพราะขายเครื่องมือแก้ปัญหานี้ และ ledger ระบุว่า \textbf{ยังไม่ได้ตรวจที่มา} จึงใช้เป็นบริบทได้ ห้ามใช้เป็นหลักฐานหลัก
+\item การค้นงานวิจัยเป็นการค้นมาตรฐาน \textbf{ไม่ใช่ systematic review} ``ไม่พบ'' จึงไม่เท่ากับ ``ไม่มี''
+\end{enumerate}
+\end{warnbox}
+เพราะไม่มีตัวเลขจากโลกจริง เราจึงทำการทดลองเองเพื่อตอบคำถามแคบ ๆ ข้อเดียว: \textbf{เครื่องมือตรวจคุณภาพที่ใช้กันทั่วไปจับ drift เหล่านี้ได้จริงไหม}
+
+\subsection{การทดลอง E0 ของเรา}\label{sec:e0}
+\textbf{คำถาม}: ถ้าเราฉีด drift 9 แบบเข้าข้อมูลร้านค้าสมมติ เครื่องมือยอดนิยมจะร้อง (loud) หรือผ่านเงียบ (silent)?
+
+\textbf{วิธี}: สร้างข้อมูลคำสั่งซื้อสังเคราะห์ 60{,}000 แถวต่อชุด; เขียนชุดกฎตรวจสามระดับ แล้วฟิกซ์เกณฑ์ไว้ \textbf{ก่อนรัน} (บันทึกใน protocol); ใช้ข้อมูล seed 11 สอบเทียบกฎ แล้วฉีด drift ลงข้อมูล seed 12; รัน GE, dbt tests, Soda, pandera
+\begin{itemize}
+\item \textbf{S1 ``ทั่วไป''}: กฎพื้นฐานที่ทีมทั่วไปเขียน (ช่วงของค่า, accepted values, key ไม่ว่าง)
+\item \textbf{S3 ``ละเอียด''}: วิศวกรที่ระวังมาก (เช็ก schema ตรงเป๊ะ, สัดส่วน NULL, ช่วงวันที่, กระทบยอดรายได้) ถือเป็น ``เพดานในแง่ดี''
+\item \textbf{profiler}: pandera ที่ infer กฎจากข้อมูลเก่า และ GE-prof (วิธีแบบ profiler ที่เราเลียนแบบเอง ไม่ใช่เอาต์พุตของเครื่องมือจริง เพราะ GE รุ่น 1.25.0 ไม่มี profiler)
+\end{itemize}
+นอกจากนี้ใส่ \textbf{การเปลี่ยนจริงที่ห้ามแจ้งเตือน} 2 แบบ: H1 ราคาขึ้นจริง 8\% และ H2 ยอดขายโต 30\%
+
+\begin{figure}[H]\centering
+\input{figs/e0_heatmap.tex}
+\caption{ผล E0 ทุกเซลล์ แดง = \textbf{ผ่านเงียบ} (drift แต่เครื่องมือไม่เตือน), เขียว = จับได้ หรือ (แถว H) ผ่านถูกต้อง, ส้ม = เตือนผิด (false alarm) บนการเปลี่ยนจริง, เหลือง = tool error (pipeline หยุด แต่ไม่ได้วินิจฉัย) ``aggregate ผิด'' = ยอดรวมของรายงานต่างจากของจริงกี่ \%}
+\end{figure}
+
+\textbf{อ่านผล} (นับเฉพาะ drift D1--D9)
+\begin{center}\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule ชุดตรวจ & ผ่านเงียบ (silent) & ร้อง/พัง & เงียบและ aggregate ผิดเกิน 1\% & เตือนผิดบน H1,H2\\\midrule
+GE / dbt / Soda แบบ S1 (ทั่วไป) & 6 จาก 9 & 3 & 4 & 0 จาก 2\\
+GE / dbt / Soda แบบ S3 (ละเอียด) & 2 จาก 9 & 7 & 1 & 1 จาก 2 (H2)\\
+pandera (profiler) & 2 จาก 9 & 7 & 2 & 2 จาก 2\\
+GE-prof (profiler เลียนแบบ) & 3 จาก 9 & 6 & 3 & 1 จาก 2 (H2)\\\bottomrule
+\end{tabular}\end{center}
+\textit{ตารางย่อรวมสามเครื่องมือในกลุ่มเดียวกัน (ตัวเลขเท่ากันทั้งสามเครื่องมือ; คอลัมน์ ``ร้อง/พัง'' นับ tool error ที่ทำให้ pipeline หยุดรวมไปด้วย)}
+
+\textbf{ข้อสรุป 3 ข้อ}
+\begin{enumerate}
+\item \textbf{ชุดตรวจทั่วไป (S1) ผ่านเงียบ 6 จาก 9 แบบ และ 4 แบบในนั้น ยอดรวมผิดจริง}: rename (ยอด $-100\%$), CE$\to$BE ($-100\%$), rename+หน่วย ($-100\%$), gross$\to$net ($-7\%$) สาเหตุหลักคือ vacuous pass ของคอลัมน์ที่กลายเป็น NULL
+\item \textbf{ชุดละเอียด (S3) ยังพลาด 2 จาก 9}: gross$\to$net (ยอดลด 7\% อยู่ในแถบกระทบยอด $\pm20\%$ จึงผ่าน) และสลับ \code{width}$\leftrightarrow$\code{height} (ทั้งคู่ยังอยู่ในช่วงกว้าง ๆ)
+\item \textbf{เครื่องมือที่ไวขึ้นจะเตือนผิดกับการเปลี่ยนจริง}: pandera เตือนทั้ง H1 และ H2; S3 เตือน H2 เพราะกฎกระทบยอดรายได้ ไม่มีชุดตรวจใดแยก ``drift'' ออกจาก ``การเปลี่ยนจริง'' ได้เพราะออกแบบมาให้ร้องเมื่อ ``ค่าออกนอกช่วงที่เคยเห็น'' กลไกเดียวกันที่จับ D2/D3/D9 ก็ร้องใส่ H1/H2
+\end{enumerate}
+
+\begin{warnbox}{ข้อจำกัดของ E0 (ต้องพูดทุกครั้งที่อ้างผลนี้)}
+\begin{itemize}
+\item \textbf{ข้อมูลสังเคราะห์} 1 ชุด ไม่ใช่ pipeline จริง ใช้เป็น \textit{แรงจูงใจ} เท่านั้น ถ้าจะเข้าเปเปอร์ต้องทำซ้ำบนข้อมูลจริง
+\item \textbf{รันครั้งเดียวต่อเซลล์} (ผลกำหนดแน่นอนจาก seed ไม่มีความแปรปรวนจากการสุ่ม แต่ก็ไม่มี seed หลายชุด)
+\item กฎเขียนโดยเรา (เกณฑ์ล็อกก่อนรัน) วิศวกรคนอื่นอาจเขียนต่างไป
+\item แต่ละเซลล์เป็นผ่าน/ไม่ผ่านแบบสองค่า (ร้องถ้ามี check ใดข้อเดียวร้อง)
+\item หลังรอบรันแรกมีการแก้ harness 6 จุด (เปิดเผยแล้ว ไม่มีจุดไหนเปลี่ยนเกณฑ์)
+\item GE รันบน pandas ไม่ใช่ SQL; D4 ใน dbt/Soda เกิด ERROR เพราะ DuckDB ไม่ยอมเทียบ 'paid' กับตัวเลข ซึ่งเป็นพฤติกรรมเฉพาะเครื่องมือ
+\end{itemize}
+\end{warnbox}
+\src{\code{e0/RESULTS\_E0.md}, \code{e0/RESULTS\_TABLES.md}; \code{evidence/EVIDENCE\_LEDGER.md} (แถว 6, 15, ส่วน B); landscape \S7}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{คนอื่นทำอะไรไปแล้ว}
+ข้อมูลในหัวข้อนี้มาจาก landscape ที่ผ่านการตรวจใน ledger (ส่วนใหญ่ตรวจระดับ abstract/metadata) และ novelty audit (อ่านฉบับเต็มของ Affidavit, Explain-Da-V, TDE) รายละเอียดการอ้างอิงอยู่ท้ายเล่ม
+
+\subsection{เครื่องมือตรวจคุณภาพข้อมูล (detection)}
+\begin{longtable}{@{}p{3.6cm}p{5.6cm}p{5.4cm}@{}}
+\toprule \textbf{งาน} & \textbf{ทำอะไร} & \textbf{ไม่ทำอะไร}\\\midrule\endhead
+Great Expectations, Soda, dbt tests & ตรวจกฎที่คนเขียน & ตรวจอย่างเดียว ไม่แก้; ผูกชื่อคอลัมน์; vacuous pass (E0 วัดแล้ว)\\
+Deequ (PVLDB 2018) & เมตริกคุณภาพเป็น aggregation, เสนอกฎอัตโนมัติ, ติดตามตามเวลา & ตรวจ ไม่ตัดสินการแก้\\
+TFDV (SysML 2019) & เทียบ schema และการกระจายของค่า & แจ้งว่า ``เปลี่ยน'' ไม่บอกว่า ``เปลี่ยนเพราะอะไร''\\
+Auto-Validate by History, AVH (KDD 2023, arXiv 2306.02421) & ตรวจจับจากประวัติ pipeline 2{,}000 อัน พร้อมการรับประกัน precision (ของการแจ้งเตือน) & ledger ชี้ว่าที่ landscape บอก ``ปิดช่องตรวจจับเกือบหมด'' \textbf{พูดเกิน} เป็นข้อมูลภายใน Microsoft; ไม่ได้แยก rename/หน่วย ไม่แก้\\
+Failing Loudly (NeurIPS 2019) & เปรียบเทียบวิธีตรวจ dataset shift & ตรวจ shift ไม่แยกว่าเป็น drift หรือความเปลี่ยนจริง\\\bottomrule
+\end{longtable}
+หมายเหตุ: ledger พบว่า GX Cloud มีฟีเจอร์ตรวจ schema เปลี่ยนอัตโนมัติ (จากบล็อกของ vendor เอง รายละเอียดยังไม่ตรวจ) ดังนั้นการเปลี่ยนเชิงโครงสร้างอาจถูกจับได้แล้ว ช่องว่างจริงอยู่ที่ฝั่ง \textbf{ความหมาย}
+
+\subsection{การจับคู่ schema (schema matching)}
+\textbf{ทำอะไร}: หาว่าคอลัมน์ไหนของเวอร์ชันเก่าคือคอลัมน์ไหนของเวอร์ชันใหม่ เช่น Cupid, COMA, Similarity Flooding, distribution-based matching (Zhang et al. SIGMOD 2011), Valentine (ICDE 2021, arXiv 2010.07386; ชุดทดสอบที่ ``ปลอมข้อมูลพร้อมเฉลย''), และ KS-test matching ของ arXiv 2407.09885 (ถูก $\sim$90\%) \textbf{ไม่ทำอะไร}: ให้คู่พร้อมคะแนน แต่ไม่รู้ว่าค่าถูกแปลงอย่างไร (หน่วย) และไม่มีกติกา ``งดตัดสินเมื่อไม่แน่ใจ''
+
+\subsection{อธิบายความต่างระหว่างสองเวอร์ชัน}
+นี่คือ \textbf{งานที่ใกล้เราที่สุด} และ novelty audit ยืนยันว่าเป็นของจริง
+\begin{itemize}
+\item \textbf{Affidavit} (Fink, Meilicke, Stuckenschmidt, EDBT 2020): อธิบายความต่างระหว่างสอง snapshot ของตารางเดียว ด้วยการ \textit{เรียนรู้ฟังก์ชันแปลงค่า} (เช่น หารด้วย 1000, แทนที่วันที่, map ค่า) ทนต่อแถวที่เพิ่ม/ลบ/มี noise เลือกคำอธิบายที่ ``สั้นที่สุด'' (MDL) \textbf{ไม่ทำ}: ไม่มีผลลัพธ์แบบ ``ปฏิเสธ'', ไม่ให้ชุดคำอธิบายที่ยังเป็นไปได้, ไม่มีขอบเขตอัตราแก้ผิด; ทดสอบบนการแปลงสังเคราะห์ ผู้เขียนเองระบุว่า ``โดยทั่วไปเป็นไปไม่ได้ที่จะแน่ใจว่าคำอธิบายไหนถูก''
+\item \textbf{Explain-Da-V} (Shraga \& Miller, arXiv 2301.13095): อธิบายการเปลี่ยนระหว่างเวอร์ชันข้อมูลด้วยการแปลง (ตัวเลข: linear regression, หมวดหมู่: decision tree) \textbf{สมมติว่าจับคู่คอลัมน์และแถวได้แล้ว} (ตรงกับ ``paired witnesses'' ของเรา) ชุดทดสอบ 342 เวอร์ชัน 1{,}702 การเปลี่ยน แต่เป็นการเปลี่ยนที่สร้างขึ้น \textbf{ไม่ทำ}: ไม่ปฏิเสธ, ไม่มี certificate ความไม่กำกวม, ไม่มีโมเดลการแก้ไขตามธรรมชาติ, ไม่รัน query ปลายน้ำซ้ำ, ไม่ให้ขอบเขตอัตราผิด
+\item งานข้างเคียง: TDE (SIGMOD 2018) ค้นโปรแกรมแปลงจากตัวอย่าง input/output ครอบคลุม unit conversion; Data-Diff theory (arXiv 1801.06258) หา UPDATE script สั้นที่สุดที่แปลงเวอร์ชันหนึ่งเป็นอีกเวอร์ชัน; Datafold Data Diff เทียบค่าระดับแถว ไม่เดาว่าแปลงอย่างไร
+\end{itemize}
+
+\subsection{Self-healing และ agentic pipeline}
+\begin{itemize}
+\item \textbf{AegisFlow} (arXiv 2610.06971, ต.ค. 2026): ระบบที่ใกล้ที่สุด ใช้ LLM เขียน patch แก้ pipeline แล้วทดสอบด้วย shadow replay; รายงาน patch สำเร็จ \textbf{92\%} และในสถานการณ์ unit drift สำเร็จ 91\% แต่ \textbf{3\% ถอยหลัง (regression) เพราะแปลงหน่วยผิด} (เช่น คูณแทนหาร) \textbf{ข้อจำกัด}: ข้อมูลเป็นของบริษัทผู้เขียน ไม่เปิดสาธารณะ (200 ไซต์ค้าปลีก 90 วัน), patch เป็น \textit{โค้ด} ที่ LLM เขียน, ไม่มีการรับประกันทางสถิติ, ผสมงาน scraping เว็บกับงานข้อมูล, ledger อ่านฉบับเต็มแบบหยาบ (ยืนยันจำนวนรอบทดลองไม่ได้) AegisFlow ทำให้ข้ออ้างเดิมที่ว่า ``ไม่มีใครวัดอัตราแก้ผิด'' \textbf{ใช้ไม่ได้อีกแล้ว}
+\item Kirubakaran et al. (arXiv 2512.23737, ลงวารสาร IJCST): agent ภายใต้ governance ลดเวลาฟื้นตัว ``\textit{สูงสุด}'' 45\% (landscape ตัดคำว่า ``สูงสุด'' ทิ้ง) ลดการแทรกแซงมือเกิน 70\% วัดเวลา/แรงคน; ไม่ทราบว่าวัดความถูกต้องของการแก้หรือไม่ (ฉบับเต็มยังไม่ได้อ่าน)
+\item Eshun et al. (arXiv 2608.01955): สถาปัตยกรรมอ้างอิง monitor $\to$ diagnose $\to$ policy check $\to$ approve $\to$ repair $\to$ verify ช่องว่างตามผู้เขียนคือ ``สถาปัตยกรรม'' ขั้น verify รอคนอนุมัติ
+\item สิทธิบัตร US 12147395 (Oracle, ยื่น 2019, ออกสิทธิ 2024-11-19): แก้อัตโนมัติด้วย ``pipeline rules'' ที่กำหนดไว้ต่อการเปลี่ยนแต่ละแบบ แล้วตรวจสอบ เป็น prior art ของคำว่า ``self-correcting''
+\item ข้อสังเกตของ landscape: วงจร ตรวจ$\to$วินิจฉัย$\to$แก้$\to$ตรวจสอบ เป็นสถาปัตยกรรมที่ยอมรับแล้ว การอ้างว่า ``self-healing'' อย่างเดียวจึงไม่ใหม่
+\end{itemize}
+
+\subsection{ทฤษฎี schema evolution}
+\begin{itemize}
+\item \textbf{PRISM} (Curino, Moon, Zaniolo, PVLDB 2008): ชุดคำสั่งเปลี่ยน schema (SMO: ADD/DROP/RENAME COLUMN ฯลฯ) พร้อมเขียน query ใหม่ตามการเปลี่ยน โดย DBA เป็นผู้ระบุการเปลี่ยน ไม่ได้เดา (ส่วน ``ผู้ระบุ'' ledger ยังตรวจจากเนื้อหาจริงไม่ได้ ตรวจแค่ metadata) \textbf{PRISM++}: ledger ยืนยันว่าตีพิมพ์ \textbf{PVLDB 4(2) พฤศจิกายน 2010} (ไม่ใช่ 2011)
+\item \textbf{Hecataeus} และ Manousis--Vassiliadis--Papastefanatos: กราฟ schema/query ประเมินผลกระทบ + policy ที่นักออกแบบเขียนล่วงหน้า; การเปลี่ยนต้นทาง ``ถูกประกาศเข้ามา'' ไม่เน้น semantic ไม่วัดความถูกต้องเป็นตัวเลข (ชื่อวารสาร JoDS 2015 ของ Manousis ledger แก้เป็น ``Impact Analysis and Policy-Conforming Rewriting of Evolving Data-Intensive Ecosystems'')
+\item ด้านสถิติ: Learn-then-Test (Annals of Applied Statistics 2025), Conformal Data Cleaning (AISTATS 2024), RTS (arXiv 2501.10858 text-to-SQL ที่ ``งดตอบ'') เป็นเทคนิคทั่วไปที่เรายืมได้ แต่ audit ไม่พบใครใช้ \textbf{จำกัดอัตราการแก้ผิดของ transform ในกรณี schema drift}
+\end{itemize}
+
+\begin{exbox}{สรุปเปรียบเทียบสั้น ๆ}
+\small\begin{tabular}{@{}p{3.8cm}p{3cm}p{3cm}p{3.2cm}@{}}
+\toprule & ตรวจจับ & อธิบายว่าเปลี่ยนอะไร & ตัดสินว่าแก้ได้ปลอดภัย\\\midrule
+GE / Soda / dbt & ใช่ (ตามกฎ) & ไม่ & ไม่\\
+AVH / TFDV & ใช่ & ไม่ & ไม่\\
+Valentine ฯลฯ & ไม่ใช่งานตรวจ & จับคู่คอลัมน์ & ไม่\\
+Affidavit / Explain-Da-V & ไม่ใช่งานตรวจ & \textbf{ใช่} (คำตอบเดียว) & ไม่ปฏิเสธ ไม่ให้ขอบเขต\\
+AegisFlow & ใช่ & ใช่ (LLM) & มี shadow replay แต่ไม่มีเงื่อนไขรับรอง ข้อมูลส่วนตัว\\\bottomrule
+\end{tabular}
+\end{exbox}
+\src{\code{evidence/EVIDENCE\_LEDGER.md} ตาราง A และ B; \code{reviews/NOVELTY\_AUDIT\_2026-11-18.md} \S1--\S3; landscape \S8--\S9}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{ช่องว่างที่ยังเหลือหลัง audit}
+landscape ของเพื่อนเสนอช่องว่าง G1--G12 ledger ตรวจแล้วว่าหลายข้อ \textbf{แคบลง} ส่วน novelty audit ตรวจแนวทางของเรา ผลคือ
+
+\subsection{สถานะช่องว่าง (ระดับ search-level ทั้งหมด)}
+\begin{center}\small
+\begin{tabular}{@{}p{3.9cm}p{10.4cm}@{}}
+\toprule \textbf{ช่องว่าง} & \textbf{สถานะหลังตรวจ}\\\midrule
+G1 ความถี่/ความเสียหายจริง & ยังเปิด ไม่พบข้อมูลวิชาการ\\
+G2 benchmark ของ semantic drift & แคบลงด้วย 2407.09885 (ข้อมูลเปิด 12 ปีจริง) และ EvoSchema 2603.10697 (แต่เป็น NL2SQL) ยังไม่พบ benchmark ของหน่วย/เขตเวลา/ตัวแทน NULL\\
+G3 อัตราแก้ผิดของการแก้อัตโนมัติ & \textbf{แคบลงด้วย AegisFlow} (วัดแล้ว แต่ข้อมูลส่วนตัว ไม่มีการรับประกัน) ยังไม่มี benchmark สาธารณะ\\
+G4 พิสูจน์ว่าการแก้ถูกเมื่อไม่มีเฉลย & ยังเปิด\\
+G5 ขอบเขตความเสี่ยงทางสถิติของการแก้/กัก & ยังเปิด conformal ถูกใช้แต่ใน text-to-SQL\\
+G6 แยก drift จริงจากการเปลี่ยนตามความจริง & ยังเปิด มีแต่ระดับบล็อก\\
+G7 อัตราที่ check มาตรฐานผ่านเงียบ & \textbf{เราวัดเองแล้วด้วย E0} (สังเคราะห์) ยังไม่ใช่ข้อมูลจริง\\
+G11 data contract เชิงวิชาการ & ``มีแต่บล็อก'' ไม่จริงแล้ว: มีงาน arXiv 2025--26 หลายชิ้น\\\bottomrule
+\end{tabular}\end{center}
+
+\subsection{สิ่งที่ยังเป็นของเรา (หลัง audit)}
+novelty audit สรุปว่า ส่วน \textbf{การหาว่าเปลี่ยนอะไร (fit)} \textbf{ไม่ใช่ของใหม่} (Affidavit, Explain-Da-V, TDE) สิ่งที่เหลือ (แต่ละอย่างบาง ต้องรวมกัน) คือ
+\begin{enumerate}
+\item \textbf{สัญญาความปลอดภัย (safety contract)}: แก้อัตโนมัติเฉพาะเมื่อคำอธิบายเป็น \textit{คำตอบเดียว} ในมุมที่ query ปลายน้ำที่ลงทะเบียนมองเห็น ไม่งั้น ``ปฏิเสธ'' และบอกชุดคำอธิบายที่ยังเป็นไปได้
+\item \textbf{โมเดลการแก้ไขตามธรรมชาติ}: ใช้ประวัติหาว่าข้อเท็จจริงเดิมถูกแก้ไขโดยชอบได้บ่อยแค่ไหน (เช่น คืนเงิน, ปรับตัวเลขย้อนหลัง) จะได้ไม่เหมารวมว่าเป็น drift
+\item \textbf{อัตราแก้ผิดที่วัดได้ พร้อมขอบเขตและส่วนที่ยังควบคุมไม่ได้} (drift นอกชุดการแปลงที่เรากำหนด)
+\item \textbf{benchmark ที่ใช้การแก้ไขข้อมูลจริงเป็น ``กรณีที่ห้ามแก้''} (hard negatives) แล้วฉีด drift ลงไป (ยังเป็นระดับ search-level)
+\end{enumerate}
+
+\begin{warnbox}{สิ่งที่เรา \textbf{ห้ามอ้าง}}
+\begin{itemize}
+\item ว่า ``เราเป็นคนแรกที่อธิบายหรือแก้ความต่างของข้อมูลด้วย transform'' (Affidavit, Explain-Da-V, TDE ทำแล้ว)
+\item ว่า fit แบบ median ratio / Theil-Sen / contingency table / นับ conflict เป็นของใหม่
+\item ว่า ``เราเป็นคนแรกที่วัดอัตราแก้ผิด'' (AegisFlow วัดแล้ว: 3\%)
+\item ว่าตรวจจับได้ดีกว่า AVH/TFDV/Deequ (เราไม่ได้ทำงานตรวจจับ)
+\item ว่ารู้ความถี่หรือความเสียหายของ silent drift ในอุตสาหกรรม (G1 ยังเปิด)
+\item ว่า Clopper--Pearson / LTT / conformal เป็นของใหม่ และอย่าพูดว่า ``ไม่มี conformal ใน data cleaning'' (มี Conformal Data Cleaning, AISTATS 2024) ให้พูดว่า ``ไม่พบใครจำกัดอัตราแก้ transform ผิด''
+\item ว่า ``เทียบเท่าตามที่ผู้บริโภคมองเห็น'' (Q-equivalence) เป็นไอเดียต้นฉบับโดยไม่อ้างทฤษฎี data exchange / quasi-inverse
+\item ว่า ``ปลอดภัย'' ครอบคลุม drift นอกชุดการแปลงของเรา หรือ drift ที่ข้อมูลไม่มีสัญญาณเลย
+\end{itemize}
+\end{warnbox}
+\src{\code{evidence/EVIDENCE\_LEDGER.md} ตาราง C; \code{reviews/NOVELTY\_AUDIT\_2026-11-18.md} \S6; \code{FABLE\_DESIGN.md} \S1}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{แนวทางของเรา: \code{dcert}}
+\textbf{หนึ่งประโยค}: \code{dcert} เป็น ``ด่านตรวจ'' ระหว่างข้อมูลสองชุด มันบอกว่า \textit{เปลี่ยนอะไร}, \textbf{แก้ให้อัตโนมัติเฉพาะเมื่อคำอธิบายนั้นเป็นอย่างเดียวที่ query ปลายน้ำจะแยกแยะได้}, ไม่งั้นกักไว้พร้อมรายการคำอธิบายที่ยังเป็นไปได้ และปล่อยการเปลี่ยนตามธุรกิจจริงผ่านไป
+
+\subsection{สามคำตอบ}
+\begin{figure}[H]\centering
+\begin{tikzpicture}[node distance=6mm]
+\node[bx,fill=boxy,text width=2.7cm] (in) {\textbf{ข้อมูลเข้า}\\ชุดอ้างอิง $R$ (เก่า)\\ชุดใหม่ $N$\\key, query ปลายน้ำ, ประวัติ};
+\node[bx,fill=boxb,text width=2.5cm,right=of in] (h) {\textbf{สร้างสมมติฐาน}\\ชื่อคอลัมน์จับคู่ใหม่ + การแปลงค่า (หน่วย ปี รหัส)};
+\node[bx,fill=boxb,text width=2.5cm,right=of h] (c) {\textbf{รับรอง (certify)}\\หลักฐานคู่ \\ตรวจสัญญาความปลอดภัย};
+\node[bx,fill=boxg,text width=2.3cm,above right=2mm and 9mm of c] (p) {\textbf{PASS}\\ปล่อยผ่าน};
+\node[bx,fill=boxb,text width=2.3cm,right=9mm of c] (r) {\textbf{REPAIR}\\แก้ด้วย SQL view};
+\node[bx,fill=boxr,text width=2.3cm,below right=2mm and 9mm of c] (q) {\textbf{QUARANTINE}\\กัก + บอกทางเลือกที่เหลือ};
+\draw[arr] (in)--(h); \draw[arr] (h)--(c);
+\draw[arr] (c)--(p); \draw[arr] (c)--(r); \draw[arr] (c)--(q);
+\end{tikzpicture}
+\caption{กระบวนการของ \code{dcert}: ข้อมูลเข้า $\to$ สมมติฐาน $\to$ รับรอง $\to$ หนึ่งในสามคำตอบ}
+\end{figure}
+\begin{itemize}
+\item \textbf{PASS}: ไม่มีหลักฐานว่า ``รูปแบบการแทนค่า'' เปลี่ยน ส่วนที่ต่างถือเป็นการเปลี่ยนตามธุรกิจ ปล่อยผ่าน
+\item \textbf{REPAIR}: ไม่ใช่ identity แต่รู้แน่ว่าเปลี่ยนแบบเดียวเท่านั้น (ในมุมของ query ที่ลงทะเบียน) \code{dcert} สร้าง \code{repair.sql} (view ที่แปลงกลับเป็นชื่อและหน่วยเดิม)
+\item \textbf{QUARANTINE}: ทุกกรณีที่เหลือ ``เสมอเท่ากับปฏิเสธ'' (ไม่โยนเหรียญ) พร้อมแจ้งสมมติฐานที่ยังเป็นไปได้ หรือ ``ไม่มีการแปลงในชุดของเราที่อธิบายได้''
+\end{itemize}
+
+\subsection{ตัวอย่างทำงานจริง (ตั้งใจให้เป็นผลจากแผน ยังไม่ได้รันจริง)}
+\begin{center}\small
+\begin{tabular}{@{}p{3.3cm}p{5cm}p{2.1cm}p{4cm}@{}}
+\toprule \textbf{เหตุการณ์ (E0)} & \textbf{หลักฐานที่ \code{dcert} เห็น} & \textbf{คำตอบ} & \textbf{สิ่งที่เกิดต่อ}\\\midrule
+D8 rename + บาท$\to$สตางค์ & แถวเก่าและใหม่ที่จับด้วย key ได้ ค่าใน \code{unit\_price\_satang} = 100 $\times$ \code{price} ทุกแถว และไม่มีคอลัมน์อื่นอธิบายได้ & \textbf{REPAIR} & view ที่ตั้งชื่อ \code{price} กลับมา และหาร 100; รายงานยอดรวมตรงกับข้อมูลสะอาดเป๊ะ\\
+D9 gross$\to$net (คูณ 0.93) & แถวเก่าทุกแถวเปลี่ยนด้วยตัวคูณเดียวกัน 0.93 ซึ่งไม่ใช่หน่วยที่รู้จัก & \textbf{QUARANTINE} & รายงานว่า ``ตัวคูณสม่ำเสมอ 0.93 บนข้อเท็จจริงที่ส่งมาแล้ว ไม่ใช่หน่วยที่รู้จัก'' ไม่แก้เอง (เป็นการเปลี่ยนนิยาม)\\
+H1 ราคาขึ้นจริง +8\% & แถวเก่าไม่เปลี่ยน; การขึ้นราคาอยู่ในแถวใหม่ซึ่งไม่ถูกใช้อนุมาน & \textbf{PASS} & ไม่เตือน ปล่อยผ่าน\\\bottomrule
+\end{tabular}\end{center}
+สังเกตว่าทั้งสามกรณีให้ค่าเฉลี่ยกระโดดเหมือนกัน แต่ \code{dcert} แยกออก เพราะดู \textbf{แถวเดิมที่ปรากฏทั้งสองครั้ง} ไม่ดูค่าเฉลี่ยของข้อมูลใหม่
+
+\subsection{มันรับรองได้อย่างไร (แนวคิด)}
+\textbf{ไอเดียหลัก 1: witness (พยาน) จับคู่ด้วย key}\quad ถ้าเรามีแถวเดียวกัน (เช่น \code{order\_id = 1001}) ทั้งในชุดเก่าและชุดใหม่ เราเทียบค่าแถวต่อแถวได้ว่า ``ค่าเดิม $x$ กลายเป็นค่าใหม่ $y$ ได้อย่างไร'' แถวที่เพิ่มใหม่ (ยอดโต +30\% ราคาใหม่ +8\%) \textbf{ไม่ถูกนำมาใช้อนุมาน} จึงตัดตัวแปรกวนออก เหมือนเทียบ ``ชุดตัวอย่างเดียวกัน'' ก่อน-หลัง แทนเทียบ ``ลูกค้ากลุ่มใหม่'' กับ ``กลุ่มเก่า''
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+\node[font=\small\bfseries] at (0,2.1) {ชุดเก่า $R$};
+\node[font=\small\bfseries] at (7,2.1) {ชุดใหม่ $N$};
+\foreach \i/\k/\x in {0/1001/100,1/1002/250,2/1003/80}{
+ \node[draw,minimum width=3.2cm,minimum height=0.5cm,fill=boxy,font=\footnotesize] (a\i) at (0,1.5-0.55*\i) {id=\k \quad price=\x};
+ \node[draw,minimum width=3.9cm,minimum height=0.5cm,fill=boxy,font=\footnotesize] (b\i) at (7,1.5-0.55*\i) {id=\k \quad unit\_price\_satang=\the\numexpr\x*100\relax};
+ \draw[arr,blue!60!black] (a\i) -- (b\i);}
+\node[draw,dashed,minimum width=3.9cm,minimum height=0.5cm,fill=black!8,font=\footnotesize] at (7,-0.3) {id=2001 (แถวใหม่ ไม่ใช้อนุมาน)};
+\node[lbl,blue!60!black] at (3.5,-1.0) {ทุกคู่ตรงกับ ``ค่าใหม่ = 100 $\times$ ค่าเก่า'' และ ``ชื่อเปลี่ยน''};
+\end{tikzpicture}
+\caption{witness: แถวเดียวกันที่ปรากฏทั้งสองชุด ใช้หา ``การแปลง'' ที่เกิดขึ้น}
+\end{figure}
+
+\textbf{ไอเดียหลัก 2: ชุดการแปลงที่กำหนดไว้ (transform algebra)}\quad \code{dcert} ไม่เดามั่ว มันลองเฉพาะการแปลงชนิดที่รู้จัก: คูณ/บวกตัวเลข ($c\cdot x + b$ มีชุดชื่อหน่วยที่รู้จัก เช่น 100, 1000, 60), เลื่อนปี (543), เลื่อนเขตเวลา, แปลงรหัสหมวดหมู่แบบหนึ่งต่อหนึ่ง, NULL$\leftrightarrow$ค่าพิเศษ (sentinel), สลับคอลัมน์, เปลี่ยนชื่อ (rename + หน่วยจัดเป็นสองปัจจัยแยกกัน) \textbf{drift นอกชุดนี้ ระบบรับรองไม่ได้} (รายงานตรง ๆ ว่าเป็นส่วนที่ควบคุมทางสถิติไม่ได้)
+
+\textbf{ไอเดียหลัก 3: สัญญาความปลอดภัย (safety contract)}\quad การแก้จะถูกรับรองก็ต่อเมื่อครบทุกข้อ (แบบเข้าใจง่าย)
+\begin{enumerate}
+\item \textbf{อธิบายหลักฐานได้เกือบหมด}: สัดส่วนแถวที่ตรงไม่ต่ำกว่า $1-\rho^{+}$ โดย $\rho^{+}$ คือ \textit{ขอบบนของอัตราที่ข้อเท็จจริงเดิมถูกแก้ไขตามธรรมชาติ} ที่เรียนจากประวัติ (mutation envelope) ถ้าไม่มีประวัติ $\rho^{+}=0$ คือเข้มที่สุด
+\item \textbf{หลักฐานพอ (coverage)}: จำนวน witness มากพอ ค่าที่ต่างกันพอ รหัสเก่าทุกตัวต้องเคยเห็น
+\item \textbf{คำตอบเดียว (uniqueness)}: ไม่มีสมมติฐานอื่นที่ให้ผลต่างกันบน query ที่ลงทะเบียนไว้ (ถ้ามีสองคำตอบที่ ``ปลายน้ำแยกไม่ออก'' ก็ไม่เป็นไร)
+\item \textbf{แปลงกลับแล้วไม่เสียข้อมูล} (ความคลาดเคลื่อนจากการปัดเศษน้อยกว่าครึ่งหน่วยของค่าอ้างอิง)
+\item \textbf{ทดสอบซ้ำ (replay)}: รัน query ปลายน้ำบนข้อมูลเดิม และบนข้อมูลที่แก้แล้ว ต้องได้เท่ากัน (ใช้เลขทศนิยมแม่นยำ ไม่ใช่ float ทั่วไป)
+\end{enumerate}
+ตัวอย่างเงื่อนไขที่ใช้คิดจำนวนพยาน: ถ้า 0 แถวไม่ตรงจาก $m$ แถว ขอบบนของสัดส่วนแถวที่ ``ไม่ได้ทำตามการแปลงนี้'' คือ $1-\delta^{1/m}$ (Clopper--Pearson ที่ $\delta = 0.05$) $m=299$ ให้ราว 1\%; $m=2994$ ให้ราว 0.1\% (ใช้ได้ภายใต้สมมติฐานว่า witness เป็นตัวแทนที่ไม่เอนเอียงของแถวทั้งหมด)
+
+\textbf{ลำดับหลักฐาน} (เอกสารต้นฉบับเรียก tier A, C, B ตามลำดับ): ขั้น 1 witness จับคู่ $\to$ ถ้าไม่มี ขั้น 2 กฎความสัมพันธ์ข้ามคอลัมน์ (เช่น ยอดรวม = ผลรวมของส่วนประกอบ) ที่เรียนจากประวัติ $\to$ ถ้าไม่มี ขั้น 3 ดูแค่การกระจายของค่า แต่ทำได้เฉพาะการเปลี่ยนใหญ่ชัด (x100, +543 ปี) การเปลี่ยนขนาดเล็ก เช่น 0.93 \textbf{แยกไม่ได้} จาก ``ราคาขึ้นตามจริง 8\%'' ด้วยการดูการกระจายค่าอย่างเดียว (นี่คือข้อสรุปเชิงทฤษฎีในดีไซน์ของ Fable ยังไม่ได้พิสูจน์ในโค้ด)
+
+\subsection{สถาปัตยกรรม Rust + DuckDB}
+\begin{itemize}
+\item \textbf{DuckDB} (ผ่าน \code{duckdb-rs}) ทำ join ของ witness, อ่าน Parquet/CSV/Postgres และรัน query ซ้ำ; \textbf{Arrow} เป็นรูปแบบข้อมูลในหน่วยความจำ
+\item workspace Rust แบ่งเป็น crate: \code{dc-core} (ชนิดการแปลง สมมติฐาน certificate), \code{dc-io} (DuckDB, key, join), \code{dc-sketch} (เลขแม่นยำ สถิติสรุป), \code{dc-propose} (ตัวเสนอสมมติฐาน), \code{dc-certify} (ตรวจสัญญา), \code{dc-replay} (query ซ้ำ + view), \code{dc-report}, \code{dc-cli}, \code{dc-bench}
+\item Python ใช้แค่ที่เหมาะ: baseline (GE/dbt/Soda/pandera, Explain-Da-V), กราฟ, ตัวห่อ dbt/Airflow ที่เรียก binary
+\item มี \code{Proposer} interface: ตัวเสนอสมมติฐานจากภายนอก (Explain-Da-V, LLM, คน) ส่งเข้ามาได้ แต่ \textbf{ทุกข้อเสนอไม่ถูกเชื่อจนกว่าจะผ่านการรับรอง}
+\item Rust เป็น ``ผลงานวิศวกรรมและเรื่องความเร็ว'' ไม่ใช่ข้ออ้างทางวิทยาศาสตร์ (คำของดีไซน์เอง)
+\end{itemize}
+
+\subsection{ใช้งานอย่างไร}
+\begin{itemize}
+\item \textbf{CLI}: \code{dcert check --ref R --new N [--key k] [--queries q/*.sql] [--history dir]}, \code{apply}, \code{ack}, \code{report}, \code{bench}; รหัสออก 0=PASS, 10=REPAIR, 20=QUARANTINE, 2=error
+\item \textbf{dbt}: hook/package ที่เรียก CLI แล้วชี้โมเดลไปที่ repaired view (กลไกของ hook ยังไม่ยืนยัน)
+\item \textbf{GitHub Action}: รัน \code{dcert check} บน snapshot ใน CI โพสต์รายงานเป็นความเห็นบน PR และล้มเมื่อ QUARANTINE
+\item Airflow/Dagster ทีหลัง
+\item \textbf{Shadow mode เป็นค่าเริ่มต้น}: ตอนติดตั้งครั้งแรกจะออกแค่ verdict และรายงาน (\code{repair = off}) ต้องเปิด auto-apply ต่อตารางเอง ข้อมูลดิบไม่ถูกแก้ทับ มี audit log ผูกแบบ hash chain
+\end{itemize}
+\src{\code{PRODUCT\_PLAN.md} \S1--\S3; \code{FABLE\_DESIGN.md} \S2; \code{reviews/NOVELTY\_AUDIT\_2026-11-18.md}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{แผนพัฒนา MVP และการประเมิน}
+\subsection{MVP: M0--M5 (ประมาณ 3 สัปดาห์ โดยทีม agent)}
+ทุกขั้นเขียน protocol ก่อนรัน; ทุกวันคือ \textbf{ประมาณการ}; ตัวเลขความเร็วเป็นเป้าหมาย ไม่ใช่ผลวัด
+\begin{longtable}{@{}p{1.9cm}p{1.1cm}p{5.3cm}p{6.5cm}@{}}
+\toprule \textbf{ขั้น} & \textbf{วัน} & \textbf{สร้างอะไร} & \textbf{ผ่านเมื่อ}\\\midrule\endhead
+M0 โครง & 1--2 & workspace, \code{dc-core}, \code{dc-io}, schema ของ verdict; ขยายตัวสร้างข้อมูล E0 ให้มีแถวซ้อนกันจริง & เทียบตารางกับตัวเอง = PASS ทุกคอลัมน์; ``key ปลอม'' ถูกปฏิเสธ; \code{cargo test} ผ่าน\\
+M1 E0 ครบวงจร & 3--6 & ตัวเสนอสมมติฐาน, certify แบบ witness, replay, \code{repair.sql} & 12 สถานการณ์ $\times$ 5 seed ได้คำตอบตามที่ตั้งใจ; \textbf{แก้ผิด 0 ครั้ง}; รายงานรายได้บน view ที่แก้ตรงกับข้อมูลสะอาดเป๊ะ; D9 ถูก QUARANTINE พร้อมบอก 0.93; H1/H2 = PASS\\
+M2 ข้อมูลจริง & 7--11 & mutation envelope, กฎข้ามคอลัมน์, ตัวฉีด drift & ผ่านเกณฑ์ E1 (ด้านล่าง) บน OpenFoodFacts และ NYC TLC\\
+M3 ผลิตภัณฑ์ & 12--14 & รายงาน HTML/Markdown, ตารางกัก, audit log, shadow mode, dbt hook, GitHub Action & dbt: D2 อ่านผ่าน view แล้วตัวเลขถูก; D9 หยุดพร้อมรายงานอ่านเข้าใจ; คนที่ไม่เคยเห็นเครื่องมืออ่านรายงานแล้วบอกได้ว่าเปลี่ยนอะไร (ตรวจโดย agent อิสระ $\ge$ 5 จาก 6)\\
+M4 ขนาดใหญ่ & 15--17 & join แบบ out-of-core, kernel แบบ streaming & \textit{เป้าหมาย}: 10M แถว $\times$ $\sim$20 คอลัมน์ ใช้เวลา $<$ 120 วินาที, RAM สูงสุด $<$ 4 GB (ถ้าไม่ถึงก็รายงานตัวเลขจริง)\\
+M5 เทียบ+ปิดงาน & 18--21 & ต่อ baseline เข้า \code{dc-bench} & เปรียบเทียบครบ, ตรวจตัวเลขโดยอิสระ, tag release\\\bottomrule
+\end{longtable}
+ถ้าเวลาไม่พอ จะตัด tier B, Postgres adapter, Airflow/Dagster, โหมด materialize ก่อน ส่วนที่ต้องมี: tier witness, สัญญาความปลอดภัย, รายงาน, dbt hook
+
+\subsection{การประเมินแรก E1 (CPU ไม่เกิน 2 ชม. ลงทะเบียนเกณฑ์ก่อนรัน)}
+\textbf{ข้อมูล}: ข้อมูลร้านค้า E0 ที่มีแถวซ้อนกัน (12 สถานการณ์ $\times$ 5 seed) บวกข้อมูล OpenFoodFacts หนึ่งคู่ห่างกันราว 30 วัน (คอลัมน์ตัวเลขโภชนาการ + หมวดหมู่ 3 คอลัมน์) \textbf{เปรียบเทียบกับ}: ชุดตรวจ E0 ทั้งหมด, ตัวอธิบายแบบง่ายที่ ``เอาคำอธิบายอันดับหนึ่งไปแก้เลย'' (สไตล์ Explain-Da-V) และ \code{dcert} ที่ตัดแต่ละส่วนออก
+
+\textbf{เกณฑ์แพ้ (kill) ภาษาง่าย ๆ}
+\begin{center}\small
+\begin{tabular}{@{}p{1.6cm}p{8cm}p{4.8cm}@{}}
+\toprule \textbf{รหัส} & \textbf{ถ้าเกิดเหตุนี้} & \textbf{แปลว่า}\\\midrule
+KILL-1 & แก้คอลัมน์ที่ไม่มี drift (เป็นแค่การแก้ไขตามธรรมชาติ) แม้ครั้งเดียว & เงื่อนไข 1--3 ของสัญญาผิด\\
+KILL-2 & แก้ drift ที่อยู่ในชุดการแปลง แต่เลือกการแปลงผิด แม้ครั้งเดียว & เช่นเดียวกัน\\
+KILL-3 & กักคอลัมน์ที่ไม่มี drift เกิน 25\% & ส่งออกใช้ไม่ได้ จำกัดเฉพาะ feed ข้อเท็จจริงไม่เปลี่ยน\\
+KILL-4 & แก้ drift นอกชุดการแปลง เกิน 1\% ของกรณี & certificate ไม่ปลอดภัย\\
+KILL-5 & ตัวอธิบายแบบง่ายแก้ผิด 0 ครั้ง \textbf{และ} ครอบคลุมใกล้เคียง (ต่างไม่เกิน 5 จุด) & สัญญาไม่มีประโยชน์เพิ่ม เก็บเครื่องมือ ทิ้งข้ออ้างด้านกลไก\\
+KILL-6 & \code{dcert} ยังผ่านเงียบบน drift ที่มี witness (ไม่เป็นศูนย์) หรือไม่ดีกว่าชุดตรวจ E0 ที่ดีที่สุด & ไม่ได้เปรียบเชิงผลิตภัณฑ์\\\bottomrule
+\end{tabular}\end{center}
+\textbf{เกณฑ์ผ่าน}: แก้ถูกครบ $\ge$ 70\% ของ drift ในชุดการแปลง; ตารางตัดสิน E0 ตรงตามที่ตั้งใจ 60 จาก 60 (12 $\times$ 5); คอลัมน์ OFF อย่างน้อย 30 คอลัมน์มี witness $\ge$ 299 (ไม่งั้นผลเป็น ``underpowered'' ไม่ใช่ ``ผ่าน''); กักผิดไม่เกิน 10\% (เป้าหมาย; 10--25\% = ``ใช้ได้แต่เสียงดัง'') \textbf{ตัวควบคุม}: ตารางเทียบกับตัวเองต้อง PASS ทั้งหมด; วิธีดูแค่การกระจายต้องแยก 0.93 จากการเปลี่ยนจริงไม่ได้ (ไม่งั้น benchmark ง่ายเกินไป) รายงานผลไม่ว่าออกทางไหน
+
+\textbf{ตัวชี้วัดหลัก}: wrong-repair rate (อัตราแก้ผิด พร้อมขอบบนทวินามแบบแน่นอน), false quarantine, coverage, silent-corruption rate, applicability (สัดส่วนคอลัมน์ที่มีหลักฐานพอ)
+
+\src{\code{PRODUCT\_PLAN.md} \S4--\S5; \code{FABLE\_DESIGN.md} \S3--\S4}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Impact และ potential}
+\subsection{ใครได้ประโยชน์ และชีวิต data engineer เปลี่ยนอย่างไร}
+\textbf{ผู้ใช้เป้าหมาย}: วิศวกรข้อมูลที่ดูแลการโหลด \code{orders} ทุกคืนและรายงานรายได้ ขณะที่ทีมต้นน้ำเปลี่ยนอะไรโดยไม่บอก
+\begin{center}\small
+\begin{tabular}{@{}p{7.2cm}p{7.2cm}@{}}
+\toprule \textbf{วันนี้} & \textbf{ถ้ามี \code{dcert} (เป้าหมาย)}\\\midrule
+รู้ว่ามีปัญหาเมื่อฝ่ายการเงินถามว่าทำไมยอดหาย & ได้รายงานตอนข้อมูลเข้า ว่าอะไรเปลี่ยน มีหลักฐานแถวต่อแถว\\
+เครื่องมือร้องว่า ``ค่าออกนอกช่วง'' ต้องเดาเอง & ได้ ``คำอธิบาย'' หรือ ``รายการคำอธิบายที่ยังเป็นไปได้''\\
+ราคาขึ้นจริงก็โดนเตือนผิด & การเปลี่ยนจริงถูกปล่อยผ่าน\\
+แก้ด้วยมือทุกครั้ง & กรณีที่ชัดแก้เป็น view อัตโนมัติ (เมื่อเปิดใช้) กรณีไม่ชัดกักไว้ให้คน\\\bottomrule
+\end{tabular}\end{center}
+ส่วนเพื่อน (data engineer) ผู้เสนอโจทย์ ได้ทั้งชุดการทดลอง E0, taxonomy และตัวฉีด drift กับ CLI/\code{verdict.json} ที่ต่อเข้ากับ dbt/Airflow ได้ ทั้งหมดสร้างจากข้อมูลสาธารณะ ไม่พึ่งข้อมูลเพื่อน
+
+\subsection{โอกาสตีพิมพ์ (ประมาณการของ Fable ไม่ใช่ผลวัด)}
+\begin{warnbox}{อ่านตัวเลขนี้อย่างไร}
+ตัวเลขด้านล่างคือ \textbf{ความน่าจะเป็นที่ Fable ประมาณ} จากการวิเคราะห์ ไม่มีการทดลองรองรับ และ novelty audit เองเห็นว่าค่าประมาณเดิมของ Fable ``ค่อนข้างสูงไปหน่อย'' (audit ให้ paper แบบกลไกล้วนอยู่ปลายล่าง และเป้าที่เป็นจริงคือ paper แบบ measurement + contract)
+\end{warnbox}
+\begin{center}\small
+\begin{tabular}{@{}p{6.2cm}p{3cm}p{3.6cm}@{}}
+\toprule \textbf{ทางเลือก} & \textbf{P(ข้ออ้างหลักรอด)} \est & \textbf{P(วารสาร Q1)} \est\\\midrule
+A: witness-certified repair + risk layer (อันดับ 1) & 0.50 & 0.25\\
+C: กฎข้ามคอลัมน์ & 0.40 & 0.15 เดี่ยว ๆ ($+0.05$ ถ้าเป็นชั้นของ A)\\
+B: ใช้การกระจายค่าอย่างเดียว & 0.65 (ส่วนใหญ่พิสูจน์ ``ทำไม่ได้'') & 0.05\\
+benchmark + เปเปอร์วัดผล & 0.70 & 0.20\\
+\textbf{ชุดรวม} (A+B+C, แผนที่ identifiability, benchmark, ระบบ Rust) & --- & P(Q1) $\approx$ 0.30; P(วารสารที่อยู่ใน index) $\approx$ 0.6\\\bottomrule
+\end{tabular}\end{center}
+ข้อควรรู้: landscape ประเมินเองว่าสนามนี้อยู่ระดับ ``workshop/regional'' และดีไซน์ไม่ได้ค้านข้อนั้น \textbf{ยังไม่ได้ตรวจ} อันดับ quartile หรือค่าธรรมเนียมของวารสารที่เลือก; รายชื่อวารสารในแผน (Information Systems, JDIQ, DKE, VLDB Journal, SoftwareX/JOSS) \textbf{ยังไม่ยืนยันขอบเขตและค่าธรรมเนียม} ลำดับคือ arXiv ก่อน แล้ววารสาร; งานประชุมต้องมีทุนเดินทาง
+
+\subsection{แบ่งงาน: วิทยานิพนธ์ vs เปเปอร์}
+\begin{itemize}
+\item \textbf{เปเปอร์ของเรา (system/tool paper)} กรอบจาก audit: \textit{``จากการอธิบาย สู่การรับรอง: เมื่อไรจึงปลอดภัยที่จะนำการแปลงที่อนุมานได้ไปใช้เองระหว่างเวอร์ชันข้อมูล''} ข้ออ้าง: สัญญาความปลอดภัย, mutation envelope, อัตราแก้ผิดที่วัดแล้วพร้อมขอบเขต, benchmark ที่ hard negatives มาจากการแก้ไขจริง, ระบบ Rust โอเพนซอร์ส
+\item \textbf{วิทยานิพนธ์ของเพื่อน}: ทำได้อิสระจากภายในของเรา เช่น (a) ชั้นต่อเข้า dbt/Airflow และ case study แบบ shadow mode (b) ขยาย E0 ไปข้อมูลจริง (c) taxonomy + ตัวฉีด drift (d) ศึกษาความอ่านง่ายของรายงาน ต้องการแค่ CLI กับ \code{verdict.json}
+\item \textbf{ของร่วม}: benchmark ที่สร้างจากข้อมูลสาธารณะเท่านั้น จุดที่ต้องคุยกับเพื่อน: แนวคิดเดิมของเพื่อนอาจซ้ำกับข้อ replay ของเรา เจ้าของโครงการต้องเป็นคนถามเอง
+\end{itemize}
+
+\subsection{ข้อจำกัดที่ต้องพูดตรง ๆ}
+\begin{warnbox}{ข้อจำกัด}
+\begin{enumerate}
+\item \textbf{ต้องมี witness หรือกฎข้ามคอลัมน์} สำหรับข้ออ้างที่แข็งแรง ฟีดที่เพิ่มแถวอย่างเดียว (append-only) และไม่มีแถวเดิมซ้ำ จะอ่อนลงมาก
+\item \textbf{gross$\to$net บนฟีด append-only ตรวจไม่เจอ} (0.93 กับราคาขึ้น 8\% เป็นวัตถุเดียวกันเมื่อดูแค่การกระจายค่า) ถ้าไม่มีกฎข้ามคอลัมน์ช่วย \code{dcert} ก็ตรวจไม่ได้เช่นกัน
+\item \textbf{ราคาขึ้นสม่ำเสมอ +8\% บนตาราง dimension ที่เปลี่ยนทุกแถวเดิม จะถูก QUARANTINE} (ตัวคูณสม่ำเสมอบนข้อเท็จจริงเดิม ถือเป็นเหตุการณ์เชิงความหมาย) นับเป็น false quarantine ใน benchmark; วิศวกรกดรับรู้ครั้งเดียว (\code{dcert ack}) แล้วเข้าเป็น baseline
+\item \textbf{mixed-regime drift}: ถ้าเฉพาะแถวใหม่ใช้การแทนค่าใหม่ แต่ witness (แถวเดิม) ไม่เปลี่ยน tier witness ผ่านเงียบ ต้องมีการเทียบภายในชุดใหม่ช่วย ถ้าช่วยไม่ได้ ข้ออ้างอ่อนลงจาก ``ด่านปลอดภัย'' เป็น ``ปลอดภัยเมื่อมันแก้''
+\item ชุดการแปลงเขียนด้วยมือ drift จริงอาจอยู่นอกชุดนั้น ไม่มีทางควบคุมทางสถิติ วัดได้อย่างเดียว
+\item ``ปลอดภัย'' หมายถึง ปลอดภัยต่อ query ที่ \textbf{ลงทะเบียน} ผู้ใช้ที่ไม่ลงทะเบียนได้รับการปกป้องด้วยค่าเริ่มต้นแบบเข้ม (ทุกคอลัมน์ต้องตรงเป๊ะ)
+\item \textbf{ข้อมูลของเครื่องมือเชิงพาณิชย์ที่เราเปรียบเทียบ} (Monte Carlo, Bigeye, Anomalo, Fivetran, Airbyte ฯลฯ) มาจากความจำ \textbf{ยังไม่ตรวจ} ห้ามอ้างต่อสาธารณะก่อนตรวจกับเอกสารปัจจุบัน
+\item E0 เป็นข้อมูลสังเคราะห์ และ generator เดิมใช้ \code{order\_id} 1..N ซ้ำข้าม seed ซึ่งไม่ใช่ witness ต้องแก้ใน M0
+\item \textbf{ยังไม่มีโค้ด} ทุกตารางคำตอบที่ \code{dcert} ``ควรให้'' ยังเป็นเจตนา ไม่ใช่ผลวัด
+\item ความเสี่ยง P1: จริงอาจ ``ปฏิเสธเกือบหมด'' เมื่อเจอข้อมูลที่ crowd แก้ไขบ่อย; ถ้ากักผิด $>$25\% จำกัดเฉพาะ feed ข้อเท็จจริงไม่เปลี่ยน; $>$50\% ใช้เป็นตัวอธิบายและรายงานเท่านั้น
+\end{enumerate}
+\end{warnbox}
+
+\begin{exbox}{ทางเลือกที่เจ้าของโครงการยังต้องตัดสิน}
+ตาม STATUS: audit บอกกรอบที่ปกป้องความใหม่ได้ดีที่สุดคือ ``from explaining to certifying'' โดยทำ benchmark เป็นส่วนหลัก และเก็บชั้นการอธิบายจากงานเดิมเป็น baseline; ทิศทางล่าสุดที่เจ้าของกำหนดคือ ``เครื่องมือที่ใช้งานได้ก่อน เปเปอร์เป็นผลพลอยได้'' ซึ่ง PRODUCT\_PLAN ทำตามนั้น
+\end{exbox}
+\src{\code{FABLE\_DESIGN.md} \S5--\S6; \code{reviews/NOVELTY\_AUDIT\_2026-11-18.md} \S6; \code{PRODUCT\_PLAN.md} \S1, \S6--\S8; \code{STATUS.md}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{คำศัพท์ (Thai--English)}
+\small
+\begin{longtable}{@{}p{3.7cm}p{10.7cm}@{}}
+\toprule \textbf{ศัพท์} & \textbf{ความหมายง่าย ๆ}\\\midrule\endhead
+data pipeline & สายพานที่ลำเลียงและแปลงข้อมูลจากต้นทางไปปลายทาง\\
+source / sink & จุดเริ่ม / จุดจบของข้อมูล\\
+upstream / downstream & ต้นน้ำ (ผู้ผลิตข้อมูล) / ปลายน้ำ (ผู้ใช้ข้อมูล)\\
+schema & ชื่อ ชนิด และข้อจำกัดของคอลัมน์ (รูปร่างของตาราง)\\
+semantics & ความหมายจริงของค่า เช่น หน่วย ปฏิทิน นิยาม\\
+data warehouse & คลังข้อมูลกลางที่ใช้ถามด้วย SQL\\
+lakehouse / table format & Iceberg, Delta, Hudi เก็บตารางพร้อมประวัติเวอร์ชัน\\
+data quality check & กฎตรวจคุณภาพข้อมูลที่คนเขียน\\
+schema drift & ต้นทางเปลี่ยนโครงสร้างหรือความหมายโดยปลายทางไม่ได้ตัดสินใจ\\
+semantic drift & drift ที่ความหมายเปลี่ยนแต่ schema เหมือนเดิม\\
+data drift & การกระจายของค่าเปลี่ยนตามความจริง (ไม่ใช่ความผิดพลาด)\\
+rename & เปลี่ยนชื่อคอลัมน์ ระบบเห็นเป็นลบ+เพิ่ม\\
+silent failure & ข้อมูลผิดโดยไม่มีอะไรล้มหรือเตือน\\
+vacuous pass & กฎผ่านโดยปริยายเพราะไม่มีแถวให้ตรวจ (เช่น NULL หมด)\\
+sentinel (ค่าพิเศษ) & ค่าที่ใช้แทน ``ไม่มีข้อมูล'' เช่น $-1$ หรือ \code{"N/A"}\\
+recode & เปลี่ยนรหัสหมวดหมู่ เช่น 1,2,3 เป็น paid, pending\\
+hard negative & กรณีที่ดูเหมือนปัญหาแต่ไม่ใช่ (เช่น ราคาขึ้นจริง) ใช้ทดสอบว่าไม่เตือนผิด\\
+false alarm / false quarantine & เตือน / กัก ทั้งที่ไม่มี drift\\
+witness (พยาน) & แถวของข้อเท็จจริงเดียวกันที่อยู่ในทั้งชุดเก่าและใหม่ ใช้เทียบหา ``การแปลง''\\
+key & คอลัมน์ที่ระบุแถวแต่ละแถว เช่น \code{order\_id}\\
+transform algebra & ชุดการแปลงที่ระบบรู้จัก (หน่วย ปี รหัส ฯลฯ)\\
+mutation envelope ($\rho^{+}$) & ขอบบนของอัตราที่ข้อเท็จจริงเดิมถูกแก้ไขตามธรรมชาติ เรียนจากประวัติ\\
+Q-equivalence & สองคำอธิบายที่ query ปลายน้ำทุกตัวให้ผลเหมือนกัน แยกกันไม่ได้ก็ไม่ต้องแยก\\
+safety contract & เงื่อนไขที่ต้องครบก่อนอนุญาตให้แก้อัตโนมัติ\\
+PASS / REPAIR / QUARANTINE & ปล่อยผ่าน / แก้ให้ / กักพร้อมบอกทางเลือก\\
+shadow mode & โหมดดูอย่างเดียว ออกรายงานแต่ยังไม่แก้ข้อมูล\\
+wrong-repair rate & อัตราที่แก้อัตโนมัติผิด\\
+baseline & วิธีเทียบเคียงที่เรานำมาวัดกับวิธีของเรา\\
+prior art / search-level & งานที่มีมาก่อน / ``ยังไม่พบ'' จากการค้นแบบมาตรฐาน ไม่ใช่การพิสูจน์ว่าไม่มี\\\bottomrule
+\end{longtable}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{อ้างอิง}
+\footnotesize
+เฉพาะแหล่งที่ปรากฏใน \code{evidence/} หรือ novelty audit ระดับการตรวจ: \textbf{ตรวจกับแหล่ง} = ledger/audit เปิดหน้าหรือ API จริงแล้ว (ส่วนใหญ่ระดับ abstract หรือ metadata); \textbf{ยังไม่ยืนยัน} = ยังไม่ได้เปิดแหล่งหรือยังไม่ได้อ่านเนื้อหา ไม่ได้ยืนยันซ้ำโดยเอกสารนี้
+
+\begin{longtable}{@{}p{0.7cm}p{10.2cm}p{3.5cm}@{}}
+\toprule \textbf{\#} & \textbf{แหล่งอ้างอิง} & \textbf{ระดับการตรวจ}\\\midrule\endhead
+1 & Fink, Meilicke, Stuckenschmidt. \textit{Explaining Differences Between Unaligned Table Snapshots} (Affidavit). EDBT 2020 & ตรวจกับแหล่ง (อ่านฉบับเต็ม)\\
+2 & Shraga, Miller. Explain-Da-V (explaining dataset changes). arXiv 2301.13095 (2023) & ตรวจกับแหล่ง (อ่านฉบับเต็ม)\\
+3 & He et al. TDE. SIGMOD 2018 / PVLDB 11(10) & ตรวจกับแหล่ง (ฉบับเต็ม)\\
+4 & Data-Diff theory. arXiv 1801.06258 (2018) & abstract เท่านั้น\\
+5 & Auto-Transform PVLDB 13(11) 2020; Foofah SIGMOD 2017; Auto-Pipeline arXiv 2106.13861 & metadata เท่านั้น (บางฉบับ)\\
+6 & AegisFlow. arXiv 2610.06971 (2026-10-03) & ตรวจ abstract; ฉบับเต็มอ่านแบบหยาบ\\
+7 & Kirubakaran et al. \textit{Governing Cloud Data Pipelines with Agentic AI}. arXiv 2512.23737 (ธ.ค. 2025), IJCST 13(6) & abstract; ฉบับเต็มยังไม่ได้อ่าน\\
+8 & Eshun et al. \textit{Agentic Self-Healing for Data and AI Pipelines}. arXiv 2608.01955 (ส.ค. 2026) & abstract\\
+9 & Kramer et al. arXiv 2507.13892 (2025); Kramer arXiv 2308.14591 (2023) & abstract\\
+10 & US 12147395 B2, Oracle International Corp., Self-correcting pipeline flows for schema drift & ตรวจกับหน้า patent\\
+11 & Tu, He et al. Auto-Validate by History. KDD 2023, arXiv 2306.02421 & ตรวจกับแหล่ง\\
+12 & Song, He. Auto-Validate. SIGMOD 2021 & metadata (Crossref)\\
+13 & Schelter et al. Deequ. PVLDB 11(12), 2018 & metadata (Crossref)\\
+14 & Breck et al. \textit{Data Validation for Machine Learning} (TFDV). SysML 2019 & ชื่อ/ที่ตีพิมพ์ตรวจแล้ว; รายละเอียดวิธียังไม่ยืนยัน\\
+15 & Rabanser et al. \textit{Failing Loudly}. NeurIPS 2019, arXiv 1810.11953 & abstract\\
+16 & Koutras et al. Valentine. ICDE 2021, arXiv 2010.07386 (PyPI v1.1.1 วันที่ 2026-11-12) & ตรวจกับแหล่ง\\
+17 & Yamanaka et al. \textit{Statistical Validation of Column Matching in the Database Schema Evolution of the Brazilian Public School Census}. SBBD 2024, arXiv 2407.09885 & abstract + HTML\\
+18 & Zhang et al. Distribution-based attribute discovery. SIGMOD 2011 & metadata\\
+19 & Curino, Moon, Zaniolo. PRISM. PVLDB 1(1), 2008; Curino, Moon, Deutsch, Zaniolo. PRISM++. PVLDB 4(2), พ.ย. 2010 & metadata (Crossref)\\
+20 & Curino et al. Wikipedia schema evolution. ICEIS 2008 (171 เวอร์ชัน) & ตรวจกับตัวเอกสาร\\
+21 & Vassiliadis et al. \textit{Profiles of Schema Evolution in Free Open Source Software Projects}. ICDE 2021 (195 โปรเจกต์) & ตรวจกับหน้าผู้เขียน\\
+22 & Papastefanatos, Vassiliadis, Simitsis, Vassiliou: Hecataeus (ICDE 2010; JoDS XIII 2009); Manousis, Vassiliadis, Papastefanatos (ER 2013; JoDS 4(4) 2015) & metadata; ``ADBIS 2009'' ยังไม่ยืนยัน\\
+23 & Ceritli, Williams. \textit{Identifying the Units of Measurement in Tabular Data}. arXiv 2111.11959 & abstract\\
+24 & Chen et al. RTS (Reliable Text-to-SQL with Adaptive Abstention). arXiv 2501.10858, PACMMOD 3(1) 2025 & ตรวจกับแหล่ง\\
+25 & Vaidya et al. ODIN. arXiv 2505.19302 & HTML ฉบับเต็ม\\
+26 & Angelopoulos, Bates, Candès, Jordan. Learn-then-Test. Annals of Applied Statistics 2025 & metadata\\
+27 & Jaeger, Biessmann. Conformal Data Cleaning. AISTATS 2024 & abstract\\
+28 & EvoSchema arXiv 2603.10697; blog freeCodeCamp 2026-11-13 \textit{Schema Drift vs. Semantic Drift in Data Pipelines}; GX Cloud schema-change blog (vendor) & ระดับ abstract/หน้าเว็บ; blog และ vendor เป็นหลักฐานอ่อน\\
+29 & Fagin et al. quasi-inverse / data exchange (TODS 2008, PODS 2007) & \textbf{ยังไม่ยืนยัน} (ได้จาก snippet และ Crossref)\\
+30 & Conformance Constraints (Fariha et al., SIGMOD 2021); Denial constraints (VLDB 2013); HoloClean (VLDB 2017); Daikon & ยืนยันแค่ว่ามีอยู่ (Crossref) \textbf{ยังไม่ยืนยัน} เนื้อหา\\
+31 & Cupid, COMA, Similarity Flooding, Auto-Tables, Darwin, relational lenses, LLM matchers, ตัวเลข ``53\%'' ของ vendor & \textbf{ยังไม่ยืนยัน} (ledger แถว 25--27 ไม่ได้ตรวจ)\\\bottomrule
+\end{longtable}
+ไฟล์ภายใน: \code{inputs/SCHEMA\_DRIFT\_landscape\_2026-11-18.md}, \code{evidence/EVIDENCE\_LEDGER.md}, \code{e0/RESULTS\_E0.md}, \code{e0/RESULTS\_TABLES.md}, \code{FABLE\_DESIGN.md}, \code{reviews/NOVELTY\_AUDIT\_2026-11-18.md}, \code{PRODUCT\_PLAN.md}, \code{STATUS.md}
+
+\end{document}

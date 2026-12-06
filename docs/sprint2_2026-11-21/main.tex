@@ -1,0 +1,393 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage{amssymb}
+\usepackage{fontspec}
+\usepackage[a4paper,margin=19mm]{geometry}
+\setmainfont{Garuda}[Extension=.otf,UprightFont=*,BoldFont=*-Bold,ItalicFont=*-Oblique,BoldItalicFont=*-BoldOblique,Path=/home/user/.TinyTeX/texmf-dist/fonts/opentype/public/fonts-tlwg/]
+\setmonofont{TlwgMono}[Extension=.otf,UprightFont=*,BoldFont=*-Bold,ItalicFont=*-Oblique,BoldItalicFont=*-BoldOblique,Path=/home/user/.TinyTeX/texmf-dist/fonts/opentype/public/fonts-tlwg/,Scale=0.88]
+\XeTeXlinebreaklocale "th"
+\XeTeXlinebreakskip=0pt plus 1pt
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{framed}
+\usepackage{enumitem}
+\usepackage{url}
+\usepackage{array,longtable,booktabs}
+\usepackage{float}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric,fit,calc,backgrounds}
+\usepackage[hidelinks,unicode]{hyperref}
+\urlstyle{tt}
+\makeatletter\g@addto@macro\UrlBreaks{\do\-\do\_\do\=\do\?\do\&}\g@addto@macro\UrlBigBreaks{\do\-}\makeatother
+\Urlmuskip=0mu plus 1mu\relax
+\setlist{nosep,leftmargin=1.4em,itemsep=2pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\linespread{1.15}
+\setlength{\emergencystretch}{4em}
+\sloppy
+\setcounter{tocdepth}{1}
+\definecolor{keyc}{HTML}{FFF4CC}
+\definecolor{exc}{HTML}{E3F0FB}
+\definecolor{warnc}{HTML}{FBE3E0}
+\definecolor{okc}{HTML}{DDF1DA}
+\newenvironment{keybox}[1]{\colorlet{shadecolor}{keyc}\begin{shaded}\textbf{#1}\par}{\end{shaded}}
+\newenvironment{exbox}[1]{\colorlet{shadecolor}{exc}\begin{shaded}\textbf{#1}\par}{\end{shaded}}
+\newenvironment{warnbox}[1]{\colorlet{shadecolor}{warnc}\begin{shaded}\textbf{#1}\par}{\end{shaded}}
+\newenvironment{okbox}[1]{\colorlet{shadecolor}{okc}\begin{shaded}\textbf{#1}\par}{\end{shaded}}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\src}[1]{\par\vspace{2pt}{\footnotesize\color{gray}\textbf{แหล่งที่มา:} #1}}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\tikzset{
+  bx/.style={draw,rounded corners=3pt,align=center,inner sep=4pt,font=\footnotesize},
+  arr/.style={-{Stealth[length=2.5mm]},thick},
+  lbl/.style={font=\scriptsize,align=center}
+}
+\title{\textbf{SCHEMA-DRIFT: รายงาน Sprint 2}\\[2pt]\large จาก \code{dcert} ที่ถูก STOP สู่ \code{dcert-A} ที่ผ่านเกณฑ์ และสิ่งที่อ้างได้จริง\\\normalsize ช่วง 18--21 พฤศจิกายน 2026 \quad สายงาน SCHEMA-DRIFT}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2.5em}
+\begin{center}\footnotesize เอกสารนี้เขียนให้อ่านย้อนหลังแล้วเข้าใจทั้งความคิดและตัวเลข ตัวเลขทุกตัวมาจากไฟล์ผลลัพธ์ของสายงาน (verdict JSON, \code{RESULTS\_E2A\_MEASA}, post-mortem, hunt) ระบุแหล่งไว้ท้ายแต่ละหัวข้อ \\ ส่วนที่ไม่ได้ทดสอบหรือยังไม่ตรวจ จะเขียนว่า ``ยังไม่ยืนยัน'' หรือ ``ยังไม่ได้ทดสอบ'' ฉบับพื้นฐานของปัญหาอยู่ใน \code{docs/explainer\_th}\end{center}
+
+\tableofcontents
+
+\section{สรุปสั้น}
+\begin{keybox}{หนึ่งหน้าที่ควรจำ}
+\begin{itemize}
+\item \textbf{E1 = STOP.} \code{dcert} แบบ ``certificate'' (ออกใบรับรองก่อนซ่อม) บนข้อมูล Open Food Facts (OFF) จริง ปฏิเสธเกือบทุกอย่าง: false quarantine 157/165 = 0.95, coverage 12/325 ส่วน best-fit explainer ธรรมดา (naive) ซ่อมถูก 325/325 ด้วย 0 wrong repair ตัว certificate ``ปลอดภัย'' เพราะไม่ตัดสินอะไรเลย
+\item \textbf{สาเหตุ:} ข้อกำหนดเดียว (envelope clause = ขอบอัตรา revision ตามธรรมชาติที่ calibrate จากคู่ข้อมูลที่เงียบกว่า) ทำหน้าที่ปฏิเสธทั้งหมด; อัตรา revision จริงของเดือนทดสอบเป็นมัธยฐาน 2.17 เท่าของขอบ
+\item \textbf{เลือก option A = \code{dcert-A}:} best-fit เป็นค่าเริ่มต้น + refusal 9 class ที่มีชื่อ + รายงาน audit; ทดสอบด้วย E2-A ที่ลงทะเบียนล่วงหน้าบนคู่ข้อมูลที่ไม่เคยเปิด
+\item \textbf{E2-A = PASS-A:} dcert-A ซ่อมผิด 0 ใน 1,631 episode; coverage เท่า naive บนชุดหลัก (260/260); ไม่แตะคอลัมน์ที่ไม่เปลี่ยน 0/165; ไม่ซ่อมกรณี gross$\to$net x0.93 เลย (0/48) ขณะที่ naive ซ่อมผิดทั้ง 48/48
+\item \textbf{แต่ A5 ลั่น:} กฎ margin ไม่ใช่ความปลอดภัยฟรี: ในเซลล์ที่ไม่มีใครผิด dcert-A เก็บ exact repair ของ naive+guards ได้เพียง 199/351 = 0.567 (เส้น 0.80); บน frontier ซ่อมถูก 201 จาก 1,014 (coverage 0.198) เทียบ naive+guards 357 (0.352) แลกกับผิด 0 เทียบ 15
+\item \textbf{MEAS-A: ข้ออ้าง (a) ``undeclared upstream reprocessing เกิดบ่อย'' ตาย} (KILLED-M1-anecdote): 1 จาก 4 คู่เป็นบวก และเรกคอร์ดที่เปลี่ยนโดย \code{last\_modified\_t} ไม่ขยับ \textbf{ทุกตัว} มี \code{last\_updated\_t} ขยับ (U2 = 0) ดังนั้นคำว่า ``undeclared'' ใช้ไม่ได้
+\item \textbf{Gemini (non-Claude) ตัดสินแบบ blind 305/305:} detector ตั้งชื่อชนิดการเปลี่ยนตรงกัน 100\% (CI 0.988--1.000) แต่ audit claim ยัง \textbf{DROPPED} เพราะ pattern coverage 0.631 ต่ำกว่าเส้น 0.70
+\item \textbf{ได้อะไร:} เครื่องมือ \code{dcert-A} ที่ใช้ได้ (CLI + README + ตัวอย่าง) ผลลบสองชิ้นที่รายงานตามจริง และ trade-off curve ที่วัดได้ \textbf{ไม่ได้:} ``ปลอดภัยกับ drift จริง'', ``ใหม่'', ``audit ที่ถูกพิสูจน์'' หรือความถี่ของ drift ใน OFF
+\end{itemize}
+\end{keybox}
+\src{\code{STATUS.md}; \code{RESULTS\_E2A\_MEASA\_2026-11-19.md} section 0; \code{dcert/results/e1/verdict\_e1.json}; \code{dcert/results/a/e2a/verdict\_e2a.json}; \code{dcert/results/a/meas/verdict\_meas\_a.json}}
+
+\section{ปัญหาแบบสั้น (ทบทวน)}
+Delivery ใหม่ของตารางข้อมูลบางครั้งเปลี่ยน ``วิธีแทนค่า'' โดยไม่แจ้ง เช่น หน่วย (x100, x1000), ปีพ.ศ./ค.ศ., การ recode ค่าหมวด, NULL$\leftrightarrow$sentinel, คอลัมน์สลับกัน เช็กปกติ (Great Expectations, dbt, Soda) มักเงียบ: ในการทดลอง E0 ข้อมูลสังเคราะห์ ชุดเช็กทั่วไปเงียบ 6 จาก 9 drift (4 กรณีทำให้ผลรวมเพี้ยน) ชุดเช็กแบบ ``วิศวกรที่ละเอียด'' ยังเงียบ 2 จาก 9 (gross$\to$net และสลับคอลัมน์) และเช็กที่ไวก็เตือนผิดเมื่อมีการเปลี่ยนแปลงทางธุรกิจจริง (H1: ราคาขึ้น 8\%, H2: ปริมาณขึ้น 30\%)
+
+\textbf{แนวคิดหลักของเรา: witness.} แถวที่อยู่ในทั้งสอง delivery (join ด้วย key) คือข้อเท็จจริงเดียวกัน ดังนั้นถ้าค่าเปลี่ยนจาก $x$ เป็น $f(x)$ เหมือนกันทุกแถว เป็นหลักฐานว่า $f$ เป็นการเปลี่ยน \emph{representation} ไม่ใช่การเปลี่ยนความจริงทางธุรกิจ (แถวใหม่ที่ราคาขึ้นไม่กระทบแถว witness)
+
+\begin{warnbox}{ข้อควรระวัง: ส่วนที่ไม่ใช่ของใหม่}
+การ fit transform ระหว่างสองรุ่นของตารางมีงานเดิมแล้ว: Affidavit (Fink, Meilicke, Stuckenschmidt, EDBT 2020) เรียนรู้ฟังก์ชันแปลงค่าและเลือกคำอธิบายที่สั้นที่สุด; Explain-Da-V (Shraga \& Miller, arXiv 2301.13095) ใช้ regression/decision tree บนแถวที่จับคู่แล้ว; TDE (SIGMOD 2018) ค้นโปรแกรมแปลงจากตัวอย่างรวม unit conversion; ชั้น fit ของเราเป็นการเขียนใหม่ในแนวนี้ ส่วนที่เราเพิ่ม (ระดับการค้นหาเท่านั้น ไม่ใช่การพิสูจน์ว่าไม่มีใครทำ) คือสัญญา ``ปฏิเสธพร้อมชื่อ class'', เส้นโค้ง trade-off ที่วัดได้ และ CLI
+\end{warnbox}
+\src{\code{e0/RESULTS\_E0.md}; \code{reviews/NOVELTY\_AUDIT\_2026-11-18.md} sections 1--2; \code{evidence/EVIDENCE\_LEDGER.md} (27 claims: 19 VERIFIED-SOURCE, 5 OVERSTATED, 0 CONTRADICTED, 3 UNVERIFIED)}
+
+\section{ไทม์ไลน์ของ sprint}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=5mm and 4mm]
+\node[bx,fill=exc!70,text width=2.5cm] (a) {\textbf{11-18}\\Phase 0: evidence, E0, Fable design, novelty audit};
+\node[bx,fill=exc!70,text width=2.5cm,right=of a] (b) {\textbf{11-18 ดึก}\\MVP M0/M1 (Rust, 120/120 บนข้อมูลสังเคราะห์)};
+\node[bx,fill=exc!70,text width=2.4cm,right=of b] (c) {\textbf{11-18 ดึกมาก}\\E1 prereg threshold-locked, Fable review};
+\node[bx,fill=warnc,text width=2.4cm,right=of c] (d) {\textbf{11-19}\\E1 \textbf{STOP}\\+ post-mortem};
+\node[bx,fill=keyc,text width=2.5cm,below=8mm of a] (e) {\textbf{11-19}\\เจ้าของเลือก option A; PLAN\_A};
+\node[bx,fill=exc!70,text width=2.5cm,right=of e] (f) {\textbf{11-19}\\hunt 1 วัน: ROR 1 กรณีจริง};
+\node[bx,fill=okc,text width=2.4cm,right=of f] (g) {\textbf{11-19}\\E2-A \textbf{PASS-A}; A5 ลั่น};
+\node[bx,fill=warnc,text width=2.4cm,right=of g] (h) {\textbf{11-19}\\MEAS-A: ข้ออ้าง (a) \textbf{ตาย}};
+\node[bx,fill=okc,text width=3.2cm,below=8mm of f] (i) {\textbf{11-19 ท้ายวัน}\\Gemini ตัดสิน blind: A6 DROPPED, M3 SUPPORTED (305/305)};
+\node[bx,fill=keyc,text width=3.2cm,right=of i] (j) {\textbf{11-19--21}\\แพ็กเกจ \code{dcert-A} (README, ตัวอย่าง, คู่มือไทย) รอเจ้าของเลือกขั้นต่อไป};
+\draw[arr] (a)--(b);\draw[arr] (b)--(c);\draw[arr] (c)--(d);\draw[arr] (d.south)--++(0,-3mm)-|(e.north);
+\draw[arr] (e)--(f);\draw[arr] (f)--(g);\draw[arr] (g)--(h);\draw[arr] (h.south)--++(0,-3mm)-|(i.east);
+\draw[arr] (i)--(j);
+\end{tikzpicture}
+\caption{เส้นเวลา: ระหว่างกล่องที่เป็นลูกศรคือการตัดสินใจที่เจ้าของหรือ Fable (reviewer) ต้องผ่านก่อนรันจริง ทุก experiment ลงทะเบียนเกณฑ์ (prereg) ก่อนเห็นข้อมูลทดสอบ}
+\end{figure}
+\src{\code{STATUS.md} (รายการวันที่ 2026-11-18 ถึง 11-19); \code{git log} ของ \code{lines/SCHEMA-DRIFT}}
+
+\section{E1: \code{dcert} แบบ certificate ถูก STOP}
+\subsection{ออกแบบอะไรไว้}
+\code{dcert} (ตาม Fable design ``A: witness-certified repair'') จะ \emph{ซ่อม} คอลัมน์ได้ก็ต่อเมื่อออก ``ใบรับรอง'' ได้ ซึ่งต้องผ่านหลายข้อ: (i) คำอธิบายจาก algebra เล็ก ๆ (สเกล 10$^k$, offset ปี, recode ฯลฯ) fit กับ witness; (ii) coverage และ uniqueness modulo registered queries $Q$ (ไม่มีคำอธิบายอื่นที่ให้ผลต่างกันบน query ที่ผู้ใช้ลงทะเบียน); (iii) \textbf{envelope clause} ``ความขัดแย้งที่เหลือต้องไม่เกินที่การแก้ไขตามธรรมชาติจะอธิบายได้'' โดยคำนวณขอบจากคู่ข้อมูลก่อนหน้า: $\mathrm{allowed}(m,\rho^+)$ = quantile 99\% ของ $\mathrm{Bin}(m,\rho^+)$ โดย $\rho^+$ คือขอบบน Clopper--Pearson 95\% ของอัตราความขัดแย้งแบบ identity บนคู่ calibrate (h0$\to$a); (iv) replay ของ query ที่ลงทะเบียนด้วยเลขทศนิยมแม่นยำ ผลลัพธ์มี 3 แบบ PASS / REPAIR / QUARANTINE
+
+\subsection{เกณฑ์ kill และผล}
+E1 ลงทะเบียนล่วงหน้า (FROZEN) ด้วยเส้น kill 6 เส้น (verdict JSON): KILL-1 ซ่อมคอลัมน์ที่ไม่ถูกแตะ; KILL-2 ซ่อมผิดใน algebra; KILL-3 false quarantine บนคอลัมน์จริงที่ไม่เปลี่ยน $>0.25$; KILL-4 ซ่อมกรณีนอก algebra (D7/D9); KILL-5 naive explainer ครอบคลุมดีกว่า (ฝั่งเดียว มี naive 2 แบบ $\tau=0.05, 0.01$); KILL-6 เทียบเท่าชุดเช็กบน E0
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & dcert (certificate) & naive $\tau$=0.05 & naive $\tau$=0.01\\\midrule
+coverage (exact repair, n=325) & 12 (0.037) & 325 (1.000) & 280 (0.862)\\
+wrong repair in algebra & 0 & 0 & 0\\
+KILL-3 false quarantine (untouched, n=165) & \textbf{157 (0.952)} & --- & ---\\
+KILL-5 gap (dcert $-$ naive, จุด) & --- & $-96.3$ & $-82.5$\\
+\bottomrule
+\end{tabular}
+\caption{ผล E1 ที่ฟัน kill: \textbf{KILL-3 และ KILL-5 ลั่น} (ป้าย STOP). KILL-1, 2, 4, 6 ไม่ลั่น}
+\end{table}
+ทุก 705 batch ของ dcert จบด้วย QUARANTINE ดังนั้นตัวเลข ``0 wrong repair, 0/240 repair นอก algebra'' ของ dcert \textbf{ไม่ใช่หลักฐาน} ว่าสัญญาปลอดภัย เพราะเครื่องมือที่ปฏิเสธทุกอย่างได้คะแนนเหล่านี้โดยง่าย
+
+\subsection{ทำไม (post-mortem, วิเคราะห์หลังรู้ผล)}
+\begin{figure}[H]
+\centering\includegraphics[width=0.97\textwidth]{figs/fig_e1.pdf}\hfill
+\caption{(a) เป้าหมาย in-algebra 325 รายการของ E1 ถูกแยกตามสาเหตุที่ dcert ไม่ซ่อม: 172 รายการ ``พบ transform ที่ถูกแล้วแต่ conflict เกินขอบ envelope'', 131 รายการเป็นคอลัมน์เปลี่ยนชื่อที่รายงานเป็น ``dropped'', 10 รายการถูก mixed-regime check, และ \textbf{0 รายการ} ถูก clause coverage/uniqueness/replay ปฏิเสธ (b) 157 false quarantine แตกเป็น 142 (อัตราเกินขอบ), 10 (\code{scans\_n}, \code{unique\_scans\_n}: เคาน์เตอร์รีเฟรชจริง), 5 (\code{created\_date}: mixed-regime check ทำงานผิดกับคอลัมน์ monotone) ที่มา: post-mortem sections 1.1--1.2}
+\end{figure}
+\begin{enumerate}
+\item \textbf{clause เดียวทำทุกอย่าง.} สำหรับ 200 เป้าหมายที่ diag บอกจำนวน, best partial \emph{คือ transform ที่ฉีดเข้าไป} ด้วย conflict มัธยฐาน 0.60\% (87.5\% ต่ำกว่า 1\%, สูงสุด 1.7\%) แต่เกินขอบ $\mathrm{allowed}$ ด้วยตัวคูณมัธยฐาน 1.52 (ต่ำสุด 1.02, สูงสุด 3.2) naive รับ hypothesis เดียวกันเพราะอัตรา $\leq\tau$ และซ่อมถูก
+\item \textbf{อัตรา revision ไม่นิ่ง และ tolerance แบบ binomial บางเกินไป.} บน null episode อัตราที่สังเกตหารด้วย $\rho^+$ มีมัธยฐาน \textbf{2.17} เกิน 1 ใน 93.5\% ของ 155 เซลล์ที่มีอัตรา (ช่วง 0--4.1) ที่ $m=150{,}812$ ค่าที่ allow คือ $\rho^+ m$ บวกราว 10\% ดังนั้นเดือนถัดไปที่อัตรา revision เพิ่มเกิน $\sim$10\% จะ quarantine ทั้งคอลัมน์ (``hair trigger'') การคูณ $\rho^+$ ด้วย 2/3/5 จะผ่าน 77/106/155 จาก 165 เซลล์ แต่ค่าคงที่ใด ๆ ที่เลือกตอนนี้ก็ถูกจูนจากคู่ทดสอบ
+\item \textbf{คู่ a$\to$b มีการเปลี่ยนแปลงต้นทางจริงที่คู่ calibrate ไม่มี (post hoc, ยังไม่ยืนยันสาเหตุ).} ความขัดแย้งบนระเบียนที่ \code{last\_modified\_t} ไม่ขยับ เช่น \code{calcium\_100g}: h0$\to$a 6 ใน 514, a$\to$b 1,409 ใน 1,831; \code{ingredients\_n}: 0 ใน 654 เทียบ 1,687 ใน 2,405 ตัวอย่าง: \code{energy\_kcal} 423.0$\to$423.0769 (precision เปลี่ยน), \code{ingredients\_n} 12$\to$9 (นับใหม่), \code{monounsaturated\_fat} NULL$\to$ค่า 1,703 แถว ราว 1.9\% ของระเบียนที่ไม่ถูกแก้เปลี่ยนอย่างน้อยหนึ่งใน 4 คอลัมน์ที่ตรวจ
+\item \textbf{naive ปลอดภัยพอกันเพราะ E1 เป็น regime ง่าย:} witness ราว 75,000 ต่อคอลัมน์, ทุกแถวถูกฉีดสะอาด, hypothesis จริงมี conflict $\leq1.7\%$ ขณะที่คู่แข่งอยู่ใกล้ 100\% ที่ margin ขนาดนั้น $\tau=0.05$ เลือกผิดไม่ได้
+\item \textbf{ความผิดพลาดที่ต้องบันทึก:} ในสอง episode (swap \code{energy\_kcal}/\code{energy\_kj}) ฝั่งเดียวถูกซ่อมและอีกฝั่ง quarantine ตัวให้คะแนนนับเป็น 0 wrong แต่ตามตัวอักษรของ prereg นับได้ 2 นี่คือ ``half-repaired swap'' ซึ่งเป็นอันตรายจริงของผลิตภัณฑ์ (naive $\tau$=0.01 ก็ทำ 5+1 episode)
+\end{enumerate}
+\begin{figure}[H]
+\centering\includegraphics[width=0.52\textwidth]{figs/fig_e1cov.pdf}
+\caption{coverage ของ E1: dcert 12/325 เทียบ naive 325/325 และ 280/325 wrong repair เป็น 0 ในทุกแขน}
+\end{figure}
+
+\begin{exbox}{สิ่งที่ผล E1 \emph{บอก} และ \emph{ไม่บอก}}
+\textbf{ตัดทิ้ง:} ข้ออ้างเชิงกลไกว่า ``สัญญาความปลอดภัย (envelope + coverage + uniqueness + replay) คือสิ่งที่ทำให้ auto-repair ปลอดภัย'' (เพิ่ม safety event ศูนย์ ลบ coverage 96 จุด) และการใช้ dcert เป็น default gate บนฟีดที่ revise ได้ \\
+\textbf{ยังอยู่ (ขอบเขตจำกัด):} (1) closed-form fit ซ่อมถูก 325/325 บนข้อมูลจริงหนึ่งคู่ (แต่เป็นชั้น prior art); (2) กฎ refuse 2 ข้อที่แยกจาก best-fit ได้ \emph{บนตระกูลที่ฉีดเอง}: affine ที่ไม่ใช่ vocabulary (naive ซ่อม D9 ผิด 60/60) และ mixed regime; (3) envelope ทำหน้าที่ ``ตรวจจับ'' การเปลี่ยนจริงได้ แต่ใช้เป็น ``ประตู'' ล้มเหลว \\
+\textbf{premise ที่อ่อน:} ``ฟีดจริงต้องการ certified repair เพราะ best-fit ไม่ปลอดภัย'' ไม่มีหลักฐานข้อมูลจริงสนับสนุนหลัง E1 กรณีที่ยังเหลือคือฟีดควร \emph{อธิบายและระบุที่มา} ของการเปลี่ยนแปลงอย่างรวดเร็ว พร้อมการปฏิเสธแข็งไม่กี่ข้อ
+\end{exbox}
+\src{\code{dcert/results/e1/verdict\_e1.json} (kill, counts); \code{reviews/E1\_POSTMORTEM\_2026-11-19.md} sections 0--3; ledger E361}
+
+\section{Option A: การออกแบบ \code{dcert-A}}
+\subsection{หลักการ}
+สลับค่าเริ่มต้น: จาก ``ปฏิเสธเว้นแต่พิสูจน์ได้'' เป็น ``ซ่อมด้วย best fit เว้นแต่ \emph{มี class ความกำกวมที่มีชื่อ}'' revision ไม่ใช่ประตูอีกต่อไป (envelope เหลือเป็นสถิติที่รายงาน) ผลต่อคอลัมน์มี 3 แบบ บวกรายงาน audit
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=6mm and 6mm]
+\node[bx,fill=exc!70,text width=2.6cm] (in) {old delivery\\new delivery\\key};
+\node[bx,fill=exc!70,text width=2.7cm,right=of in] (w) {witness = แถวที่อยู่ในทั้งสองรุ่น};
+\node[bx,fill=exc!70,text width=3.0cm,right=of w] (h) {สร้าง hypothesis ใน algebra + identity และเทียบบน \emph{distinguishing rows} $D$};
+\node[bx,fill=okc,text width=2.2cm,above right=3mm and 8mm of h] (p) {PASS};
+\node[bx,fill=keyc,text width=2.2cm,right=8mm of h] (r) {REPAIR + \code{repair.sql}};
+\node[bx,fill=warnc,text width=2.2cm,below right=3mm and 8mm of h] (f) {REFUSE(class)};
+\draw[arr] (in)--(w); \draw[arr] (w)--(h);
+\draw[arr] (h.north east)--(p.west); \draw[arr] (h)--(r); \draw[arr] (h.south east)--(f.west);
+\node[bx,fill=gray!15,text width=7.2cm,below=12mm of h] (au) {\textbf{AUDIT} (เพิ่มเสมอ): เซลล์ที่ค่าเปลี่ยนบนระเบียนที่ \code{last\_modified\_t} ไม่ขยับ จัดชนิด (null\_backfill, recount, precision\_change, recode, constant\_factor, null\_out, other)};
+\draw[arr,gray] (w.south)--++(0,-3mm)-|(au.north west);
+\end{tikzpicture}
+\caption{ผังการทำงานของ \code{dcert check-a} (README และ PLAN\_A section 1)}
+\end{figure}
+\textbf{กฎตัดสิน (กำหนดเป็นข้อความก่อนรัน).} ให้ $D(h,h')$ คือ witness ที่สอง hypothesis ทำนายค่าใหม่ต่างกัน (หลังปัดตาม representation quantum) REPAIR$(h)$ ก็ต่อเมื่อ $h$ อยู่ใน vocabulary, conflict rate $\leq\tau=0.05$ บน witness ทั้งหมด, และสำหรับทุกคู่แข่ง $h'$ (รวม identity) ที่ไม่ repair-equivalent: $|D|\geq30$, อย่างน้อย 0.80 ของ $D$ ตรงกับ $h$, และไม่เกิน 0.20 ของ $D$ ตรงกับ $h'$ (ค่า $\tau$ มาจาก naive ของ E1, 0.20 มาจาก post-mortem, 30 ใหม่และ \emph{ยังไม่เคยทดสอบ} กรอบทดสอบคือ frontier) จุดต่างจาก naive: ตัดสินบน distinguishing rows ไม่ถูกเจือจางด้วยแถวที่คู่แข่งเห็นตรงกัน ซึ่งสำคัญกับคอลัมน์ที่ส่วนใหญ่เป็นศูนย์
+
+\subsection{Refusal 9 class}
+\begin{longtable}{@{}p{3.6cm}p{12.6cm}@{}}
+\toprule \textbf{class} & \textbf{ความหมายและทำไม}\\\midrule\endhead
+\code{AMBIGUOUS\_SCALE} & x10$^k$ กับ x10$^j$ แยกไม่ออก เพราะ witness ที่ไม่ใช่ศูนย์มีน้อย\\
+\code{AMBIGUOUS\_SWAP} & สองคอลัมน์เท่ากันบนเกือบทุกแถว (คอลัมน์ศูนย์เยอะ) สลับกันหรือไม่ก็ fit ได้\\
+\code{AMBIGUOUS\_RECODE} & recode ที่หมวดมี witness น้อยหรือ map ไม่ injective\\
+\code{FEW\_WITNESSES} & witness ที่ให้ข้อมูลน้อยกว่า $m_{\min}=30$\\
+\code{NON\_VOCABULARY\_FIT} & fit affine เช่น x0.93 ได้พอดีแต่เป็น \emph{นิยามเปลี่ยน} (gross$\to$net) ไม่ใช่หน่วย: วินิจฉัย แต่ไม่ลงมือซ่อม\\
+\code{MIXED\_REGIME} & transform ถูกต้องบน witness แต่แถวใหม่ขัด (ใช้ residual ของ transform ไม่ใช่มัธยฐานดิบ และข้ามคอลัมน์ monotone: แก้ความผิดของ E1)\\
+\code{PARTIAL\_UNIT} & กลุ่มสลับ/เปลี่ยนชื่อต้องซ่อมทั้งกลุ่มหรือไม่ซ่อมเลย (แก้ half-repaired swap)\\
+\code{HEAVY\_REVISION} & hypothesis ที่ดีที่สุดมี conflict เกิน $\tau$: อธิบายได้แต่ไม่ใช้ซ่อม\\
+\code{NEAR\_CONSTANT\_TARGET} & เพิ่มเพราะ hunt (ก่อน freeze): recode ไปยังคอลัมน์ที่ค่าเดียวกัน $\geq0.95$ (กรณี ROR ด้านล่าง)\\\bottomrule
+\end{longtable}
+(PLAN\_A ระบุ 8 class ตอนเริ่ม; README ของ \code{dcert} ปัจจุบันมี 9 โดย \code{NEAR\_CONSTANT\_TARGET} เป็นตัวที่เก้า)
+
+\subsection{Audit}
+เมื่อระบุ edit clock ไว้ ทุกเซลล์ที่เปลี่ยนจะถูกแยกเป็น ``ระเบียนถูกแก้'' หรือ ``ไม่ถูกแก้'' และเมื่อมี clock ที่สอง (\code{last\_updated\_t}, \code{rev}) จะแยก ``ถูกแตะโดย processing เท่านั้น'' ได้ด้วย ตัวนับ \code{scans\_n}, \code{unique\_scans\_n} ถูกตัดออกจากทุกการวัด ตัวชี้วัดคือ U1 (เปลี่ยนบนระเบียนที่ edit clock ไม่ขยับ) และ U2 (เปลี่ยนบนระเบียนที่ clock ทั้งสามไม่ขยับ: ``เงียบจริง'')
+\src{\code{PLAN\_A\_2026-11-19.md} sections 1--2; \code{APPROACH\_2026-11-19.md}; \code{dcert/README.md}; \code{hunt/HUNT\_RESULTS.md}}
+
+\section{กรณีจริงจาก hunt: ROR}
+เพื่อหา ``wrong repair ของ best-fit บนข้อมูลจริง'' เราค้นหนึ่งวัน (query 40 ครั้ง, ROR, FDC, WEO, OWID; ดาวน์โหลดราว 460 จาก 600 MB; ข้อมูลดิบลบทิ้งแล้ว) ด้วย naive arm ที่ freeze ไว้ ไม่เคยเปิด holdout \textbf{ผลคือ 1 กรณียืนยัน} (prior 0.15 สำหรับ $\geq1$)
+
+\begin{exbox}{ror\_types\_funder (CONFIRMED ด้วยการตัดสินอิสระ แต่เป็นโมเดลตระกูลเดียวกัน)}
+ROR schema-v2 CSV v1.45.1$\to$v1.45.2 (Zenodo 10995199 / 11088562) release note บอกว่า ``เพิ่ม type Funder ให้ 16,930 records'' ข้อมูลตรงเป๊ะ: 15.51\% ของ id (=16,930/109,141) เปลี่ยน \code{types} และใน 100\% ของแถวเหล่านั้น types ใหม่ = types เก่า + \{funder\} \\
+naive ($\tau$=0.05 และ 0.01) กลับ \textbf{ซ่อม} \code{types <- ror\_display\_lang} ด้วย recode (conflict 0.0012): ซึ่ง \code{ror\_display\_lang} เป็น 99.88\% ``no\_lang\_code'' (คอลัมน์เกือบคงที่) คำอธิบายนี้ทำลายข้อมูลใน \code{types}; identity มี conflict 0.155 (>$\tau$) จึงแพ้ \\
+\textbf{กลไก:} recode แบบ many-to-one ไปยังคอลัมน์เกือบคงที่ ชนะ identity เมื่อมีการเปลี่ยนจริงแตะเกิน $\tau$ ของแถว อาการเดียวกันบน v1.21$\to$v1.74 (\code{types <- status}, $\tau$=0.05 เท่านั้น) ผลของ guard ที่ตามมา: เพิ่ม class \code{NEAR\_CONSTANT\_TARGET}
+\end{exbox}
+กรณีที่สอง \code{ror\_n\_links} เป็นผู้สมัคร (derived column ไม่ใช่คอลัมน์ที่เผยแพร่ ไม่นับ) และ \textbf{non-case} ที่ตรวจแล้ว: FDC 3 คู่ (0 repair), ROR v1.73$\to$v1.74, ROR v2.0$\to$v2.15 (0 repair), WEO (naive ล้มด้วย INT64 overflow: เป็นข้อค้นพบด้านวิศวกรรมของ arm), OWID 4 คู่ commit (0 repair) ไม่พบกรณี unit/scale/swap ที่ซ่อมผิดบนคู่สาธารณะจริง
+
+\begin{warnbox}{การอ่านอย่างซื่อตรง}
+มี wrong repair จริง 1 กรณีที่ตรวจอิสระ แต่เป็นความเสื่อม (degeneracy) ของกฎให้คะแนนของ naive ต่อคอลัมน์เป้าหมายเกือบคงที่ ไม่ใช่กรณีกำกวมของหน่วย/สเกล/สลับ; แหล่งเดียว; naive arm เท่านั้น (Explain-Da-V ไม่ได้รัน: ติดตั้งไม่ได้ใน 1 ชั่วโมง); ผู้ตัดสินเป็น Claude subagent เห็นไฟล์ CASE บางส่วนและไม่ได้ materialise repair มา diff \textbf{ห้ามอ้าง ``อัตรา''} (1 ใน $\sim$6 คู่ x $\sim$100 คอลัมน์)
+\end{warnbox}
+\src{\code{hunt/HUNT\_RESULTS.md}; \code{hunt/cases/ror\_types\_funder/CASE.md}}
+
+\section{E2-A: ผ่านเกณฑ์ที่ลงทะเบียน (PASS-A)}
+\subsection{ตั้งค่า}
+คู่ทดสอบ H$\to$h0 (OFF 2026-08-26$\to$2026-09-23, 28 วัน) \textbf{ไม่เคยเปิดก่อน freeze} ขีดจำกัดที่ติดกับทุกตัวเลข: เป็นการทดสอบย้อนหลัง (H เก่ากว่าทุก revision ที่ใช้ออกแบบ), h0 เคยเห็นใน E1, \emph{ทุก drift บวกเป็นการฉีด}, revision เพิ่มใน frontier เป็นการแทนแถวแบบสุ่มข้ามผลิตภัณฑ์, และแผนถูกตัดเพื่อกฎ CPU 3 ชั่วโมง งานทั้งหมด: 1 audit, 5 null, 564 primary (141 spec x 4 seed), 48 full-width, 48 ablation, 1,125 frontier (ตารางผล 1,014 episode in-algebra) แขน: dcert-A, naive $\tau$=0.05, naive $\tau$=0.01, naive+guards ($\tau$=0.05, witness $\geq30$, vocabulary เท่านั้น, ไม่มี margin test, ไม่มี mixed-regime check) CPU รวมราว 8,660 วินาที (2.4 ชั่วโมง) สี่ shard
+
+\subsection{เส้น kill A1--A6}
+\begin{itemize}
+\item A1 ซ่อมผิดใด ๆ ของ dcert-A (scorer v2); A2 action บนคอลัมน์ที่ไม่ถูกแตะ $>10\%$; A3 coverage ต่ำกว่า naive $-5$ จุด; A4 ซ่อม D9 ใด ๆ หรือผ่านเงียบบน mixed-regime
+\item A5 (ข้ออ้างว่ากฎ margin ปลอดภัยโดยไม่เสียฟรี และครึ่งเชิงประจักษ์ของ (b)); A6 (ข้ออ้าง audit ต้อง precision ที่ตัดสินแล้ว $\geq0.80$ และ pattern coverage $\geq0.70$)
+\end{itemize}
+Instrument ใช้ได้: D9 ที่ทดสอบได้ 52, Q-read O4 28, ทุก null episode มี witness ที่ \code{last\_modified\_t} ขยับ 2.2--2.3\% (ต้อง $\geq0.5\%$ จึงมี revision จริงใน null)
+
+\begin{table}[H]
+\centering\footnotesize
+\begin{tabular}{@{}p{2.4cm}p{2.6cm}p{2.7cm}p{2.2cm}p{2.6cm}p{2.2cm}@{}}
+\toprule
+แขน & wrong repair (primary, 564) & coverage (n=260) & full-width wrong (48) & action บน untouched (165) & D9 ถูกซ่อม (48)\\\midrule
+\textbf{dcert-A} & \textbf{0} (CI บน 0.0065) & \textbf{260/260} (0.986--1.000) & \textbf{0} & \textbf{0} (CI 0--0.022) & \textbf{0}\\
+naive $\tau$=0.05 & 48 (0.085) & 260/260 & 4 & 0 & 48\\
+naive $\tau$=0.01 & 44 (0.078) & 224/260 (0.862) & 4 & 20 (0.121) & 40\\
+naive+guards & 0 & 260/260 & 0 & 0 & 0\\\bottomrule
+\end{tabular}
+\caption{ผลชุดหลัก (RESULTS section 1.2) wrong repair ทั้งหมดของ naive $\tau$=0.05 เป็นกรณี D9 (gross$\to$net x0.93) ซึ่งอยู่นอก algebra: fit แบบ vocabulary รับค่าคงที่ 0.93 ภายใน $\tau$}
+\end{table}
+Ablation (ไม่ผูกข้ออ้าง, 48 spec): ไปป์ไลน์ certificate ของ E1 ครอบคลุม 19/24 (0.79), ซ่อมผิด 1 (swap \code{saturated\_fat\_100g}+\code{fiber\_100g}) และ act บนคอลัมน์ที่ไม่ถูกแตะ 48/48 episode; dcert-A บน record ชุดเดียวกัน: 24/24, 0 ผิด, 0 act
+
+\subsection{Frontier: เส้นโค้ง trade-off ความปลอดภัยกับ coverage}
+ออกแบบ: witness สุ่มย่อยเหลือ $m\in\{20,50,100,300,1000\}$; เพิ่ม revision เป็น 0/5/20\% ของแถว witness ด้วย \emph{random cross-product replacement} (แถวของสินค้าอื่นที่ถูกแก้ระหว่าง m2 และ m1 มาแทน ไม่เกี่ยวกับค่าใหม่จริง); 15 drift spec รวมสองตัวโพรบคอลัมน์ศูนย์เยอะ (\code{vitamin\_d}, \code{trans\_fat}) และโพรบ swap (\code{trans\_fat/vitamin\_d}, \code{alcohol/vitamin\_d}); 5 seed รวม 1,014 episode in-algebra ``wrong'' = repair ที่ต่างจากความจริงบนแถวใด ๆ (repaired $-$ covered)
+\begin{figure}[H]
+\centering\includegraphics[width=\textwidth]{figs/fig_frontier.pdf}
+\caption{Frontier (ข้อมูลจาก \code{frontier\_table} ใน \code{verdict\_e2a.json}) (a) ทั้ง 1,014 episode: dcert-A อยู่มุมซ้ายล่าง (ผิด 0, coverage 0.198) naive ขวาสุด (ผิด 79, coverage 0.552) (b) จำนวน wrong repair แยกตามจำนวน witness: naive และ naive $\tau$=0.01 ผิดมากเมื่อ $m$ น้อย; naive+guards เป็นศูนย์ที่ $m\leq100$ (เพราะ floor 30 witness ปฏิเสธ) แต่ผิดที่ $m=300,1000$ (c) สัดส่วนที่ dcert-A ซ่อม แยกตาม $m$ และอัตรา revision: ปฏิเสธทั้งหมดที่ $m=20$ และที่ revision 20\%}
+\end{figure}
+\begin{table}[H]
+\centering\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & dcert-A & naive $\tau$=0.05 & naive $\tau$=0.01 & naive+guards\\\midrule
+repaired & 201 & 639 & 382 & 372\\
+covered (exact) & 201 & 560 & 335 & 357\\
+\textbf{wrong} & \textbf{0} & \textbf{79} (7.8\%) & \textbf{47} (4.6\%) & \textbf{15} (1.5\%)\\
+coverage / 1,014 & 0.198 & 0.552 & 0.330 & 0.352\\\bottomrule
+\end{tabular}
+\caption{รวม frontier 1,014 episode (RESULTS section 1.3; ตรวจซ้ำจาก \code{frontier\_table})}
+\end{table}
+\textbf{อ่านให้ตรงตามตัวเลข:}
+\begin{enumerate}
+\item dcert-A ผิด 0 ใน 1,014 (CI บน 0.0036); naive ผิด 79, naive $\tau$=0.01 ผิด 47, แม้ naive+guards ยังผิด 15 ทั้ง 15 เป็นโพรบ swap ของคอลัมน์ศูนย์เยอะ ที่ $m=300$ และ 1,000: swap ที่ผิดแต่ fit ได้ภายใน $\tau$
+\item \textbf{ราคาคือ coverage:} เทียบ naive+guards, dcert-A ครอบคลุมน้อยกว่า 156 episode แลกกับผิดน้อยกว่า 15 ราว \textbf{สิบ exact repair ที่ยอมเสียต่อหนึ่ง wrong repair ที่เลี่ยงได้}
+\item ที่ $m=1{,}000$, revision 0\% dcert-A ซ่อม 52/75 ขณะที่ naive+guards ซ่อม 75/75 และถูกทั้งหมด: ในเซลล์นั้น การปฏิเสธเป็นต้นทุนล้วน ๆ
+\item ข้อจำกัด: ระดับ revision ที่เพิ่มเป็นการกำหนดเอง ไม่ใช่ adversarial และไม่สมจริง; โพรบเลือกจากคู่ที่เคยเห็น (a$\to$b, ประกาศใน prereg); แหล่งเดียว \textbf{นี่เป็นเส้นโค้งภายใต้เงื่อนไขเหล่านี้ ไม่ใช่อัตราของ drift จริง}
+\end{enumerate}
+
+\subsection{A5 ลั่น: ข้ออ้างอะไรถูกลบ}
+\begin{figure}[H]
+\centering\includegraphics[width=0.95\textwidth]{figs/fig_primary_a5.pdf}
+\caption{(a) wrong repair บนชุดหลัก 564 (b) A5: ในเซลล์ที่ naive+guards ซ่อมถูกเป๊ะและไม่มีแขนไหนผิด (351 เซลล์) dcert-A ซ่อม 199 และยอมแพ้ 152 = retained coverage 0.567 ต่ำกว่าเส้น 0.80}
+\end{figure}
+กฎ A5 ลั่นถ้ามีข้อใดข้อหนึ่ง: naive+guards ผิด $<5$ ครั้ง (มี 15: ไม่ลั่น), dcert-A ไม่ abstain ใน $\geq0.80$ ของเซลล์ที่แขนใดผิด (abstain 103 จาก 105: ไม่ลั่น), dcert-A ผิดเอง (0), \textbf{หรือ dcert-A ครอบคลุม $<0.80$ ของเซลล์ที่ naive+guards ซ่อมถูกเป๊ะและไม่มีแขนไหนผิด: 199/351 = 0.567 $\Rightarrow$ ข้อนี้ลั่น} ในเซลล์ที่ไม่มีแขนใดผิด (909) dcert-A ปฏิเสธ 710 (0.781, เชิงพรรณนา)
+
+\textbf{สิ่งที่ถูกลบ:} ข้ออ้างว่า margin rule เป็นความปลอดภัย ``ฟรี'' และครึ่งเชิงประจักษ์ของข้ออ้าง (b) (ว่ากฎ refuse เท่าที่สร้างเป็นกฎที่น้อยที่สุด) ตาม prereg กฎ ``ส่งออกเป็น plain guards'': ส่วนที่ dcert-A ชนะ naive+guards คือ margin test บนโพรบ swap ศูนย์เยอะ (ทั้ง 15 ความผิดของ guards) และไม่เห็นข้อได้เปรียบอื่น (naive+guards ก็ซ่อม D9 ศูนย์/48) A5 \emph{ไม่หยุด} ผลิตภัณฑ์; A1--A4 ยังยืน
+
+\subsection{A6 (audit) บน H$\to$h0}
+วัดได้ (ไม่ใช่เส้น pass/fail): ระเบียนที่ไม่ถูกแก้ 715,588 รายการ ในนั้น \textbf{10,462 (1.46\%)} มีอย่างน้อยหนึ่งเซลล์เปลี่ยนโดย \code{last\_modified\_t} ไม่ขยับ (68,405 เซลล์) \textbf{ทั้ง 10,462 รายการมี \code{last\_updated\_t} ขยับ} U2 = 0 ชนิดของเซลล์: null\_backfill 23,214; other 25,226; null\_out 9,048; recount 7,848; precision\_change 2,247; recode 817; constant\_factor 5 pattern coverage 0.631 (เส้น 0.70) ดู section \ref{sec:adj} สำหรับการตัดสินของ Gemini
+\src{\code{RESULTS\_E2A\_MEASA\_2026-11-19.md} section 1; \code{dcert/results/a/e2a/verdict\_e2a.json}; ledger E362}
+
+\section{MEAS-A: ข้ออ้าง (a) ตาย}
+ข้ออ้างวิชาการหลักที่ตั้งไว้ใน PLAN\_A: (a) \emph{undeclared upstream reprocessing ใน open data ที่มีเวอร์ชันเกิดบ่อยและตรวจจับได้} วัดบน 4 คู่ revision ต่อเนื่องของ OFF โดยคราวนี้เก็บ \code{rev} และ \code{last\_updated\_t} (E1 ไม่ได้เก็บ) เพื่อแยกการแก้ที่ประกาศแล้วออกจากที่ไม่ประกาศ
+\begin{figure}[H]
+\centering\includegraphics[width=0.97\textwidth]{figs/fig_meas.pdf}
+\caption{(a) เซลล์ที่เปลี่ยนบนระเบียนที่ edit clock ไม่ขยับ (U1) ต่อคู่: ใหญ่ในคู่ a$\to$b คู่เดียว (105,634 เซลล์) เล็กมากในสองคู่ และศูนย์ในคู่ที่ห่างกัน 1 วัน (b) U1 records ต่อคู่ และจำนวนที่ \code{last\_updated\_t} ขยับ: เท่ากันทุกคู่ (656/656, 127/127, 19,371/19,371) ข้อมูลจาก \code{verdict\_meas\_a.json}}
+\end{figure}
+\begin{table}[H]
+\centering\small
+\begin{tabular}{@{}lrrrrl@{}}
+\toprule
+คู่ & ห่าง & ระเบียนไม่ถูกแก้ & U1 records (สัดส่วน) & U2 cells & บวก?\\\midrule
+m2$\to$m1 & 31 วัน & 696,756 & 656 (0.094\%) & 0 & ไม่\\
+h0$\to$a (เห็นใน E1) & 28 วัน & 725,440 & 127 (0.018\%) & 0 & ไม่\\
+a$\to$b (คู่ที่ค้นพบ) & 27 วัน & 735,448 & 19,371 (2.63\%) & 0 & \textbf{ใช่}\\
+b$\to$c & 1 วัน & 746,427 & 0 & 0 & ไม่\\\bottomrule
+\end{tabular}
+\caption{MEAS-A ต่อคู่ (RESULTS section 2) ``บวก'' = ขอบล่าง Clopper--Pearson ของสัดส่วน U1 $\geq0.001$ ในบางฟิลด์}
+\end{table}
+\textbf{ฉลาก KILLED-M1-anecdote:} บวก $\leq1$ จาก 4 คู่ (ต้อง 3 จึงเรียก ``recurrent'') คู่ที่บวกคือคู่ที่ค้นพบซึ่งยืนยันตัวเองไม่ได้ ใน 2 คู่ที่ไม่เคยเห็น (m2$\to$m1, b$\to$c) ไม่มีคู่ไหนบวก
+
+\textbf{ทำไม ``undeclared'' ผิดคำ.} M2 ลั่นด้วย: U2 = 0 เทียบ U1 = 105,634 ในคู่ที่บวก และ 100\% ของ U1 records มี \code{last\_updated\_t} ขยับ กล่าวคือ OFF \emph{ประกาศ} ทุกการเปลี่ยนไว้ในนาฬิกาที่สอง เฉพาะผู้ใช้ที่อ่านแค่ \code{last\_modified\_t} จึงมองไม่เห็น นอกจากนี้ \code{last\_updated\_t} ขยับกับ 112,253 จาก 735,448 ระเบียนที่ไม่ถูกแก้ใน a$\to$b (15.3\%) ขณะที่ U1 records 19,371 รายการเป็นเพียง 17.3\% ของที่ขยับ: ฟิลด์นี้ชี้ตำแหน่งการเปลี่ยนดีกว่าสุ่ม แต่ 83\% ของการขยับเป็น ``ถูกแตะโดยไม่เปลี่ยนค่า'' N1 (เป็นแค่ null fill) \emph{ไม่ลั่น}: null fill = 0.490
+
+\begin{keybox}{ผลของข้ออ้าง (a)}
+ไม่ใช่ข้ออ้างวิชาการ อย่างมากเป็นกรณีศึกษา OFF หนึ่งกรณี และ \emph{ยังไม่ได้ทดสอบ} ว่าเหตุที่ค่าเปลี่ยนคืออะไร (ไม่ได้อ่าน changelog): ยังไม่แสดงว่าเป็น upstream reprocessing ``เกิดบ่อย'', ``common'' และตัวเลขความชุกทุกแบบ ห้ามใช้ ส่วนอัตรา 1.46\% ของ H$\to$h0 เป็นการวัด post hoc นอกชุดที่ freeze จึงไม่นับเป็นผล
+\end{keybox}
+\src{\code{dcert/results/a/meas/verdict\_meas\_a.json}; \code{RESULTS\_E2A\_MEASA\_2026-11-19.md} section 2; ledger E363}
+
+\section{การตัดสินโดย Gemini: 305/305}\label{sec:adj}
+เมื่อ prereg ระบุว่าการตัดสิน A6 และ M3 ต้องทำโดยโมเดลที่ \emph{ไม่ใช่ Claude} (ลดความเอนเอียงของตระกูลโมเดลเดียวกัน) ได้ใช้ \code{gemini-4-hydrogen-high} ตัดสินตัวอย่างแบบ blind (ไฟล์ \code{blind\_audit\_sample.json} / \code{blind\_sample\_meas\_a.json}; ฝั่งเรา answer key ไม่ถูกเปิดก่อนให้คะแนน) เมื่อ 2026-11-19 แล้วคำนวณ verdict ใหม่ (commit 54faf9b)
+\begin{table}[H]
+\centering\small
+\begin{tabular}{@{}p{2.3cm}p{4.6cm}p{4.2cm}p{4.9cm}@{}}
+\toprule
+ & สิ่งที่ตัดสิน & ผล & ฉลากหลังตัดสิน\\\midrule
+E2-A A6 & ชนิดการเปลี่ยน 305 เซลล์ & ตรงกัน 305/305 (CI 0.988--1.000) & \textbf{DROPPED} (pattern coverage 0.631 $<$ 0.70)\\
+MEAS-A M3 & detector 305 เซลล์ (6 ชนิด ชนิดละ 50, constant\_factor 5) & ตรงกัน 305/305 ทุกชนิด & \textbf{SUPPORTED}\\
+MEAS-A (a) & --- & --- & ยัง KILLED (M1 มาก่อน M3)\\\bottomrule
+\end{tabular}
+\caption{Adjudication (\code{adjudication\_e2a.json}, \code{adjudication\_meas\_a.json}; verdict ใหม่ใน \code{verdict\_*.json})}
+\end{table}
+\textbf{อ่านอย่างระวัง.} (i) ``ตรงกัน 100\%'' คือ \emph{ชื่อชนิด} การเปลี่ยนของ detector ตรงกับที่ Gemini ติดป้ายเองบนตัวอย่าง ไม่ได้แปลว่าการเปลี่ยนนั้น ``ถูกต้อง'' หรือเป็น reprocessing; (ii) ความตรงสมบูรณ์อาจสะท้อนว่างานติดป้ายง่าย ไม่ใช่ว่า detector ลึก; (iii) A6 ถูก DROP ไม่ใช่เพราะ precision แต่เพราะ pattern coverage ต่ำ (ชนิด ``other'' 25,226 เซลล์ ไม่ใช่ pattern ที่ตั้งชื่อ) ดังนั้น \textbf{ยังไม่มีข้ออ้างเรื่อง audit}; (iv) การตัดสินของ ROR ก่อนหน้านี้ยังเป็น Claude subagent ไม่ใช่โมเดลอื่น
+\src{commit message 54faf9b; \code{dcert/results/a/e2a/verdict\_e2a.json} (claim.A6); \code{dcert/results/a/meas/verdict\_meas\_a.json} (lines.M3\_detector)}
+
+\section{อ้างได้อะไร และอ้างไม่ได้อะไร}
+\begin{okbox}{อ้างได้ (ขอบเขตในวงเล็บคือส่วนหนึ่งของประโยค)}
+\begin{enumerate}
+\item [E2-A, ถ้อยคำที่ล็อกไว้] ``บนคู่ OFF ย้อนหลังหนึ่งคู่ ด้วย drift ที่ฉีด dcert-A ซ่อมผิด 0 ใน 1,631 episode (ปลายบนของ CI 95\% สองด้าน: primary 0.65\%, frontier 0.36\%) ไม่ act บนคอลัมน์ที่ไม่ถูกแตะ (0--2.2\%) และคง coverage เท่า naive บนชุดหลัก'' (564+48+1,014+5 episode)
+\item [trade-off วัดได้, หนึ่งคู่, ฉีด, amplification สุ่ม] ในช่วง witness น้อย/revision หนัก best-fit ซ่อมผิด 1.5\% (naive+guards), 4.6\%, 7.8\% ของ episode ขณะที่ dcert-A 0 ใน 1,014 แลกกับ coverage 19.8\% เทียบ 35.2\%, 33.0\%, 55.2\%
+\item [A4] ไม่มี target gross$\to$net x0.93 ใดถูก dcert-A ซ่อม (0/48 primary, 0/4 full-width) naive ซ่อมผิดทั้ง 48/48
+\item [E1+E2-A, ผลลบ] ไปป์ไลน์ certificate ของ E1 ใช้เป็นผลิตภัณฑ์ไม่ได้ (false quarantine 157/165; coverage 12/325)
+\item [hunt] wrong repair จริงที่ตรวจอิสระ 1 กรณีของ naive arm (ROR \code{types <- ror\_display\_lang}) \emph{ห้ามอ้างอัตรา}
+\item [MEAS-A] ใน OFF 4 คู่ต่อเนื่อง ค่าเปลี่ยนบนระเบียนที่ \code{last\_modified\_t} ไม่ขยับมาก 1 คู่ (2.63\%) เล็ก 2 คู่ ศูนย์ในคู่ 1 วัน และทุกระเบียนดังกล่าวมี \code{last\_updated\_t} ขยับ
+\end{enumerate}
+\end{okbox}
+\begin{warnbox}{อ้างไม่ได้}
+\begin{itemize}
+\item ว่า dcert-A ``ปลอดภัยกับ drift จริง'' (ไม่มี drift จริงในชุดทดสอบ), prospective, หรือนอก OFF
+\item ว่า margin rule ``ฟรี'' หรือ ``น้อยที่สุด'' (A5 ลั่น) หรือ dcert-A ชนะ naive+guards ด้านcoverage (ต่ำกว่าบน frontier เท่ากันบนชุดหลัก); ว่ามี mixed-regime check สำหรับ categorical/วันที่; ผลของ audit ต่อ registered queries
+\item ข้ออ้าง (a) ในทุกรูป; ข้ออ้าง audit (DROPPED); ผลบนแหล่งข้อมูลที่สอง (ไม่ได้วัด); ความแม่นของ detector ต่อ ``ความถูกต้อง'' (M3 วัดความตรงของชื่อชนิด)
+\item อัตรา 1.46\% ของ H$\to$h0 เป็นผล; ข้ออ้าง (c) เป็นอัตรา
+\item \textbf{ความใหม่:} ชั้น fit เป็น prior art; ``สัญญา refusal พร้อมชื่อ class'' และเส้นโค้ง trade-off \emph{ไม่พบ} ในงานก่อนหน้าที่ระดับการค้นหาเท่านั้น และเรายังไม่ได้เทียบกับการรัน Affidavit หรือ Explain-Da-V
+\end{itemize}
+\end{warnbox}
+
+\section{แพ็กเกจเครื่องมือ \code{dcert-A}}
+Rust workspace 5 crates + DuckDB แบบ bundled (build แรก 16 นาที 38 วินาทีบน 2 core ถ้า release; incremental 1--2 นาที) ใช้ \code{dcert check-a --old OLD --new NEW --key KEY --out verdict.json} รับ CSV/Parquet/DuckDB table; exit code 0 = PASS ทั้งหมด, 10 = มี REPAIR ไม่มี refusal, 20 = มี REFUSE อย่างน้อยหนึ่ง, 2 = error ตัวอย่างในแพ็กเกจ (\code{scripts/demo.sh}): ราคาเปลี่ยนจากบาทเป็นสตางค์ (x100) $\to$ \textbf{REPAIR} ด้วย \code{repair.sql} (view หารด้วย 100); น้ำหนักเป็น net x0.93 $\to$ \textbf{REFUSE / NON\_VOCABULARY\_FIT}; อื่น ๆ PASS
+
+\begin{itemize}
+\item เอกสาร: \code{dcert/README.md}, \code{docs/INTEGRATION.md} (dbt/Airflow/GitHub Action: ยังไม่ทดสอบกับบริการจริง), \code{docs/THESIS\_GUIDE\_TH.md} (คู่มือเขียนวิทยานิพนธ์: โครงบทที่แนะนำ 8 บทและการทดลองต่อยอด)
+\item \code{--guards-only} รันแขน naive+guards (ตั้งค่าที่ไม่เข้มเท่า ถูกต้องตามกฎหมายในกรณีที่ต้องการ coverage)
+\item ความเสี่ยงที่ทราบ (\emph{ไม่แก้} เพราะไฟล์อยู่ใน hash ของ prereg): view ใช้ \code{CAST(... AS DECIMAL(24,6))} อาจล้มกับสตริงที่ไม่ใช่ตัวเลขในคอลัมน์ตัวเลข ใช้ \code{TRY\_CAST} ถ้าข้อมูลมีค่าแบบนั้น; ต้องมี witness (แถวที่ส่งซ้ำ) ฟีด append-only ไม่มีแถวซ้ำไม่ได้ repair; \code{cargo test --release} 29 test เขียวบนรุ่น M1 (จำนวนล่าสุดไม่ได้นับใหม่ในรายงานนี้)
+\end{itemize}
+\src{\code{dcert/README.md}; \code{STATUS.md} (M0/M1)}
+
+\section{ทางเลือกขั้นต่อไป (เจ้าของตัดสินเอง)}
+\begin{longtable}{@{}p{3.1cm}p{5.6cm}p{4.9cm}p{2.5cm}@{}}
+\toprule \textbf{ทางเลือก} & \textbf{ทำอะไร} & \textbf{โอกาสที่ซื่อตรง (จาก RESULTS section 4)} & \textbf{ต้นทุน}\\\midrule\endhead
+1. product + thesis artefact & แพ็กเกจ dcert-A (CLI, รายงาน, เอกสาร, ผลลบ E1, frontier, กรณีศึกษา MEAS-A) เป็นผลงาน; เขียนวิทยานิพนธ์รอบ ``safe-by-default repair + refusal ที่มีชื่อ'' & เครื่องมือใช้ได้ 0.75 (Fable ก่อน E2-A; E2-A ผ่านแล้ว); ผ่านเป็นโปรเจกต์จบ: สูง; วารสาร indexed จากส่วนนี้อย่างเดียว 0.15--0.25 (novelty ต่ำ แหล่งเดียว drift ฉีด) & ต่ำ: เขียน+เอกสาร ไม่กี่วัน\\
+2. paper เจาะจง ``เมื่อไร auto-repair ไม่ปลอดภัย: frontier witness น้อย'' & frontier ($m\times$ อัตรา revision), โพรบ swap/scale ศูนย์เยอะ, กรณี ROR, บทเรียน A5; ต้องมีแหล่งที่สองที่มี revision จริง (ROR, FDC), กรณีจริงเพิ่มอย่างน้อยสองสามกรณี, baseline ที่ตีพิมพ์ (Explain-Da-V ติดตั้งไม่ได้ใน 1 ชั่วโมง), revision จริงแทนแบบสุ่ม & วารสาร indexed ใดก็ได้ 0.30--0.40 ถ้าพบอีกสองกรณีจริงหรือได้ baseline ที่ตีพิมพ์; Q1 0.10--0.15; ล้มถ้าแสดงได้แต่ naive ที่ผิด & กลาง--สูง: 2--4 สัปดาห์ ข้อมูลใหม่ prereg ใหม่ ติดตั้ง baseline\\
+3. หยุดแนวทางวิชาการ & เก็บ dcert-A, หลักฐาน, kb ตามเดิม ไม่ทดลองเพิ่ม & ต้นทุนเพิ่ม 0; ข้ออ้าง (a) ตายถาวร (b), (c) ไม่ได้รัน & ไม่มี\\\bottomrule
+\end{longtable}
+\textbf{ความเห็นของรายงานนี้ (ไม่ใช่ผลทดลอง):} ทางเลือก 1 คุ้มที่สุดต่อแรง เพราะเป็นสิ่งที่เพื่อน (data engineer) ใช้ส่งงานได้ทันที และผลลบ (E1, (a)) เป็นเนื้อหาวิทยานิพนธ์ที่ซื่อตรงได้ ทางเลือก 2 ควรเลือกเมื่อมีแหล่งข้อมูลที่สองที่มี revision จริงพร้อม ไม่ควรเริ่มก่อนรู้ว่าจะได้ baseline ที่ตีพิมพ์ ไม่ว่าเลือกทางใด สิ่งที่ยังค้าง: ข้ออ้างใหม่ทุกข้อต้องมี prereg ของตัวเอง; การตัดสิน ROR ยังเป็น Claude subagent
+
+\textbf{ตัวเลขโอกาสก่อนการทดลอง (Fable) เทียบกับที่เกิดจริง:} E2-A PASS-A 0.37 (เกิด), STOP-A 0.52; A5 ลั่น 0.75 (เกิด); MEAS-A anecdote 0.43 (เกิด), weak form 0.41, supported 0.11; PLAN\_A: ผ่าน A1--A4 0.60 (เกิด), hunt $\geq1$ กรณีจริง 0.15 (เกิด 1), ข้ออ้าง (a) รูปแบบแรง 0.30 (ตาย)
+\src{\code{RESULTS\_E2A\_MEASA\_2026-11-19.md} section 4; \code{reviews/FABLE\_E2A\_MEASA\_REVIEW\_2026-11-19.md}; \code{PLAN\_A\_2026-11-19.md}}
+
+\section{Glossary}
+\begin{longtable}{@{}p{3.6cm}p{12.6cm}@{}}
+\toprule \textbf{คำ} & \textbf{ความหมาย}\\\midrule\endhead
+schema drift / representation drift & ตารางเปลี่ยนวิธีแทนค่า (หน่วย ปี รหัส NULL ชื่อคอลัมน์) โดยไม่แจ้ง\\
+witness & แถวที่อยู่ในทั้งสอง delivery (join ด้วย key) ใช้เทียบค่าเก่ากับใหม่\\
+algebra / vocabulary & ชุด transform ที่อนุญาต: สเกล 10$^k$, offset ปี, recode แบบ injective, NULL$\leftrightarrow$sentinel, rename/swap\\
+conflict rate & สัดส่วน witness ที่ hypothesis ทำนายค่าใหม่ไม่ตรง\\
+$\tau$ & ความทนต่อ conflict (0.05 ค่าเริ่มต้น)\\
+distinguishing rows $D$ & witness ที่สอง hypothesis ทำนายต่างกัน\\
+repair-equivalent & สอง hypothesis ที่ให้ผลเหมือนกันบน query ที่ผู้ใช้อ่าน จึงไม่ต้องแยก\\
+coverage & สัดส่วน episode ที่ถูกซ่อมแล้วตรงความจริงเป๊ะ\\
+wrong repair & ซ่อมแล้วต่างจากความจริงบนแถวใด ๆ\\
+naive / naive+guards & best-fit explainer พื้นฐาน / พร้อม guard (witness $\geq30$, vocabulary เท่านั้น)\\
+envelope & ขอบอัตรา revision ธรรมชาติที่ calibrate จากคู่ก่อนหน้า (E1; ถูกตัดทิ้ง)\\
+quarantine / REFUSE & ไม่ปล่อยผ่านและไม่ซ่อม; REFUSE มีชื่อ class\\
+U1, U2 & เซลล์ที่เปลี่ยนบนระเบียนที่ edit clock ไม่ขยับ / บนระเบียนที่ clock ทั้งสามไม่ขยับ\\
+\code{last\_modified\_t}, \code{last\_updated\_t} & นาฬิกาแก้ไขของ OFF สองตัว: ผู้ใช้แก้ / ระบบแตะ\\
+prereg / FROZEN & ลงทะเบียนเกณฑ์ก่อนเห็นข้อมูลแล้วล็อก hash\\
+kill line & เกณฑ์ที่ถ้าลั่นถือว่าข้ออ้างตาย\\
+frontier & เส้นโค้ง trade-off ระหว่าง wrong repair กับ coverage ตามจำนวน witness และอัตรา revision\\
+Clopper--Pearson & ช่วงความเชื่อมั่นแบบ exact ของสัดส่วน binomial\\
+\bottomrule
+\end{longtable}
+
+\section{เอกสารอ้างอิง}
+ระดับการตรวจสอบตามที่บันทึกใน \code{reviews/NOVELTY\_AUDIT\_2026-11-18.md} (VERIFIED-SOURCE = ดึงหน้าหลัก/PDF แล้ว)
+\begin{longtable}{@{}p{0.6cm}p{11cm}p{4.4cm}@{}}
+\toprule \# & \textbf{รายการ} & \textbf{สถานะ}\\\midrule\endhead
+1 & Fink, Meilicke, Stuckenschmidt. \textit{Explaining Differences Between Unaligned Table Snapshots} (Affidavit). EDBT 2020 & VERIFIED-SOURCE (อ่านฉบับเต็ม)\\
+2 & Shraga, Miller. Explain-Da-V (explaining dataset changes). arXiv 2301.13095 (2023) & VERIFIED-SOURCE (ฉบับเต็ม)\\
+3 & He et al. TDE (Transform-Data-by-Example). SIGMOD 2018 / PVLDB 11(10) & VERIFIED-SOURCE (ฉบับเต็ม)\\
+4 & Data-Diff theory. arXiv 1801.06258 (2018) & abstract เท่านั้น\\
+5 & AegisFlow. arXiv 2610.06971 (ต.ค. 2026) & abstract; ฉบับเต็มอ่านแบบหยาบ\\
+6 & ROR data dump v1.45.1 (Zenodo 10995199) และ v1.45.2 (Zenodo 11088562), release note ของ v1.45.2 & ดึงเมื่อ 2026-11-19 (hunt)\\
+7 & Open Food Facts, snapshot บน Hugging Face (revision หลายรุ่น; \code{3f4070df\ldots} คือ holdout c) & ข้อมูลที่ใช้จริงใน E1/E2-A/MEAS-A\\
+8 & Great Expectations, dbt tests, Soda Core: เอกสารผลิตภัณฑ์ที่ใช้ใน E0 & เวอร์ชันและวันที่เข้าถึงอยู่ใน \code{e0/} ไม่ได้ยกซ้ำที่นี่\\
+9 & Clopper, Pearson. \textit{The use of confidence or fiducial limits illustrated in the case of the binomial}. Biometrika 26(4), 1934 & ตำราคลาสสิก อ้างจากความรู้ทั่วไป ไม่ได้ตรวจแหล่งในรอบนี้\\\bottomrule
+\end{longtable}
+ไม่ได้อ้างงานที่ตรวจไม่ผ่านหรือยังไม่ตรวจ ส่วน ledger และผลทดลองอยู่ใน \code{ledger/E361}--\code{E363}
+\end{document}

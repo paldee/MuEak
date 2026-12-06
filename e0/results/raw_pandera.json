@@ -1,0 +1,121 @@
+{
+ "D0_clean|pandera-S2a": [
+  {
+   "check": "__all__",
+   "status": "pass",
+   "detail": ""
+  }
+ ],
+ "D1_rename|pandera-S2a": [
+  {
+   "check": "__all__",
+   "status": "pass",
+   "detail": ""
+  }
+ ],
+ "D2_unit_satang|pandera-S2a": [
+  {
+   "check": "price:less_than_or_equal_to(3000.0)",
+   "status": "fail",
+   "detail": "28167.0"
+  }
+ ],
+ "D3_ce_to_be|pandera-S2a": [
+  {
+   "check": "order_date:less_than_or_equal_to(2025-12-28 00:00:00)",
+   "status": "fail",
+   "detail": "2568-04-22 00:00:00"
+  },
+  {
+   "check": "order_date:coerce_dtype('datetime64[ns]')",
+   "status": "fail",
+   "detail": "None"
+  }
+ ],
+ "D4_status_remap|pandera-S2a": [
+  {
+   "check": "status_code:coerce_dtype('int64')",
+   "status": "fail",
+   "detail": "paid"
+  },
+  {
+   "check": "status_code:dtype('int64')",
+   "status": "fail",
+   "detail": "paid"
+  },
+  {
+   "check": "status_code:greater_than_or_equal_to(1.0)",
+   "status": "fail",
+   "detail": "TypeError(\"Invalid comparison between dtype=str and float\")"
+  },
+  {
+   "check": "status_code:less_than_or_equal_to(3.0)",
+   "status": "fail",
+   "detail": "TypeError(\"Invalid comparison between dtype=str and float\")"
+  }
+ ],
+ "D5_null_sentinel|pandera-S2a": [
+  {
+   "check": "price:greater_than_or_equal_to(30.0)",
+   "status": "fail",
+   "detail": "-1.0"
+  },
+  {
+   "check": "width:greater_than_or_equal_to(5.0)",
+   "status": "fail",
+   "detail": "-1.0"
+  },
+  {
+   "check": "height:greater_than_or_equal_to(60.0)",
+   "status": "fail",
+   "detail": "-1.0"
+  }
+ ],
+ "D6_swap_wh|pandera-S2a": [
+  {
+   "check": "width:less_than_or_equal_to(50.0)",
+   "status": "fail",
+   "detail": "106.0"
+  },
+  {
+   "check": "height:greater_than_or_equal_to(60.0)",
+   "status": "fail",
+   "detail": "32.1"
+  }
+ ],
+ "D7_drop_coupon|pandera-S2a": [
+  {
+   "check": "None:column_in_dataframe",
+   "status": "fail",
+   "detail": "coupon_code"
+  }
+ ],
+ "D8_rename_unit|pandera-S2a": [
+  {
+   "check": "__all__",
+   "status": "pass",
+   "detail": ""
+  }
+ ],
+ "D9_gross_to_net|pandera-S2a": [
+  {
+   "check": "price:greater_than_or_equal_to(30.0)",
+   "status": "fail",
+   "detail": "27.9"
+  }
+ ],
+ "H1_price_up8|pandera-S2a": [
+  {
+   "check": "price:less_than_or_equal_to(3000.0)",
+   "status": "fail",
+   "detail": "3240.0"
+  }
+ ],
+ "H2_volume_up30|pandera-S2a": [
+  {
+   "check": "order_id:less_than_or_equal_to(60000.0)",
+   "status": "fail",
+   "detail": "60001"
+  }
+ ]
+}

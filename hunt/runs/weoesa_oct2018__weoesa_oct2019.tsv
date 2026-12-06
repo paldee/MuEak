@@ -1,0 +1,6 @@
+tau=0.05	Units	Pass	Units <- Units via identity	0.0000	8730
+tau=0.05	Scale	Pass	Scale <- Scale via identity	0.0000	8730
+tau=0.05	Estimates Start After	Alert	no explanation within tau	1.0000	8730
+tau=0.01	Units	Pass	Units <- Units via identity	0.0000	8730
+tau=0.01	Scale	Pass	Scale <- Scale via identity	0.0000	8730
+tau=0.01	Estimates Start After	Alert	no explanation within tau	1.0000	8730

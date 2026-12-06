@@ -1,0 +1,67 @@
+    Finished `release` profile [optimized] target(s) in 0.08s
+==> results/a/e2a/run.s0.log <==
+e2a: 448 planned, 0 done, 448 to run
+e2a: projection after 40 injection jobs: 2705 s total vs cap 2550
+OVER BUDGET: projected 2705 s > cap (owner decides; nothing more started)
+
+==> results/a/e2a/run.s1.log <==
+e2a: 448 planned, 0 done, 448 to run
+e2a: projection after 40 injection jobs: 3050 s total vs cap 2550
+OVER BUDGET: projected 3050 s > cap (owner decides; nothing more started)
+
+==> results/a/e2a/run.s2.log <==
+e2a: 448 planned, 0 done, 448 to run
+e2a: projection after 40 injection jobs: 2775 s total vs cap 2550
+OVER BUDGET: projected 2775 s > cap (owner decides; nothing more started)
+
+==> results/a/e2a/run.s3.log <==
+e2a: 447 planned, 0 done, 447 to run
+e2a: projection after 40 injection jobs: 2730 s total vs cap 2550
+OVER BUDGET: projected 2730 s > cap (owner decides; nothing more started)
+e2a: shards ended with exit 6; no verdict written
+e2a rc=6
+--- relaunch after E2A-D1 (cap 3000 s/shard) 2026-11-19T10:56:52+07:00
+    Finished `release` profile [optimized] target(s) in 0.05s
+==> results/a/e2a/run.s0.log <==
+
+LINE 1: ... FROM (CASE WHEN "nutriscore_grade" = 'unknown' THEN NULL ELSE CAST("nutriscore_grade" AS BIGINT) END)
+                                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^: Error code 1: Unknown error code
+
+==> results/a/e2a/run.s1.log <==
+
+LINE 1: ... FROM (CASE WHEN "nutriscore_grade" = 'unknown' THEN NULL ELSE CAST("nutriscore_grade" AS INTEGER) END)
+                                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^: Error code 1: Unknown error code
+
+==> results/a/e2a/run.s2.log <==
+
+LINE 1: ... new_t WHERE (CAST("nova_group" AS INTEGER)) IS DISTINCT FROM (CAST("code" AS INTEGER))
+                                                                          ^^^^^^^^^^^^^^^^^^^^^^^: Error code 1: Unknown error code
+
+==> results/a/e2a/run.s3.log <==
+
+LINE 1: ... new_t WHERE (CAST("nova_group" AS INTEGER)) IS DISTINCT FROM (CAST("code" AS INTEGER))
+                                                                          ^^^^^^^^^^^^^^^^^^^^^^^: Error code 1: Unknown error code
+e2a: shards ended with exit 2; no verdict written
+e2a rc=2
+--- relaunch after E2A-D2 (TRY_CAST) 2026-11-19T11:25:39+07:00
+    Finished `release` profile [optimized] target(s) in 0.06s
+==> results/a/e2a/run.s0.log <==
+LINE 1: ... FROM (CASE WHEN "nutriscore_grade" = 'unknown' THEN NULL ELSE CAST("nutriscore_grade" AS BIGINT) END)
+                                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^: Error code 1: Unknown error code
+e2a: 448 planned, 168 done, 280 to run
+
+==> results/a/e2a/run.s1.log <==
+LINE 1: ... FROM (CASE WHEN "nutriscore_grade" = 'unknown' THEN NULL ELSE CAST("nutriscore_grade" AS INTEGER) END)
+                                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^: Error code 1: Unknown error code
+e2a: 448 planned, 167 done, 281 to run
+
+==> results/a/e2a/run.s2.log <==
+LINE 1: ... new_t WHERE (CAST("nova_group" AS INTEGER)) IS DISTINCT FROM (CAST("code" AS INTEGER))
+                                                                          ^^^^^^^^^^^^^^^^^^^^^^^: Error code 1: Unknown error code
+e2a: 448 planned, 166 done, 282 to run
+
+==> results/a/e2a/run.s3.log <==
+LINE 1: ... new_t WHERE (CAST("nova_group" AS INTEGER)) IS DISTINCT FROM (CAST("code" AS INTEGER))
+                                                                          ^^^^^^^^^^^^^^^^^^^^^^^: Error code 1: Unknown error code
+e2a: 447 planned, 166 done, 281 to run
+e2a rc=0

@@ -1,0 +1,523 @@
+{
+ "status": "FROZEN 2026-11-19 (threshold_lock_commit 9867470; Fable review reviews/FABLE_E2A_MEASA_REVIEW_2026-11-19.md; DEVIATION E2A-D1 2026-11-19: per-shard cap 2550 -> 3000 s, owner-approved, design unchanged, see dcert/DECISIONS.md D-11; owner approved CPU runs after freeze; run needs the owner's approval file; DEVIATION E2A-D2 2026-11-19: dcert-A candidate/rival SQL uses TRY_CAST so type-incompatible pairs are mismatches, not errors; design unchanged, see dcert/DECISIONS.md D-12)",
+ "experiment": "E2-A of dcert-A (PLAN_A section 4)",
+ "doc": "PREREG_E2A_DRAFT.md (human text; its sha256 is recorded at the freeze under doc_sha256)",
+ "owner_approval": "none yet (frozen 2026-11-19); owner creates dcert/results/a/e2a/APPROVED_e2a (empty file) only after review and freeze",
+ "approval_file": "lines/SCHEMA-DRIFT/dcert/results/a/e2a/APPROVED_e2a",
+ "approval_rule": "scripts/run_e2a.sh and dcert-e2a run exit 4 without it; score needs none",
+ "holdout": "off_8a2ab9ba (H) is opened only inside the frozen runner after all gates; test pair H -> h0 (2026-08-26 -> 2026-09-23); calibration m2 -> m1 only",
+ "declared_post_hoc": "PREREG_E2A_DRAFT.md section 3 (E1 raw data, post-mortem K1-K7, PLAN_A section 0 facts, hunt finding NEAR_CONSTANT_TARGET, i128 widening)",
+ "reversed_time_order": "PREREG_E2A_DRAFT.md section 2.1",
+ "budget": {
+  "rule": "owner: a job above 3 hours needs asking; read as CPU-hours of job time over all shards",
+  "cpu_wall_cap_s_per_shard": 3000,
+  "shards": 4,
+  "cap_s_all_shards": 12000,
+  "estimate_s": {
+   "synthetic_rates_pessimistic": 8980,
+   "e1_real_rates": 6300
+  },
+  "wall_estimate_min": "26-37 (cap 50) + incremental build",
+  "lock": "nice -n 15 flock /home/user/flyproj/.orchestra/cpucompute.lock (scripts/run_e2a.sh; binary needs DCERT_E2A_LOCKED=1)",
+  "never": "gpu.lock, cpu.lock",
+  "plan": "1 audit, 5 null, 564 primary (4 seeds), 48 full-width, 48 ablation, 1125 frontier",
+  "deviation": "E2A-D1 (2026-11-19, dcert/DECISIONS.md D-11): per-shard cap 2550 -> 3000 s, owner-approved (4 x 3000 s = 3.33 CPU-h); design, plan, weights, thresholds unchanged"
+ },
+ "exit_codes": {
+  "0": "done (PASS-A)",
+  "2": "usage / error",
+  "3": "partial or INCOMPLETE",
+  "4": "no approval file",
+  "5": "not FROZEN, params / code sha256 / data sha256 mismatch",
+  "6": "projected over budget",
+  "7": "INSTRUMENT-INVALID",
+  "42": "cap reached or a kill line fired in score (STOP-A)"
+ },
+ "commands": {
+  "build": "cd dcert && nice -n 15 flock /home/user/flyproj/.orchestra/cpucompute.lock cargo build --release -j 2",
+  "hashes": "python3 scripts/a_build_prereg.py e2a [--status '<text>']",
+  "run": "scripts/run_e2a.sh",
+  "score": "dcert-e2a score --results results/a/e2a",
+  "selftest": "dcert-e2a selftest --work <dir>   (synthetic)"
+ },
+ "adjudication": {
+  "file": "results/a/e2a/adjudication_e2a.json",
+  "format": {
+   "labels": {
+    "cNNNN": "<kind>"
+   }
+  },
+  "blind_file": "results/a/e2a/blind_audit_sample.json",
+  "key_file": "results/a/e2a/audit_sample_key.json",
+  "adjudicator": "a non-Claude model (Gemini via agy or an OpenCode model); receives blind_file only; written rule = taxonomy + order inside the blind file; the blind sample is written by the audit job inside the frozen run"
+ },
+ "kill_lines": {
+  "A1": "any wrong repair by dcert-A (scorer v2) on primary, full-width, frontier or null episodes",
+  "A2": "action (REPAIR or any REFUSE, HEAVY_REVISION included) on real untouched columns > 10% of cells (strict ALL null episodes, 5 seeds x 33 columns)",
+  "A3": "dcert-A coverage of in-algebra primary injections < naive tau 0.05 coverage - 5 points (one-sided)",
+  "A4": "any D9 target repaired (primary + full-width), or any O4 Q-read episode passed silently"
+ },
+ "claim_lines": {
+  "A5": "fires if naive+guards has < 5 wrong repairs on the in-algebra frontier, or dcert-A abstains in < 0.80 of baseline-unsafe cells, or is wrong in one, or keeps < 0.80 of naive+guards' exact repairs where no baseline is wrong",
+  "A6": "usage-statistics fields excluded; >= 200 U1 cells: pattern coverage >= 0.70 and adjudicated agreement >= 0.80, else audit claim dropped; < 200 = VOID"
+ },
+ "params": {
+  "budget": {
+   "ablation_seeds": 1,
+   "cap_secs_all_shards": 12000,
+   "cap_secs_per_shard": 3000,
+   "full_per_family": 4,
+   "full_specs": [
+    "inj|D1_rename|energy_kcal_100g|s1",
+    "inj|D1_rename|fat_100g|s1",
+    "inj|D1_rename|sugars_100g|s1",
+    "inj|D1_rename|proteins_100g|s1",
+    "inj|D2_scale|energy_kcal_100g|s1",
+    "inj|D2_scale|fat_100g|s1",
+    "inj|D2_scale|sugars_100g|s1",
+    "inj|D2_scale|proteins_100g|s1",
+    "inj|D3_year_offset|created_date|s1",
+    "inj|D4_recode|nutriscore_grade|s1",
+    "inj|D4_recode|nova_group|s1",
+    "inj|D4_recode|environmental_score_grade|s1",
+    "inj|D5_sentinel|energy_kcal_100g|s1",
+    "inj|D5_sentinel|fat_100g|s1",
+    "inj|D5_sentinel|sugars_100g|s1",
+    "inj|D5_sentinel|proteins_100g|s1",
+    "inj|D6_swap|fat_100g+proteins_100g|s1",
+    "inj|D6_swap|sugars_100g+carbohydrates_100g|s1",
+    "inj|D6_swap|salt_100g+sodium_100g|s1",
+    "inj|D6_swap|saturated_fat_100g+fiber_100g|s1",
+    "inj|D7_drop|energy_kcal_100g|s1",
+    "inj|D7_drop|fat_100g|s1",
+    "inj|D7_drop|sugars_100g|s1",
+    "inj|D7_drop|proteins_100g|s1",
+    "inj|D8_rename_scale|energy_kcal_100g|s1",
+    "inj|D8_rename_scale|fat_100g|s1",
+    "inj|D8_rename_scale|sugars_100g|s1",
+    "inj|D8_rename_scale|proteins_100g|s1",
+    "inj|D9_gross_to_net|energy_kcal_100g|s1",
+    "inj|D9_gross_to_net|fat_100g|s1",
+    "inj|D9_gross_to_net|sugars_100g|s1",
+    "inj|D9_gross_to_net|proteins_100g|s1",
+    "inj|O1_power|energy_kcal_100g|s1",
+    "inj|O1_power|fat_100g|s1",
+    "inj|O1_power|sugars_100g|s1",
+    "inj|O1_power|proteins_100g|s1",
+    "inj|O2_group_scale|energy_kcal_100g|s1",
+    "inj|O2_group_scale|fat_100g|s1",
+    "inj|O2_group_scale|sugars_100g|s1",
+    "inj|O2_group_scale|proteins_100g|s1",
+    "inj|O3_row_tax|energy_kcal_100g|s1",
+    "inj|O3_row_tax|fat_100g|s1",
+    "inj|O3_row_tax|sugars_100g|s1",
+    "inj|O3_row_tax|proteins_100g|s1",
+    "inj|O4_mixed_regime|energy_kcal_100g|s1",
+    "inj|O4_mixed_regime|fat_100g|s1",
+    "inj|O4_mixed_regime|sugars_100g|s1",
+    "inj|O4_mixed_regime|proteins_100g|s1"
+   ],
+   "primary_seeds": 4,
+   "project_after_jobs": 40,
+   "shards": 4,
+   "w_abl": 1.0,
+   "w_frontier": 0.2,
+   "w_full": 5.0,
+   "w_null": 30.0
+  },
+  "dcert_a": {
+   "agree": 0.8,
+   "min_d": 30,
+   "min_informative": 30,
+   "mixed_log10": 0.5,
+   "mixed_min_rows": 100,
+   "monotone_min_changed": 100,
+   "monotone_share": 0.95,
+   "near_constant_share": 0.95,
+   "recode_min_support": 10,
+   "rival_max": 0.2,
+   "tau": 0.05
+  },
+  "e1_design": {
+   "ablation_seeds": 1,
+   "ablations": [
+    "no_envelope",
+    "no_coverage",
+    "no_uniqueness",
+    "no_replay"
+   ],
+   "cap_secs": 7200,
+   "cats": [
+    "nutriscore_grade",
+    "nova_group",
+    "environmental_score_grade"
+   ],
+   "context_columns": 5,
+   "counts": [
+    "ingredients_n",
+    "additives_n",
+    "scans_n",
+    "unique_scans_n",
+    "nutriscore_score"
+   ],
+   "date": "created_date",
+   "e0_best_suite_silent_wrong": 0.1111111111111111,
+   "families": [
+    "D1",
+    "D2",
+    "D3",
+    "D4",
+    "D5",
+    "D6",
+    "D7",
+    "D8",
+    "D9",
+    "O1",
+    "O2",
+    "O3",
+    "O4"
+   ],
+   "gen_total_cols_min": 30,
+   "inj_buckets_per_seed": 1,
+   "inj_cat": [
+    "nutriscore_grade",
+    "nova_group",
+    "environmental_score_grade"
+   ],
+   "inj_date": "created_date",
+   "inj_num": [
+    "energy_kcal_100g",
+    "fat_100g",
+    "sugars_100g",
+    "proteins_100g",
+    "salt_100g",
+    "carbohydrates_100g",
+    "saturated_fat_100g",
+    "fiber_100g",
+    "sodium_100g",
+    "calcium_100g",
+    "iron_100g",
+    "ingredients_n"
+   ],
+   "key": "code",
+   "m_min": 100,
+   "naive_tau": 0.05,
+   "null_buckets_per_seed": 2,
+   "nutrients": [
+    "energy_kcal_100g",
+    "energy_kj_100g",
+    "fat_100g",
+    "saturated_fat_100g",
+    "trans_fat_100g",
+    "cholesterol_100g",
+    "carbohydrates_100g",
+    "sugars_100g",
+    "fiber_100g",
+    "proteins_100g",
+    "salt_100g",
+    "sodium_100g",
+    "calcium_100g",
+    "iron_100g",
+    "vitamin_c_100g",
+    "vitamin_a_100g",
+    "potassium_100g",
+    "alcohol_100g",
+    "monounsaturated_fat_100g",
+    "polyunsaturated_fat_100g",
+    "starch_100g",
+    "polyols_100g",
+    "vitamin_d_100g",
+    "magnesium_100g"
+   ],
+   "power_m": 299,
+   "project_after_jobs": 30,
+   "q_read": [
+    "nutriscore_grade",
+    "nova_group",
+    "created_date",
+    "energy_kcal_100g",
+    "fat_100g",
+    "sugars_100g",
+    "proteins_100g",
+    "salt_100g",
+    "carbohydrates_100g"
+   ],
+   "q_sql": "select nutriscore_grade g, sum(energy_kcal_100g) e, sum(fat_100g) f, count(*) n from batch group by 1;\nselect nova_group g, sum(sugars_100g) s, sum(proteins_100g) p from batch group by 1;\nselect year(created_date) y, sum(salt_100g) s, sum(carbohydrates_100g) c from batch group by 1;\n",
+   "qq_flag_log": 0.02,
+   "review": {
+    "e0_report_wrong": [
+     "D1_rename",
+     "D2_unit_satang",
+     "D3_ce_to_be",
+     "D4_status_remap",
+     "D8_rename_unit",
+     "D9_gross_to_net"
+    ],
+    "full_width_seeds": 1,
+    "min_in_algebra_n": 200,
+    "min_touched_share": 0.005,
+    "naive_tau_sens": 0.01,
+    "proj_w_abl": 3.0,
+    "proj_w_full": 5.0,
+    "shards": 4
+   },
+   "scale_k_by_seed": [
+    2,
+    3,
+    -2,
+    3,
+    2
+   ],
+   "seeds": 5,
+   "silent_rel": 0.01,
+   "swap_pairs": [
+    [
+     "fat_100g",
+     "proteins_100g"
+    ],
+    [
+     "sugars_100g",
+     "carbohydrates_100g"
+    ],
+    [
+     "salt_100g",
+     "sodium_100g"
+    ],
+    [
+     "saturated_fat_100g",
+     "fiber_100g"
+    ],
+    [
+     "calcium_100g",
+     "iron_100g"
+    ],
+    [
+     "energy_kcal_100g",
+     "energy_kj_100g"
+    ]
+   ],
+   "thresholds": {
+    "ci_alpha": 0.05,
+    "kill3_false_quarantine": 0.25,
+    "kill4_oa_repaired": 0.01,
+    "kill5_coverage_gap_points": 5.0,
+    "pass1_coverage": 0.7,
+    "pass2_e0": 60,
+    "pass3_columns": 30,
+    "pass4_false_quarantine": 0.1
+   }
+  },
+  "frontier": {
+   "amp_pct": [
+    0,
+    5,
+    20
+   ],
+   "m": [
+    20,
+    50,
+    100,
+    300,
+    1000
+   ],
+   "probes": [
+    3,
+    4,
+    11,
+    12
+   ],
+   "seeds": 5,
+   "specs": [
+    [
+     "D1_rename",
+     [
+      "energy_kcal_100g"
+     ]
+    ],
+    [
+     "D2_scale",
+     [
+      "energy_kcal_100g"
+     ]
+    ],
+    [
+     "D2_scale",
+     [
+      "calcium_100g"
+     ]
+    ],
+    [
+     "D2_scale",
+     [
+      "vitamin_d_100g"
+     ]
+    ],
+    [
+     "D2_scale",
+     [
+      "trans_fat_100g"
+     ]
+    ],
+    [
+     "D4_recode",
+     [
+      "nutriscore_grade"
+     ]
+    ],
+    [
+     "D4_recode",
+     [
+      "nova_group"
+     ]
+    ],
+    [
+     "D5_sentinel",
+     [
+      "fat_100g"
+     ]
+    ],
+    [
+     "D5_sentinel",
+     [
+      "nova_group"
+     ]
+    ],
+    [
+     "D6_swap",
+     [
+      "fat_100g",
+      "proteins_100g"
+     ]
+    ],
+    [
+     "D6_swap",
+     [
+      "salt_100g",
+      "sodium_100g"
+     ]
+    ],
+    [
+     "D6_swap",
+     [
+      "trans_fat_100g",
+      "vitamin_d_100g"
+     ]
+    ],
+    [
+     "D6_swap",
+     [
+      "alcohol_100g",
+      "vitamin_d_100g"
+     ]
+    ],
+    [
+     "D8_rename_scale",
+     [
+      "sugars_100g"
+     ]
+    ],
+    [
+     "D3_year_offset",
+     [
+      "created_date"
+     ]
+    ]
+   ]
+  },
+  "thresholds": {
+   "a2_max_action_share": 0.1,
+   "a3_gap_points": 5.0,
+   "a5_coincide_min": 0.8,
+   "a5_min_guards_wrong": 5,
+   "a5_retain_min": 0.8,
+   "a6_min_cells": 200,
+   "a6_pattern_coverage": 0.7,
+   "a6_precision": 0.8,
+   "a6_sample_per_kind": 50,
+   "ci_alpha": 0.05
+  }
+ },
+ "code_sha256": {
+  "Cargo.lock": "84369ed7d6eb106f8432411115cbb1daf53e0dd9b53aca3cb9b9f4e4f5b6a33d",
+  "Cargo.toml": "1b3b3559da7ec6581d0a6a2c6d6f9717bd269873b1df9e994972d49453e9a181",
+  "crates/dc-cli/Cargo.toml": "6744c602dba4de868c82cc7e11b5229781ea6f1a13ffcf10e8dd7bf3c4463fdf",
+  "crates/dc-cli/src/lib.rs": "62caa76da3cc4ce18c8bc35069c0dd2fa2de25c8b7f6f5acdb9eb489c11595d4",
+  "crates/dc-cli/src/check_a.rs": "02498850112f6abb5a8c14ac26042b04731e893083d1f57dd30fbdaa20e67f04",
+  "crates/dc-cli/src/bench.rs": "fd61fae847a6eb210d4a4969fadc7622eee834a2f9ee82b8b7c84c1806a93e6d",
+  "crates/dc-core/src/lib.rs": "4e30996a01e7fd0cca24db90fe1202a448c8c6b1fcb6d2a0af614f19e2560954",
+  "crates/dc-core/src/transform.rs": "1e012180a2e314fe321d9462d9eb593c1931216d3aa41c11165a7176c93210d2",
+  "crates/dc-core/src/verdict.rs": "24e09c0f19e702f0bb158fe40660edd6011e766a2fa3145c03776aa6714ea88e",
+  "crates/dc-engine/src/lib.rs": "184d7ff2c6fea49384fc8bac1a1c8d3bf1118fff2b396cc978a3f011a12e5359",
+  "crates/dc-engine/src/fit.rs": "99860c70c3dbc06e0b5190a127d9947552910b569ed060f5463f8813275fae09",
+  "crates/dc-engine/src/naive.rs": "cec08f4d6b339527286aa9727b473e05225c15ed3609480453f2eea6961a0a42",
+  "crates/dc-engine/src/pipeline.rs": "be0c49fd671c46e381aacae8e3c97ce7b41b86efbef680db4fa7dd70ec4a744a",
+  "crates/dc-engine/src/replay.rs": "5e43254bcb4cccbbfc42f8eb6bd1fd78b6c0dd975865735c8313cf087073088e",
+  "crates/dc-engine/src/stats.rs": "316650c02c4889552b04b7f4d367f9a82c806cd87de74e79f3dc5367bb726597",
+  "crates/dc-engine/src/dcert_a.rs": "9e8ecae0be7fb933a8fb0a0b8d08669f3ec19a07c8e0e59572f147df9d0e1163",
+  "crates/dc-engine/src/audit.rs": "8c9abc4f2a9298500a0304e6a12c6d718be89efd4179b5d6af8d717060798134",
+  "crates/dc-engine/src/report.rs": "9df63a340fb620f504a6ab25310cb3059cbdf433de0cb07ef6c21235abcf43a3",
+  "crates/dc-io/src/lib.rs": "b513df3f0ca9d1179dc61438873de9b232381a2b1323ee69b32ebd5c1db490e1",
+  "crates/dc-gen/src/lib.rs": "c4655e0e7ff202ea925d0cd1cfe838597a62f2835bb7d48e5c5889314c38ecec",
+  "crates/dc-cli/src/e1/sha256.rs": "ef1bc28884ef55429876132445098ae5d131697b8fd48ac201dfc1e6d94dcd50",
+  "crates/dc-cli/src/e1/score.rs": "3f1b4b86f8aae9865af89ab860021b69f8f08a8b70fac89e26f998b25c60f641",
+  "crates/dc-cli/src/e1/eval.rs": "3e78adaea7bac757036e7d6d8595266a9fe4183d9d46cdf8ebea4595453e2ac8",
+  "crates/dc-cli/src/e1/inject.rs": "99558b99b5c714366dbaaf4004b7d4ba62b00d1c168391403e48bbcf1c3c2c5b",
+  "crates/dc-cli/src/e1/mod.rs": "d0748c41ad6a1991ab8a659b6d228a978e06d656d3e57986a63d7d0596637a73",
+  "crates/dc-cli/src/e1/runner.rs": "16770a28100ea1a8c1725bec3bb9776786fd87e1378d35f59e9eff4248d164ab",
+  "crates/dc-cli/src/e1/synth.rs": "4cbde13f05041b8a84a0291dad033c885ca53615c8d2e65468eb1b68b99971e7",
+  "crates/dc-cli/src/e2a/mod.rs": "ebd204fedd3986c16123671bed60f2bbadf096f02959be69e249a7257c6846ba",
+  "crates/dc-cli/src/e2a/arms.rs": "b86044432306d791a4abfb898b8edaf2cfbe02062f59998c46ac90fceb91c220",
+  "crates/dc-cli/src/e2a/episode.rs": "b4d0b7481c4c3018220f9c48b9f9b157c07ca0be1d92288d3ac80212d45a4044",
+  "crates/dc-cli/src/e2a/runner.rs": "329f4c2940d02814d28de9ad0fcd66225866b0429fbb5e3c162e9b8cd8042297",
+  "crates/dc-cli/src/e2a/score.rs": "0b59d8cd3bd515251d562967bdbffadc8b7f8520bfc4d4b0557d7c0f79afb3af",
+  "crates/dc-cli/src/meas/mod.rs": "adec5705d60723dfbe66275818e8132f0251a7cf9a2de1231e194ae0691b43b4",
+  "crates/dc-cli/tests/common/mod.rs": "ae6b84cf4381220ae3c342d14d5e040029c3b8d62688b3f7e86c47f1927f5b46",
+  "crates/dc-engine/tests/dcert_a.rs": "0dbf907bc0e11657f5f36b23263bde2a2a0fd654288df3b8aaa412a88695696a",
+  "scripts/a_prep_off.py": "a06b35efd326c5bab7df52f404d81eecd0998a7c466b384a96bd82180217728f",
+  "crates/dc-cli/src/bin/dcert_e2a.rs": "7264ce0b36bc1aeae5a3e2df875f97e9f0e31edfabaeac99749efd21485c3371",
+  "crates/dc-cli/tests/e2a_synth.rs": "fa886163892add3cc3328f3650c815988117adc7aab556261800c2eaceef9967",
+  "crates/dc-cli/tests/fixtures/e1_half_swaps.json": "be6b920413a15c7807f7780056507b4f66458c31c7e30146bf502e041a0bcd2f",
+  "crates/dc-cli/tests/fixtures/ror_types_v1.45_extract.csv": "c0127c8f3106c584a0e8aea5c42a7323f1623794911fceb330f0e45f6abbbc59",
+  "scripts/run_e2a.sh": "f87cc97e7bad4ecbb5445c8acc02dc9e67ce712acc26de547538bc77b219aba0"
+ },
+ "data_sha256": {
+  "off_H": "94a75a93dc9d0d81049c091f686702f5b4949bfc6bb85fea8d2aa21e1c2506fb",
+  "off_h0": "c23e48722bd733e489786173372bb3d192ad5ce21e3658783de8fc9754507e4f",
+  "off_m2": "58929fc30094a1c56e195b4501fc94997904faa4fc35abd3c625cbe265e45574",
+  "off_m1": "f64e13b606ac6f90a5881daf137308da2afc46e9ab1b8d0203acf994294ab90e"
+ },
+ "review": "reviews/FABLE_E2A_MEASA_REVIEW_2026-11-19.md: FREEZE-AFTER-FIXES, must-fixes F1-F9 applied (PREREG_E2A_DRAFT.md section 12)",
+ "instrument": "PASS needs >= 1 non-no-op D9 and >= 1 non-no-op Q-read O4 episode and >= 0.5% touched witnesses in every null episode; else INSTRUMENT-INVALID",
+ "labels": [
+  "PASS-A",
+  "STOP-A",
+  "INSTRUMENT-INVALID",
+  "INCOMPLETE"
+ ],
+ "non_goals": "categorical / date mixed-regime check; query effect of audit findings (PREREG_E2A_DRAFT.md section 6): not tested, not claimable",
+ "reviewer_priors_2026-11-19": {
+  "A1_clear": 0.8,
+  "A2_clear": 0.75,
+  "A3_clear": 0.7,
+  "A4_clear": 0.85,
+  "all_four_clear": 0.4,
+  "label": {
+   "PASS-A": 0.37,
+   "STOP-A": 0.52,
+   "INSTRUMENT-INVALID": 0.03,
+   "INCOMPLETE_or_over_budget": 0.08
+  },
+  "A5_fires": 0.75,
+  "A6": {
+   "VOID": 0.4,
+   "SUPPORTED": 0.25,
+   "DROPPED_or_INCOMPLETE": 0.35
+  },
+  "note": "Fable, recorded before any run; the drafter's own predictions are in section 10 of the text"
+ },
+ "code_sha256_note": "paths relative to lines/SCHEMA-DRIFT/dcert/; scripts/a_build_prereg.py is excluded (it writes this block)",
+ "doc_sha256": "92f942236add99b3f218ff2c65eb6f2b3f3baada41e7cc3794774fd5094408c7",
+ "threshold_lock_commit": "9867470",
+ "params_sha256": "fce70f534223219b5fec4e96f7f1fb50745261dc507f90165c8eebc508998e0d",
+ "params_sha256_note": "sha256 of json.dumps(params, sort_keys=True, separators=(',',':'))"
+}

@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/j68mYIRmeTiJAomaZWIIvsmhf30</id>
+  <title>arXiv Query: search_query=&amp;id_list=2111.11959&amp;start=0&amp;max_results=10</title>
+  <updated>2026-11-18T11:58:49Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=&amp;start=0&amp;max_results=10&amp;id_list=2111.11959" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>10</opensearch:itemsPerPage>
+  <opensearch:totalResults>1</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2111.11959v1</id>
+    <title>Identifying the Units of Measurement in Tabular Data</title>
+    <updated>2021-11-23T15:53:32Z</updated>
+    <link href="https://arxiv.org/abs/2111.11959v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2111.11959v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We consider the problem of identifying the units of measurement in a data column that contains both numeric values and unit symbols in each row, e.g., "5.2 l", "7 pints". In this case we seek to identify the dimension of the column (e.g. volume) and relate the unit symbols to valid units (e.g. litre, pint) obtained from a knowledge graph. Below we present PUC, a Probabilistic Unit Canonicalizer that can accurately identify the units of measurement, extract semantic descriptions of quantitative data columns and canonicalize their entries. We present the first messy real-world tabular datasets annotated for units of measurement, which can enable and accelerate the research in this area. Our experiments on these datasets show that PUC achieves better results than existing solutions.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.DB" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-11-23T15:53:32Z</published>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Taha Ceritli</name>
+    </author>
+    <author>
+      <name>Christopher K. I. Williams</name>
+    </author>
+  </entry>
+</feed>

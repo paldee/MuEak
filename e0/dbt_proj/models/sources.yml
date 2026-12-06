@@ -1,0 +1,141 @@
+version: 2
+sources:
+- name: raw_s1
+  schema: main
+  tables:
+  - name: batch
+    identifier: batch
+    data_tests:
+    - &id001
+      row_count_between:
+        arguments:
+          min_value: 30000
+          max_value: 120000
+    columns:
+    - name: order_id
+      data_tests:
+      - not_null
+      - unique
+    - name: order_date
+      data_tests:
+      - not_null
+    - name: customer_id
+      data_tests:
+      - not_null
+    - name: status_code
+      data_tests:
+      - accepted_values:
+          arguments:
+            values:
+            - 1
+            - 2
+            - 3
+            quote: false
+    - name: price
+      data_tests:
+      - between:
+          arguments:
+            min_value: 0
+            max_value: 100000
+    - name: qty
+      data_tests:
+      - between:
+          arguments:
+            min_value: 1
+            max_value: 100
+- name: raw_s3
+  schema: main
+  tables:
+  - name: batch
+    identifier: batch
+    data_tests:
+    - *id001
+    - columns_exactly:
+        arguments:
+          columns:
+          - order_id
+          - order_date
+          - customer_id
+          - price
+          - qty
+          - status_code
+          - coupon_code
+          - width
+          - height
+    - revenue_between:
+        arguments:
+          min_value: 122959071.28800066
+          max_value: 184438606.93200096
+    columns:
+    - name: order_id
+      data_tests:
+      - not_null
+      - unique
+    - name: order_date
+      data_tests:
+      - not_null
+      - between:
+          arguments:
+            min_value: date '2025-01-01'
+            max_value: date '2025-12-31'
+    - name: customer_id
+      data_tests:
+      - not_null
+    - name: status_code
+      data_tests:
+      - accepted_values:
+          arguments:
+            values:
+            - 1
+            - 2
+            - 3
+            quote: false
+    - name: price
+      data_tests:
+      - between:
+          arguments:
+            min_value: 0
+            max_value: 100000
+      - null_fraction_between:
+          arguments:
+            min_value: 0
+            max_value: 0.05
+    - name: qty
+      data_tests:
+      - between:
+          arguments:
+            min_value: 1
+            max_value: 100
+    - name: coupon_code
+      data_tests:
+      - null_fraction_between:
+          arguments:
+            min_value: 0.5
+            max_value: 0.7
+      - accepted_values:
+          arguments:
+            values:
+            - SAVE10
+            - SAVE20
+            - FREESHIP
+            - VIP5
+    - name: width
+      data_tests:
+      - between:
+          arguments:
+            min_value: 0
+            max_value: 300
+      - null_fraction_between:
+          arguments:
+            min_value: 0
+            max_value: 0.1
+    - name: height
+      data_tests:
+      - between:
+          arguments:
+            min_value: 0
+            max_value: 300
+      - null_fraction_between:
+          arguments:
+            min_value: 0
+            max_value: 0.1

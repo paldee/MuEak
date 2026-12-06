@@ -1,0 +1,69 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/LS3i31rDE3wyhD+LDSeDiUZCtrc</id>
+  <title>arXiv Query: search_query=all:"table transformation" AND all:"by example" AND all:synthesis&amp;id_list=&amp;start=0&amp;max_results=8</title>
+  <updated>2026-11-18T12:22:21Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=all:%22table+transformation%22+AND+(all:%22by+example%22+AND+all:synthesis)&amp;start=0&amp;max_results=8&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>8</opensearch:itemsPerPage>
+  <opensearch:totalResults>2</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/1611.07502v1</id>
+    <title>Component-based Synthesis of Table Consolidation and Transformation Tasks from Examples</title>
+    <updated>2016-11-22T20:31:18Z</updated>
+    <link href="https://arxiv.org/abs/1611.07502v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1611.07502v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>This paper presents an example-driven synthesis technique for automating a large class of data preparation tasks that arise in data science. Given a set of input tables and an out- put table, our approach synthesizes a table transformation program that performs the desired task. Our approach is not restricted to a fixed set of DSL constructs and can synthesize programs from an arbitrary set of components, including higher-order combinators. At a high-level, our approach performs type-directed enumerative search over partial pro- grams but incorporates two key innovations that allow it to scale: First, our technique can utilize any first-order specification of the components and uses SMT-based deduction to reject partial programs. Second, our algorithm uses partial evaluation to increase the power of deduction and drive enumerative search. We have evaluated our synthesis algorithm on dozens of data preparation tasks obtained from on-line forums, and we show that our approach can automatically solve a large class of problems encountered by R users.</summary>
+    <category term="cs.PL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2016-11-22T20:31:18Z</published>
+    <arxiv:primary_category term="cs.PL"/>
+    <author>
+      <name>Yu Feng</name>
+    </author>
+    <author>
+      <name>Ruben Martins</name>
+    </author>
+    <author>
+      <name>Jacob Van Geffen</name>
+    </author>
+    <author>
+      <name>Isil Dillig</name>
+    </author>
+    <author>
+      <name>Swarat Chaudhuri</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2307.07965v2</id>
+    <title>Programming by Example Made Easy</title>
+    <updated>2023-07-24T05:40:19Z</updated>
+    <link href="https://arxiv.org/abs/2307.07965v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2307.07965v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Programming by example (PBE) is an emerging programming paradigm that automatically synthesizes programs specified by user-provided input-output examples. Despite the convenience for end-users, implementing PBE tools often requires strong expertise in programming language and synthesis algorithms. Such a level of knowledge is uncommon among software developers. It greatly limits the broad adoption of PBE by the industry. To facilitate the adoption of PBE techniques, we propose a PBE framework called Bee, which leverages an "entity-action" model based on relational tables to ease PBE development for a wide but restrained range of domains. Implementing PBE tools with Bee only requires adapting domain-specific data entities and user actions to tables, with no need to design a domain-specific language or an efficient synthesis algorithm. The synthesis algorithm of Bee exploits bidirectional searching and constraint-solving techniques to address the challenge of value computation nested in table transformation. We evaluated Bee's effectiveness on 64 PBE tasks from three different domains and usability with a human study of 12 participants. Evaluation results show that Bee is easier to learn and use than the state-of-the-art PBE framework, and the bidirectional algorithm achieves comparable performance to domain-specifically optimized synthesizers.</summary>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.PL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-07-16T07:20:08Z</published>
+    <arxiv:comment>Accepted by ACM Transactions on Software Engineering and Methodology</arxiv:comment>
+    <arxiv:primary_category term="cs.SE"/>
+    <author>
+      <name>Jiarong Wu</name>
+    </author>
+    <author>
+      <name>Lili Wei</name>
+    </author>
+    <author>
+      <name>Yanyan Jiang</name>
+    </author>
+    <author>
+      <name>Shing-Chi Cheung</name>
+    </author>
+    <author>
+      <name>Luyao Ren</name>
+    </author>
+    <author>
+      <name>Chang Xu</name>
+    </author>
+    <arxiv:doi>10.1145/3607185</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1145/3607185" title="doi"/>
+  </entry>
+</feed>

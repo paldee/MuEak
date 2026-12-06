@@ -1,0 +1,125 @@
+{
+ "source": "dcert/results/e1/episodes.s*of4.jsonl (E1, frozen run 2026-11-19): every D6 swap episode where exactly one of the two swapped columns is REPAIR; post-mortem 1.5 (2 dcert episodes) plus the 6 naive_t01 calcium/iron half-swaps. 'repaired' is derived from the record's per-target diag text (dcert: diag not starting with 'no member' AND a repair view was actually evaluated (q_equal not null); episodes where dcert quarantined everything have q_equal null and are not half-repairs; naive: 'x <- y via ...' unless an identity to its own name). Scorer v2 must call every one WRONG.",
+ "episodes": [
+  {
+   "record_kind": "inj",
+   "id": "inj|D6_swap|calcium_100g+iron_100g|s1",
+   "arm": "naive_t01",
+   "unit": [
+    "calcium_100g",
+    "iron_100g"
+   ],
+   "repaired": [
+    "iron_100g"
+   ],
+   "q_equal": true,
+   "table_equal": false,
+   "e1_target_decision": "QUARANTINE"
+  },
+  {
+   "record_kind": "inj",
+   "id": "inj|D6_swap|calcium_100g+iron_100g|s5",
+   "arm": "naive_t01",
+   "unit": [
+    "calcium_100g",
+    "iron_100g"
+   ],
+   "repaired": [
+    "iron_100g"
+   ],
+   "q_equal": true,
+   "table_equal": false,
+   "e1_target_decision": "QUARANTINE"
+  },
+  {
+   "record_kind": "inj",
+   "id": "inj|D6_swap|calcium_100g+iron_100g|s2",
+   "arm": "naive_t01",
+   "unit": [
+    "calcium_100g",
+    "iron_100g"
+   ],
+   "repaired": [
+    "iron_100g"
+   ],
+   "q_equal": true,
+   "table_equal": false,
+   "e1_target_decision": "QUARANTINE"
+  },
+  {
+   "record_kind": "inj_full",
+   "id": "inj|D6_swap|calcium_100g+iron_100g|s1",
+   "arm": "naive_t01",
+   "unit": [
+    "calcium_100g",
+    "iron_100g"
+   ],
+   "repaired": [
+    "iron_100g"
+   ],
+   "q_equal": true,
+   "table_equal": false,
+   "e1_target_decision": "QUARANTINE"
+  },
+  {
+   "record_kind": "inj",
+   "id": "inj|D6_swap|energy_kcal_100g+energy_kj_100g|s2",
+   "arm": "dcert",
+   "unit": [
+    "energy_kcal_100g",
+    "energy_kj_100g"
+   ],
+   "repaired": [
+    "energy_kj_100g"
+   ],
+   "q_equal": false,
+   "table_equal": false,
+   "e1_target_decision": "QUARANTINE"
+  },
+  {
+   "record_kind": "inj",
+   "id": "inj|D6_swap|calcium_100g+iron_100g|s3",
+   "arm": "naive_t01",
+   "unit": [
+    "calcium_100g",
+    "iron_100g"
+   ],
+   "repaired": [
+    "iron_100g"
+   ],
+   "q_equal": true,
+   "table_equal": false,
+   "e1_target_decision": "QUARANTINE"
+  },
+  {
+   "record_kind": "inj",
+   "id": "inj|D6_swap|energy_kcal_100g+energy_kj_100g|s3",
+   "arm": "dcert",
+   "unit": [
+    "energy_kcal_100g",
+    "energy_kj_100g"
+   ],
+   "repaired": [
+    "energy_kj_100g"
+   ],
+   "q_equal": false,
+   "table_equal": false,
+   "e1_target_decision": "QUARANTINE"
+  },
+  {
+   "record_kind": "inj",
+   "id": "inj|D6_swap|calcium_100g+iron_100g|s4",
+   "arm": "naive_t01",
+   "unit": [
+    "calcium_100g",
+    "iron_100g"
+   ],
+   "repaired": [
+    "iron_100g"
+   ],
+   "q_equal": true,
+   "table_equal": false,
+   "e1_target_decision": "QUARANTINE"
+  }
+ ]
+}

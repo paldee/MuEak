@@ -1,0 +1,4 @@
+URL: https://api.crossref.org/works?query.bibliographic=schema+evolution+verified+data+migration+certified&rows=6&select=title,author,issued,container-title,DOI,abstract
+fetched: 2026-11-18
+engine: Crossref API
+UA: research-evidence-bot

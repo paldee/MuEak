@@ -1,0 +1,5 @@
+e1: 263 planned, 0 done, 263 to run
+dcert-e1 error: job null|s2: SQL failed: CREATE OR REPLACE TABLE ref_t AS SELECT * FROM read_parquet('results/e1/work/s1of4/results/e1/work/s1of4/ep/hist_s2/ref.parquet'): IO Error: No files found that match the pattern "results/e1/work/s1of4/results/e1/work/s1of4/ep/hist_s2/ref.parquet"
+
+LINE 1: CREATE OR REPLACE TABLE ref_t AS SELECT * FROM read_parquet('results/e1/work/s1of4/results/e1/work/s1of4...
+                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^: Error code 1: Unknown error code

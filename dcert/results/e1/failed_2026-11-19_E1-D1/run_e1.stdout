@@ -1,0 +1,22 @@
+   Compiling dc-cli v0.1.0 (/home/user/research/lines/SCHEMA-DRIFT/dcert/crates/dc-cli)
+    Finished `release` profile [optimized] target(s) in 1.30s
+==> results/e1/run.s0.log <==
+
+LINE 1: CREATE OR REPLACE TABLE ref_t AS SELECT * FROM read_parquet('results/e1/work/s0of4/results/e1/work/s0of4...
+                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^: Error code 1: Unknown error code
+
+==> results/e1/run.s1.log <==
+
+LINE 1: CREATE OR REPLACE TABLE ref_t AS SELECT * FROM read_parquet('results/e1/work/s1of4/results/e1/work/s1of4...
+                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^: Error code 1: Unknown error code
+
+==> results/e1/run.s2.log <==
+
+LINE 1: CREATE OR REPLACE TABLE ref_t AS SELECT * FROM read_parquet('results/e1/work/s2of4/results/e1/work/s2of4...
+                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^: Error code 1: Unknown error code
+
+==> results/e1/run.s3.log <==
+
+LINE 1: CREATE OR REPLACE TABLE ref_t AS SELECT * FROM read_parquet('results/e1/work/s3of4/results/e1/work/s3of4...
+                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^: Error code 1: Unknown error code
+e1: shards ended with exit 2 (0 done, 3 partial, 4 no approval, 5 not frozen / hash mismatch, 6 over budget, 42 cap); no verdict written

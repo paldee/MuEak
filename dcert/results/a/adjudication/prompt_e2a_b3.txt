@@ -1,0 +1,95 @@
+You are an independent annotator. Label each cell change below with exactly one kind from the taxonomy, using only the column name, its column_type, and the old/new values (null means missing). No other information is available or needed.
+
+Rule: Label every cell change with exactly one kind from `taxonomy`, using only the column name, its type and the old / new values. Apply the first definition that fits, in this order: null_backfill, null_out, recode, (any change of a Date column is `other`), then for type Int: constant_factor, else recount; for type Num: precision_change, else constant_factor, else other. Do not guess causes.
+
+Taxonomy (kind: definition):
+- null_backfill: old is missing (null) and new is present; any column type
+- null_out: old is present and new is missing (null); any column type
+- recode: column type Text or IntCategory: one category label changed to another label
+- constant_factor: column type Int or Num: one value is the other times 10, 100, 1000, 10000, 100000 or 1000000 and neither is zero (for Num only if it is not a precision_change)
+- recount: column type Int: an integer changed to another integer and it is not a constant_factor
+- precision_change: column type Num: both are plain decimals with a different number of decimals (trailing zeros ignored) and the value with more decimals, rounded half away from zero to the other's number of decimals, equals the other (423 -> 423.0769, 2.54 -> 2.5)
+- other: none of the above: every change of a Date column, and Num changes that are neither precision_change nor constant_factor
+
+Allowed kinds: null_backfill, null_out, recode, constant_factor, recount, precision_change, other
+
+Items (one JSON object per line; fields: id, column, column_type, old, new):
+{"column":"environmental_score_grade","column_type":"Text","id":"c0155","new":"d","old":"unknown"}
+{"column":"starch_100g","column_type":"Num","id":"c0156","new":"2.9551","old":"7.7342"}
+{"column":"cholesterol_100g","column_type":"Num","id":"c0157","new":null,"old":"0.1114"}
+{"column":"environmental_score_grade","column_type":"Text","id":"c0158","new":"d","old":"unknown"}
+{"column":"ingredients_n","column_type":"Int","id":"c0159","new":"22","old":"24"}
+{"column":"polyunsaturated_fat_100g","column_type":"Num","id":"c0160","new":"0.1186","old":null}
+{"column":"polyols_100g","column_type":"Num","id":"c0161","new":"0.0","old":"0.0002"}
+{"column":"vitamin_a_100g","column_type":"Num","id":"c0162","new":null,"old":"0.0"}
+{"column":"environmental_score_grade","column_type":"Text","id":"c0163","new":"d","old":"unknown"}
+{"column":"ingredients_n","column_type":"Int","id":"c0164","new":"13","old":"14"}
+{"column":"nutriscore_grade","column_type":"Text","id":"c0165","new":"c","old":"a"}
+{"column":"calcium_100g","column_type":"Num","id":"c0166","new":null,"old":"0.0245"}
+{"column":"monounsaturated_fat_100g","column_type":"Num","id":"c0167","new":"0.4698","old":null}
+{"column":"iron_100g","column_type":"Num","id":"c0168","new":"0.0022","old":"0.0021"}
+{"column":"polyols_100g","column_type":"Num","id":"c0169","new":"0.0388","old":"0.0"}
+{"column":"vitamin_c_100g","column_type":"Num","id":"c0170","new":"0.0016","old":"0.0"}
+{"column":"ingredients_n","column_type":"Int","id":"c0171","new":"17","old":"21"}
+{"column":"ingredients_n","column_type":"Int","id":"c0172","new":"9","old":"10"}
+{"column":"ingredients_n","column_type":"Int","id":"c0173","new":"40","old":"48"}
+{"column":"polyols_100g","column_type":"Num","id":"c0174","new":"0.0","old":"0.005"}
+{"column":"polyunsaturated_fat_100g","column_type":"Num","id":"c0175","new":"2.1774","old":null}
+{"column":"potassium_100g","column_type":"Num","id":"c0176","new":"2.2156","old":"2.1899"}
+{"column":"iron_100g","column_type":"Num","id":"c0177","new":"0.0012","old":"0.0009"}
+{"column":"cholesterol_100g","column_type":"Num","id":"c0178","new":null,"old":"0.02"}
+{"column":"environmental_score_grade","column_type":"Text","id":"c0179","new":"f","old":"unknown"}
+{"column":"iron_100g","column_type":"Num","id":"c0180","new":"0.0013","old":null}
+{"column":"nutriscore_score","column_type":"Int","id":"c0181","new":"23","old":"22"}
+{"column":"nutriscore_grade","column_type":"Text","id":"c0182","new":"a","old":"c"}
+{"column":"vitamin_c_100g","column_type":"Num","id":"c0183","new":"0.001","old":"0.0011"}
+{"column":"potassium_100g","column_type":"Num","id":"c0184","new":"0.0843","old":"0.084"}
+{"column":"environmental_score_grade","column_type":"Text","id":"c0185","new":"e","old":"unknown"}
+{"column":"potassium_100g","column_type":"Num","id":"c0186","new":"0.2106","old":"0.1743"}
+{"column":"nova_group","column_type":"IntCategory","id":"c0187","new":"3","old":"4"}
+{"column":"iron_100g","column_type":"Num","id":"c0188","new":"0.0011","old":"0.001"}
+{"column":"cholesterol_100g","column_type":"Num","id":"c0189","new":"0.0","old":"0.002"}
+{"column":"vitamin_d_100g","column_type":"Num","id":"c0190","new":"0.0","old":null}
+{"column":"sugars_100g","column_type":"Num","id":"c0191","new":"0.2","old":"0.0"}
+{"column":"calcium_100g","column_type":"Num","id":"c0192","new":"0.1126","old":"0.0901"}
+{"column":"environmental_score_grade","column_type":"Text","id":"c0193","new":"f","old":"unknown"}
+{"column":"ingredients_n","column_type":"Int","id":"c0194","new":"51","old":"58"}
+{"column":"starch_100g","column_type":"Num","id":"c0195","new":"30.0102","old":null}
+{"column":"potassium_100g","column_type":"Num","id":"c0196","new":"0.3736","old":"0.348"}
+{"column":"cholesterol_100g","column_type":"Num","id":"c0197","new":"0.2641","old":"0.0818"}
+{"column":"environmental_score_grade","column_type":"Text","id":"c0198","new":"e","old":"unknown"}
+{"column":"environmental_score_grade","column_type":"Text","id":"c0199","new":"d","old":"unknown"}
+{"column":"environmental_score_grade","column_type":"Text","id":"c0200","new":"a","old":"b"}
+{"column":"polyols_100g","column_type":"Num","id":"c0201","new":"0.0538","old":"0.055"}
+{"column":"vitamin_a_100g","column_type":"Num","id":"c0202","new":"0.0001","old":"0.0"}
+{"column":"calcium_100g","column_type":"Num","id":"c0203","new":"0.0703","old":null}
+{"column":"vitamin_a_100g","column_type":"Num","id":"c0204","new":null,"old":"0.0001"}
+{"column":"fat_100g","column_type":"Num","id":"c0205","new":"0.8","old":null}
+{"column":"iron_100g","column_type":"Num","id":"c0206","new":"0.0007","old":"0.0008"}
+{"column":"fiber_100g","column_type":"Num","id":"c0207","new":"0.0","old":null}
+{"column":"fiber_100g","column_type":"Num","id":"c0208","new":"0.2924","old":null}
+{"column":"cholesterol_100g","column_type":"Num","id":"c0209","new":"0.0052","old":"0.0089"}
+{"column":"magnesium_100g","column_type":"Num","id":"c0210","new":"0.0405","old":"0.0382"}
+{"column":"environmental_score_grade","column_type":"Text","id":"c0211","new":"d","old":"unknown"}
+{"column":"potassium_100g","column_type":"Num","id":"c0212","new":null,"old":"0.5518"}
+{"column":"vitamin_a_100g","column_type":"Num","id":"c0213","new":"0.0001","old":null}
+{"column":"monounsaturated_fat_100g","column_type":"Num","id":"c0214","new":"9.9682","old":null}
+{"column":"starch_100g","column_type":"Num","id":"c0215","new":"0.1152","old":"0.115"}
+{"column":"sugars_100g","column_type":"Num","id":"c0216","new":"0.2","old":"0.0"}
+{"column":"vitamin_d_100g","column_type":"Num","id":"c0217","new":null,"old":"0.0"}
+{"column":"nutriscore_score","column_type":"Int","id":"c0218","new":"-3","old":"-1"}
+{"column":"cholesterol_100g","column_type":"Num","id":"c0219","new":null,"old":"0.0288"}
+{"column":"monounsaturated_fat_100g","column_type":"Num","id":"c0220","new":"2.8602","old":null}
+{"column":"iron_100g","column_type":"Num","id":"c0221","new":"0.001","old":"0.0001"}
+{"column":"polyols_100g","column_type":"Num","id":"c0222","new":"0.0","old":"0.0087"}
+{"column":"polyols_100g","column_type":"Num","id":"c0223","new":"0.0087","old":null}
+{"column":"polyols_100g","column_type":"Num","id":"c0224","new":"0.0054","old":"0.0"}
+{"column":"vitamin_d_100g","column_type":"Num","id":"c0225","new":null,"old":"0.0"}
+{"column":"cholesterol_100g","column_type":"Num","id":"c0226","new":"0.0","old":"0.0003"}
+{"column":"ingredients_n","column_type":"Int","id":"c0227","new":"58","old":"60"}
+{"column":"polyols_100g","column_type":"Num","id":"c0228","new":"0.0054","old":"0.0052"}
+{"column":"environmental_score_grade","column_type":"Text","id":"c0229","new":"b","old":"d"}
+{"column":"vitamin_a_100g","column_type":"Num","id":"c0230","new":null,"old":"0.0"}
+{"column":"fiber_100g","column_type":"Num","id":"c0231","new":"12.6083","old":null}
+
+Answer with ONLY a single strict JSON object, no prose, no markdown fences, of the form {"labels": {"<id>": "<kind>"}} containing exactly these 77 ids (c0155 to c0231), each mapped to exactly one allowed kind.

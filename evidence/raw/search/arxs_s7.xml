@@ -1,0 +1,110 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/zRkcBA+EqIESyLdP8lZhywo0NJ4</id>
+  <title>arXiv Query: search_query=all:"silent" AND all:"data pipeline" AND (all:failure OR all:corruption OR all:drift)&amp;id_list=&amp;start=0&amp;max_results=8</title>
+  <updated>2026-11-18T12:03:27Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=all:%22silent%22+AND+(all:%22data+pipeline%22+AND+(all:failure+OR+(all:corruption+OR+all:drift)))&amp;start=0&amp;max_results=8&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>8</opensearch:itemsPerPage>
+  <opensearch:totalResults>4</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2601.00995v3</id>
+    <title>Grain Theory: Type-Level Granularity Correctness in Data Pipelines</title>
+    <updated>2026-10-02T20:00:41Z</updated>
+    <link href="https://arxiv.org/abs/2601.00995v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2601.00995v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Data pipelines fail silently when a transformation changes the grain of the data, the level of detail each element represents, without the designer intending it; fan traps and chasm traps are the familiar symptoms. Dimensional modeling has used grain informally since the 1990s. We define grain by irreducibility and isomorphism alone, with no appeal to functional dependencies, and compute it compositionally over products, sums and the inductive and coinductive fixed points, so it is defined on arrays, event streams and the other nested and recursive types where dependency theory has no referent, and the grain of a type's entity is its entity key, where collections of different grain integrate. Grain is more than a key: one structure under different declared grains denotes different things. The grain ordering is a partial order on types, axiomatized by Armstrong-style axioms whose completeness transfers on product types. For the relational algebra we prove inference rules, chief among them an equi-join theorem computing the exact, minimal grain. Grain projection commutes with transformation and grain lifts compose, and the algorithm CalcG decides pipeline grain-correctness at design time, from the schema alone, in time linear in the pipeline. The errors then follow from a single comparison: a grain the calculus computes, set against a grain the design intends, stands in exactly one relation to it in the grain ordering, and that position names the failure. Fan traps, dropped grain fields, ungrounded multi-version reads, wrong-grain aggregations and behavioral-class violations are the instances of this classification; chasm traps, a data-instance failure the theory does not model, are localized but not decided. The theory is mechanized in Lean 4.</summary>
+    <category term="cs.DB" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-01-02T22:26:31Z</published>
+    <arxiv:comment>v3: Part I of two; pipeline denotational design moved to companion paper arXiv:2608.12375 (Part II). Grain by structural irreducibility, computed over products, sums and fixed points; natural vs surrogate grain; Armstrong-style axioms complete on products; exact projection rule; grain-error classification; corrected CalcG bound; proofs repaired. Lean 4: github.com/nkarag/grain-theory-artifacts</arxiv:comment>
+    <arxiv:primary_category term="cs.DB"/>
+    <author>
+      <name>Nikos Karayannidis</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.02363v1</id>
+    <title>ArrivalBench: Agent-Generated Data Pipelines Are Correct Once and Wrong Under Time</title>
+    <updated>2026-10-01T18:39:06Z</updated>
+    <link href="https://arxiv.org/abs/2610.02363v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.02363v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Benchmarks for agent-generated data work grade a pipeline by running it once against a fixed snapshot. ArrivalBench instead re-executes the pipeline an agent leaves behind under adversarial but replayable delivery schedules (late, duplicated, out-of-order and retried records) and requires its final state to equal a batch recomputation of the complete log. Because the oracle recomputes rather than classifies, a wrong table and a crash are distinct verdicts: a crash is visible to monitoring a team already runs, and a wrong table is not. On 40 tasks we built, our reimplementation of single-execution grading certifies 86-100% of the pipelines eleven models produce; re-executing the same artifacts finds 7.0-79.2% of the certified ones silently wrong. The gap is not produced by the repair loop: within the same model and task, pipelines repaired against the snapshot test fail replay about as often as those that passed it first time. In every model, idempotency hazards fail more often than ordering hazards. Separating a wrong answer from a crash also changes how interventions read: a hazard warning cuts one model's silent failure from 48.2% to 10.5% while raising its crash rate from 9.0% to 37.0%, so all-in failure moves only from 51.0% to 44.0%. All eleven arms were independently re-run, and rates moved by at most 5.9 points.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.DB" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-01T18:39:06Z</published>
+    <arxiv:comment>Accepted as a poster at the NeurIPS 2026 Workshop "Who Verifies the Agents?". 20 pages</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Pranay Kothari</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2606.21631v1</id>
+    <title>CuratorKIT : Data Curation and Synthetic Data Generation for LLM Post-Training</title>
+    <updated>2026-06-19T17:36:34Z</updated>
+    <link href="https://arxiv.org/abs/2606.21631v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2606.21631v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Data curation is a critical part of post-training pipelines for large language models, yet existing tools often treat ingestion, deduplication, synthetic generation, and quality filtering as separate stages. This fragmentation makes it difficult to audit pipeline decisions or understand why individual samples are rejected. CuratorKIT is an open-source Python library that covers this full lifecycle in a single configurable pipeline. The framework is composed of six source format readers and automatic schema detection, a pre-generation data hygiene layer for credentials, PII, and toxic content, eight LLM-powered generation tasks, three complementary quality gates with provenance-exact hallucination verification, structured adaptive recovery, and five training-ready export formats compatible with TRL, Unsloth, and AlignTune. Every pipeline decision is recorded in an append-only per-sample provenance chain, and rejected samples carry structured failure reasons rather than being silently discarded. CuratorKIT supports 100+ LLM providers through LiteLLM, exposes both a Python API and a YAML-driven CLI, and is designed for practitioners who need reproducible, auditable data pipelines at scale .</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-06-19T17:36:34Z</published>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Soham Bhattacharjee</name>
+    </author>
+    <author>
+      <name>Karun Sharma</name>
+    </author>
+    <author>
+      <name>Vinay Kumar Sankarapu</name>
+    </author>
+    <author>
+      <name>Pratinav Seth</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2606.02540v2</id>
+    <title>SkillHarm: Lifecycle-Aware Skill-Based Attacks via Automated Construction</title>
+    <updated>2026-10-11T22:23:30Z</updated>
+    <link href="https://arxiv.org/abs/2606.02540v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2606.02540v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Agent skills occupy a privileged position in the agent workflow, as agents are expected to implicitly follow and execute them, rendering third-party skills a vulnerable attack surface. Existing studies have revealed unsafe agent behaviors induced by skill-based attacks, but they primarily evaluate poisoned skills within a single task execution and enumerate harms through ad hoc risk lists. To bridge these gaps, we introduce SkillHarm, a benchmark of skill-based attacks across the skill-use lifecycle, paired with a systematic taxonomy of skill-relevant risks. SkillHarm evaluates two attack scenarios: Fixed-Payload Poisoning (FPP), where a fixed poisoned skill package directly compromises any task session that invokes it, and Self-Mutating Poisoning (SMP), where an initially benign execution silently mutates persistent skill content, deferring harm until a subsequent reuse. It further defines 12 risk types based on the agent workflow component targeted by the harm: data pipelines, system environments, and agent autonomy. To instantiate these attacks at scale, we build AutoSkillHarm, an automated construction pipeline with coding agents driven by natural-language harnesses. The resulting benchmark contains 879 attack samples across 71 skills. Experiments show that current agents remain vulnerable with attack success rates up to 86.3% in FPP and 69.3% in SMP. Our analysis further reveals a latent risk: many apparent attack failures stem from the agent failing to engage with the poisoned file rather than genuine resistance, and current defenses still fail to reliably mitigate the threat.</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-06-01T17:45:39Z</published>
+    <arxiv:comment>EMNLP 2026 Main. Project Homepage: https://osu-nlp-group.github.io/SkillHarm/</arxiv:comment>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Yuting Ning</name>
+    </author>
+    <author>
+      <name>Zhehao Zhang</name>
+    </author>
+    <author>
+      <name>Yash Kumar Lal</name>
+    </author>
+    <author>
+      <name>Boyu Gou</name>
+    </author>
+    <author>
+      <name>Junyi Li</name>
+    </author>
+    <author>
+      <name>Weitong Ruan</name>
+    </author>
+    <author>
+      <name>Chentao Ye</name>
+    </author>
+    <author>
+      <name>Rahul Gupta</name>
+    </author>
+    <author>
+      <name>Diyi Yang</name>
+    </author>
+    <author>
+      <name>Yu Su</name>
+    </author>
+    <author>
+      <name>Huan Sun</name>
+    </author>
+  </entry>
+</feed>

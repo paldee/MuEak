@@ -1,0 +1,30 @@
+[package]
+name = "dc-cli"
+version.workspace = true
+edition.workspace = true
+[[bin]]
+name = "dcert"
+path = "src/main.rs"
+[[bin]]
+name = "dcert-e1"
+path = "src/bin/dcert_e1.rs"
+[[bin]]
+name = "dcert-e2a"
+path = "src/bin/dcert_e2a.rs"
+[[bin]]
+name = "dcert-meas"
+path = "src/bin/dcert_meas.rs"
+[dependencies]
+dc-core = { path = "../dc-core" }
+dc-io = { path = "../dc-io" }
+dc-engine = { path = "../dc-engine" }
+dc-gen = { path = "../dc-gen" }
+clap.workspace = true
+anyhow.workspace = true
+serde_json.workspace = true
+serde.workspace = true
+duckdb.workspace = true
+[dev-dependencies]
+serde_json.workspace = true
+dc-gen = { path = "../dc-gen" }
+jsonschema.workspace = true

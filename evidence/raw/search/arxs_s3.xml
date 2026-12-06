@@ -1,0 +1,228 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/yCdbdZnvuINQJTO3kI3l+nvY994</id>
+  <title>arXiv Query: search_query=all:"data contract" AND (all:verification OR all:validation OR all:pipeline)&amp;id_list=&amp;start=0&amp;max_results=8</title>
+  <updated>2026-11-18T12:03:10Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=all:%22data+contract%22+AND+(all:verification+OR+(all:validation+OR+all:pipeline))&amp;start=0&amp;max_results=8&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>8</opensearch:itemsPerPage>
+  <opensearch:totalResults>16</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2507.21056v1</id>
+    <title>AI-Driven Generation of Data Contracts in Modern Data Engineering Systems</title>
+    <updated>2025-05-04T10:23:30Z</updated>
+    <link href="https://arxiv.org/abs/2507.21056v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2507.21056v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Data contracts formalize agreements between data producers and consumers regarding schema, semantics, and quality expectations. As data pipelines grow in complexity, manual authoring and maintenance of contracts becomes error-prone and labor-intensive. We present an AI-driven framework for automatic data contract generation using large language models (LLMs). Our system leverages parameter-efficient fine-tuning methods, including LoRA and PEFT, to adapt LLMs to structured data domains. The models take sample data or schema descriptions and output validated contract definitions in formats such as JSON Schema and Avro. We integrate this framework into modern data platforms (e.g., Databricks, Snowflake) to automate contract enforcement at scale. Experimental results on synthetic and real-world datasets demonstrate that the fine-tuned LLMs achieve high accuracy in generating valid contracts and reduce manual workload by over 70%. We also discuss key challenges such as hallucination, version control, and the need for continuous learning. This work demonstrates that generative AI can enable scalable, agile data governance by bridging the gap between intent and implementation in enterprise data management.</summary>
+    <category term="cs.DB" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-05-04T10:23:30Z</published>
+    <arxiv:primary_category term="cs.DB"/>
+    <author>
+      <name>Harshraj Bhoite</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2602.02335v3</id>
+    <title>Building a Correct-by-Design Lakehouse. Data Contracts, Versioning, and Transactional Pipelines for Humans and Agents</title>
+    <updated>2026-03-17T16:04:54Z</updated>
+    <link href="https://arxiv.org/abs/2602.02335v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2602.02335v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Lakehouses are now the default substrate for analytics and AI, but they remain fragile under concurrent, untrusted change: schema mismatches often surface only at runtime, development and production easily diverge, and multi-table pipelines can expose partial results after failure. We present Bauplan, a code-first lakehouse that aims to eliminate a broad class of these failures by construction. Bauplan builds on a storage substrate that already provides atomic single-table snapshot evolution, and adds three pipeline-level correctness mechanisms: typed table contracts to make transformation boundaries checkable, Git-like data versioning to support reproducible collaboration and review, and transactional runs that guarantee atomic publication of an entire pipeline execution. We describe the system design, show how these abstractions fit together into a unified programming model for humans and agents, and report early results from a lightweight Alloy model that both validates key intuitions and exposes subtle counterexamples around transactional branch visibility. Our experience suggests that correctness in the lakehouse is best addressed not by patching failures after the fact, but by restricting the programming model so that many illegal states become unrepresentable.</summary>
+    <category term="cs.DC" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.DB" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-02-02T16:58:38Z</published>
+    <arxiv:comment>Submission pre-print, data conference</arxiv:comment>
+    <arxiv:primary_category term="cs.DC"/>
+    <author>
+      <name>Weiming Sheng</name>
+    </author>
+    <author>
+      <name>Jinlang Wang</name>
+    </author>
+    <author>
+      <name>Manuel Barros</name>
+    </author>
+    <author>
+      <name>Aldrin Montana</name>
+    </author>
+    <author>
+      <name>Jacopo Tagliabue</name>
+    </author>
+    <author>
+      <name>Luca Bigon</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2607.13339v1</id>
+    <title>Not Your Usual Type(s): Data contracts as types across languages and engines</title>
+    <updated>2026-07-14T23:55:40Z</updated>
+    <link href="https://arxiv.org/abs/2607.13339v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2607.13339v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Composable data systems promise to let developers combine languages, engines, and catalogs without sacrificing a coherent user experience. In practice, however, pipeline-node boundaries remain weakly specified: transformations exchange tables through schemas that are often checked late, enforced unevenly across languages, and disconnected from the semantics business users care about. Based on over a year of operating millions of jobs in Bauplan, we share the design principles behind our new SDK, which treats data contracts as types for a composable, multi-language lakehouse. Users, whether humans or agents, annotate input and output tables with schema objects that encode column types, constraints, documentation, and lineage; Bauplan then interprets these annotations at different points in the execution lifecycle. We show how this design addresses common production failures, and how an ''everything-as-code'' philosophy enables both deterministic and non-deterministic reasoning over data flows across languages and engines.</summary>
+    <category term="cs.DB" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-07-14T23:55:40Z</published>
+    <arxiv:comment>Pre-print of paper accepted at CDMS @ VLDB 2026 (Boston)</arxiv:comment>
+    <arxiv:primary_category term="cs.DB"/>
+    <author>
+      <name>Aldrin Montana</name>
+    </author>
+    <author>
+      <name>Colin Marc</name>
+    </author>
+    <author>
+      <name>Luca Bigon</name>
+    </author>
+    <author>
+      <name>Jacopo Tagliabue</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2607.23157v1</id>
+    <title>Anytime-Valid Confirmation of Covariate Balance for Prespecified Corrections</title>
+    <updated>2026-07-25T11:21:17Z</updated>
+    <link href="https://arxiv.org/abs/2607.23157v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2607.23157v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Many covariate-shift adaptation methods construct a correction $w(x)$, but users must still determine whether the corrected distribution is sufficiently balanced for the target stream. We study anytime-valid confirmation of prespecified corrections from sequential unlabeled target inputs. Our primary contribution is a procedure for confirming covariate balance. For a prespecified class of balancing functions and tolerances, time-uniform confidence sequences permit continuous monitoring and data-dependent stopping once all plausible target moments lie within their tolerance bands. If the correction is out of tolerance for at least one function, the probability of ever incorrectly confirming balance is at most the prescribed level. Upon stopping, the procedure yields a certificate local to the chosen functions and tolerances, yet providing an absolute downstream-adequacy statement that ordinary shift diagnostics generally do not. With finite source data, contracted bands preserve this guarantee while accounting for uncertainty in weighted source moments, whereas expanded bands support only compatibility diagnostics. As complementary information, we study a source-calibrated likelihood-ratio e-process whose KL-drift identity characterizes correction directions relative to the source. Under the source-reference distribution, the probability of ever crossing its evidence threshold is controlled, but crossing does not confirm balance. We also give an exponential-tilt test for departures beyond an acceptable correction region and deploy balance-confirmed corrections in weighted conformal prediction. Experiments illustrate false-confirmation control, locality to the balancing-function class, KL-drift diagnostics, acceptable-region monitoring, finite-source effects, and downstream conformal coverage under covariate shift.</summary>
+    <category term="stat.ME" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="stat.ML" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-07-25T11:21:17Z</published>
+    <arxiv:comment>32 pages</arxiv:comment>
+    <arxiv:primary_category term="stat.ME"/>
+    <author>
+      <name>Seungjin Choi</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2609.39803v2</id>
+    <title>From Pilots to Production: Lessons in Cross-Institutional Federated Training and Artificial Intelligence for Science</title>
+    <updated>2026-10-14T18:40:31Z</updated>
+    <link href="https://arxiv.org/abs/2609.39803v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2609.39803v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Many of the most valuable scientific datasets cannot be centralized: they are proprietary, export-controlled, classified, or bound by data-sovereignty restrictions. This inverts the usual paradigm: the model must move to the data, making federated artificial intelligence (AI) core infrastructure for open science. We synthesize lessons from U.S. Department of Energy national laboratories, industry deployments, and the open-source community into a structured account of moving federated AI from pilot demonstrations to dependable, multi-site production. The lessons come from five concurrent efforts spanning leadership-class supercomputers and cloud infrastructure in regulated settings. We organize them around an adapted \textit{five-domain readiness frame} and a stratified view of the stack beneath a trained model: data architecture, privacy and security controls, trust and verification, governance and socio-technical factors, and operations, the layers that decide whether a pilot becomes dependable. The question shifts from ``can we train it?'' to ``can we operate it, audit it, and change it safely?'' We report systems lessons in memory efficiency, reliability, and synchronization; set out what privacy, security, and decentralized trust require in production, and what is not yet validated there; and identify cross-cutting open problems (asynchronous federation, leakage auditing, verification standards, and harmonized data contracts) that we argue warrant a dedicated, international, open-science working group.</summary>
+    <category term="cs.DC" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-09-30T14:15:21Z</published>
+    <arxiv:primary_category term="cs.DC"/>
+    <author>
+      <name>Olivera Kotevska</name>
+    </author>
+    <author>
+      <name>Max Carlson</name>
+    </author>
+    <author>
+      <name>Yan Gao</name>
+    </author>
+    <author>
+      <name>Francis Jeanson</name>
+    </author>
+    <author>
+      <name>Yijiang Li</name>
+    </author>
+    <author>
+      <name>Mohammad Naseri</name>
+    </author>
+    <author>
+      <name>Minseok Ryu</name>
+    </author>
+    <author>
+      <name>Sahil Tyagi</name>
+    </author>
+    <author>
+      <name>Jerry Watkins</name>
+    </author>
+    <author>
+      <name>Feiyi Wang</name>
+    </author>
+    <author>
+      <name>Ravi Madduri</name>
+    </author>
+    <author>
+      <name>Kibaek Kim</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2508.21572v2</id>
+    <title>NewsReX: An Open-Source Multi-Framework for Neural News Recommendation</title>
+    <updated>2026-11-17T13:06:03Z</updated>
+    <link href="https://arxiv.org/abs/2508.21572v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2508.21572v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Reproducing and comparing results in neural news recommendation research remains difficult due to fragmented codebases, inconsistent preprocessing pipelines, and tight coupling between models and deep learning frameworks. We present NewsReX, an open-source framework that unifies multiple neural news recommendation models across two ML backends (PyTorch and JAX/Flax). Models are defined through a structured YAML specification that captures architecture, training recipe, and data contract, decoupling model definition from framework-specific implementation. A Hydra-based configuration system enables composable experiments with single-command framework switching. We provide cross-framework parity tests to verify numerical consistency across backends, allowing researchers to reproduce results from the original implementations and then transfer experiments to their preferred framework. We report comprehensive experiments on the MIND-small benchmark with multiple seeds per model and per framework, and demonstrate multilingual generalization by training on a proprietary Japanese news dataset from Nikkei News. We also publish pre-trained model weights on Hugging Face (https://huggingface.co/newsrex) so that researchers can build on existing results without redundant retraining, reducing both computational cost and energy consumption. All source code, experiment configurations, and trained model weights are publicly available.</summary>
+    <category term="cs.IR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-08-29T12:26:56Z</published>
+    <arxiv:comment>5 pages, 1 figure. Accepted at CIKM 2026 (Resource Track), Rome, Italy. Code: https://github.com/igor17400/NewsReX</arxiv:comment>
+    <arxiv:primary_category term="cs.IR"/>
+    <arxiv:journal_ref>Proceedings of the 35th ACM International Conference on Information and Knowledge Management (CIKM '26), pp. 8946-8950, 2026</arxiv:journal_ref>
+    <author>
+      <name>Igor L. R. Azevedo</name>
+    </author>
+    <author>
+      <name>Toyotaro Suzumura</name>
+    </author>
+    <author>
+      <name>Yuichiro Yasui</name>
+    </author>
+    <arxiv:doi>10.1145/3799682.3840209</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1145/3799682.3840209" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1210.5118v1</id>
+    <title>Creating a level playing field for all symbols in a discretization</title>
+    <updated>2012-10-18T13:44:45Z</updated>
+    <link href="https://arxiv.org/abs/1210.5118v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1210.5118v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In time series analysis research there is a strong interest in discrete representations of real valued data streams. One approach that emerged over a decade ago and is still considered state-of-the-art is the Symbolic Aggregate Approximation algorithm. This discretization algorithm was the first symbolic approach that mapped a real-valued time series to a symbolic representation that was guaranteed to lower-bound Euclidean distance. The interest of this paper concerns the SAX assumption of data being highly Gaussian and the use of the standard normal curve to choose partitions to discretize the data. Though not necessarily, but generally, and certainly in its canonical form, the SAX approach chooses partitions on the standard normal curve that would produce an equal probability for each symbol in a finite alphabet to occur. This procedure is generally valid as a time series is normalized before the rest of the SAX algorithm is applied. However there exists a caveat to this assumption of equi-probability due to the intermediate step of Piecewise Aggregate Approximation (PAA). What we will show in this paper is that when PAA is applied the distribution of the data is indeed altered, resulting in a shrinking standard deviation that is proportional to the number of points used to create a segment of the PAA representation and the degree of auto-correlation within the series. Data that exhibits statistically significant auto-correlation is less affected by this shrinking distribution. As the standard deviation of the data contracts, the mean remains the same, however the distribution is no longer standard normal and therefore the partitions based on the standard normal curve are no longer valid for the assumption of equal probability.</summary>
+    <category term="cs.DS" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2012-10-18T13:44:45Z</published>
+    <arxiv:primary_category term="cs.DS"/>
+    <author>
+      <name>Matthew Butler</name>
+    </author>
+    <author>
+      <name>Dimitar Kazakov</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2603.03655v1</id>
+    <title>Mozi: Governed Autonomy for Drug Discovery LLM Agents</title>
+    <updated>2026-03-04T02:22:21Z</updated>
+    <link href="https://arxiv.org/abs/2603.03655v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2603.03655v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Tool-augmented large language model (LLM) agents promise to unify scientific reasoning with computation, yet their deployment in high-stakes domains like drug discovery is bottlenecked by two critical barriers: unconstrained tool-use governance and poor long-horizon reliability. In dependency-heavy pharmaceutical pipelines, autonomous agents often drift into irreproducible trajectories, where early-stage hallucinations multiplicatively compound into downstream failures. To overcome this, we present Mozi, a dual-layer architecture that bridges the flexibility of generative AI with the deterministic rigor of computational biology. Layer A (Control Plane) establishes a governed supervisor--worker hierarchy that enforces role-based tool isolation, limits execution to constrained action spaces, and drives reflection-based replanning. Layer B (Workflow Plane) operationalizes canonical drug discovery stages -- from Target Identification to Lead Optimization -- as stateful, composable skill graphs. This layer integrates strict data contracts and strategic human-in-the-loop (HITL) checkpoints to safeguard scientific validity at high-uncertainty decision boundaries.
+  Operating on the design principle of ``free-form reasoning for safe tasks, structured execution for long-horizon pipelines,'' Mozi provides built-in robustness mechanisms and trace-level audibility to completely mitigate error accumulation. We evaluate Mozi on PharmaBench, a curated benchmark for biomedical agents, demonstrating superior orchestration accuracy over existing baselines. Furthermore, through end-to-end therapeutic case studies, we demonstrate Mozi's ability to navigate massive chemical spaces, enforce stringent toxicity filters, and generate highly competitive in silico candidates, effectively transforming the LLM from a fragile conversationalist into a reliable, governed co-scientist.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-03-04T02:22:21Z</published>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>He Cao</name>
+    </author>
+    <author>
+      <name>Siyu Liu</name>
+    </author>
+    <author>
+      <name>Fan Zhang</name>
+    </author>
+    <author>
+      <name>Zijing Liu</name>
+    </author>
+    <author>
+      <name>Hao Li</name>
+    </author>
+    <author>
+      <name>Bin Feng</name>
+    </author>
+    <author>
+      <name>Shengyuan Bai</name>
+    </author>
+    <author>
+      <name>Leqing Chen</name>
+    </author>
+    <author>
+      <name>Kai Xie</name>
+    </author>
+    <author>
+      <name>Yu Li</name>
+    </author>
+  </entry>
+</feed>

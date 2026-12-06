@@ -1,0 +1,50 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/V5D+Dhssn4SerQ90lxxK2EGPY+8</id>
+  <title>arXiv Query: search_query=&amp;id_list=2512.23737&amp;start=0&amp;max_results=10</title>
+  <updated>2026-11-18T11:58:28Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=&amp;start=0&amp;max_results=10&amp;id_list=2512.23737" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>10</opensearch:itemsPerPage>
+  <opensearch:totalResults>1</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2512.23737v1</id>
+    <title>Governing Cloud Data Pipelines with Agentic AI</title>
+    <updated>2025-12-24T19:30:32Z</updated>
+    <link href="https://arxiv.org/abs/2512.23737v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2512.23737v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Cloud data pipelines increasingly operate under dynamic workloads, evolving schemas, cost constraints, and strict governance requirements. Despite advances in cloud-native orchestration frameworks, most production pipelines rely on static configurations and reactive operational practices, resulting in prolonged recovery times, inefficient resource utilization, and high manual overhead. This paper presents Agentic Cloud Data Engineering, a policy-aware control architecture that integrates bounded AI agents into the governance and control plane of cloud data pipelines. In Agentic Cloud Data Engineering platform, specialized agents analyze pipeline telemetry and metadata, reason over declarative cost and compliance policies, and propose constrained operational actions such as adaptive resource reconfiguration, schema reconciliation, and automated failure recovery. All agent actions are validated against governance policies to ensure predictable and auditable behavior. We evaluate Agentic Cloud Data Engineering platform using representative batch and streaming analytics workloads constructed from public enterprise-style datasets. Experimental results show that Agentic Cloud Data Engineering platform reduces mean pipeline recovery time by up to 45%, lowers operational cost by approximately 25%, and decreases manual intervention events by over 70% compared to static orchestration, while maintaining data freshness and policy compliance. These results demonstrate that policy-bounded agentic control provides an effective and practical approach for governing cloud data pipelines in enterprise environments.</summary>
+    <category term="cs.DC" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-12-24T19:30:32Z</published>
+    <arxiv:comment>https://www.ijcstjournal.org/volume-13/issue-6/IJCST-V13I6P44.pdf</arxiv:comment>
+    <arxiv:primary_category term="cs.DC"/>
+    <arxiv:journal_ref>International Journal of Computer Science Trends and Technology (IJCST), Volume 13 Issue 6,Dec 2025</arxiv:journal_ref>
+    <author>
+      <name>Aswathnarayan Muthukrishnan Kirubakaran</name>
+    </author>
+    <author>
+      <name>Adithya Parthasarathy</name>
+    </author>
+    <author>
+      <name>Nitin Saksena</name>
+    </author>
+    <author>
+      <name>Ram Sekhar Bodala</name>
+    </author>
+    <author>
+      <name>Akshay Deshpande</name>
+    </author>
+    <author>
+      <name>Suhas Malempati</name>
+    </author>
+    <author>
+      <name>Shiva Carimireddy</name>
+    </author>
+    <author>
+      <name>Abhirup Mazumder</name>
+    </author>
+    <arxiv:doi>10.5281/zenodo.18048728</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.5281/zenodo.18048728" title="doi"/>
+  </entry>
+</feed>

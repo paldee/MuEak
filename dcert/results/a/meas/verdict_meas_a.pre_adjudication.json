@@ -1,0 +1,2830 @@
+{
+  "all_pairs_valid": true,
+  "claim_a": "KILLED-M1-anecdote",
+  "complete": true,
+  "frequency": "anecdote (<= 1 of 4 pairs)",
+  "lines": {
+    "M1_anecdote": {
+      "fired": true,
+      "frequent_needs": 3,
+      "positive_pairs": 1,
+      "rule": "<= 1 of 4 pairs positive (a pair is positive if some field has a U1 share with CP lower bound >= 0.001)"
+    },
+    "M2_declared_by_other_version_fields": {
+      "fired": true,
+      "rule": "pooled over positive pairs U2 cells >= 200 and U2/U1 >= 0.2 and >= 200 U2 cells in a positive pair other than a->b, else the strong (truly silent) form is dropped",
+      "u1": 105634,
+      "u2": 0,
+      "u2_outside_discovery_pair": false
+    },
+    "M3_detector": {
+      "status": "INCOMPLETE",
+      "why": "awaiting adjudication_meas_a.json"
+    },
+    "N1_null_fill_only": {
+      "fired": false,
+      "rule": "NULL back-fill / NULL-out >= 0.9 of U1 cells: the claim narrows to completeness fill, not value reprocessing",
+      "share": 0.49036747473102227
+    }
+  },
+  "pairs": [
+    {
+      "base_rate_unedited_records": {
+        "last_updated_t_moved": 1402,
+        "n": 696756,
+        "rev_moved": 0
+      },
+      "by_kind": {
+        "null_backfill": 1654,
+        "null_out": 930,
+        "other": 1410,
+        "precision_change": 230,
+        "recode": 108,
+        "recount": 95
+      },
+      "edited_records": 14302,
+      "fields": [
+        {
+          "by_kind": {},
+          "changed": 1,
+          "ci95": [
+            0.0,
+            5.294349369078244e-6
+          ],
+          "column": "created_date",
+          "on_edited": 1,
+          "positive": false,
+          "type": "Date",
+          "u1": 0,
+          "u1_share_of_unedited_records": 0.0,
+          "u1r": 0,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {
+            "null_backfill": 22,
+            "null_out": 9,
+            "other": 13,
+            "precision_change": 7
+          },
+          "changed": 2365,
+          "ci95": [
+            0.00005449996495110465,
+            0.00009623858105728413
+          ],
+          "column": "energy_kcal_100g",
+          "on_edited": 2314,
+          "positive": false,
+          "type": "Num",
+          "u1": 51,
+          "u1_share_of_unedited_records": 0.0000731963556826206,
+          "u1r": 51,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {
+            "null_backfill": 108,
+            "null_out": 8,
+            "other": 17,
+            "precision_change": 3
+          },
+          "changed": 3851,
+          "ci95": [
+            0.00016376776715165686,
+            0.00023088413042976488
+          ],
+          "column": "energy_kj_100g",
+          "on_edited": 3715,
+          "positive": false,
+          "type": "Num",
+          "u1": 136,
+          "u1_share_of_unedited_records": 0.00019519028182032162,
+          "u1r": 136,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {
+            "null_backfill": 12,
+            "null_out": 9,
+            "other": 9,
+            "precision_change": 9
+          },
+          "changed": 2142,
+          "ci95": [
+            0.00003980305418505026,
+            0.00007651708233186173
+          ],
+          "column": "fat_100g",
+          "on_edited": 2103,
+          "positive": false,
+          "type": "Num",
+          "u1": 39,
+          "u1_share_of_unedited_records": 0.00005597368375729811,
+          "u1r": 39,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {
+            "null_backfill": 15,
+            "null_out": 8,
+            "other": 15,
+            "precision_change": 10
+          },
+          "changed": 2070,
+          "ci95": [
+            0.000050794977945134434,
+            0.00009133803205524371
+          ],
+          "column": "saturated_fat_100g",
+          "on_edited": 2022,
+          "positive": false,
+          "type": "Num",
+          "u1": 48,
+          "u1_share_of_unedited_records": 0.00006889068770128998,
+          "u1r": 48,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {},
+          "changed": 532,
+          "ci95": [
+            0.0,
+            5.294349369078244e-6
+          ],
+          "column": "trans_fat_100g",
+          "on_edited": 532,
+          "positive": false,
+          "type": "Num",
+          "u1": 0,
+          "u1_share_of_unedited_records": 0.0,
+          "u1r": 0,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {
+            "null_backfill": 120,
+            "null_out": 77,
+            "other": 61,
+            "precision_change": 4
+          },
+          "changed": 2138,
+          "ci95": [
+            0.00033187752922825275,
+            0.0004244160306285383
+          ],
+          "column": "cholesterol_100g",
+          "on_edited": 1876,
+          "positive": false,
+          "type": "Num",
+          "u1": 262,
+          "u1_share_of_unedited_records": 0.0003760283370362078,
+          "u1r": 262,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {
+            "null_backfill": 12,
+            "null_out": 8,
+            "other": 13,
+            "precision_change": 6
+          },
+          "changed": 2262,
+          "ci95": [
+            0.00003980305418505026,
+            0.00007651708233186173
+          ],
+          "column": "carbohydrates_100g",
+          "on_edited": 2223,
+          "positive": false,
+          "type": "Num",
+          "u1": 39,
+          "u1_share_of_unedited_records": 0.00005597368375729811,
+          "u1r": 39,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {
+            "null_backfill": 14,
+            "null_out": 9,
+            "other": 10,
+            "precision_change": 9
+          },
+          "changed": 2170,
+          "ci95": [
+            0.000043444389161706454,
+            0.00008147930835650241
+          ],
+          "column": "sugars_100g",
+          "on_edited": 2128,
+          "positive": false,
+          "type": "Num",
+          "u1": 42,
+          "u1_share_of_unedited_records": 0.00006027935173862873,
+          "u1r": 42,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {
+            "null_backfill": 55,
+            "null_out": 40,
+            "other": 74,
+            "precision_change": 7
+          },
+          "changed": 2326,
+          "ci95": [
+            0.00021666186821422961,
+            0.0002927931452674782
+          ],
+          "column": "fiber_100g",
+          "on_edited": 2150,
+          "positive": false,
+          "type": "Num",
+          "u1": 176,
+          "u1_share_of_unedited_records": 0.00025259918823806326,
+          "u1r": 176,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {
+            "null_backfill": 12,
+            "null_out": 7,
+            "other": 10,
+            "precision_change": 8
+          },
+          "changed": 2156,
+          "ci95": [
+            0.000037389847457602876,
+            0.00007319508376607554
+          ],
+          "column": "proteins_100g",
+          "on_edited": 2119,
+          "positive": false,
+          "type": "Num",
+          "u1": 37,
+          "u1_share_of_unedited_records": 0.000053103238436411026,
+          "u1r": 37,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {
+            "null_backfill": 14,
+            "null_out": 10,
+            "other": 17,
+            "precision_change": 8
+          },
+          "changed": 2385,
+          "ci95": [
+            0.00005202793431635655,
+            0.00009297353018106191
+          ],
+          "column": "salt_100g",
+          "on_edited": 2336,
+          "positive": false,
+          "type": "Num",
+          "u1": 49,
+          "u1_share_of_unedited_records": 0.00007032591036173352,
+          "u1r": 49,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {
+            "null_backfill": 14,
+            "null_out": 10,
+            "other": 15,
+            "precision_change": 3
+          },
+          "changed": 2581,
+          "ci95": [
+            0.000043444389161706454,
+            0.00008147930835650241
+          ],
+          "column": "sodium_100g",
+          "on_edited": 2539,
+          "positive": false,
+          "type": "Num",
+          "u1": 42,
+          "u1_share_of_unedited_records": 0.00006027935173862873,
+          "u1r": 42,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {
+            "null_backfill": 118,
+            "null_out": 75,
+            "other": 209,
+            "precision_change": 31
+          },
+          "changed": 2944,
+          "ci95": [
+            0.0005643037223465042,
+            0.0006828149556745156
+          ],
+          "column": "calcium_100g",
+          "on_edited": 2511,
+          "positive": false,
+          "type": "Num",
+          "u1": 433,
+          "u1_share_of_unedited_records": 0.0006214514119720533,
+          "u1r": 433,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {
+            "null_backfill": 116,
+            "null_out": 68,
+            "other": 101,
+            "precision_change": 18
+          },
+          "changed": 2222,
+          "ci95": [
+            0.0003872892963199259,
+            0.0004866860480214341
+          ],
+          "column": "iron_100g",
+          "on_edited": 1919,
+          "positive": false,
+          "type": "Num",
+          "u1": 303,
+          "u1_share_of_unedited_records": 0.000434872466114393,
+          "u1r": 303,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {
+            "null_backfill": 115,
+            "null_out": 70,
+            "other": 114,
+            "precision_change": 13
+          },
+          "changed": 2057,
+          "ci95": [
+            0.0003994846431957244,
+            0.0005003234474770247
+          ],
+          "column": "vitamin_c_100g",
+          "on_edited": 1745,
+          "positive": false,
+          "type": "Num",
+          "u1": 312,
+          "u1_share_of_unedited_records": 0.0004477894700583849,
+          "u1r": 312,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {
+            "null_backfill": 114,
+            "null_out": 69,
+            "other": 5,
+            "precision_change": 2
+          },
+          "changed": 1419,
+          "ci95": [
+            0.00023529896419205443,
+            0.0003143382269125694
+          ],
+          "column": "vitamin_a_100g",
+          "on_edited": 1229,
+          "positive": false,
+          "type": "Num",
+          "u1": 190,
+          "u1_share_of_unedited_records": 0.0002726923054842728,
+          "u1r": 190,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {
+            "null_backfill": 120,
+            "null_out": 76,
+            "other": 231,
+            "precision_change": 20
+          },
+          "changed": 3120,
+          "ci95": [
+            0.0005834587113736633,
+            0.0007038449815984228
+          ],
+          "column": "potassium_100g",
+          "on_edited": 2673,
+          "positive": false,
+          "type": "Num",
+          "u1": 447,
+          "u1_share_of_unedited_records": 0.0006415445292182629,
+          "u1r": 447,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {
+            "null_backfill": 115,
+            "null_out": 76,
+            "other": 19,
+            "precision_change": 5
+          },
+          "changed": 1551,
+          "ci95": [
+            0.0002687073198061052,
+            0.0003526847221097529
+          ],
+          "column": "alcohol_100g",
+          "on_edited": 1336,
+          "positive": false,
+          "type": "Num",
+          "u1": 215,
+          "u1_share_of_unedited_records": 0.00030857287199536135,
+          "u1r": 215,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {},
+          "changed": 110,
+          "ci95": [
+            0.0,
+            5.294349369078244e-6
+          ],
+          "column": "monounsaturated_fat_100g",
+          "on_edited": 110,
+          "positive": false,
+          "type": "Num",
+          "u1": 0,
+          "u1_share_of_unedited_records": 0.0,
+          "u1r": 0,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {},
+          "changed": 116,
+          "ci95": [
+            0.0,
+            5.294349369078244e-6
+          ],
+          "column": "polyunsaturated_fat_100g",
+          "on_edited": 116,
+          "positive": false,
+          "type": "Num",
+          "u1": 0,
+          "u1_share_of_unedited_records": 0.0,
+          "u1r": 0,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {
+            "null_backfill": 116,
+            "null_out": 67,
+            "other": 169,
+            "precision_change": 16
+          },
+          "changed": 2237,
+          "ci95": [
+            0.0004755836696134219,
+            0.0005849624825886024
+          ],
+          "column": "starch_100g",
+          "on_edited": 1869,
+          "positive": false,
+          "type": "Num",
+          "u1": 368,
+          "u1_share_of_unedited_records": 0.0005281619390432231,
+          "u1r": 368,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {
+            "null_backfill": 122,
+            "null_out": 80,
+            "other": 108,
+            "precision_change": 22
+          },
+          "changed": 1934,
+          "ci95": [
+            0.000426621855335374,
+            0.0005305925073359474
+          ],
+          "column": "polyols_100g",
+          "on_edited": 1602,
+          "positive": false,
+          "type": "Num",
+          "u1": 332,
+          "u1_share_of_unedited_records": 0.0004764939232672557,
+          "u1r": 332,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {
+            "null_backfill": 114,
+            "null_out": 77,
+            "other": 3
+          },
+          "changed": 1529,
+          "ci95": [
+            0.00024063380045025173,
+            0.0003204840902616968
+          ],
+          "column": "vitamin_d_100g",
+          "on_edited": 1335,
+          "positive": false,
+          "type": "Num",
+          "u1": 194,
+          "u1_share_of_unedited_records": 0.000278433196126047,
+          "u1r": 194,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {
+            "null_backfill": 117,
+            "null_out": 69,
+            "other": 197,
+            "precision_change": 29
+          },
+          "changed": 2601,
+          "ci95": [
+            0.0005356002144969452,
+            0.0006512410399533431
+          ],
+          "column": "magnesium_100g",
+          "on_edited": 2189,
+          "positive": false,
+          "type": "Num",
+          "u1": 412,
+          "u1_share_of_unedited_records": 0.000591311736102739,
+          "u1r": 412,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {
+            "recount": 14
+          },
+          "changed": 1397,
+          "ci95": [
+            0.000010985136314922705,
+            0.000033712606943570034
+          ],
+          "column": "ingredients_n",
+          "on_edited": 1383,
+          "positive": false,
+          "type": "Int",
+          "u1": 14,
+          "u1_share_of_unedited_records": 0.000020093117246209576,
+          "u1r": 14,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {
+            "recount": 9
+          },
+          "changed": 1149,
+          "ci95": [
+            5.906493189544726e-6,
+            0.00002452035480488002
+          ],
+          "column": "additives_n",
+          "on_edited": 1140,
+          "positive": false,
+          "type": "Int",
+          "u1": 9,
+          "u1_share_of_unedited_records": 0.00001291700394399187,
+          "u1r": 9,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {
+            "null_out": 7,
+            "recount": 9
+          },
+          "changed": 116,
+          "ci95": [
+            0.000013125715279227457,
+            0.000037291119790394685
+          ],
+          "column": "scans_n",
+          "on_edited": 100,
+          "positive": false,
+          "type": "Int",
+          "u1": 16,
+          "u1_share_of_unedited_records": 0.00002296356256709666,
+          "u1r": 16,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": true
+        },
+        {
+          "by_kind": {
+            "null_out": 7,
+            "recount": 9
+          },
+          "changed": 120,
+          "ci95": [
+            0.000013125715279227457,
+            0.000037291119790394685
+          ],
+          "column": "unique_scans_n",
+          "on_edited": 104,
+          "positive": false,
+          "type": "Int",
+          "u1": 16,
+          "u1_share_of_unedited_records": 0.00002296356256709666,
+          "u1r": 16,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": true
+        },
+        {
+          "by_kind": {
+            "null_backfill": 4,
+            "null_out": 7,
+            "recount": 72
+          },
+          "changed": 2146,
+          "ci95": [
+            0.00009488226954545986,
+            0.00014766936934690333
+          ],
+          "column": "nutriscore_score",
+          "on_edited": 2063,
+          "positive": false,
+          "type": "Int",
+          "u1": 83,
+          "u1_share_of_unedited_records": 0.00011912348081681393,
+          "u1r": 83,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {
+            "recode": 33
+          },
+          "changed": 1795,
+          "ci95": [
+            0.00003260227815382599,
+            0.00006651370849680706
+          ],
+          "column": "nutriscore_grade",
+          "on_edited": 1762,
+          "positive": false,
+          "type": "Text",
+          "u1": 33,
+          "u1_share_of_unedited_records": 0.00004736234779463686,
+          "u1r": 33,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {
+            "null_backfill": 7,
+            "null_out": 1,
+            "recode": 3
+          },
+          "changed": 1051,
+          "ci95": [
+            7.881063289527646e-6,
+            0.000028247931689040495
+          ],
+          "column": "nova_group",
+          "on_edited": 1040,
+          "positive": false,
+          "type": "Int",
+          "u1": 11,
+          "u1_share_of_unedited_records": 0.000015787449264878954,
+          "u1r": 11,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {
+            "null_backfill": 78,
+            "recode": 72
+          },
+          "changed": 2025,
+          "ci95": [
+            0.00018221324213130163,
+            0.0002526191086851815
+          ],
+          "column": "environmental_score_grade",
+          "on_edited": 1875,
+          "positive": false,
+          "type": "Text",
+          "u1": 150,
+          "u1_share_of_unedited_records": 0.00021528339906653118,
+          "u1r": 150,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        }
+      ],
+      "id": "m2->m1",
+      "joined": 711058,
+      "new_date": "2026-07-26",
+      "old_date": "2026-06-25",
+      "other_clocks_present": [
+        "rev",
+        "last_updated_t"
+      ],
+      "positive": false,
+      "u1_cells": 4427,
+      "u1_records": {
+        "ci95": [
+          0.0008708575194149581,
+          0.0010163552793640007
+        ],
+        "k": 656,
+        "n": 696756,
+        "share": 0.000941506065250963
+      },
+      "u1_records_updated_t_moved": 656,
+      "u2_cells": 0,
+      "u2_records": {
+        "ci95": [
+          0.0,
+          5.294349369078244e-6
+        ],
+        "k": 0,
+        "n": 696756
+      },
+      "unedited_records": 696756,
+      "valid": true
+    },
+    {
+      "base_rate_unedited_records": {
+        "last_updated_t_moved": 39899,
+        "n": 725440,
+        "rev_moved": 0
+      },
+      "by_kind": {
+        "null_backfill": 72,
+        "null_out": 44,
+        "other": 267,
+        "precision_change": 62,
+        "recount": 5
+      },
+      "edited_records": 15973,
+      "fields": [
+        {
+          "by_kind": {},
+          "changed": 1,
+          "ci95": [
+            0.0,
+            5.0850105798860845e-6
+          ],
+          "column": "created_date",
+          "on_edited": 1,
+          "positive": false,
+          "type": "Date",
+          "u1": 0,
+          "u1_share_of_unedited_records": 0.0,
+          "u1r": 0,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {
+            "null_out": 1,
+            "other": 4,
+            "precision_change": 6
+          },
+          "changed": 2427,
+          "ci95": [
+            7.569443967292422e-6,
+            0.000027131011163417096
+          ],
+          "column": "energy_kcal_100g",
+          "on_edited": 2416,
+          "positive": false,
+          "type": "Num",
+          "u1": 11,
+          "u1_share_of_unedited_records": 0.000015163211292456991,
+          "u1r": 11,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {
+            "null_out": 1,
+            "other": 6
+          },
+          "changed": 3811,
+          "ci95": [
+            3.879534117956496e-6,
+            0.00001988117773571441
+          ],
+          "column": "energy_kj_100g",
+          "on_edited": 3804,
+          "positive": false,
+          "type": "Num",
+          "u1": 7,
+          "u1_share_of_unedited_records": 9.649316277018085e-6,
+          "u1r": 7,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {
+            "null_out": 2,
+            "other": 4,
+            "precision_change": 2
+          },
+          "changed": 2195,
+          "ci95": [
+            4.7610286422195e-6,
+            0.000021729026352279582
+          ],
+          "column": "fat_100g",
+          "on_edited": 2187,
+          "positive": false,
+          "type": "Num",
+          "u1": 8,
+          "u1_share_of_unedited_records": 0.000011027790030877813,
+          "u1r": 8,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {
+            "null_out": 2,
+            "other": 8,
+            "precision_change": 2
+          },
+          "changed": 2088,
+          "ci95": [
+            8.54735831901099e-6,
+            0.000028894816356761502
+          ],
+          "column": "saturated_fat_100g",
+          "on_edited": 2076,
+          "positive": false,
+          "type": "Num",
+          "u1": 12,
+          "u1_share_of_unedited_records": 0.000016541685046316717,
+          "u1r": 12,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {},
+          "changed": 928,
+          "ci95": [
+            0.0,
+            5.0850105798860845e-6
+          ],
+          "column": "trans_fat_100g",
+          "on_edited": 928,
+          "positive": false,
+          "type": "Num",
+          "u1": 0,
+          "u1_share_of_unedited_records": 0.0,
+          "u1r": 0,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {
+            "null_out": 2,
+            "other": 2,
+            "precision_change": 3
+          },
+          "changed": 1952,
+          "ci95": [
+            3.879534117956496e-6,
+            0.00001988117773571441
+          ],
+          "column": "cholesterol_100g",
+          "on_edited": 1945,
+          "positive": false,
+          "type": "Num",
+          "u1": 7,
+          "u1_share_of_unedited_records": 9.649316277018085e-6,
+          "u1r": 7,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {
+            "null_out": 2,
+            "other": 4,
+            "precision_change": 5
+          },
+          "changed": 2344,
+          "ci95": [
+            7.569443967292422e-6,
+            0.000027131011163417096
+          ],
+          "column": "carbohydrates_100g",
+          "on_edited": 2333,
+          "positive": false,
+          "type": "Num",
+          "u1": 11,
+          "u1_share_of_unedited_records": 0.000015163211292456991,
+          "u1r": 11,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {
+            "null_out": 2,
+            "other": 4,
+            "precision_change": 3
+          },
+          "changed": 2301,
+          "ci95": [
+            5.6729489904538966e-6,
+            0.000023550821915241382
+          ],
+          "column": "sugars_100g",
+          "on_edited": 2292,
+          "positive": false,
+          "type": "Num",
+          "u1": 9,
+          "u1_share_of_unedited_records": 0.000012406263784737539,
+          "u1r": 9,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {
+            "null_out": 2,
+            "other": 15,
+            "precision_change": 3
+          },
+          "changed": 2277,
+          "ci95": [
+            0.00001684023034620452,
+            0.00004257849869920838
+          ],
+          "column": "fiber_100g",
+          "on_edited": 2257,
+          "positive": false,
+          "type": "Num",
+          "u1": 20,
+          "u1_share_of_unedited_records": 0.00002756947507719453,
+          "u1r": 20,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {
+            "null_out": 2,
+            "other": 4,
+            "precision_change": 4
+          },
+          "changed": 2246,
+          "ci95": [
+            6.610336612422607e-6,
+            0.000025350476531016408
+          ],
+          "column": "proteins_100g",
+          "on_edited": 2236,
+          "positive": false,
+          "type": "Num",
+          "u1": 10,
+          "u1_share_of_unedited_records": 0.000013784737538597265,
+          "u1r": 10,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {
+            "null_out": 2,
+            "other": 7,
+            "precision_change": 4
+          },
+          "changed": 2443,
+          "ci95": [
+            9.541763229869993e-6,
+            0.00003064382235878905
+          ],
+          "column": "salt_100g",
+          "on_edited": 2430,
+          "positive": false,
+          "type": "Num",
+          "u1": 13,
+          "u1_share_of_unedited_records": 0.000017920158800176443,
+          "u1r": 13,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {
+            "null_out": 2,
+            "other": 6,
+            "precision_change": 4
+          },
+          "changed": 2641,
+          "ci95": [
+            8.54735831901099e-6,
+            0.000028894816356761502
+          ],
+          "column": "sodium_100g",
+          "on_edited": 2629,
+          "positive": false,
+          "type": "Num",
+          "u1": 12,
+          "u1_share_of_unedited_records": 0.000016541685046316717,
+          "u1r": 12,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {
+            "null_out": 2,
+            "other": 26,
+            "precision_change": 2
+          },
+          "changed": 2435,
+          "ci95": [
+            0.000027901682037145825,
+            0.0000590351879903861
+          ],
+          "column": "calcium_100g",
+          "on_edited": 2405,
+          "positive": false,
+          "type": "Num",
+          "u1": 30,
+          "u1_share_of_unedited_records": 0.0000413542126157918,
+          "u1r": 30,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {
+            "null_out": 2,
+            "other": 4,
+            "precision_change": 4
+          },
+          "changed": 1846,
+          "ci95": [
+            6.610336612422607e-6,
+            0.000025350476531016408
+          ],
+          "column": "iron_100g",
+          "on_edited": 1836,
+          "positive": false,
+          "type": "Num",
+          "u1": 10,
+          "u1_share_of_unedited_records": 0.000013784737538597265,
+          "u1r": 10,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {
+            "null_out": 2,
+            "other": 6,
+            "precision_change": 1
+          },
+          "changed": 1660,
+          "ci95": [
+            5.6729489904538966e-6,
+            0.000023550821915241382
+          ],
+          "column": "vitamin_c_100g",
+          "on_edited": 1651,
+          "positive": false,
+          "type": "Num",
+          "u1": 9,
+          "u1_share_of_unedited_records": 0.000012406263784737539,
+          "u1r": 9,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {
+            "null_out": 2
+          },
+          "changed": 1207,
+          "ci95": [
+            3.338793078677682e-7,
+            9.959006465443121e-6
+          ],
+          "column": "vitamin_a_100g",
+          "on_edited": 1205,
+          "positive": false,
+          "type": "Num",
+          "u1": 2,
+          "u1_share_of_unedited_records": 2.756947507719453e-6,
+          "u1r": 2,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {
+            "null_out": 2,
+            "other": 31,
+            "precision_change": 5
+          },
+          "changed": 2602,
+          "ci95": [
+            0.00003706888096977057,
+            0.00007189768961329836
+          ],
+          "column": "potassium_100g",
+          "on_edited": 2564,
+          "positive": false,
+          "type": "Num",
+          "u1": 38,
+          "u1_share_of_unedited_records": 0.00005238200264666961,
+          "u1r": 38,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {
+            "null_out": 2
+          },
+          "changed": 1298,
+          "ci95": [
+            3.338793078677682e-7,
+            9.959006465443121e-6
+          ],
+          "column": "alcohol_100g",
+          "on_edited": 1296,
+          "positive": false,
+          "type": "Num",
+          "u1": 2,
+          "u1_share_of_unedited_records": 2.756947507719453e-6,
+          "u1r": 2,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {
+            "null_out": 2,
+            "other": 32,
+            "precision_change": 4
+          },
+          "changed": 2474,
+          "ci95": [
+            0.00003706888096977057,
+            0.00007189768961329836
+          ],
+          "column": "monounsaturated_fat_100g",
+          "on_edited": 2436,
+          "positive": false,
+          "type": "Num",
+          "u1": 38,
+          "u1_share_of_unedited_records": 0.00005238200264666961,
+          "u1r": 38,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {
+            "null_out": 2,
+            "other": 36,
+            "precision_change": 3
+          },
+          "changed": 2476,
+          "ci95": [
+            0.000040558174867144636,
+            0.00007667149460671707
+          ],
+          "column": "polyunsaturated_fat_100g",
+          "on_edited": 2435,
+          "positive": false,
+          "type": "Num",
+          "u1": 41,
+          "u1_share_of_unedited_records": 0.00005651742390824879,
+          "u1r": 41,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {
+            "null_out": 2,
+            "other": 33,
+            "precision_change": 2
+          },
+          "changed": 1867,
+          "ci95": [
+            0.00003591143747505576,
+            0.00007030096775245687
+          ],
+          "column": "starch_100g",
+          "on_edited": 1830,
+          "positive": false,
+          "type": "Num",
+          "u1": 37,
+          "u1_share_of_unedited_records": 0.00005100352889280988,
+          "u1r": 37,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {
+            "null_out": 2,
+            "other": 17,
+            "precision_change": 3
+          },
+          "changed": 1571,
+          "ci95": [
+            0.000019005502056246293,
+            0.000045914210385966665
+          ],
+          "column": "polyols_100g",
+          "on_edited": 1549,
+          "positive": false,
+          "type": "Num",
+          "u1": 22,
+          "u1_share_of_unedited_records": 0.000030326422584913982,
+          "u1r": 22,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {
+            "null_out": 2
+          },
+          "changed": 1371,
+          "ci95": [
+            3.338793078677682e-7,
+            9.959006465443121e-6
+          ],
+          "column": "vitamin_d_100g",
+          "on_edited": 1369,
+          "positive": false,
+          "type": "Num",
+          "u1": 2,
+          "u1_share_of_unedited_records": 2.756947507719453e-6,
+          "u1r": 2,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {
+            "null_out": 2,
+            "other": 18,
+            "precision_change": 2
+          },
+          "changed": 2095,
+          "ci95": [
+            0.000019005502056246293,
+            0.000045914210385966665
+          ],
+          "column": "magnesium_100g",
+          "on_edited": 2073,
+          "positive": false,
+          "type": "Num",
+          "u1": 22,
+          "u1_share_of_unedited_records": 0.000030326422584913982,
+          "u1r": 22,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {
+            "recount": 3
+          },
+          "changed": 3186,
+          "ci95": [
+            8.528240954541744e-7,
+            0.000012085407780360049
+          ],
+          "column": "ingredients_n",
+          "on_edited": 3183,
+          "positive": false,
+          "type": "Int",
+          "u1": 3,
+          "u1_share_of_unedited_records": 4.135421261579179e-6,
+          "u1r": 3,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {
+            "recount": 1
+          },
+          "changed": 1366,
+          "ci95": [
+            3.4899933165633e-8,
+            7.680339978055619e-6
+          ],
+          "column": "additives_n",
+          "on_edited": 1365,
+          "positive": false,
+          "type": "Int",
+          "u1": 1,
+          "u1_share_of_unedited_records": 1.3784737538597266e-6,
+          "u1r": 1,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {
+            "null_out": 12,
+            "recount": 9
+          },
+          "changed": 120,
+          "ci95": [
+            0.000017919323040183066,
+            0.00004424967624222509
+          ],
+          "column": "scans_n",
+          "on_edited": 99,
+          "positive": false,
+          "type": "Int",
+          "u1": 21,
+          "u1_share_of_unedited_records": 0.000028947948831054256,
+          "u1r": 21,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": true
+        },
+        {
+          "by_kind": {
+            "null_out": 12,
+            "recount": 8
+          },
+          "changed": 118,
+          "ci95": [
+            0.00001684023034620452,
+            0.00004257849869920838
+          ],
+          "column": "unique_scans_n",
+          "on_edited": 98,
+          "positive": false,
+          "type": "Int",
+          "u1": 20,
+          "u1_share_of_unedited_records": 0.00002756947507719453,
+          "u1r": 20,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": true
+        },
+        {
+          "by_kind": {
+            "recount": 1
+          },
+          "changed": 2725,
+          "ci95": [
+            3.4899933165633e-8,
+            7.680339978055619e-6
+          ],
+          "column": "nutriscore_score",
+          "on_edited": 2724,
+          "positive": false,
+          "type": "Int",
+          "u1": 1,
+          "u1_share_of_unedited_records": 1.3784737538597266e-6,
+          "u1r": 1,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {},
+          "changed": 2599,
+          "ci95": [
+            0.0,
+            5.0850105798860845e-6
+          ],
+          "column": "nutriscore_grade",
+          "on_edited": 2599,
+          "positive": false,
+          "type": "Text",
+          "u1": 0,
+          "u1_share_of_unedited_records": 0.0,
+          "u1r": 0,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {},
+          "changed": 1144,
+          "ci95": [
+            0.0,
+            5.0850105798860845e-6
+          ],
+          "column": "nova_group",
+          "on_edited": 1144,
+          "positive": false,
+          "type": "Int",
+          "u1": 0,
+          "u1_share_of_unedited_records": 0.0,
+          "u1r": 0,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {
+            "null_backfill": 72
+          },
+          "changed": 2865,
+          "ci95": [
+            0.00007765788363378601,
+            0.0001249874795004602
+          ],
+          "column": "environmental_score_grade",
+          "on_edited": 2793,
+          "positive": false,
+          "type": "Text",
+          "u1": 72,
+          "u1_share_of_unedited_records": 0.00009925011027790031,
+          "u1r": 72,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        }
+      ],
+      "id": "h0->a",
+      "joined": 741413,
+      "new_date": "2026-10-21",
+      "old_date": "2026-09-23",
+      "other_clocks_present": [
+        "rev",
+        "last_updated_t"
+      ],
+      "positive": false,
+      "u1_cells": 450,
+      "u1_records": {
+        "ci95": [
+          0.00014594679995316717,
+          0.00020829206329725514
+        ],
+        "k": 127,
+        "n": 725440,
+        "share": 0.00017506616674018528
+      },
+      "u1_records_updated_t_moved": 127,
+      "u2_cells": 0,
+      "u2_records": {
+        "ci95": [
+          0.0,
+          5.0850105798860845e-6
+        ],
+        "k": 0,
+        "n": 725440
+      },
+      "unedited_records": 725440,
+      "valid": true
+    },
+    {
+      "base_rate_unedited_records": {
+        "last_updated_t_moved": 112253,
+        "n": 735448,
+        "rev_moved": 0
+      },
+      "by_kind": {
+        "constant_factor": 5,
+        "null_backfill": 41955,
+        "null_out": 9536,
+        "other": 26994,
+        "precision_change": 15009,
+        "recode": 1798,
+        "recount": 10337
+      },
+      "edited_records": 16849,
+      "fields": [
+        {
+          "by_kind": {
+            "null_backfill": 222,
+            "null_out": 54,
+            "other": 212,
+            "precision_change": 1730
+          },
+          "changed": 4846,
+          "ci95": [
+            0.0028918098111111457,
+            0.003143827642544117
+          ],
+          "column": "energy_kcal_100g",
+          "on_edited": 2628,
+          "positive": true,
+          "type": "Num",
+          "u1": 2218,
+          "u1_share_of_unedited_records": 0.003015848843154105,
+          "u1r": 2218,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {
+            "null_backfill": 421,
+            "null_out": 54,
+            "other": 290,
+            "precision_change": 90
+          },
+          "changed": 4597,
+          "ci95": [
+            0.0010859679021498758,
+            0.001243117038408459
+          ],
+          "column": "energy_kj_100g",
+          "on_edited": 3742,
+          "positive": true,
+          "type": "Num",
+          "u1": 855,
+          "u1_share_of_unedited_records": 0.001162556700133796,
+          "u1r": 855,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {
+            "null_backfill": 130,
+            "null_out": 57,
+            "other": 183,
+            "precision_change": 1293
+          },
+          "changed": 3910,
+          "ci95": [
+            0.002153936407113699,
+            0.0023724272193448863
+          ],
+          "column": "fat_100g",
+          "on_edited": 2247,
+          "positive": true,
+          "type": "Num",
+          "u1": 1663,
+          "u1_share_of_unedited_records": 0.002261206774646202,
+          "u1r": 1663,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {
+            "null_backfill": 164,
+            "null_out": 69,
+            "other": 220,
+            "precision_change": 1036
+          },
+          "changed": 3736,
+          "ci95": [
+            0.001923170928571305,
+            0.0021300154361983408
+          ],
+          "column": "saturated_fat_100g",
+          "on_edited": 2247,
+          "positive": true,
+          "type": "Num",
+          "u1": 1489,
+          "u1_share_of_unedited_records": 0.0020246162883031838,
+          "u1r": 1489,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {
+            "null_backfill": 14,
+            "null_out": 2,
+            "other": 2,
+            "precision_change": 33
+          },
+          "changed": 640,
+          "ci95": [
+            0.00005163269237040691,
+            0.0000911755140128867
+          ],
+          "column": "trans_fat_100g",
+          "on_edited": 589,
+          "positive": false,
+          "type": "Num",
+          "u1": 51,
+          "u1_share_of_unedited_records": 0.00006934548737640187,
+          "u1r": 51,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {
+            "null_backfill": 1984,
+            "null_out": 763,
+            "other": 1700,
+            "precision_change": 195
+          },
+          "changed": 6432,
+          "ci95": [
+            0.006132067849944578,
+            0.0064954353604573245
+          ],
+          "column": "cholesterol_100g",
+          "on_edited": 1790,
+          "positive": true,
+          "type": "Num",
+          "u1": 4642,
+          "u1_share_of_unedited_records": 0.0063117990666913225,
+          "u1r": 4642,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {
+            "null_backfill": 124,
+            "null_out": 58,
+            "other": 192,
+            "precision_change": 1537
+          },
+          "changed": 4286,
+          "ci95": [
+            0.0024833506686049445,
+            0.0027174269745293134
+          ],
+          "column": "carbohydrates_100g",
+          "on_edited": 2375,
+          "positive": true,
+          "type": "Num",
+          "u1": 1911,
+          "u1_share_of_unedited_records": 0.0025984162034569406,
+          "u1r": 1911,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {
+            "null_backfill": 137,
+            "null_out": 63,
+            "other": 212,
+            "precision_change": 1248
+          },
+          "changed": 3937,
+          "ci95": [
+            0.002149955019336347,
+            0.0023682503760043554
+          ],
+          "column": "sugars_100g",
+          "on_edited": 2277,
+          "positive": true,
+          "type": "Num",
+          "u1": 1660,
+          "u1_share_of_unedited_records": 0.002257127628329943,
+          "u1r": 1660,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {
+            "null_backfill": 884,
+            "null_out": 423,
+            "other": 1408,
+            "precision_change": 1042
+          },
+          "changed": 6034,
+          "ci95": [
+            0.004946791432522302,
+            0.005274027113491175
+          ],
+          "column": "fiber_100g",
+          "on_edited": 2277,
+          "positive": true,
+          "type": "Num",
+          "u1": 3757,
+          "u1_share_of_unedited_records": 0.0051084509033949375,
+          "u1r": 3757,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {
+            "null_backfill": 128,
+            "null_out": 58,
+            "other": 189,
+            "precision_change": 1393
+          },
+          "changed": 4036,
+          "ci95": [
+            0.002293339234664571,
+            0.002518562528528057
+          ],
+          "column": "proteins_100g",
+          "on_edited": 2268,
+          "positive": true,
+          "type": "Num",
+          "u1": 1768,
+          "u1_share_of_unedited_records": 0.002403976895715265,
+          "u1r": 1768,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {
+            "null_backfill": 172,
+            "null_out": 69,
+            "other": 315,
+            "precision_change": 1285
+          },
+          "changed": 4521,
+          "ci95": [
+            0.002390316416676863,
+            0.002620102386635515
+          ],
+          "column": "salt_100g",
+          "on_edited": 2680,
+          "positive": true,
+          "type": "Num",
+          "u1": 1841,
+          "u1_share_of_unedited_records": 0.002503236122744232,
+          "u1r": 1841,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {
+            "null_backfill": 172,
+            "null_out": 69,
+            "other": 273,
+            "precision_change": 959
+          },
+          "changed": 4163,
+          "ci95": [
+            0.0019019679239307141,
+            0.0021077079042108315
+          ],
+          "column": "sodium_100g",
+          "on_edited": 2690,
+          "positive": true,
+          "type": "Num",
+          "u1": 1473,
+          "u1_share_of_unedited_records": 0.0020028608412831364,
+          "u1r": 1473,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {
+            "null_backfill": 1965,
+            "null_out": 752,
+            "other": 3876,
+            "precision_change": 468
+          },
+          "changed": 9330,
+          "ci95": [
+            0.009379342847555816,
+            0.009826434037402298
+          ],
+          "column": "calcium_100g",
+          "on_edited": 2269,
+          "positive": true,
+          "type": "Num",
+          "u1": 7061,
+          "u1_share_of_unedited_records": 0.009600950713034776,
+          "u1r": 7061,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {
+            "constant_factor": 1,
+            "null_backfill": 1966,
+            "null_out": 753,
+            "other": 1886,
+            "precision_change": 377
+          },
+          "changed": 6659,
+          "ci95": [
+            0.006589242411828122,
+            0.006965582393389459
+          ],
+          "column": "iron_100g",
+          "on_edited": 1676,
+          "positive": true,
+          "type": "Num",
+          "u1": 4983,
+          "u1_share_of_unedited_records": 0.006775462031306088,
+          "u1r": 4983,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {
+            "constant_factor": 2,
+            "null_backfill": 1979,
+            "null_out": 756,
+            "other": 2063,
+            "precision_change": 294
+          },
+          "changed": 6697,
+          "ci95": [
+            0.006738107926641201,
+            0.007118572309947335
+          ],
+          "column": "vitamin_c_100g",
+          "on_edited": 1603,
+          "positive": true,
+          "type": "Num",
+          "u1": 5094,
+          "u1_share_of_unedited_records": 0.006926390445007669,
+          "u1r": 5094,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {
+            "null_backfill": 1961,
+            "null_out": 751,
+            "other": 107,
+            "precision_change": 70
+          },
+          "changed": 4031,
+          "ci95": [
+            0.0037865346705794334,
+            0.004073830220172547
+          ],
+          "column": "vitamin_a_100g",
+          "on_edited": 1142,
+          "positive": true,
+          "type": "Num",
+          "u1": 2889,
+          "u1_share_of_unedited_records": 0.003928217902557353,
+          "u1r": 2889,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {
+            "null_backfill": 1985,
+            "null_out": 758,
+            "other": 4352,
+            "precision_change": 684
+          },
+          "changed": 10211,
+          "ci95": [
+            0.010344673317707165,
+            0.010813646494637508
+          ],
+          "column": "potassium_100g",
+          "on_edited": 2432,
+          "positive": true,
+          "type": "Num",
+          "u1": 7779,
+          "u1_share_of_unedited_records": 0.010577226398059414,
+          "u1r": 7779,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {
+            "constant_factor": 1,
+            "null_backfill": 1960,
+            "null_out": 765,
+            "other": 509,
+            "precision_change": 92
+          },
+          "changed": 4564,
+          "ci95": [
+            0.004371678502568588,
+            0.004679790733548795
+          ],
+          "column": "alcohol_100g",
+          "on_edited": 1237,
+          "positive": true,
+          "type": "Num",
+          "u1": 3327,
+          "u1_share_of_unedited_records": 0.004523773264731157,
+          "u1r": 3327,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {
+            "null_backfill": 6703,
+            "null_out": 18,
+            "other": 429,
+            "precision_change": 112
+          },
+          "changed": 9550,
+          "ci95": [
+            0.009649525979653184,
+            0.010102854137037542
+          ],
+          "column": "monounsaturated_fat_100g",
+          "on_edited": 2288,
+          "positive": true,
+          "type": "Num",
+          "u1": 7262,
+          "u1_share_of_unedited_records": 0.009874253516224125,
+          "u1r": 7262,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {
+            "null_backfill": 6697,
+            "null_out": 18,
+            "other": 438,
+            "precision_change": 119
+          },
+          "changed": 9574,
+          "ci95": [
+            0.00966296909468678,
+            0.010116605212889984
+          ],
+          "column": "polyunsaturated_fat_100g",
+          "on_edited": 2302,
+          "positive": true,
+          "type": "Num",
+          "u1": 7272,
+          "u1_share_of_unedited_records": 0.009887850670611655,
+          "u1r": 7272,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {
+            "null_backfill": 1982,
+            "null_out": 757,
+            "other": 2736,
+            "precision_change": 295
+          },
+          "changed": 7618,
+          "ci95": [
+            0.0076451799122490005,
+            0.008049827226991825
+          ],
+          "column": "starch_100g",
+          "on_edited": 1848,
+          "positive": true,
+          "type": "Num",
+          "u1": 5770,
+          "u1_share_of_unedited_records": 0.007845558081604682,
+          "u1r": 5770,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {
+            "constant_factor": 1,
+            "null_backfill": 2027,
+            "null_out": 769,
+            "other": 1579,
+            "precision_change": 287
+          },
+          "changed": 6304,
+          "ci95": [
+            0.006160215413815728,
+            0.006524395575950693
+          ],
+          "column": "polyols_100g",
+          "on_edited": 1641,
+          "positive": true,
+          "type": "Num",
+          "u1": 4663,
+          "u1_share_of_unedited_records": 0.006340353090905135,
+          "u1r": 4663,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {
+            "null_backfill": 1977,
+            "null_out": 761,
+            "other": 79,
+            "precision_change": 2
+          },
+          "changed": 4057,
+          "ci95": [
+            0.003693090838824742,
+            0.003976914945687028
+          ],
+          "column": "vitamin_d_100g",
+          "on_edited": 1238,
+          "positive": true,
+          "type": "Num",
+          "u1": 2819,
+          "u1_share_of_unedited_records": 0.0038330378218446445,
+          "u1r": 2819,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {
+            "null_backfill": 2004,
+            "null_out": 760,
+            "other": 3744,
+            "precision_change": 368
+          },
+          "changed": 8845,
+          "ci95": [
+            0.009130707472757682,
+            0.009571976893976986
+          ],
+          "column": "magnesium_100g",
+          "on_edited": 1969,
+          "positive": true,
+          "type": "Num",
+          "u1": 6876,
+          "u1_share_of_unedited_records": 0.009349403356865476,
+          "u1r": 6876,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {
+            "null_backfill": 1,
+            "null_out": 1,
+            "recount": 8429
+          },
+          "changed": 12130,
+          "ci95": [
+            0.011221712289240071,
+            0.0117096688734471
+          ],
+          "column": "ingredients_n",
+          "on_edited": 3699,
+          "positive": true,
+          "type": "Int",
+          "u1": 8431,
+          "u1_share_of_unedited_records": 0.011463760864126355,
+          "u1r": 8431,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {
+            "null_backfill": 1,
+            "null_out": 1,
+            "recount": 549
+          },
+          "changed": 2237,
+          "ci95": [
+            0.0006879650377461521,
+            0.0008144272534844066
+          ],
+          "column": "additives_n",
+          "on_edited": 1686,
+          "positive": false,
+          "type": "Int",
+          "u1": 551,
+          "u1_share_of_unedited_records": 0.0007492032067528908,
+          "u1r": 551,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {
+            "constant_factor": 122,
+            "null_backfill": 31158,
+            "null_out": 17,
+            "recount": 48483
+          },
+          "changed": 87886,
+          "ci95": [
+            0.10776822342499903,
+            0.10919105750269294
+          ],
+          "column": "scans_n",
+          "on_edited": 8106,
+          "positive": false,
+          "type": "Int",
+          "u1": 79780,
+          "u1_share_of_unedited_records": 0.10847809770371257,
+          "u1r": 79780,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": true
+        },
+        {
+          "by_kind": {
+            "constant_factor": 92,
+            "null_backfill": 31158,
+            "null_out": 17,
+            "recount": 45153
+          },
+          "changed": 84385,
+          "ci95": [
+            0.10321294509652823,
+            0.1046090841631538
+          ],
+          "column": "unique_scans_n",
+          "on_edited": 7965,
+          "positive": false,
+          "type": "Int",
+          "u1": 76420,
+          "u1_share_of_unedited_records": 0.10390945382950256,
+          "u1r": 76420,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": true
+        },
+        {
+          "by_kind": {
+            "null_backfill": 213,
+            "null_out": 132,
+            "recount": 1359
+          },
+          "changed": 4251,
+          "ci95": [
+            0.0022083574998509325,
+            0.0024295019597295187
+          ],
+          "column": "nutriscore_score",
+          "on_edited": 2547,
+          "positive": true,
+          "type": "Int",
+          "u1": 1704,
+          "u1_share_of_unedited_records": 0.0023169551076350743,
+          "u1r": 1704,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {
+            "null_out": 1,
+            "recode": 904
+          },
+          "changed": 3174,
+          "ci95": [
+            0.001151711076529227,
+            0.0013133436064430295
+          ],
+          "column": "nutriscore_grade",
+          "on_edited": 2269,
+          "positive": true,
+          "type": "Text",
+          "u1": 905,
+          "u1_share_of_unedited_records": 0.001230542472071445,
+          "u1r": 905,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {
+            "null_backfill": 110,
+            "null_out": 44,
+            "recode": 281
+          },
+          "changed": 1889,
+          "ci95": [
+            0.0005372064426101275,
+            0.0006497401407372094
+          ],
+          "column": "nova_group",
+          "on_edited": 1454,
+          "positive": false,
+          "type": "Int",
+          "u1": 435,
+          "u1_share_of_unedited_records": 0.0005914762158575453,
+          "u1r": 435,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {
+            "null_backfill": 3872,
+            "recode": 613
+          },
+          "changed": 6761,
+          "ci95": [
+            0.005921661460875582,
+            0.006278893123102204
+          ],
+          "column": "environmental_score_grade",
+          "on_edited": 2276,
+          "positive": true,
+          "type": "Text",
+          "u1": 4485,
+          "u1_share_of_unedited_records": 0.006098323742807105,
+          "u1r": 4485,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        }
+      ],
+      "id": "a->b",
+      "joined": 752297,
+      "new_date": "2026-11-17",
+      "old_date": "2026-10-21",
+      "other_clocks_present": [
+        "rev",
+        "last_updated_t"
+      ],
+      "positive": true,
+      "u1_cells": 105634,
+      "u1_records": {
+        "ci95": [
+          0.025974238605020128,
+          0.026707594219252343
+        ],
+        "k": 19371,
+        "n": 735448,
+        "share": 0.026339047764083932
+      },
+      "u1_records_updated_t_moved": 19371,
+      "u2_cells": 0,
+      "u2_records": {
+        "ci95": [
+          0.0,
+          5.015813766273691e-6
+        ],
+        "k": 0,
+        "n": 735448
+      },
+      "unedited_records": 735448,
+      "valid": true
+    },
+    {
+      "base_rate_unedited_records": {
+        "last_updated_t_moved": 0,
+        "n": 746427,
+        "rev_moved": 0
+      },
+      "by_kind": {},
+      "edited_records": 708,
+      "fields": [
+        {
+          "by_kind": {},
+          "changed": 44,
+          "ci95": [
+            0.0,
+            4.9420376525000096e-6
+          ],
+          "column": "energy_kcal_100g",
+          "on_edited": 44,
+          "positive": false,
+          "type": "Num",
+          "u1": 0,
+          "u1_share_of_unedited_records": 0.0,
+          "u1r": 0,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {},
+          "changed": 72,
+          "ci95": [
+            0.0,
+            4.9420376525000096e-6
+          ],
+          "column": "energy_kj_100g",
+          "on_edited": 72,
+          "positive": false,
+          "type": "Num",
+          "u1": 0,
+          "u1_share_of_unedited_records": 0.0,
+          "u1r": 0,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {},
+          "changed": 40,
+          "ci95": [
+            0.0,
+            4.9420376525000096e-6
+          ],
+          "column": "fat_100g",
+          "on_edited": 40,
+          "positive": false,
+          "type": "Num",
+          "u1": 0,
+          "u1_share_of_unedited_records": 0.0,
+          "u1r": 0,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {},
+          "changed": 43,
+          "ci95": [
+            0.0,
+            4.9420376525000096e-6
+          ],
+          "column": "saturated_fat_100g",
+          "on_edited": 43,
+          "positive": false,
+          "type": "Num",
+          "u1": 0,
+          "u1_share_of_unedited_records": 0.0,
+          "u1r": 0,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {},
+          "changed": 14,
+          "ci95": [
+            0.0,
+            4.9420376525000096e-6
+          ],
+          "column": "trans_fat_100g",
+          "on_edited": 14,
+          "positive": false,
+          "type": "Num",
+          "u1": 0,
+          "u1_share_of_unedited_records": 0.0,
+          "u1r": 0,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {},
+          "changed": 37,
+          "ci95": [
+            0.0,
+            4.9420376525000096e-6
+          ],
+          "column": "cholesterol_100g",
+          "on_edited": 37,
+          "positive": false,
+          "type": "Num",
+          "u1": 0,
+          "u1_share_of_unedited_records": 0.0,
+          "u1r": 0,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {},
+          "changed": 39,
+          "ci95": [
+            0.0,
+            4.9420376525000096e-6
+          ],
+          "column": "carbohydrates_100g",
+          "on_edited": 39,
+          "positive": false,
+          "type": "Num",
+          "u1": 0,
+          "u1_share_of_unedited_records": 0.0,
+          "u1r": 0,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {},
+          "changed": 41,
+          "ci95": [
+            0.0,
+            4.9420376525000096e-6
+          ],
+          "column": "sugars_100g",
+          "on_edited": 41,
+          "positive": false,
+          "type": "Num",
+          "u1": 0,
+          "u1_share_of_unedited_records": 0.0,
+          "u1r": 0,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {},
+          "changed": 43,
+          "ci95": [
+            0.0,
+            4.9420376525000096e-6
+          ],
+          "column": "fiber_100g",
+          "on_edited": 43,
+          "positive": false,
+          "type": "Num",
+          "u1": 0,
+          "u1_share_of_unedited_records": 0.0,
+          "u1r": 0,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {},
+          "changed": 44,
+          "ci95": [
+            0.0,
+            4.9420376525000096e-6
+          ],
+          "column": "proteins_100g",
+          "on_edited": 44,
+          "positive": false,
+          "type": "Num",
+          "u1": 0,
+          "u1_share_of_unedited_records": 0.0,
+          "u1r": 0,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {},
+          "changed": 53,
+          "ci95": [
+            0.0,
+            4.9420376525000096e-6
+          ],
+          "column": "salt_100g",
+          "on_edited": 53,
+          "positive": false,
+          "type": "Num",
+          "u1": 0,
+          "u1_share_of_unedited_records": 0.0,
+          "u1r": 0,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {},
+          "changed": 49,
+          "ci95": [
+            0.0,
+            4.9420376525000096e-6
+          ],
+          "column": "sodium_100g",
+          "on_edited": 49,
+          "positive": false,
+          "type": "Num",
+          "u1": 0,
+          "u1_share_of_unedited_records": 0.0,
+          "u1r": 0,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {},
+          "changed": 50,
+          "ci95": [
+            0.0,
+            4.9420376525000096e-6
+          ],
+          "column": "calcium_100g",
+          "on_edited": 50,
+          "positive": false,
+          "type": "Num",
+          "u1": 0,
+          "u1_share_of_unedited_records": 0.0,
+          "u1r": 0,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {},
+          "changed": 35,
+          "ci95": [
+            0.0,
+            4.9420376525000096e-6
+          ],
+          "column": "iron_100g",
+          "on_edited": 35,
+          "positive": false,
+          "type": "Num",
+          "u1": 0,
+          "u1_share_of_unedited_records": 0.0,
+          "u1r": 0,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {},
+          "changed": 35,
+          "ci95": [
+            0.0,
+            4.9420376525000096e-6
+          ],
+          "column": "vitamin_c_100g",
+          "on_edited": 35,
+          "positive": false,
+          "type": "Num",
+          "u1": 0,
+          "u1_share_of_unedited_records": 0.0,
+          "u1r": 0,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {},
+          "changed": 24,
+          "ci95": [
+            0.0,
+            4.9420376525000096e-6
+          ],
+          "column": "vitamin_a_100g",
+          "on_edited": 24,
+          "positive": false,
+          "type": "Num",
+          "u1": 0,
+          "u1_share_of_unedited_records": 0.0,
+          "u1r": 0,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {},
+          "changed": 50,
+          "ci95": [
+            0.0,
+            4.9420376525000096e-6
+          ],
+          "column": "potassium_100g",
+          "on_edited": 50,
+          "positive": false,
+          "type": "Num",
+          "u1": 0,
+          "u1_share_of_unedited_records": 0.0,
+          "u1r": 0,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {},
+          "changed": 23,
+          "ci95": [
+            0.0,
+            4.9420376525000096e-6
+          ],
+          "column": "alcohol_100g",
+          "on_edited": 23,
+          "positive": false,
+          "type": "Num",
+          "u1": 0,
+          "u1_share_of_unedited_records": 0.0,
+          "u1r": 0,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {},
+          "changed": 49,
+          "ci95": [
+            0.0,
+            4.9420376525000096e-6
+          ],
+          "column": "monounsaturated_fat_100g",
+          "on_edited": 49,
+          "positive": false,
+          "type": "Num",
+          "u1": 0,
+          "u1_share_of_unedited_records": 0.0,
+          "u1r": 0,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {},
+          "changed": 48,
+          "ci95": [
+            0.0,
+            4.9420376525000096e-6
+          ],
+          "column": "polyunsaturated_fat_100g",
+          "on_edited": 48,
+          "positive": false,
+          "type": "Num",
+          "u1": 0,
+          "u1_share_of_unedited_records": 0.0,
+          "u1r": 0,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {},
+          "changed": 38,
+          "ci95": [
+            0.0,
+            4.9420376525000096e-6
+          ],
+          "column": "starch_100g",
+          "on_edited": 38,
+          "positive": false,
+          "type": "Num",
+          "u1": 0,
+          "u1_share_of_unedited_records": 0.0,
+          "u1r": 0,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {},
+          "changed": 32,
+          "ci95": [
+            0.0,
+            4.9420376525000096e-6
+          ],
+          "column": "polyols_100g",
+          "on_edited": 32,
+          "positive": false,
+          "type": "Num",
+          "u1": 0,
+          "u1_share_of_unedited_records": 0.0,
+          "u1r": 0,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {},
+          "changed": 26,
+          "ci95": [
+            0.0,
+            4.9420376525000096e-6
+          ],
+          "column": "vitamin_d_100g",
+          "on_edited": 26,
+          "positive": false,
+          "type": "Num",
+          "u1": 0,
+          "u1_share_of_unedited_records": 0.0,
+          "u1r": 0,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {},
+          "changed": 41,
+          "ci95": [
+            0.0,
+            4.9420376525000096e-6
+          ],
+          "column": "magnesium_100g",
+          "on_edited": 41,
+          "positive": false,
+          "type": "Num",
+          "u1": 0,
+          "u1_share_of_unedited_records": 0.0,
+          "u1r": 0,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {},
+          "changed": 59,
+          "ci95": [
+            0.0,
+            4.9420376525000096e-6
+          ],
+          "column": "ingredients_n",
+          "on_edited": 59,
+          "positive": false,
+          "type": "Int",
+          "u1": 0,
+          "u1_share_of_unedited_records": 0.0,
+          "u1r": 0,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {},
+          "changed": 40,
+          "ci95": [
+            0.0,
+            4.9420376525000096e-6
+          ],
+          "column": "additives_n",
+          "on_edited": 40,
+          "positive": false,
+          "type": "Int",
+          "u1": 0,
+          "u1_share_of_unedited_records": 0.0,
+          "u1r": 0,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {},
+          "changed": 239,
+          "ci95": [
+            0.0,
+            4.9420376525000096e-6
+          ],
+          "column": "scans_n",
+          "on_edited": 239,
+          "positive": false,
+          "type": "Int",
+          "u1": 0,
+          "u1_share_of_unedited_records": 0.0,
+          "u1r": 0,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": true
+        },
+        {
+          "by_kind": {},
+          "changed": 239,
+          "ci95": [
+            0.0,
+            4.9420376525000096e-6
+          ],
+          "column": "unique_scans_n",
+          "on_edited": 239,
+          "positive": false,
+          "type": "Int",
+          "u1": 0,
+          "u1_share_of_unedited_records": 0.0,
+          "u1r": 0,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": true
+        },
+        {
+          "by_kind": {},
+          "changed": 41,
+          "ci95": [
+            0.0,
+            4.9420376525000096e-6
+          ],
+          "column": "nutriscore_score",
+          "on_edited": 41,
+          "positive": false,
+          "type": "Int",
+          "u1": 0,
+          "u1_share_of_unedited_records": 0.0,
+          "u1r": 0,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {},
+          "changed": 40,
+          "ci95": [
+            0.0,
+            4.9420376525000096e-6
+          ],
+          "column": "nutriscore_grade",
+          "on_edited": 40,
+          "positive": false,
+          "type": "Text",
+          "u1": 0,
+          "u1_share_of_unedited_records": 0.0,
+          "u1r": 0,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {},
+          "changed": 36,
+          "ci95": [
+            0.0,
+            4.9420376525000096e-6
+          ],
+          "column": "nova_group",
+          "on_edited": 36,
+          "positive": false,
+          "type": "Int",
+          "u1": 0,
+          "u1_share_of_unedited_records": 0.0,
+          "u1r": 0,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        },
+        {
+          "by_kind": {},
+          "changed": 35,
+          "ci95": [
+            0.0,
+            4.9420376525000096e-6
+          ],
+          "column": "environmental_score_grade",
+          "on_edited": 35,
+          "positive": false,
+          "type": "Text",
+          "u1": 0,
+          "u1_share_of_unedited_records": 0.0,
+          "u1r": 0,
+          "u2": 0,
+          "usage_statistic_excluded_from_all_lines": false
+        }
+      ],
+      "id": "b->c",
+      "joined": 747135,
+      "new_date": "2026-11-18",
+      "old_date": "2026-11-17",
+      "other_clocks_present": [
+        "rev",
+        "last_updated_t"
+      ],
+      "positive": false,
+      "u1_cells": 0,
+      "u1_records": {
+        "ci95": [
+          0.0,
+          4.9420376525000096e-6
+        ],
+        "k": 0,
+        "n": 746427,
+        "share": 0.0
+      },
+      "u1_records_updated_t_moved": 0,
+      "u2_cells": 0,
+      "u2_records": {
+        "ci95": [
+          0.0,
+          4.9420376525000096e-6
+        ],
+        "k": 0,
+        "n": 746427
+      },
+      "unedited_records": 746427,
+      "valid": true
+    }
+  ],
+  "pooled": {
+    "by_kind": {
+      "constant_factor": 5,
+      "null_backfill": 43681,
+      "null_out": 10510,
+      "other": 28671,
+      "precision_change": 15301,
+      "recode": 1906,
+      "recount": 10437
+    },
+    "null_fill_share": 0.49036747473102227,
+    "positive_pairs": 1,
+    "u1_cells_all_pairs": 110511,
+    "u1_cells_positive_pairs": 105634,
+    "u2_cells_positive_pairs": 0,
+    "u2_over_u1": 0.0
+  }
+}

@@ -1,0 +1,43 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/DK68+clTV6AN0XzAg8dR0AMm2Pc</id>
+  <title>arXiv Query: search_query=&amp;id_list=2407.09885&amp;start=0&amp;max_results=10</title>
+  <updated>2026-11-18T11:58:42Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=&amp;start=0&amp;max_results=10&amp;id_list=2407.09885" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>10</opensearch:itemsPerPage>
+  <opensearch:totalResults>1</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2407.09885v1</id>
+    <title>Statistical Validation of Column Matching in the Database Schema Evolution of the Brazilian Public School Census</title>
+    <updated>2024-07-13T13:23:48Z</updated>
+    <link href="https://arxiv.org/abs/2407.09885v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2407.09885v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Publicly available datasets are subject to new versions, with each new version potentially reflecting changes to the data. These changes may involve adding or removing attributes, changing data types, and modifying values or their semantics. Integrating these datasets into a database poses a significant challenge: how to keep track of the evolving database schema while incorporating different versions of the data sources? This paper presents a statistical methodology to validate the integration of 12 years of open-access datasets from Brazil's School Census, with a new version of the datasets released annually by the Brazilian Ministry of Education (MEC). We employ various statistical tests to find matching attributes between datasets from a specific year and their potential equivalents in datasets from later years. The results show that by using the Kolmogorov-Smirnov test we can successfully match columns from different dataset versions in about 90% of cases.</summary>
+    <category term="cs.DB" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-07-13T13:23:48Z</published>
+    <arxiv:comment>Accepted for presentation at the Simposio Brasileiro de Bancos de Dados (SBBD) 2024</arxiv:comment>
+    <arxiv:primary_category term="cs.DB"/>
+    <author>
+      <name>Muriki G. Yamanaka</name>
+    </author>
+    <author>
+      <name>Diogo H. de Almeida</name>
+    </author>
+    <author>
+      <name>Paulo R. Lisboa de Almeida</name>
+    </author>
+    <author>
+      <name>Simone Dominico</name>
+    </author>
+    <author>
+      <name>Leticia M. Peres</name>
+    </author>
+    <author>
+      <name>Marcos S. Sunye</name>
+    </author>
+    <author>
+      <name>Eduardo C. de Almeida</name>
+    </author>
+  </entry>
+</feed>

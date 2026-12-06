@@ -1,0 +1,10 @@
+e2a: 447 planned, 0 done, 447 to run
+e2a: projection after 40 injection jobs: 2730 s total vs cap 2550
+OVER BUDGET: projected 2730 s > cap (owner decides; nothing more started)
+e2a: 447 planned, 41 done, 406 to run
+e2a: projection after 40 injection jobs: 2523 s total vs cap 3000
+dcert-e2a error: job frontier|inj|D1_rename|energy_kcal_100g|s1|m20|a5: SQL failed: SELECT count(*) FROM new_t WHERE (CAST("nova_group" AS INTEGER)) IS DISTINCT FROM (CAST("code" AS INTEGER)): Conversion Error: Could not convert string '8906059372131' to INT32 when casting from source column code
+
+LINE 1: ... new_t WHERE (CAST("nova_group" AS INTEGER)) IS DISTINCT FROM (CAST("code" AS INTEGER))
+                                                                          ^^^^^^^^^^^^^^^^^^^^^^^: Error code 1: Unknown error code
+e2a: 447 planned, 166 done, 281 to run

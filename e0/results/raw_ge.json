@@ -1,0 +1,5021 @@
+{
+ "D0_clean|GE-S1": [
+  {
+   "check": "expect_column_values_to_not_be_null:order_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_unique:order_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:order_date",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:customer_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_in_set:status_code",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:price",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:qty",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_table_row_count_to_be_between:",
+   "status": "pass",
+   "detail": {
+    "observed_value": 60000
+   }
+  }
+ ],
+ "D0_clean|GE-S3": [
+  {
+   "check": "expect_column_values_to_not_be_null:order_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_unique:order_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:order_date",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:order_date",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:customer_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_in_set:status_code",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:price",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:price",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 1.9683333333333335
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:qty",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_table_row_count_to_be_between:",
+   "status": "pass",
+   "detail": {
+    "observed_value": 60000
+   }
+  },
+  {
+   "check": "expect_table_columns_to_match_set:",
+   "status": "pass",
+   "detail": {
+    "observed_value": [
+     "_rev",
+     "coupon_code",
+     "customer_id",
+     "height",
+     "order_date",
+     "order_id",
+     "price",
+     "qty",
+     "status_code",
+     "width"
+    ]
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:width",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:width",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 4.833333333333333
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:height",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:height",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 5.173333333333333
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_in_set:coupon_code",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:coupon_code",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 60.181666666666665
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_null:coupon_code",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 39.818333333333335
+   }
+  },
+  {
+   "check": "expect_column_sum_to_be_between:_rev",
+   "status": "pass",
+   "detail": {
+    "observed_value": 154977041.87
+   }
+  }
+ ],
+ "D0_clean|GE-S2b": [
+  {
+   "check": "expect_column_to_exist:order_id",
+   "status": "pass",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_of_type:order_id",
+   "status": "pass",
+   "detail": {
+    "observed_value": "int64"
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:order_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:order_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_to_exist:order_date",
+   "status": "pass",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_of_type:order_date",
+   "status": "pass",
+   "detail": {
+    "observed_value": "datetime64"
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:order_date",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:order_date",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_to_exist:customer_id",
+   "status": "pass",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_of_type:customer_id",
+   "status": "pass",
+   "detail": {
+    "observed_value": "int64"
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:customer_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:customer_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_to_exist:price",
+   "status": "pass",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_of_type:price",
+   "status": "pass",
+   "detail": {
+    "observed_value": "float64"
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:price",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_to_exist:qty",
+   "status": "pass",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_of_type:qty",
+   "status": "pass",
+   "detail": {
+    "observed_value": "int64"
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:qty",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_in_set:qty",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_to_exist:status_code",
+   "status": "pass",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_of_type:status_code",
+   "status": "pass",
+   "detail": {
+    "observed_value": "int64"
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:status_code",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_in_set:status_code",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_to_exist:coupon_code",
+   "status": "pass",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_of_type:coupon_code",
+   "status": "pass",
+   "detail": {
+    "observed_value": "str"
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_in_set:coupon_code",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_to_exist:width",
+   "status": "pass",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_of_type:width",
+   "status": "pass",
+   "detail": {
+    "observed_value": "float64"
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:width",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_to_exist:height",
+   "status": "pass",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_of_type:height",
+   "status": "pass",
+   "detail": {
+    "observed_value": "float64"
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:height",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_table_row_count_to_be_between:",
+   "status": "pass",
+   "detail": {
+    "observed_value": 60000
+   }
+  }
+ ],
+ "D1_rename|GE-S1": [
+  {
+   "check": "expect_column_values_to_not_be_null:order_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_unique:order_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:order_date",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:customer_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_in_set:status_code",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:price",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": null
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:qty",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_table_row_count_to_be_between:",
+   "status": "pass",
+   "detail": {
+    "observed_value": 60000
+   }
+  }
+ ],
+ "D1_rename|GE-S3": [
+  {
+   "check": "expect_column_values_to_not_be_null:order_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_unique:order_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:order_date",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:order_date",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:customer_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_in_set:status_code",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:price",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": null
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:price",
+   "status": "fail",
+   "detail": {
+    "unexpected_percent": 100.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:qty",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_table_row_count_to_be_between:",
+   "status": "pass",
+   "detail": {
+    "observed_value": 60000
+   }
+  },
+  {
+   "check": "expect_table_columns_to_match_set:",
+   "status": "fail",
+   "detail": {
+    "observed_value": [
+     "_rev",
+     "coupon_code",
+     "customer_id",
+     "height",
+     "order_date",
+     "order_id",
+     "price",
+     "qty",
+     "status_code",
+     "unit_price",
+     "width"
+    ]
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:width",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:width",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 4.833333333333333
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:height",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:height",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 5.173333333333333
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_in_set:coupon_code",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:coupon_code",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 60.181666666666665
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_null:coupon_code",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 39.818333333333335
+   }
+  },
+  {
+   "check": "expect_column_sum_to_be_between:_rev",
+   "status": "fail",
+   "detail": {
+    "observed_value": 0.0
+   }
+  }
+ ],
+ "D1_rename|GE-S2b": [
+  {
+   "check": "expect_column_to_exist:order_id",
+   "status": "pass",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_of_type:order_id",
+   "status": "pass",
+   "detail": {
+    "observed_value": "int64"
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:order_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:order_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_to_exist:order_date",
+   "status": "pass",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_of_type:order_date",
+   "status": "pass",
+   "detail": {
+    "observed_value": "datetime64"
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:order_date",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:order_date",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_to_exist:customer_id",
+   "status": "pass",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_of_type:customer_id",
+   "status": "pass",
+   "detail": {
+    "observed_value": "int64"
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:customer_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:customer_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_to_exist:price",
+   "status": "pass",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_of_type:price",
+   "status": "pass",
+   "detail": {
+    "observed_value": "float64"
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:price",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": null
+   }
+  },
+  {
+   "check": "expect_column_to_exist:qty",
+   "status": "pass",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_of_type:qty",
+   "status": "pass",
+   "detail": {
+    "observed_value": "int64"
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:qty",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_in_set:qty",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_to_exist:status_code",
+   "status": "pass",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_of_type:status_code",
+   "status": "pass",
+   "detail": {
+    "observed_value": "int64"
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:status_code",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_in_set:status_code",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_to_exist:coupon_code",
+   "status": "pass",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_of_type:coupon_code",
+   "status": "pass",
+   "detail": {
+    "observed_value": "str"
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_in_set:coupon_code",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_to_exist:width",
+   "status": "pass",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_of_type:width",
+   "status": "pass",
+   "detail": {
+    "observed_value": "float64"
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:width",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_to_exist:height",
+   "status": "pass",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_of_type:height",
+   "status": "pass",
+   "detail": {
+    "observed_value": "float64"
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:height",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_table_row_count_to_be_between:",
+   "status": "pass",
+   "detail": {
+    "observed_value": 60000
+   }
+  }
+ ],
+ "D2_unit_satang|GE-S1": [
+  {
+   "check": "expect_column_values_to_not_be_null:order_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_unique:order_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:order_date",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:customer_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_in_set:status_code",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:price",
+   "status": "fail",
+   "detail": {
+    "unexpected_percent": 11.406178275727232
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:qty",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_table_row_count_to_be_between:",
+   "status": "pass",
+   "detail": {
+    "observed_value": 60000
+   }
+  }
+ ],
+ "D2_unit_satang|GE-S3": [
+  {
+   "check": "expect_column_values_to_not_be_null:order_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_unique:order_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:order_date",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:order_date",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:customer_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_in_set:status_code",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:price",
+   "status": "fail",
+   "detail": {
+    "unexpected_percent": 11.406178275727232
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:price",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 1.9683333333333335
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:qty",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_table_row_count_to_be_between:",
+   "status": "pass",
+   "detail": {
+    "observed_value": 60000
+   }
+  },
+  {
+   "check": "expect_table_columns_to_match_set:",
+   "status": "pass",
+   "detail": {
+    "observed_value": [
+     "_rev",
+     "coupon_code",
+     "customer_id",
+     "height",
+     "order_date",
+     "order_id",
+     "price",
+     "qty",
+     "status_code",
+     "width"
+    ]
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:width",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:width",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 4.833333333333333
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:height",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:height",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 5.173333333333333
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_in_set:coupon_code",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:coupon_code",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 60.181666666666665
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_null:coupon_code",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 39.818333333333335
+   }
+  },
+  {
+   "check": "expect_column_sum_to_be_between:_rev",
+   "status": "fail",
+   "detail": {
+    "observed_value": 15497704187.0
+   }
+  }
+ ],
+ "D2_unit_satang|GE-S2b": [
+  {
+   "check": "expect_column_to_exist:order_id",
+   "status": "pass",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_of_type:order_id",
+   "status": "pass",
+   "detail": {
+    "observed_value": "int64"
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:order_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:order_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_to_exist:order_date",
+   "status": "pass",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_of_type:order_date",
+   "status": "pass",
+   "detail": {
+    "observed_value": "datetime64"
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:order_date",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:order_date",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_to_exist:customer_id",
+   "status": "pass",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_of_type:customer_id",
+   "status": "pass",
+   "detail": {
+    "observed_value": "int64"
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:customer_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:customer_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_to_exist:price",
+   "status": "pass",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_of_type:price",
+   "status": "pass",
+   "detail": {
+    "observed_value": "float64"
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:price",
+   "status": "fail",
+   "detail": {
+    "unexpected_percent": 98.93911831211003
+   }
+  },
+  {
+   "check": "expect_column_to_exist:qty",
+   "status": "pass",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_of_type:qty",
+   "status": "pass",
+   "detail": {
+    "observed_value": "int64"
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:qty",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_in_set:qty",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_to_exist:status_code",
+   "status": "pass",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_of_type:status_code",
+   "status": "pass",
+   "detail": {
+    "observed_value": "int64"
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:status_code",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_in_set:status_code",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_to_exist:coupon_code",
+   "status": "pass",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_of_type:coupon_code",
+   "status": "pass",
+   "detail": {
+    "observed_value": "str"
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_in_set:coupon_code",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_to_exist:width",
+   "status": "pass",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_of_type:width",
+   "status": "pass",
+   "detail": {
+    "observed_value": "float64"
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:width",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_to_exist:height",
+   "status": "pass",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_of_type:height",
+   "status": "pass",
+   "detail": {
+    "observed_value": "float64"
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:height",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_table_row_count_to_be_between:",
+   "status": "pass",
+   "detail": {
+    "observed_value": 60000
+   }
+  }
+ ],
+ "D3_ce_to_be|GE-S1": [
+  {
+   "check": "expect_column_values_to_not_be_null:order_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_unique:order_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:order_date",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:customer_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_in_set:status_code",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:price",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:qty",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_table_row_count_to_be_between:",
+   "status": "pass",
+   "detail": {
+    "observed_value": 60000
+   }
+  }
+ ],
+ "D3_ce_to_be|GE-S3": [
+  {
+   "check": "expect_column_values_to_not_be_null:order_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_unique:order_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:order_date",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:order_date",
+   "status": "fail",
+   "detail": {
+    "unexpected_percent": 100.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:customer_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_in_set:status_code",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:price",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:price",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 1.9683333333333335
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:qty",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_table_row_count_to_be_between:",
+   "status": "pass",
+   "detail": {
+    "observed_value": 60000
+   }
+  },
+  {
+   "check": "expect_table_columns_to_match_set:",
+   "status": "pass",
+   "detail": {
+    "observed_value": [
+     "_rev",
+     "coupon_code",
+     "customer_id",
+     "height",
+     "order_date",
+     "order_id",
+     "price",
+     "qty",
+     "status_code",
+     "width"
+    ]
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:width",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:width",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 4.833333333333333
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:height",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:height",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 5.173333333333333
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_in_set:coupon_code",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:coupon_code",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 60.181666666666665
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_null:coupon_code",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 39.818333333333335
+   }
+  },
+  {
+   "check": "expect_column_sum_to_be_between:_rev",
+   "status": "fail",
+   "detail": {
+    "observed_value": 0.0
+   }
+  }
+ ],
+ "D3_ce_to_be|GE-S2b": [
+  {
+   "check": "expect_column_to_exist:order_id",
+   "status": "pass",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_of_type:order_id",
+   "status": "pass",
+   "detail": {
+    "observed_value": "int64"
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:order_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:order_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_to_exist:order_date",
+   "status": "pass",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_of_type:order_date",
+   "status": "pass",
+   "detail": {
+    "observed_value": "datetime64"
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:order_date",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:order_date",
+   "status": "fail",
+   "detail": {
+    "unexpected_percent": 100.0
+   }
+  },
+  {
+   "check": "expect_column_to_exist:customer_id",
+   "status": "pass",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_of_type:customer_id",
+   "status": "pass",
+   "detail": {
+    "observed_value": "int64"
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:customer_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:customer_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_to_exist:price",
+   "status": "pass",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_of_type:price",
+   "status": "pass",
+   "detail": {
+    "observed_value": "float64"
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:price",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_to_exist:qty",
+   "status": "pass",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_of_type:qty",
+   "status": "pass",
+   "detail": {
+    "observed_value": "int64"
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:qty",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_in_set:qty",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_to_exist:status_code",
+   "status": "pass",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_of_type:status_code",
+   "status": "pass",
+   "detail": {
+    "observed_value": "int64"
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:status_code",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_in_set:status_code",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_to_exist:coupon_code",
+   "status": "pass",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_of_type:coupon_code",
+   "status": "pass",
+   "detail": {
+    "observed_value": "str"
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_in_set:coupon_code",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_to_exist:width",
+   "status": "pass",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_of_type:width",
+   "status": "pass",
+   "detail": {
+    "observed_value": "float64"
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:width",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_to_exist:height",
+   "status": "pass",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_of_type:height",
+   "status": "pass",
+   "detail": {
+    "observed_value": "float64"
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:height",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_table_row_count_to_be_between:",
+   "status": "pass",
+   "detail": {
+    "observed_value": 60000
+   }
+  }
+ ],
+ "D4_status_remap|GE-S1": [
+  {
+   "check": "expect_column_values_to_not_be_null:order_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_unique:order_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:order_date",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:customer_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_in_set:status_code",
+   "status": "fail",
+   "detail": {
+    "unexpected_percent": 100.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:price",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:qty",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_table_row_count_to_be_between:",
+   "status": "pass",
+   "detail": {
+    "observed_value": 60000
+   }
+  }
+ ],
+ "D4_status_remap|GE-S3": [
+  {
+   "check": "expect_column_values_to_not_be_null:order_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_unique:order_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:order_date",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:order_date",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:customer_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_in_set:status_code",
+   "status": "fail",
+   "detail": {
+    "unexpected_percent": 100.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:price",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:price",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 1.9683333333333335
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:qty",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_table_row_count_to_be_between:",
+   "status": "pass",
+   "detail": {
+    "observed_value": 60000
+   }
+  },
+  {
+   "check": "expect_table_columns_to_match_set:",
+   "status": "pass",
+   "detail": {
+    "observed_value": [
+     "_rev",
+     "coupon_code",
+     "customer_id",
+     "height",
+     "order_date",
+     "order_id",
+     "price",
+     "qty",
+     "status_code",
+     "width"
+    ]
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:width",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:width",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 4.833333333333333
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:height",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:height",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 5.173333333333333
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_in_set:coupon_code",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:coupon_code",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 60.181666666666665
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_null:coupon_code",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 39.818333333333335
+   }
+  },
+  {
+   "check": "expect_column_sum_to_be_between:_rev",
+   "status": "pass",
+   "detail": {
+    "observed_value": 154977041.87
+   }
+  }
+ ],
+ "D4_status_remap|GE-S2b": [
+  {
+   "check": "expect_column_to_exist:order_id",
+   "status": "pass",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_of_type:order_id",
+   "status": "pass",
+   "detail": {
+    "observed_value": "int64"
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:order_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:order_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_to_exist:order_date",
+   "status": "pass",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_of_type:order_date",
+   "status": "pass",
+   "detail": {
+    "observed_value": "datetime64"
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:order_date",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:order_date",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_to_exist:customer_id",
+   "status": "pass",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_of_type:customer_id",
+   "status": "pass",
+   "detail": {
+    "observed_value": "int64"
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:customer_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:customer_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_to_exist:price",
+   "status": "pass",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_of_type:price",
+   "status": "pass",
+   "detail": {
+    "observed_value": "float64"
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:price",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_to_exist:qty",
+   "status": "pass",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_of_type:qty",
+   "status": "pass",
+   "detail": {
+    "observed_value": "int64"
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:qty",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_in_set:qty",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_to_exist:status_code",
+   "status": "pass",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_of_type:status_code",
+   "status": "fail",
+   "detail": {
+    "observed_value": "str"
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:status_code",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_in_set:status_code",
+   "status": "fail",
+   "detail": {
+    "unexpected_percent": 100.0
+   }
+  },
+  {
+   "check": "expect_column_to_exist:coupon_code",
+   "status": "pass",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_of_type:coupon_code",
+   "status": "pass",
+   "detail": {
+    "observed_value": "str"
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_in_set:coupon_code",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_to_exist:width",
+   "status": "pass",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_of_type:width",
+   "status": "pass",
+   "detail": {
+    "observed_value": "float64"
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:width",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_to_exist:height",
+   "status": "pass",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_of_type:height",
+   "status": "pass",
+   "detail": {
+    "observed_value": "float64"
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:height",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_table_row_count_to_be_between:",
+   "status": "pass",
+   "detail": {
+    "observed_value": 60000
+   }
+  }
+ ],
+ "D5_null_sentinel|GE-S1": [
+  {
+   "check": "expect_column_values_to_not_be_null:order_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_unique:order_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:order_date",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:customer_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_in_set:status_code",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:price",
+   "status": "fail",
+   "detail": {
+    "unexpected_percent": 1.9683333333333335
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:qty",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_table_row_count_to_be_between:",
+   "status": "pass",
+   "detail": {
+    "observed_value": 60000
+   }
+  }
+ ],
+ "D5_null_sentinel|GE-S3": [
+  {
+   "check": "expect_column_values_to_not_be_null:order_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_unique:order_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:order_date",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:order_date",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:customer_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_in_set:status_code",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:price",
+   "status": "fail",
+   "detail": {
+    "unexpected_percent": 1.9683333333333335
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:price",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:qty",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_table_row_count_to_be_between:",
+   "status": "pass",
+   "detail": {
+    "observed_value": 60000
+   }
+  },
+  {
+   "check": "expect_table_columns_to_match_set:",
+   "status": "pass",
+   "detail": {
+    "observed_value": [
+     "_rev",
+     "coupon_code",
+     "customer_id",
+     "height",
+     "order_date",
+     "order_id",
+     "price",
+     "qty",
+     "status_code",
+     "width"
+    ]
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:width",
+   "status": "fail",
+   "detail": {
+    "unexpected_percent": 4.833333333333333
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:width",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:height",
+   "status": "fail",
+   "detail": {
+    "unexpected_percent": 5.173333333333333
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:height",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_in_set:coupon_code",
+   "status": "fail",
+   "detail": {
+    "unexpected_percent": 60.181666666666665
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:coupon_code",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_null:coupon_code",
+   "status": "fail",
+   "detail": {
+    "unexpected_percent": 100.0
+   }
+  },
+  {
+   "check": "expect_column_sum_to_be_between:_rev",
+   "status": "pass",
+   "detail": {
+    "observed_value": 154970679.87
+   }
+  }
+ ],
+ "D5_null_sentinel|GE-S2b": [
+  {
+   "check": "expect_column_to_exist:order_id",
+   "status": "pass",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_of_type:order_id",
+   "status": "pass",
+   "detail": {
+    "observed_value": "int64"
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:order_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:order_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_to_exist:order_date",
+   "status": "pass",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_of_type:order_date",
+   "status": "pass",
+   "detail": {
+    "observed_value": "datetime64"
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:order_date",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:order_date",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_to_exist:customer_id",
+   "status": "pass",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_of_type:customer_id",
+   "status": "pass",
+   "detail": {
+    "observed_value": "int64"
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:customer_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:customer_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_to_exist:price",
+   "status": "pass",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_of_type:price",
+   "status": "pass",
+   "detail": {
+    "observed_value": "float64"
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:price",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 1.9683333333333335
+   }
+  },
+  {
+   "check": "expect_column_to_exist:qty",
+   "status": "pass",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_of_type:qty",
+   "status": "pass",
+   "detail": {
+    "observed_value": "int64"
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:qty",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_in_set:qty",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_to_exist:status_code",
+   "status": "pass",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_of_type:status_code",
+   "status": "pass",
+   "detail": {
+    "observed_value": "int64"
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:status_code",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_in_set:status_code",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_to_exist:coupon_code",
+   "status": "pass",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_of_type:coupon_code",
+   "status": "pass",
+   "detail": {
+    "observed_value": "str"
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_in_set:coupon_code",
+   "status": "fail",
+   "detail": {
+    "unexpected_percent": 60.181666666666665
+   }
+  },
+  {
+   "check": "expect_column_to_exist:width",
+   "status": "pass",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_of_type:width",
+   "status": "pass",
+   "detail": {
+    "observed_value": "float64"
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:width",
+   "status": "fail",
+   "detail": {
+    "unexpected_percent": 4.833333333333333
+   }
+  },
+  {
+   "check": "expect_column_to_exist:height",
+   "status": "pass",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_of_type:height",
+   "status": "pass",
+   "detail": {
+    "observed_value": "float64"
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:height",
+   "status": "fail",
+   "detail": {
+    "unexpected_percent": 5.173333333333333
+   }
+  },
+  {
+   "check": "expect_table_row_count_to_be_between:",
+   "status": "pass",
+   "detail": {
+    "observed_value": 60000
+   }
+  }
+ ],
+ "D6_swap_wh|GE-S1": [
+  {
+   "check": "expect_column_values_to_not_be_null:order_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_unique:order_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:order_date",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:customer_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_in_set:status_code",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:price",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:qty",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_table_row_count_to_be_between:",
+   "status": "pass",
+   "detail": {
+    "observed_value": 60000
+   }
+  }
+ ],
+ "D6_swap_wh|GE-S3": [
+  {
+   "check": "expect_column_values_to_not_be_null:order_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_unique:order_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:order_date",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:order_date",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:customer_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_in_set:status_code",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:price",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:price",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 1.9683333333333335
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:qty",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_table_row_count_to_be_between:",
+   "status": "pass",
+   "detail": {
+    "observed_value": 60000
+   }
+  },
+  {
+   "check": "expect_table_columns_to_match_set:",
+   "status": "pass",
+   "detail": {
+    "observed_value": [
+     "_rev",
+     "coupon_code",
+     "customer_id",
+     "height",
+     "order_date",
+     "order_id",
+     "price",
+     "qty",
+     "status_code",
+     "width"
+    ]
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:width",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:width",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 5.173333333333333
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:height",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:height",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 4.833333333333333
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_in_set:coupon_code",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:coupon_code",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 60.181666666666665
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_null:coupon_code",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 39.818333333333335
+   }
+  },
+  {
+   "check": "expect_column_sum_to_be_between:_rev",
+   "status": "pass",
+   "detail": {
+    "observed_value": 154977041.87
+   }
+  }
+ ],
+ "D6_swap_wh|GE-S2b": [
+  {
+   "check": "expect_column_to_exist:order_id",
+   "status": "pass",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_of_type:order_id",
+   "status": "pass",
+   "detail": {
+    "observed_value": "int64"
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:order_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:order_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_to_exist:order_date",
+   "status": "pass",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_of_type:order_date",
+   "status": "pass",
+   "detail": {
+    "observed_value": "datetime64"
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:order_date",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:order_date",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_to_exist:customer_id",
+   "status": "pass",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_of_type:customer_id",
+   "status": "pass",
+   "detail": {
+    "observed_value": "int64"
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:customer_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:customer_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_to_exist:price",
+   "status": "pass",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_of_type:price",
+   "status": "pass",
+   "detail": {
+    "observed_value": "float64"
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:price",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_to_exist:qty",
+   "status": "pass",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_of_type:qty",
+   "status": "pass",
+   "detail": {
+    "observed_value": "int64"
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:qty",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_in_set:qty",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_to_exist:status_code",
+   "status": "pass",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_of_type:status_code",
+   "status": "pass",
+   "detail": {
+    "observed_value": "int64"
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:status_code",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_in_set:status_code",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_to_exist:coupon_code",
+   "status": "pass",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_of_type:coupon_code",
+   "status": "pass",
+   "detail": {
+    "observed_value": "str"
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_in_set:coupon_code",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_to_exist:width",
+   "status": "pass",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_of_type:width",
+   "status": "pass",
+   "detail": {
+    "observed_value": "float64"
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:width",
+   "status": "fail",
+   "detail": {
+    "unexpected_percent": 100.0
+   }
+  },
+  {
+   "check": "expect_column_to_exist:height",
+   "status": "pass",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_of_type:height",
+   "status": "pass",
+   "detail": {
+    "observed_value": "float64"
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:height",
+   "status": "fail",
+   "detail": {
+    "unexpected_percent": 100.0
+   }
+  },
+  {
+   "check": "expect_table_row_count_to_be_between:",
+   "status": "pass",
+   "detail": {
+    "observed_value": 60000
+   }
+  }
+ ],
+ "D7_drop_coupon|GE-S1": [
+  {
+   "check": "expect_column_values_to_not_be_null:order_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_unique:order_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:order_date",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:customer_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_in_set:status_code",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:price",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:qty",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_table_row_count_to_be_between:",
+   "status": "pass",
+   "detail": {
+    "observed_value": 60000
+   }
+  }
+ ],
+ "D7_drop_coupon|GE-S3": [
+  {
+   "check": "expect_column_values_to_be_in_set:coupon_code",
+   "status": "fail",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:coupon_code",
+   "status": "fail",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_null:coupon_code",
+   "status": "fail",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:order_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_unique:order_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:order_date",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:order_date",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:customer_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_in_set:status_code",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:price",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:price",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 1.9683333333333335
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:qty",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_table_row_count_to_be_between:",
+   "status": "pass",
+   "detail": {
+    "observed_value": 60000
+   }
+  },
+  {
+   "check": "expect_table_columns_to_match_set:",
+   "status": "fail",
+   "detail": {
+    "observed_value": [
+     "_rev",
+     "customer_id",
+     "height",
+     "order_date",
+     "order_id",
+     "price",
+     "qty",
+     "status_code",
+     "width"
+    ]
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:width",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:width",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 4.833333333333333
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:height",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:height",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 5.173333333333333
+   }
+  },
+  {
+   "check": "expect_column_sum_to_be_between:_rev",
+   "status": "pass",
+   "detail": {
+    "observed_value": 154977041.87
+   }
+  }
+ ],
+ "D7_drop_coupon|GE-S2b": [
+  {
+   "check": "expect_column_values_to_be_in_set:coupon_code",
+   "status": "fail",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_to_exist:order_id",
+   "status": "pass",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_of_type:order_id",
+   "status": "pass",
+   "detail": {
+    "observed_value": "int64"
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:order_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:order_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_to_exist:order_date",
+   "status": "pass",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_of_type:order_date",
+   "status": "pass",
+   "detail": {
+    "observed_value": "datetime64"
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:order_date",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:order_date",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_to_exist:customer_id",
+   "status": "pass",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_of_type:customer_id",
+   "status": "pass",
+   "detail": {
+    "observed_value": "int64"
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:customer_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:customer_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_to_exist:price",
+   "status": "pass",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_of_type:price",
+   "status": "pass",
+   "detail": {
+    "observed_value": "float64"
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:price",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_to_exist:qty",
+   "status": "pass",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_of_type:qty",
+   "status": "pass",
+   "detail": {
+    "observed_value": "int64"
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:qty",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_in_set:qty",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_to_exist:status_code",
+   "status": "pass",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_of_type:status_code",
+   "status": "pass",
+   "detail": {
+    "observed_value": "int64"
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:status_code",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_in_set:status_code",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_to_exist:coupon_code",
+   "status": "fail",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_of_type:coupon_code",
+   "status": "error",
+   "detail": "list index out of range"
+  },
+  {
+   "check": "expect_column_to_exist:width",
+   "status": "pass",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_of_type:width",
+   "status": "pass",
+   "detail": {
+    "observed_value": "float64"
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:width",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_to_exist:height",
+   "status": "pass",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_of_type:height",
+   "status": "pass",
+   "detail": {
+    "observed_value": "float64"
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:height",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_table_row_count_to_be_between:",
+   "status": "pass",
+   "detail": {
+    "observed_value": 60000
+   }
+  }
+ ],
+ "D8_rename_unit|GE-S1": [
+  {
+   "check": "expect_column_values_to_not_be_null:order_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_unique:order_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:order_date",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:customer_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_in_set:status_code",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:price",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": null
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:qty",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_table_row_count_to_be_between:",
+   "status": "pass",
+   "detail": {
+    "observed_value": 60000
+   }
+  }
+ ],
+ "D8_rename_unit|GE-S3": [
+  {
+   "check": "expect_column_values_to_not_be_null:order_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_unique:order_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:order_date",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:order_date",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:customer_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_in_set:status_code",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:price",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": null
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:price",
+   "status": "fail",
+   "detail": {
+    "unexpected_percent": 100.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:qty",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_table_row_count_to_be_between:",
+   "status": "pass",
+   "detail": {
+    "observed_value": 60000
+   }
+  },
+  {
+   "check": "expect_table_columns_to_match_set:",
+   "status": "fail",
+   "detail": {
+    "observed_value": [
+     "_rev",
+     "coupon_code",
+     "customer_id",
+     "height",
+     "order_date",
+     "order_id",
+     "price",
+     "qty",
+     "status_code",
+     "unit_price_satang",
+     "width"
+    ]
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:width",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:width",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 4.833333333333333
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:height",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:height",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 5.173333333333333
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_in_set:coupon_code",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:coupon_code",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 60.181666666666665
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_null:coupon_code",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 39.818333333333335
+   }
+  },
+  {
+   "check": "expect_column_sum_to_be_between:_rev",
+   "status": "fail",
+   "detail": {
+    "observed_value": 0.0
+   }
+  }
+ ],
+ "D8_rename_unit|GE-S2b": [
+  {
+   "check": "expect_column_to_exist:order_id",
+   "status": "pass",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_of_type:order_id",
+   "status": "pass",
+   "detail": {
+    "observed_value": "int64"
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:order_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:order_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_to_exist:order_date",
+   "status": "pass",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_of_type:order_date",
+   "status": "pass",
+   "detail": {
+    "observed_value": "datetime64"
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:order_date",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:order_date",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_to_exist:customer_id",
+   "status": "pass",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_of_type:customer_id",
+   "status": "pass",
+   "detail": {
+    "observed_value": "int64"
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:customer_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:customer_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_to_exist:price",
+   "status": "pass",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_of_type:price",
+   "status": "pass",
+   "detail": {
+    "observed_value": "float64"
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:price",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": null
+   }
+  },
+  {
+   "check": "expect_column_to_exist:qty",
+   "status": "pass",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_of_type:qty",
+   "status": "pass",
+   "detail": {
+    "observed_value": "int64"
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:qty",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_in_set:qty",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_to_exist:status_code",
+   "status": "pass",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_of_type:status_code",
+   "status": "pass",
+   "detail": {
+    "observed_value": "int64"
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:status_code",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_in_set:status_code",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_to_exist:coupon_code",
+   "status": "pass",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_of_type:coupon_code",
+   "status": "pass",
+   "detail": {
+    "observed_value": "str"
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_in_set:coupon_code",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_to_exist:width",
+   "status": "pass",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_of_type:width",
+   "status": "pass",
+   "detail": {
+    "observed_value": "float64"
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:width",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_to_exist:height",
+   "status": "pass",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_of_type:height",
+   "status": "pass",
+   "detail": {
+    "observed_value": "float64"
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:height",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_table_row_count_to_be_between:",
+   "status": "pass",
+   "detail": {
+    "observed_value": 60000
+   }
+  }
+ ],
+ "D9_gross_to_net|GE-S1": [
+  {
+   "check": "expect_column_values_to_not_be_null:order_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_unique:order_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:order_date",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:customer_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_in_set:status_code",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:price",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:qty",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_table_row_count_to_be_between:",
+   "status": "pass",
+   "detail": {
+    "observed_value": 60000
+   }
+  }
+ ],
+ "D9_gross_to_net|GE-S3": [
+  {
+   "check": "expect_column_values_to_not_be_null:order_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_unique:order_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:order_date",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:order_date",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:customer_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_in_set:status_code",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:price",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:price",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 1.9683333333333335
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:qty",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_table_row_count_to_be_between:",
+   "status": "pass",
+   "detail": {
+    "observed_value": 60000
+   }
+  },
+  {
+   "check": "expect_table_columns_to_match_set:",
+   "status": "pass",
+   "detail": {
+    "observed_value": [
+     "_rev",
+     "coupon_code",
+     "customer_id",
+     "height",
+     "order_date",
+     "order_id",
+     "price",
+     "qty",
+     "status_code",
+     "width"
+    ]
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:width",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:width",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 4.833333333333333
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:height",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:height",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 5.173333333333333
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_in_set:coupon_code",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:coupon_code",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 60.181666666666665
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_null:coupon_code",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 39.818333333333335
+   }
+  },
+  {
+   "check": "expect_column_sum_to_be_between:_rev",
+   "status": "pass",
+   "detail": {
+    "observed_value": 144128652.32
+   }
+  }
+ ],
+ "D9_gross_to_net|GE-S2b": [
+  {
+   "check": "expect_column_to_exist:order_id",
+   "status": "pass",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_of_type:order_id",
+   "status": "pass",
+   "detail": {
+    "observed_value": "int64"
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:order_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:order_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_to_exist:order_date",
+   "status": "pass",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_of_type:order_date",
+   "status": "pass",
+   "detail": {
+    "observed_value": "datetime64"
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:order_date",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:order_date",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_to_exist:customer_id",
+   "status": "pass",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_of_type:customer_id",
+   "status": "pass",
+   "detail": {
+    "observed_value": "int64"
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:customer_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:customer_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_to_exist:price",
+   "status": "pass",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_of_type:price",
+   "status": "pass",
+   "detail": {
+    "observed_value": "float64"
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:price",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 1.2750981825600571
+   }
+  },
+  {
+   "check": "expect_column_to_exist:qty",
+   "status": "pass",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_of_type:qty",
+   "status": "pass",
+   "detail": {
+    "observed_value": "int64"
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:qty",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_in_set:qty",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_to_exist:status_code",
+   "status": "pass",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_of_type:status_code",
+   "status": "pass",
+   "detail": {
+    "observed_value": "int64"
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:status_code",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_in_set:status_code",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_to_exist:coupon_code",
+   "status": "pass",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_of_type:coupon_code",
+   "status": "pass",
+   "detail": {
+    "observed_value": "str"
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_in_set:coupon_code",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_to_exist:width",
+   "status": "pass",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_of_type:width",
+   "status": "pass",
+   "detail": {
+    "observed_value": "float64"
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:width",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_to_exist:height",
+   "status": "pass",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_of_type:height",
+   "status": "pass",
+   "detail": {
+    "observed_value": "float64"
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:height",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_table_row_count_to_be_between:",
+   "status": "pass",
+   "detail": {
+    "observed_value": 60000
+   }
+  }
+ ],
+ "H1_price_up8|GE-S1": [
+  {
+   "check": "expect_column_values_to_not_be_null:order_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_unique:order_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:order_date",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:customer_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_in_set:status_code",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:price",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:qty",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_table_row_count_to_be_between:",
+   "status": "pass",
+   "detail": {
+    "observed_value": 60000
+   }
+  }
+ ],
+ "H1_price_up8|GE-S3": [
+  {
+   "check": "expect_column_values_to_not_be_null:order_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_unique:order_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:order_date",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:order_date",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:customer_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_in_set:status_code",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:price",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:price",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 1.9683333333333335
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:qty",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_table_row_count_to_be_between:",
+   "status": "pass",
+   "detail": {
+    "observed_value": 60000
+   }
+  },
+  {
+   "check": "expect_table_columns_to_match_set:",
+   "status": "pass",
+   "detail": {
+    "observed_value": [
+     "_rev",
+     "coupon_code",
+     "customer_id",
+     "height",
+     "order_date",
+     "order_id",
+     "price",
+     "qty",
+     "status_code",
+     "width"
+    ]
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:width",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:width",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 4.833333333333333
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:height",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:height",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 5.173333333333333
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_in_set:coupon_code",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:coupon_code",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 60.181666666666665
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_null:coupon_code",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 39.818333333333335
+   }
+  },
+  {
+   "check": "expect_column_sum_to_be_between:_rev",
+   "status": "pass",
+   "detail": {
+    "observed_value": 167375210.15
+   }
+  }
+ ],
+ "H1_price_up8|GE-S2b": [
+  {
+   "check": "expect_column_to_exist:order_id",
+   "status": "pass",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_of_type:order_id",
+   "status": "pass",
+   "detail": {
+    "observed_value": "int64"
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:order_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:order_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_to_exist:order_date",
+   "status": "pass",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_of_type:order_date",
+   "status": "pass",
+   "detail": {
+    "observed_value": "datetime64"
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:order_date",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:order_date",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_to_exist:customer_id",
+   "status": "pass",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_of_type:customer_id",
+   "status": "pass",
+   "detail": {
+    "observed_value": "int64"
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:customer_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:customer_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_to_exist:price",
+   "status": "pass",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_of_type:price",
+   "status": "pass",
+   "detail": {
+    "observed_value": "float64"
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:price",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 1.2784984443802172
+   }
+  },
+  {
+   "check": "expect_column_to_exist:qty",
+   "status": "pass",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_of_type:qty",
+   "status": "pass",
+   "detail": {
+    "observed_value": "int64"
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:qty",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_in_set:qty",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_to_exist:status_code",
+   "status": "pass",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_of_type:status_code",
+   "status": "pass",
+   "detail": {
+    "observed_value": "int64"
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:status_code",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_in_set:status_code",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_to_exist:coupon_code",
+   "status": "pass",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_of_type:coupon_code",
+   "status": "pass",
+   "detail": {
+    "observed_value": "str"
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_in_set:coupon_code",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_to_exist:width",
+   "status": "pass",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_of_type:width",
+   "status": "pass",
+   "detail": {
+    "observed_value": "float64"
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:width",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_to_exist:height",
+   "status": "pass",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_of_type:height",
+   "status": "pass",
+   "detail": {
+    "observed_value": "float64"
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:height",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_table_row_count_to_be_between:",
+   "status": "pass",
+   "detail": {
+    "observed_value": 60000
+   }
+  }
+ ],
+ "H2_volume_up30|GE-S1": [
+  {
+   "check": "expect_column_values_to_not_be_null:order_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_unique:order_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:order_date",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:customer_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_in_set:status_code",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:price",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:qty",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_table_row_count_to_be_between:",
+   "status": "pass",
+   "detail": {
+    "observed_value": 78000
+   }
+  }
+ ],
+ "H2_volume_up30|GE-S3": [
+  {
+   "check": "expect_column_values_to_not_be_null:order_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_unique:order_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:order_date",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:order_date",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:customer_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_in_set:status_code",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:price",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:price",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 1.948717948717949
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:qty",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_table_row_count_to_be_between:",
+   "status": "pass",
+   "detail": {
+    "observed_value": 78000
+   }
+  },
+  {
+   "check": "expect_table_columns_to_match_set:",
+   "status": "pass",
+   "detail": {
+    "observed_value": [
+     "_rev",
+     "coupon_code",
+     "customer_id",
+     "height",
+     "order_date",
+     "order_id",
+     "price",
+     "qty",
+     "status_code",
+     "width"
+    ]
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:width",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:width",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 4.860256410256411
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:height",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:height",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 5.151282051282052
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_in_set:coupon_code",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:coupon_code",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 60.2051282051282
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_null:coupon_code",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 39.794871794871796
+   }
+  },
+  {
+   "check": "expect_column_sum_to_be_between:_rev",
+   "status": "fail",
+   "detail": {
+    "observed_value": 201350328.35999998
+   }
+  }
+ ],
+ "H2_volume_up30|GE-S2b": [
+  {
+   "check": "expect_column_to_exist:order_id",
+   "status": "pass",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_of_type:order_id",
+   "status": "pass",
+   "detail": {
+    "observed_value": "int64"
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:order_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:order_id",
+   "status": "fail",
+   "detail": {
+    "unexpected_percent": 23.076923076923077
+   }
+  },
+  {
+   "check": "expect_column_to_exist:order_date",
+   "status": "pass",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_of_type:order_date",
+   "status": "pass",
+   "detail": {
+    "observed_value": "datetime64"
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:order_date",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:order_date",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_to_exist:customer_id",
+   "status": "pass",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_of_type:customer_id",
+   "status": "pass",
+   "detail": {
+    "observed_value": "int64"
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:customer_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:customer_id",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_to_exist:price",
+   "status": "pass",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_of_type:price",
+   "status": "pass",
+   "detail": {
+    "observed_value": "float64"
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:price",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_to_exist:qty",
+   "status": "pass",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_of_type:qty",
+   "status": "pass",
+   "detail": {
+    "observed_value": "int64"
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:qty",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_in_set:qty",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_to_exist:status_code",
+   "status": "pass",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_of_type:status_code",
+   "status": "pass",
+   "detail": {
+    "observed_value": "int64"
+   }
+  },
+  {
+   "check": "expect_column_values_to_not_be_null:status_code",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_in_set:status_code",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_to_exist:coupon_code",
+   "status": "pass",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_of_type:coupon_code",
+   "status": "pass",
+   "detail": {
+    "observed_value": "str"
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_in_set:coupon_code",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_to_exist:width",
+   "status": "pass",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_of_type:width",
+   "status": "pass",
+   "detail": {
+    "observed_value": "float64"
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:width",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_column_to_exist:height",
+   "status": "pass",
+   "detail": {}
+  },
+  {
+   "check": "expect_column_values_to_be_of_type:height",
+   "status": "pass",
+   "detail": {
+    "observed_value": "float64"
+   }
+  },
+  {
+   "check": "expect_column_values_to_be_between:height",
+   "status": "pass",
+   "detail": {
+    "unexpected_percent": 0.0
+   }
+  },
+  {
+   "check": "expect_table_row_count_to_be_between:",
+   "status": "fail",
+   "detail": {
+    "observed_value": 78000
+   }
+  }
+ ]
+}

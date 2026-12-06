@@ -1,0 +1,4 @@
+URL: https://api.crossref.org/works?query.bibliographic=Learn+then+Test+calibrating+predictive+algorithms+to+achieve+risk+control&rows=6&select=title,author,issued,container-title,DOI,abstract
+fetched: 2026-11-18
+engine: Crossref API
+UA: research-evidence-bot

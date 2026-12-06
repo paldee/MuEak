@@ -1,0 +1,58 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api//SdpY09pX1ibeOSWwvI8oQned4g</id>
+  <title>arXiv Query: search_query=all:"record linkage" AND all:transformation AND all:values&amp;id_list=&amp;start=0&amp;max_results=8</title>
+  <updated>2026-11-18T12:23:49Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=all:%22record+linkage%22+AND+(all:transformation+AND+all:values)&amp;start=0&amp;max_results=8&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>8</opensearch:itemsPerPage>
+  <opensearch:totalResults>1</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2603.22954v1</id>
+    <title>Privacy-Preserving EHR Data Transformation via Geometric Operators: A Human-AI Co-Design Technical Report</title>
+    <updated>2026-03-24T08:49:22Z</updated>
+    <link href="https://arxiv.org/abs/2603.22954v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2603.22954v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Electronic health records (EHRs) and other real-world clinical data are essential for clinical research, medical artificial intelligence, and life science, but their sharing is severely limited by privacy, governance, and interoperability constraints. These barriers create persistent data silos that hinder multi-center studies, large-scale model development, and broader biomedical discovery. Existing privacy-preserving approaches, including multi-party computation and related cryptographic techniques, provide strong protection but often introduce substantial computational overhead, reducing the efficiency of large-scale machine learning and foundation-model training. In addition, many such methods make data usable for restricted computation while leaving them effectively invisible to clinicians and researchers, limiting their value in workflows that still require direct inspection, exploratory analysis, and human interpretation. We propose a real-world-data transformation framework for privacy-preserving sharing of structured clinical records. Instead of converting data into opaque representations, our approach constructs transformed numeric views that preserve medical semantics and major statistical properties while, under a clearly specified threat model, provably breaking direct linkage between those views and protected patient-level attributes. Through collaboration between computer scientists and the AI agent \textbf{SciencePal}, acting as a constrained tool inventor under human guidance, we design three transformation operators that are non-reversible within this threat model, together with an additional mixing strategy for high-risk scenarios, supported by theoretical analysis and empirical evaluation under reconstruction, record linkage, membership inference, and attribute inference attacks.</summary>
+    <category term="cs.CR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-03-24T08:49:22Z</published>
+    <arxiv:primary_category term="cs.CR"/>
+    <author>
+      <name>Maolin Wang</name>
+    </author>
+    <author>
+      <name>Beining Bao</name>
+    </author>
+    <author>
+      <name>Gan Yuan</name>
+    </author>
+    <author>
+      <name>Hongyu Chen</name>
+    </author>
+    <author>
+      <name>Bingkun Zhao</name>
+    </author>
+    <author>
+      <name>Baoshuo Kan</name>
+    </author>
+    <author>
+      <name>Jiming Xu</name>
+    </author>
+    <author>
+      <name>Qi Shi</name>
+    </author>
+    <author>
+      <name>Yinggong Zhao</name>
+    </author>
+    <author>
+      <name>Yao Wang</name>
+    </author>
+    <author>
+      <name>Wei Ying Ma</name>
+    </author>
+    <author>
+      <name>Jun Yan</name>
+    </author>
+  </entry>
+</feed>

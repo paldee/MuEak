@@ -1,0 +1,2170 @@
+{
+  "cells": [
+    {
+      "column": "ingredients_n",
+      "column_type": "Int",
+      "id": "c0001",
+      "new": "16",
+      "old": "17"
+    },
+    {
+      "column": "vitamin_c_100g",
+      "column_type": "Num",
+      "id": "c0002",
+      "new": "0.001",
+      "old": "0.0001"
+    },
+    {
+      "column": "magnesium_100g",
+      "column_type": "Num",
+      "id": "c0003",
+      "new": "0.0722",
+      "old": "0.071"
+    },
+    {
+      "column": "ingredients_n",
+      "column_type": "Int",
+      "id": "c0004",
+      "new": "18",
+      "old": "19"
+    },
+    {
+      "column": "polyunsaturated_fat_100g",
+      "column_type": "Num",
+      "id": "c0005",
+      "new": "1.8727",
+      "old": null
+    },
+    {
+      "column": "vitamin_a_100g",
+      "column_type": "Num",
+      "id": "c0006",
+      "new": "0.0",
+      "old": "0.0001"
+    },
+    {
+      "column": "environmental_score_grade",
+      "column_type": "Text",
+      "id": "c0007",
+      "new": "c",
+      "old": "d"
+    },
+    {
+      "column": "nutriscore_score",
+      "column_type": "Int",
+      "id": "c0008",
+      "new": "23",
+      "old": "25"
+    },
+    {
+      "column": "nutriscore_grade",
+      "column_type": "Text",
+      "id": "c0009",
+      "new": "c",
+      "old": "d"
+    },
+    {
+      "column": "vitamin_c_100g",
+      "column_type": "Num",
+      "id": "c0010",
+      "new": null,
+      "old": "0.0"
+    },
+    {
+      "column": "ingredients_n",
+      "column_type": "Int",
+      "id": "c0011",
+      "new": "26",
+      "old": "29"
+    },
+    {
+      "column": "magnesium_100g",
+      "column_type": "Num",
+      "id": "c0012",
+      "new": "0.0096",
+      "old": "0.0092"
+    },
+    {
+      "column": "vitamin_a_100g",
+      "column_type": "Num",
+      "id": "c0013",
+      "new": "0.0001",
+      "old": "0.0"
+    },
+    {
+      "column": "polyols_100g",
+      "column_type": "Num",
+      "id": "c0014",
+      "new": "0.0",
+      "old": "0.0776"
+    },
+    {
+      "column": "ingredients_n",
+      "column_type": "Int",
+      "id": "c0015",
+      "new": "23",
+      "old": "26"
+    },
+    {
+      "column": "polyols_100g",
+      "column_type": "Num",
+      "id": "c0016",
+      "new": null,
+      "old": "28.325"
+    },
+    {
+      "column": "calcium_100g",
+      "column_type": "Num",
+      "id": "c0017",
+      "new": null,
+      "old": "0.034"
+    },
+    {
+      "column": "alcohol_100g",
+      "column_type": "Num",
+      "id": "c0018",
+      "new": "0.0",
+      "old": "0.1387"
+    },
+    {
+      "column": "polyols_100g",
+      "column_type": "Num",
+      "id": "c0019",
+      "new": "0.0",
+      "old": null
+    },
+    {
+      "column": "fiber_100g",
+      "column_type": "Num",
+      "id": "c0020",
+      "new": "2.8524",
+      "old": "2.9"
+    },
+    {
+      "column": "nutriscore_grade",
+      "column_type": "Text",
+      "id": "c0021",
+      "new": "c",
+      "old": "a"
+    },
+    {
+      "column": "iron_100g",
+      "column_type": "Num",
+      "id": "c0022",
+      "new": "0.001",
+      "old": "0.0009"
+    },
+    {
+      "column": "potassium_100g",
+      "column_type": "Num",
+      "id": "c0023",
+      "new": "2.6686",
+      "old": "2.6023"
+    },
+    {
+      "column": "vitamin_d_100g",
+      "column_type": "Num",
+      "id": "c0024",
+      "new": null,
+      "old": "0.0"
+    },
+    {
+      "column": "environmental_score_grade",
+      "column_type": "Text",
+      "id": "c0025",
+      "new": "f",
+      "old": "unknown"
+    },
+    {
+      "column": "cholesterol_100g",
+      "column_type": "Num",
+      "id": "c0026",
+      "new": null,
+      "old": "0.0566"
+    },
+    {
+      "column": "vitamin_a_100g",
+      "column_type": "Num",
+      "id": "c0027",
+      "new": null,
+      "old": "0.0"
+    },
+    {
+      "column": "ingredients_n",
+      "column_type": "Int",
+      "id": "c0028",
+      "new": "20",
+      "old": "22"
+    },
+    {
+      "column": "magnesium_100g",
+      "column_type": "Num",
+      "id": "c0029",
+      "new": "0.24",
+      "old": "0.0024"
+    },
+    {
+      "column": "environmental_score_grade",
+      "column_type": "Text",
+      "id": "c0030",
+      "new": "e",
+      "old": "unknown"
+    },
+    {
+      "column": "iron_100g",
+      "column_type": "Num",
+      "id": "c0031",
+      "new": "0.0057",
+      "old": "0.0049"
+    },
+    {
+      "column": "nutriscore_grade",
+      "column_type": "Text",
+      "id": "c0032",
+      "new": "d",
+      "old": "e"
+    },
+    {
+      "column": "iron_100g",
+      "column_type": "Num",
+      "id": "c0033",
+      "new": "0.0012",
+      "old": null
+    },
+    {
+      "column": "environmental_score_grade",
+      "column_type": "Text",
+      "id": "c0034",
+      "new": "unknown",
+      "old": "d"
+    },
+    {
+      "column": "environmental_score_grade",
+      "column_type": "Text",
+      "id": "c0035",
+      "new": "b",
+      "old": "c"
+    },
+    {
+      "column": "starch_100g",
+      "column_type": "Num",
+      "id": "c0036",
+      "new": null,
+      "old": "0.0002"
+    },
+    {
+      "column": "potassium_100g",
+      "column_type": "Num",
+      "id": "c0037",
+      "new": null,
+      "old": "0.3695"
+    },
+    {
+      "column": "environmental_score_grade",
+      "column_type": "Text",
+      "id": "c0038",
+      "new": "f",
+      "old": "unknown"
+    },
+    {
+      "column": "ingredients_n",
+      "column_type": "Int",
+      "id": "c0039",
+      "new": "22",
+      "old": "25"
+    },
+    {
+      "column": "iron_100g",
+      "column_type": "Num",
+      "id": "c0040",
+      "new": null,
+      "old": "0.0"
+    },
+    {
+      "column": "calcium_100g",
+      "column_type": "Num",
+      "id": "c0041",
+      "new": null,
+      "old": "0.0456"
+    },
+    {
+      "column": "vitamin_c_100g",
+      "column_type": "Num",
+      "id": "c0042",
+      "new": "0.0021",
+      "old": "0.002"
+    },
+    {
+      "column": "ingredients_n",
+      "column_type": "Int",
+      "id": "c0043",
+      "new": "18",
+      "old": "19"
+    },
+    {
+      "column": "ingredients_n",
+      "column_type": "Int",
+      "id": "c0044",
+      "new": "30",
+      "old": "32"
+    },
+    {
+      "column": "vitamin_c_100g",
+      "column_type": "Num",
+      "id": "c0045",
+      "new": "0.0",
+      "old": "0.0001"
+    },
+    {
+      "column": "fiber_100g",
+      "column_type": "Num",
+      "id": "c0046",
+      "new": null,
+      "old": "8.0952"
+    },
+    {
+      "column": "environmental_score_grade",
+      "column_type": "Text",
+      "id": "c0047",
+      "new": "d",
+      "old": "unknown"
+    },
+    {
+      "column": "calcium_100g",
+      "column_type": "Num",
+      "id": "c0048",
+      "new": "0.11",
+      "old": "0.1095"
+    },
+    {
+      "column": "iron_100g",
+      "column_type": "Num",
+      "id": "c0049",
+      "new": null,
+      "old": "0.0068"
+    },
+    {
+      "column": "magnesium_100g",
+      "column_type": "Num",
+      "id": "c0050",
+      "new": "0.0387",
+      "old": "0.0233"
+    },
+    {
+      "column": "iron_100g",
+      "column_type": "Num",
+      "id": "c0051",
+      "new": "0.0013",
+      "old": "0.0012"
+    },
+    {
+      "column": "vitamin_a_100g",
+      "column_type": "Num",
+      "id": "c0052",
+      "new": "0.0002",
+      "old": "0.0001"
+    },
+    {
+      "column": "potassium_100g",
+      "column_type": "Num",
+      "id": "c0053",
+      "new": "0.2232",
+      "old": "0.2382"
+    },
+    {
+      "column": "calcium_100g",
+      "column_type": "Num",
+      "id": "c0054",
+      "new": "0.019",
+      "old": "0.0192"
+    },
+    {
+      "column": "iron_100g",
+      "column_type": "Num",
+      "id": "c0055",
+      "new": "0.002",
+      "old": "0.0019"
+    },
+    {
+      "column": "calcium_100g",
+      "column_type": "Num",
+      "id": "c0056",
+      "new": "0.1439",
+      "old": "0.14"
+    },
+    {
+      "column": "cholesterol_100g",
+      "column_type": "Num",
+      "id": "c0057",
+      "new": null,
+      "old": "0.0298"
+    },
+    {
+      "column": "ingredients_n",
+      "column_type": "Int",
+      "id": "c0058",
+      "new": "20",
+      "old": "21"
+    },
+    {
+      "column": "saturated_fat_100g",
+      "column_type": "Num",
+      "id": "c0059",
+      "new": "0.0244",
+      "old": "0.024"
+    },
+    {
+      "column": "monounsaturated_fat_100g",
+      "column_type": "Num",
+      "id": "c0060",
+      "new": "4.8163",
+      "old": null
+    },
+    {
+      "column": "starch_100g",
+      "column_type": "Num",
+      "id": "c0061",
+      "new": "0.0",
+      "old": "0.0037"
+    },
+    {
+      "column": "vitamin_d_100g",
+      "column_type": "Num",
+      "id": "c0062",
+      "new": "0.0",
+      "old": null
+    },
+    {
+      "column": "ingredients_n",
+      "column_type": "Int",
+      "id": "c0063",
+      "new": "12",
+      "old": "13"
+    },
+    {
+      "column": "polyunsaturated_fat_100g",
+      "column_type": "Num",
+      "id": "c0064",
+      "new": "15.5104",
+      "old": null
+    },
+    {
+      "column": "polyols_100g",
+      "column_type": "Num",
+      "id": "c0065",
+      "new": "0.007",
+      "old": "0.0"
+    },
+    {
+      "column": "environmental_score_grade",
+      "column_type": "Text",
+      "id": "c0066",
+      "new": "d",
+      "old": "unknown"
+    },
+    {
+      "column": "energy_kcal_100g",
+      "column_type": "Num",
+      "id": "c0067",
+      "new": "312.065",
+      "old": "310.5124"
+    },
+    {
+      "column": "cholesterol_100g",
+      "column_type": "Num",
+      "id": "c0068",
+      "new": "0.0045",
+      "old": "0.0046"
+    },
+    {
+      "column": "nutriscore_grade",
+      "column_type": "Text",
+      "id": "c0069",
+      "new": "a",
+      "old": "b"
+    },
+    {
+      "column": "polyols_100g",
+      "column_type": "Num",
+      "id": "c0070",
+      "new": "0.0029",
+      "old": "0.0"
+    },
+    {
+      "column": "ingredients_n",
+      "column_type": "Int",
+      "id": "c0071",
+      "new": "6",
+      "old": "7"
+    },
+    {
+      "column": "iron_100g",
+      "column_type": "Num",
+      "id": "c0072",
+      "new": "0.0017",
+      "old": null
+    },
+    {
+      "column": "polyunsaturated_fat_100g",
+      "column_type": "Num",
+      "id": "c0073",
+      "new": "3.888",
+      "old": null
+    },
+    {
+      "column": "environmental_score_grade",
+      "column_type": "Text",
+      "id": "c0074",
+      "new": "e",
+      "old": "unknown"
+    },
+    {
+      "column": "ingredients_n",
+      "column_type": "Int",
+      "id": "c0075",
+      "new": "19",
+      "old": "20"
+    },
+    {
+      "column": "calcium_100g",
+      "column_type": "Num",
+      "id": "c0076",
+      "new": "0.0917",
+      "old": null
+    },
+    {
+      "column": "monounsaturated_fat_100g",
+      "column_type": "Num",
+      "id": "c0077",
+      "new": "0.1254",
+      "old": null
+    },
+    {
+      "column": "potassium_100g",
+      "column_type": "Num",
+      "id": "c0078",
+      "new": "0.2587",
+      "old": "0.2197"
+    },
+    {
+      "column": "monounsaturated_fat_100g",
+      "column_type": "Num",
+      "id": "c0079",
+      "new": "1.6675",
+      "old": null
+    },
+    {
+      "column": "vitamin_c_100g",
+      "column_type": "Num",
+      "id": "c0080",
+      "new": "0.001",
+      "old": "0.0013"
+    },
+    {
+      "column": "environmental_score_grade",
+      "column_type": "Text",
+      "id": "c0081",
+      "new": "e",
+      "old": "unknown"
+    },
+    {
+      "column": "nutriscore_grade",
+      "column_type": "Text",
+      "id": "c0082",
+      "new": "unknown",
+      "old": "e"
+    },
+    {
+      "column": "environmental_score_grade",
+      "column_type": "Text",
+      "id": "c0083",
+      "new": "d",
+      "old": "unknown"
+    },
+    {
+      "column": "starch_100g",
+      "column_type": "Num",
+      "id": "c0084",
+      "new": "0.0",
+      "old": null
+    },
+    {
+      "column": "potassium_100g",
+      "column_type": "Num",
+      "id": "c0085",
+      "new": null,
+      "old": "0.0823"
+    },
+    {
+      "column": "monounsaturated_fat_100g",
+      "column_type": "Num",
+      "id": "c0086",
+      "new": "39.6142",
+      "old": null
+    },
+    {
+      "column": "starch_100g",
+      "column_type": "Num",
+      "id": "c0087",
+      "new": "0.18",
+      "old": "0.1736"
+    },
+    {
+      "column": "ingredients_n",
+      "column_type": "Int",
+      "id": "c0088",
+      "new": "13",
+      "old": "15"
+    },
+    {
+      "column": "ingredients_n",
+      "column_type": "Int",
+      "id": "c0089",
+      "new": "22",
+      "old": "26"
+    },
+    {
+      "column": "monounsaturated_fat_100g",
+      "column_type": "Num",
+      "id": "c0090",
+      "new": "5.8601",
+      "old": null
+    },
+    {
+      "column": "environmental_score_grade",
+      "column_type": "Text",
+      "id": "c0091",
+      "new": "f",
+      "old": "unknown"
+    },
+    {
+      "column": "potassium_100g",
+      "column_type": "Num",
+      "id": "c0092",
+      "new": null,
+      "old": "0.2726"
+    },
+    {
+      "column": "vitamin_a_100g",
+      "column_type": "Num",
+      "id": "c0093",
+      "new": null,
+      "old": "0.0001"
+    },
+    {
+      "column": "carbohydrates_100g",
+      "column_type": "Num",
+      "id": "c0094",
+      "new": null,
+      "old": "50.2308"
+    },
+    {
+      "column": "alcohol_100g",
+      "column_type": "Num",
+      "id": "c0095",
+      "new": null,
+      "old": "0.0"
+    },
+    {
+      "column": "ingredients_n",
+      "column_type": "Int",
+      "id": "c0096",
+      "new": "25",
+      "old": "28"
+    },
+    {
+      "column": "alcohol_100g",
+      "column_type": "Num",
+      "id": "c0097",
+      "new": null,
+      "old": "0.0"
+    },
+    {
+      "column": "calcium_100g",
+      "column_type": "Num",
+      "id": "c0098",
+      "new": null,
+      "old": "0.0082"
+    },
+    {
+      "column": "magnesium_100g",
+      "column_type": "Num",
+      "id": "c0099",
+      "new": "0.0205",
+      "old": null
+    },
+    {
+      "column": "cholesterol_100g",
+      "column_type": "Num",
+      "id": "c0100",
+      "new": "0.002",
+      "old": "0.0017"
+    },
+    {
+      "column": "nutriscore_grade",
+      "column_type": "Text",
+      "id": "c0101",
+      "new": "e",
+      "old": "d"
+    },
+    {
+      "column": "ingredients_n",
+      "column_type": "Int",
+      "id": "c0102",
+      "new": "6",
+      "old": "7"
+    },
+    {
+      "column": "polyols_100g",
+      "column_type": "Num",
+      "id": "c0103",
+      "new": "0.0",
+      "old": null
+    },
+    {
+      "column": "vitamin_a_100g",
+      "column_type": "Num",
+      "id": "c0104",
+      "new": "0.0",
+      "old": "0.0001"
+    },
+    {
+      "column": "ingredients_n",
+      "column_type": "Int",
+      "id": "c0105",
+      "new": "40",
+      "old": "41"
+    },
+    {
+      "column": "cholesterol_100g",
+      "column_type": "Num",
+      "id": "c0106",
+      "new": "0.0763",
+      "old": "0.0471"
+    },
+    {
+      "column": "ingredients_n",
+      "column_type": "Int",
+      "id": "c0107",
+      "new": "21",
+      "old": "22"
+    },
+    {
+      "column": "fiber_100g",
+      "column_type": "Num",
+      "id": "c0108",
+      "new": "0.0251",
+      "old": "0.0232"
+    },
+    {
+      "column": "environmental_score_grade",
+      "column_type": "Text",
+      "id": "c0109",
+      "new": "c",
+      "old": "d"
+    },
+    {
+      "column": "polyunsaturated_fat_100g",
+      "column_type": "Num",
+      "id": "c0110",
+      "new": "2.0011",
+      "old": null
+    },
+    {
+      "column": "iron_100g",
+      "column_type": "Num",
+      "id": "c0111",
+      "new": null,
+      "old": "0.0001"
+    },
+    {
+      "column": "ingredients_n",
+      "column_type": "Int",
+      "id": "c0112",
+      "new": "17",
+      "old": "22"
+    },
+    {
+      "column": "calcium_100g",
+      "column_type": "Num",
+      "id": "c0113",
+      "new": "0.0199",
+      "old": "0.0202"
+    },
+    {
+      "column": "environmental_score_grade",
+      "column_type": "Text",
+      "id": "c0114",
+      "new": "f",
+      "old": "unknown"
+    },
+    {
+      "column": "magnesium_100g",
+      "column_type": "Num",
+      "id": "c0115",
+      "new": "0.021",
+      "old": null
+    },
+    {
+      "column": "calcium_100g",
+      "column_type": "Num",
+      "id": "c0116",
+      "new": "0.0428",
+      "old": "0.0353"
+    },
+    {
+      "column": "ingredients_n",
+      "column_type": "Int",
+      "id": "c0117",
+      "new": "17",
+      "old": "19"
+    },
+    {
+      "column": "starch_100g",
+      "column_type": "Num",
+      "id": "c0118",
+      "new": "29.2653",
+      "old": "22.257"
+    },
+    {
+      "column": "calcium_100g",
+      "column_type": "Num",
+      "id": "c0119",
+      "new": null,
+      "old": "0.1998"
+    },
+    {
+      "column": "cholesterol_100g",
+      "column_type": "Num",
+      "id": "c0120",
+      "new": "0.0091",
+      "old": "0.0052"
+    },
+    {
+      "column": "ingredients_n",
+      "column_type": "Int",
+      "id": "c0121",
+      "new": "16",
+      "old": "19"
+    },
+    {
+      "column": "monounsaturated_fat_100g",
+      "column_type": "Num",
+      "id": "c0122",
+      "new": "0.6525",
+      "old": null
+    },
+    {
+      "column": "calcium_100g",
+      "column_type": "Num",
+      "id": "c0123",
+      "new": "0.0366",
+      "old": "0.037"
+    },
+    {
+      "column": "cholesterol_100g",
+      "column_type": "Num",
+      "id": "c0124",
+      "new": "0.0228",
+      "old": "0.0252"
+    },
+    {
+      "column": "vitamin_c_100g",
+      "column_type": "Num",
+      "id": "c0125",
+      "new": "0.0016",
+      "old": "0.0"
+    },
+    {
+      "column": "nutriscore_grade",
+      "column_type": "Text",
+      "id": "c0126",
+      "new": "a",
+      "old": "unknown"
+    },
+    {
+      "column": "nova_group",
+      "column_type": "IntCategory",
+      "id": "c0127",
+      "new": "3",
+      "old": "4"
+    },
+    {
+      "column": "calcium_100g",
+      "column_type": "Num",
+      "id": "c0128",
+      "new": "0.12",
+      "old": "0.0012"
+    },
+    {
+      "column": "polyols_100g",
+      "column_type": "Num",
+      "id": "c0129",
+      "new": "0.0005",
+      "old": "0.0"
+    },
+    {
+      "column": "iron_100g",
+      "column_type": "Num",
+      "id": "c0130",
+      "new": "0.0013",
+      "old": "0.001"
+    },
+    {
+      "column": "calcium_100g",
+      "column_type": "Num",
+      "id": "c0131",
+      "new": "0.1538",
+      "old": null
+    },
+    {
+      "column": "environmental_score_grade",
+      "column_type": "Text",
+      "id": "c0132",
+      "new": "e",
+      "old": "unknown"
+    },
+    {
+      "column": "nova_group",
+      "column_type": "IntCategory",
+      "id": "c0133",
+      "new": "3",
+      "old": "4"
+    },
+    {
+      "column": "starch_100g",
+      "column_type": "Num",
+      "id": "c0134",
+      "new": "10.1874",
+      "old": "7.8"
+    },
+    {
+      "column": "ingredients_n",
+      "column_type": "Int",
+      "id": "c0135",
+      "new": "8",
+      "old": "10"
+    },
+    {
+      "column": "vitamin_d_100g",
+      "column_type": "Num",
+      "id": "c0136",
+      "new": null,
+      "old": "0.0"
+    },
+    {
+      "column": "polyols_100g",
+      "column_type": "Num",
+      "id": "c0137",
+      "new": "0.0",
+      "old": "0.0022"
+    },
+    {
+      "column": "potassium_100g",
+      "column_type": "Num",
+      "id": "c0138",
+      "new": "0.3204",
+      "old": "0.3213"
+    },
+    {
+      "column": "polyunsaturated_fat_100g",
+      "column_type": "Num",
+      "id": "c0139",
+      "new": "0.7534",
+      "old": null
+    },
+    {
+      "column": "starch_100g",
+      "column_type": "Num",
+      "id": "c0140",
+      "new": null,
+      "old": "0.0015"
+    },
+    {
+      "column": "saturated_fat_100g",
+      "column_type": "Num",
+      "id": "c0141",
+      "new": "0.2042",
+      "old": "0.2021"
+    },
+    {
+      "column": "ingredients_n",
+      "column_type": "Int",
+      "id": "c0142",
+      "new": "28",
+      "old": "33"
+    },
+    {
+      "column": "magnesium_100g",
+      "column_type": "Num",
+      "id": "c0143",
+      "new": "0.0156",
+      "old": "0.0169"
+    },
+    {
+      "column": "ingredients_n",
+      "column_type": "Int",
+      "id": "c0144",
+      "new": "7",
+      "old": "8"
+    },
+    {
+      "column": "environmental_score_grade",
+      "column_type": "Text",
+      "id": "c0145",
+      "new": "e",
+      "old": "unknown"
+    },
+    {
+      "column": "polyols_100g",
+      "column_type": "Num",
+      "id": "c0146",
+      "new": null,
+      "old": "0.0"
+    },
+    {
+      "column": "cholesterol_100g",
+      "column_type": "Num",
+      "id": "c0147",
+      "new": "0.087",
+      "old": "0.0797"
+    },
+    {
+      "column": "magnesium_100g",
+      "column_type": "Num",
+      "id": "c0148",
+      "new": "0.0339",
+      "old": "0.0394"
+    },
+    {
+      "column": "ingredients_n",
+      "column_type": "Int",
+      "id": "c0149",
+      "new": "15",
+      "old": "16"
+    },
+    {
+      "column": "nutriscore_grade",
+      "column_type": "Text",
+      "id": "c0150",
+      "new": "c",
+      "old": "d"
+    },
+    {
+      "column": "iron_100g",
+      "column_type": "Num",
+      "id": "c0151",
+      "new": null,
+      "old": "0.0007"
+    },
+    {
+      "column": "potassium_100g",
+      "column_type": "Num",
+      "id": "c0152",
+      "new": "0.1598",
+      "old": "0.1103"
+    },
+    {
+      "column": "environmental_score_grade",
+      "column_type": "Text",
+      "id": "c0153",
+      "new": "f",
+      "old": "unknown"
+    },
+    {
+      "column": "potassium_100g",
+      "column_type": "Num",
+      "id": "c0154",
+      "new": null,
+      "old": "0.2077"
+    },
+    {
+      "column": "environmental_score_grade",
+      "column_type": "Text",
+      "id": "c0155",
+      "new": "d",
+      "old": "unknown"
+    },
+    {
+      "column": "starch_100g",
+      "column_type": "Num",
+      "id": "c0156",
+      "new": "2.9551",
+      "old": "7.7342"
+    },
+    {
+      "column": "cholesterol_100g",
+      "column_type": "Num",
+      "id": "c0157",
+      "new": null,
+      "old": "0.1114"
+    },
+    {
+      "column": "environmental_score_grade",
+      "column_type": "Text",
+      "id": "c0158",
+      "new": "d",
+      "old": "unknown"
+    },
+    {
+      "column": "ingredients_n",
+      "column_type": "Int",
+      "id": "c0159",
+      "new": "22",
+      "old": "24"
+    },
+    {
+      "column": "polyunsaturated_fat_100g",
+      "column_type": "Num",
+      "id": "c0160",
+      "new": "0.1186",
+      "old": null
+    },
+    {
+      "column": "polyols_100g",
+      "column_type": "Num",
+      "id": "c0161",
+      "new": "0.0",
+      "old": "0.0002"
+    },
+    {
+      "column": "vitamin_a_100g",
+      "column_type": "Num",
+      "id": "c0162",
+      "new": null,
+      "old": "0.0"
+    },
+    {
+      "column": "environmental_score_grade",
+      "column_type": "Text",
+      "id": "c0163",
+      "new": "d",
+      "old": "unknown"
+    },
+    {
+      "column": "ingredients_n",
+      "column_type": "Int",
+      "id": "c0164",
+      "new": "13",
+      "old": "14"
+    },
+    {
+      "column": "nutriscore_grade",
+      "column_type": "Text",
+      "id": "c0165",
+      "new": "c",
+      "old": "a"
+    },
+    {
+      "column": "calcium_100g",
+      "column_type": "Num",
+      "id": "c0166",
+      "new": null,
+      "old": "0.0245"
+    },
+    {
+      "column": "monounsaturated_fat_100g",
+      "column_type": "Num",
+      "id": "c0167",
+      "new": "0.4698",
+      "old": null
+    },
+    {
+      "column": "iron_100g",
+      "column_type": "Num",
+      "id": "c0168",
+      "new": "0.0022",
+      "old": "0.0021"
+    },
+    {
+      "column": "polyols_100g",
+      "column_type": "Num",
+      "id": "c0169",
+      "new": "0.0388",
+      "old": "0.0"
+    },
+    {
+      "column": "vitamin_c_100g",
+      "column_type": "Num",
+      "id": "c0170",
+      "new": "0.0016",
+      "old": "0.0"
+    },
+    {
+      "column": "ingredients_n",
+      "column_type": "Int",
+      "id": "c0171",
+      "new": "17",
+      "old": "21"
+    },
+    {
+      "column": "ingredients_n",
+      "column_type": "Int",
+      "id": "c0172",
+      "new": "9",
+      "old": "10"
+    },
+    {
+      "column": "ingredients_n",
+      "column_type": "Int",
+      "id": "c0173",
+      "new": "40",
+      "old": "48"
+    },
+    {
+      "column": "polyols_100g",
+      "column_type": "Num",
+      "id": "c0174",
+      "new": "0.0",
+      "old": "0.005"
+    },
+    {
+      "column": "polyunsaturated_fat_100g",
+      "column_type": "Num",
+      "id": "c0175",
+      "new": "2.1774",
+      "old": null
+    },
+    {
+      "column": "potassium_100g",
+      "column_type": "Num",
+      "id": "c0176",
+      "new": "2.2156",
+      "old": "2.1899"
+    },
+    {
+      "column": "iron_100g",
+      "column_type": "Num",
+      "id": "c0177",
+      "new": "0.0012",
+      "old": "0.0009"
+    },
+    {
+      "column": "cholesterol_100g",
+      "column_type": "Num",
+      "id": "c0178",
+      "new": null,
+      "old": "0.02"
+    },
+    {
+      "column": "environmental_score_grade",
+      "column_type": "Text",
+      "id": "c0179",
+      "new": "f",
+      "old": "unknown"
+    },
+    {
+      "column": "iron_100g",
+      "column_type": "Num",
+      "id": "c0180",
+      "new": "0.0013",
+      "old": null
+    },
+    {
+      "column": "nutriscore_score",
+      "column_type": "Int",
+      "id": "c0181",
+      "new": "23",
+      "old": "22"
+    },
+    {
+      "column": "nutriscore_grade",
+      "column_type": "Text",
+      "id": "c0182",
+      "new": "a",
+      "old": "c"
+    },
+    {
+      "column": "vitamin_c_100g",
+      "column_type": "Num",
+      "id": "c0183",
+      "new": "0.001",
+      "old": "0.0011"
+    },
+    {
+      "column": "potassium_100g",
+      "column_type": "Num",
+      "id": "c0184",
+      "new": "0.0843",
+      "old": "0.084"
+    },
+    {
+      "column": "environmental_score_grade",
+      "column_type": "Text",
+      "id": "c0185",
+      "new": "e",
+      "old": "unknown"
+    },
+    {
+      "column": "potassium_100g",
+      "column_type": "Num",
+      "id": "c0186",
+      "new": "0.2106",
+      "old": "0.1743"
+    },
+    {
+      "column": "nova_group",
+      "column_type": "IntCategory",
+      "id": "c0187",
+      "new": "3",
+      "old": "4"
+    },
+    {
+      "column": "iron_100g",
+      "column_type": "Num",
+      "id": "c0188",
+      "new": "0.0011",
+      "old": "0.001"
+    },
+    {
+      "column": "cholesterol_100g",
+      "column_type": "Num",
+      "id": "c0189",
+      "new": "0.0",
+      "old": "0.002"
+    },
+    {
+      "column": "vitamin_d_100g",
+      "column_type": "Num",
+      "id": "c0190",
+      "new": "0.0",
+      "old": null
+    },
+    {
+      "column": "sugars_100g",
+      "column_type": "Num",
+      "id": "c0191",
+      "new": "0.2",
+      "old": "0.0"
+    },
+    {
+      "column": "calcium_100g",
+      "column_type": "Num",
+      "id": "c0192",
+      "new": "0.1126",
+      "old": "0.0901"
+    },
+    {
+      "column": "environmental_score_grade",
+      "column_type": "Text",
+      "id": "c0193",
+      "new": "f",
+      "old": "unknown"
+    },
+    {
+      "column": "ingredients_n",
+      "column_type": "Int",
+      "id": "c0194",
+      "new": "51",
+      "old": "58"
+    },
+    {
+      "column": "starch_100g",
+      "column_type": "Num",
+      "id": "c0195",
+      "new": "30.0102",
+      "old": null
+    },
+    {
+      "column": "potassium_100g",
+      "column_type": "Num",
+      "id": "c0196",
+      "new": "0.3736",
+      "old": "0.348"
+    },
+    {
+      "column": "cholesterol_100g",
+      "column_type": "Num",
+      "id": "c0197",
+      "new": "0.2641",
+      "old": "0.0818"
+    },
+    {
+      "column": "environmental_score_grade",
+      "column_type": "Text",
+      "id": "c0198",
+      "new": "e",
+      "old": "unknown"
+    },
+    {
+      "column": "environmental_score_grade",
+      "column_type": "Text",
+      "id": "c0199",
+      "new": "d",
+      "old": "unknown"
+    },
+    {
+      "column": "environmental_score_grade",
+      "column_type": "Text",
+      "id": "c0200",
+      "new": "a",
+      "old": "b"
+    },
+    {
+      "column": "polyols_100g",
+      "column_type": "Num",
+      "id": "c0201",
+      "new": "0.0538",
+      "old": "0.055"
+    },
+    {
+      "column": "vitamin_a_100g",
+      "column_type": "Num",
+      "id": "c0202",
+      "new": "0.0001",
+      "old": "0.0"
+    },
+    {
+      "column": "calcium_100g",
+      "column_type": "Num",
+      "id": "c0203",
+      "new": "0.0703",
+      "old": null
+    },
+    {
+      "column": "vitamin_a_100g",
+      "column_type": "Num",
+      "id": "c0204",
+      "new": null,
+      "old": "0.0001"
+    },
+    {
+      "column": "fat_100g",
+      "column_type": "Num",
+      "id": "c0205",
+      "new": "0.8",
+      "old": null
+    },
+    {
+      "column": "iron_100g",
+      "column_type": "Num",
+      "id": "c0206",
+      "new": "0.0007",
+      "old": "0.0008"
+    },
+    {
+      "column": "fiber_100g",
+      "column_type": "Num",
+      "id": "c0207",
+      "new": "0.0",
+      "old": null
+    },
+    {
+      "column": "fiber_100g",
+      "column_type": "Num",
+      "id": "c0208",
+      "new": "0.2924",
+      "old": null
+    },
+    {
+      "column": "cholesterol_100g",
+      "column_type": "Num",
+      "id": "c0209",
+      "new": "0.0052",
+      "old": "0.0089"
+    },
+    {
+      "column": "magnesium_100g",
+      "column_type": "Num",
+      "id": "c0210",
+      "new": "0.0405",
+      "old": "0.0382"
+    },
+    {
+      "column": "environmental_score_grade",
+      "column_type": "Text",
+      "id": "c0211",
+      "new": "d",
+      "old": "unknown"
+    },
+    {
+      "column": "potassium_100g",
+      "column_type": "Num",
+      "id": "c0212",
+      "new": null,
+      "old": "0.5518"
+    },
+    {
+      "column": "vitamin_a_100g",
+      "column_type": "Num",
+      "id": "c0213",
+      "new": "0.0001",
+      "old": null
+    },
+    {
+      "column": "monounsaturated_fat_100g",
+      "column_type": "Num",
+      "id": "c0214",
+      "new": "9.9682",
+      "old": null
+    },
+    {
+      "column": "starch_100g",
+      "column_type": "Num",
+      "id": "c0215",
+      "new": "0.1152",
+      "old": "0.115"
+    },
+    {
+      "column": "sugars_100g",
+      "column_type": "Num",
+      "id": "c0216",
+      "new": "0.2",
+      "old": "0.0"
+    },
+    {
+      "column": "vitamin_d_100g",
+      "column_type": "Num",
+      "id": "c0217",
+      "new": null,
+      "old": "0.0"
+    },
+    {
+      "column": "nutriscore_score",
+      "column_type": "Int",
+      "id": "c0218",
+      "new": "-3",
+      "old": "-1"
+    },
+    {
+      "column": "cholesterol_100g",
+      "column_type": "Num",
+      "id": "c0219",
+      "new": null,
+      "old": "0.0288"
+    },
+    {
+      "column": "monounsaturated_fat_100g",
+      "column_type": "Num",
+      "id": "c0220",
+      "new": "2.8602",
+      "old": null
+    },
+    {
+      "column": "iron_100g",
+      "column_type": "Num",
+      "id": "c0221",
+      "new": "0.001",
+      "old": "0.0001"
+    },
+    {
+      "column": "polyols_100g",
+      "column_type": "Num",
+      "id": "c0222",
+      "new": "0.0",
+      "old": "0.0087"
+    },
+    {
+      "column": "polyols_100g",
+      "column_type": "Num",
+      "id": "c0223",
+      "new": "0.0087",
+      "old": null
+    },
+    {
+      "column": "polyols_100g",
+      "column_type": "Num",
+      "id": "c0224",
+      "new": "0.0054",
+      "old": "0.0"
+    },
+    {
+      "column": "vitamin_d_100g",
+      "column_type": "Num",
+      "id": "c0225",
+      "new": null,
+      "old": "0.0"
+    },
+    {
+      "column": "cholesterol_100g",
+      "column_type": "Num",
+      "id": "c0226",
+      "new": "0.0",
+      "old": "0.0003"
+    },
+    {
+      "column": "ingredients_n",
+      "column_type": "Int",
+      "id": "c0227",
+      "new": "58",
+      "old": "60"
+    },
+    {
+      "column": "polyols_100g",
+      "column_type": "Num",
+      "id": "c0228",
+      "new": "0.0054",
+      "old": "0.0052"
+    },
+    {
+      "column": "environmental_score_grade",
+      "column_type": "Text",
+      "id": "c0229",
+      "new": "b",
+      "old": "d"
+    },
+    {
+      "column": "vitamin_a_100g",
+      "column_type": "Num",
+      "id": "c0230",
+      "new": null,
+      "old": "0.0"
+    },
+    {
+      "column": "fiber_100g",
+      "column_type": "Num",
+      "id": "c0231",
+      "new": "12.6083",
+      "old": null
+    },
+    {
+      "column": "environmental_score_grade",
+      "column_type": "Text",
+      "id": "c0232",
+      "new": "d",
+      "old": "unknown"
+    },
+    {
+      "column": "environmental_score_grade",
+      "column_type": "Text",
+      "id": "c0233",
+      "new": "b",
+      "old": "c"
+    },
+    {
+      "column": "nutriscore_score",
+      "column_type": "Int",
+      "id": "c0234",
+      "new": "18",
+      "old": "19"
+    },
+    {
+      "column": "polyunsaturated_fat_100g",
+      "column_type": "Num",
+      "id": "c0235",
+      "new": "14.592",
+      "old": null
+    },
+    {
+      "column": "alcohol_100g",
+      "column_type": "Num",
+      "id": "c0236",
+      "new": "0.0",
+      "old": null
+    },
+    {
+      "column": "alcohol_100g",
+      "column_type": "Num",
+      "id": "c0237",
+      "new": null,
+      "old": "0.0"
+    },
+    {
+      "column": "iron_100g",
+      "column_type": "Num",
+      "id": "c0238",
+      "new": "0.0014",
+      "old": null
+    },
+    {
+      "column": "polyunsaturated_fat_100g",
+      "column_type": "Num",
+      "id": "c0239",
+      "new": "0.981",
+      "old": null
+    },
+    {
+      "column": "vitamin_c_100g",
+      "column_type": "Num",
+      "id": "c0240",
+      "new": "0.0002",
+      "old": "0.0"
+    },
+    {
+      "column": "vitamin_a_100g",
+      "column_type": "Num",
+      "id": "c0241",
+      "new": null,
+      "old": "0.0"
+    },
+    {
+      "column": "vitamin_a_100g",
+      "column_type": "Num",
+      "id": "c0242",
+      "new": null,
+      "old": "0.0"
+    },
+    {
+      "column": "ingredients_n",
+      "column_type": "Int",
+      "id": "c0243",
+      "new": "11",
+      "old": "12"
+    },
+    {
+      "column": "starch_100g",
+      "column_type": "Num",
+      "id": "c0244",
+      "new": "1.3744",
+      "old": "0.7818"
+    },
+    {
+      "column": "iron_100g",
+      "column_type": "Num",
+      "id": "c0245",
+      "new": "0.001",
+      "old": "0.0007"
+    },
+    {
+      "column": "monounsaturated_fat_100g",
+      "column_type": "Num",
+      "id": "c0246",
+      "new": "5.5934",
+      "old": null
+    },
+    {
+      "column": "monounsaturated_fat_100g",
+      "column_type": "Num",
+      "id": "c0247",
+      "new": "6.0242",
+      "old": null
+    },
+    {
+      "column": "fat_100g",
+      "column_type": "Num",
+      "id": "c0248",
+      "new": "4.5346",
+      "old": null
+    },
+    {
+      "column": "magnesium_100g",
+      "column_type": "Num",
+      "id": "c0249",
+      "new": "0.0214",
+      "old": "0.0166"
+    },
+    {
+      "column": "cholesterol_100g",
+      "column_type": "Num",
+      "id": "c0250",
+      "new": null,
+      "old": "0.0005"
+    },
+    {
+      "column": "cholesterol_100g",
+      "column_type": "Num",
+      "id": "c0251",
+      "new": "0.0691",
+      "old": "0.0352"
+    },
+    {
+      "column": "calcium_100g",
+      "column_type": "Num",
+      "id": "c0252",
+      "new": null,
+      "old": "0.0273"
+    },
+    {
+      "column": "cholesterol_100g",
+      "column_type": "Num",
+      "id": "c0253",
+      "new": "0.1449",
+      "old": "0.1575"
+    },
+    {
+      "column": "nutriscore_grade",
+      "column_type": "Text",
+      "id": "c0254",
+      "new": "e",
+      "old": "d"
+    },
+    {
+      "column": "ingredients_n",
+      "column_type": "Int",
+      "id": "c0255",
+      "new": "14",
+      "old": "15"
+    },
+    {
+      "column": "vitamin_c_100g",
+      "column_type": "Num",
+      "id": "c0256",
+      "new": null,
+      "old": "0.0001"
+    },
+    {
+      "column": "vitamin_d_100g",
+      "column_type": "Num",
+      "id": "c0257",
+      "new": "0.0",
+      "old": null
+    },
+    {
+      "column": "iron_100g",
+      "column_type": "Num",
+      "id": "c0258",
+      "new": "0.0012",
+      "old": "0.001"
+    },
+    {
+      "column": "ingredients_n",
+      "column_type": "Int",
+      "id": "c0259",
+      "new": "18",
+      "old": "23"
+    },
+    {
+      "column": "vitamin_c_100g",
+      "column_type": "Num",
+      "id": "c0260",
+      "new": "0.0001",
+      "old": "0.001"
+    },
+    {
+      "column": "starch_100g",
+      "column_type": "Num",
+      "id": "c0261",
+      "new": "22.584",
+      "old": "22.6256"
+    },
+    {
+      "column": "environmental_score_grade",
+      "column_type": "Text",
+      "id": "c0262",
+      "new": "a",
+      "old": "b"
+    },
+    {
+      "column": "ingredients_n",
+      "column_type": "Int",
+      "id": "c0263",
+      "new": "24",
+      "old": "29"
+    },
+    {
+      "column": "starch_100g",
+      "column_type": "Num",
+      "id": "c0264",
+      "new": "1.9763",
+      "old": null
+    },
+    {
+      "column": "vitamin_c_100g",
+      "column_type": "Num",
+      "id": "c0265",
+      "new": null,
+      "old": "0.0016"
+    },
+    {
+      "column": "ingredients_n",
+      "column_type": "Int",
+      "id": "c0266",
+      "new": "12",
+      "old": "14"
+    },
+    {
+      "column": "nova_group",
+      "column_type": "IntCategory",
+      "id": "c0267",
+      "new": "3",
+      "old": "4"
+    },
+    {
+      "column": "calcium_100g",
+      "column_type": "Num",
+      "id": "c0268",
+      "new": "-0.0197",
+      "old": "0.0313"
+    },
+    {
+      "column": "ingredients_n",
+      "column_type": "Int",
+      "id": "c0269",
+      "new": "27",
+      "old": "30"
+    },
+    {
+      "column": "environmental_score_grade",
+      "column_type": "Text",
+      "id": "c0270",
+      "new": "e",
+      "old": "unknown"
+    },
+    {
+      "column": "calcium_100g",
+      "column_type": "Num",
+      "id": "c0271",
+      "new": "0.158",
+      "old": "0.1574"
+    },
+    {
+      "column": "alcohol_100g",
+      "column_type": "Num",
+      "id": "c0272",
+      "new": null,
+      "old": "0.0"
+    },
+    {
+      "column": "sodium_100g",
+      "column_type": "Num",
+      "id": "c0273",
+      "new": "0.0571",
+      "old": "0.057"
+    },
+    {
+      "column": "ingredients_n",
+      "column_type": "Int",
+      "id": "c0274",
+      "new": "6",
+      "old": "8"
+    },
+    {
+      "column": "starch_100g",
+      "column_type": "Num",
+      "id": "c0275",
+      "new": "1.087",
+      "old": "0.2823"
+    },
+    {
+      "column": "magnesium_100g",
+      "column_type": "Num",
+      "id": "c0276",
+      "new": "0.026",
+      "old": "0.0256"
+    },
+    {
+      "column": "alcohol_100g",
+      "column_type": "Num",
+      "id": "c0277",
+      "new": "0.019",
+      "old": "0.0185"
+    },
+    {
+      "column": "environmental_score_grade",
+      "column_type": "Text",
+      "id": "c0278",
+      "new": "e",
+      "old": "unknown"
+    },
+    {
+      "column": "ingredients_n",
+      "column_type": "Int",
+      "id": "c0279",
+      "new": "13",
+      "old": "14"
+    },
+    {
+      "column": "starch_100g",
+      "column_type": "Num",
+      "id": "c0280",
+      "new": "0.1408",
+      "old": "1.5"
+    },
+    {
+      "column": "magnesium_100g",
+      "column_type": "Num",
+      "id": "c0281",
+      "new": null,
+      "old": "0.0169"
+    },
+    {
+      "column": "ingredients_n",
+      "column_type": "Int",
+      "id": "c0282",
+      "new": "22",
+      "old": "24"
+    },
+    {
+      "column": "polyols_100g",
+      "column_type": "Num",
+      "id": "c0283",
+      "new": null,
+      "old": "0.0"
+    },
+    {
+      "column": "ingredients_n",
+      "column_type": "Int",
+      "id": "c0284",
+      "new": "3",
+      "old": "4"
+    },
+    {
+      "column": "polyols_100g",
+      "column_type": "Num",
+      "id": "c0285",
+      "new": null,
+      "old": "0.0"
+    },
+    {
+      "column": "iron_100g",
+      "column_type": "Num",
+      "id": "c0286",
+      "new": "0.0009",
+      "old": "0.001"
+    },
+    {
+      "column": "monounsaturated_fat_100g",
+      "column_type": "Num",
+      "id": "c0287",
+      "new": "4.1856",
+      "old": null
+    },
+    {
+      "column": "cholesterol_100g",
+      "column_type": "Num",
+      "id": "c0288",
+      "new": "0.0359",
+      "old": "0.06"
+    },
+    {
+      "column": "monounsaturated_fat_100g",
+      "column_type": "Num",
+      "id": "c0289",
+      "new": "4.2427",
+      "old": null
+    },
+    {
+      "column": "potassium_100g",
+      "column_type": "Num",
+      "id": "c0290",
+      "new": "0.2224",
+      "old": "0.22"
+    },
+    {
+      "column": "ingredients_n",
+      "column_type": "Int",
+      "id": "c0291",
+      "new": "21",
+      "old": "22"
+    },
+    {
+      "column": "ingredients_n",
+      "column_type": "Int",
+      "id": "c0292",
+      "new": "14",
+      "old": "15"
+    },
+    {
+      "column": "ingredients_n",
+      "column_type": "Int",
+      "id": "c0293",
+      "new": "19",
+      "old": "21"
+    },
+    {
+      "column": "polyols_100g",
+      "column_type": "Num",
+      "id": "c0294",
+      "new": "0.0",
+      "old": null
+    },
+    {
+      "column": "cholesterol_100g",
+      "column_type": "Num",
+      "id": "c0295",
+      "new": "0.0348",
+      "old": "0.0785"
+    },
+    {
+      "column": "environmental_score_grade",
+      "column_type": "Text",
+      "id": "c0296",
+      "new": "e",
+      "old": "unknown"
+    },
+    {
+      "column": "nutriscore_grade",
+      "column_type": "Text",
+      "id": "c0297",
+      "new": "d",
+      "old": "e"
+    },
+    {
+      "column": "sugars_100g",
+      "column_type": "Num",
+      "id": "c0298",
+      "new": "0.2",
+      "old": "0.0"
+    },
+    {
+      "column": "vitamin_a_100g",
+      "column_type": "Num",
+      "id": "c0299",
+      "new": "0.0",
+      "old": "0.0001"
+    },
+    {
+      "column": "cholesterol_100g",
+      "column_type": "Num",
+      "id": "c0300",
+      "new": null,
+      "old": "0.0044"
+    },
+    {
+      "column": "potassium_100g",
+      "column_type": "Num",
+      "id": "c0301",
+      "new": "0.329",
+      "old": "0.3291"
+    },
+    {
+      "column": "polyunsaturated_fat_100g",
+      "column_type": "Num",
+      "id": "c0302",
+      "new": "2.0685",
+      "old": null
+    },
+    {
+      "column": "monounsaturated_fat_100g",
+      "column_type": "Num",
+      "id": "c0303",
+      "new": "5.2556",
+      "old": null
+    },
+    {
+      "column": "alcohol_100g",
+      "column_type": "Num",
+      "id": "c0304",
+      "new": null,
+      "old": "0.0"
+    },
+    {
+      "column": "ingredients_n",
+      "column_type": "Int",
+      "id": "c0305",
+      "new": "24",
+      "old": "25"
+    }
+  ],
+  "instructions": "Label every cell change with exactly one kind from `taxonomy`, using only the column name, its type and the old / new values. Apply the first definition that fits, in this order: null_backfill, null_out, recode, (any change of a Date column is `other`), then for type Int: constant_factor, else recount; for type Num: precision_change, else constant_factor, else other. Do not guess causes. Write {\"labels\": {\"<id>\": \"<kind>\"}} to adjudication_e2a.json.",
+  "taxonomy": [
+    {
+      "definition": "old is missing (null) and new is present; any column type",
+      "kind": "null_backfill"
+    },
+    {
+      "definition": "old is present and new is missing (null); any column type",
+      "kind": "null_out"
+    },
+    {
+      "definition": "column type Text or IntCategory: one category label changed to another label",
+      "kind": "recode"
+    },
+    {
+      "definition": "column type Int or Num: one value is the other times 10, 100, 1000, 10000, 100000 or 1000000 and neither is zero (for Num only if it is not a precision_change)",
+      "kind": "constant_factor"
+    },
+    {
+      "definition": "column type Int: an integer changed to another integer and it is not a constant_factor",
+      "kind": "recount"
+    },
+    {
+      "definition": "column type Num: both are plain decimals with a different number of decimals (trailing zeros ignored) and the value with more decimals, rounded half away from zero to the other's number of decimals, equals the other (423 -> 423.0769, 2.54 -> 2.5)",
+      "kind": "precision_change"
+    },
+    {
+      "definition": "none of the above: every change of a Date column, and Num changes that are neither precision_change nor constant_factor",
+      "kind": "other"
+    }
+  ]
+}

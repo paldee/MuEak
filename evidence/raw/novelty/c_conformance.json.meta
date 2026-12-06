@@ -1,0 +1,4 @@
+URL: https://api.crossref.org/works?query.bibliographic=Conformance+Constraint+Discovery+Measuring+Trust+in+Data-Driven+Systems&rows=3&select=title,author,issued,container-title,DOI
+fetched: 2026-11-18
+engine: Crossref API
+UA: research-evidence-bot

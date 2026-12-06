@@ -1,0 +1,10 @@
+venv/
+*.parquet
+*.duckdb
+raw/
+data/
+__pycache__/
+dbt_proj/target/
+dbt_proj/logs/
+results/*_stderr.log
+results/dbt_raw/*/*.log

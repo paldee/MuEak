@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "dcert.verdict/0.1",
+  "title": "dcert verdict",
+  "type": "object",
+  "required": ["schema", "tool_version", "old", "new", "key", "queries", "config", "batch", "columns", "replay", "repair_sql"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {"const": "dcert.verdict/0.1"},
+    "tool_version": {"type": "string"},
+    "old": {"$ref": "#/$defs/input"},
+    "new": {"$ref": "#/$defs/input"},
+    "key": {
+      "type": "object",
+      "required": ["column", "source", "valid", "witnesses", "column_agreement", "reason"],
+      "additionalProperties": false,
+      "properties": {
+        "column": {"type": ["string", "null"]},
+        "source": {"enum": ["declared", "discovered", "none"]},
+        "valid": {"type": "boolean"},
+        "witnesses": {"type": "integer", "minimum": 0},
+        "column_agreement": {"type": "array", "items": {"type": "array", "prefixItems": [{"type": "string"}, {"type": "number"}], "minItems": 2, "maxItems": 2}},
+        "reason": {"type": ["string", "null"]}
+      }
+    },
+    "queries": {
+      "type": "object",
+      "required": ["count", "digest", "default_all_columns", "table_name"],
+      "additionalProperties": false,
+      "properties": {"count": {"type": "integer"}, "digest": {"type": "string"}, "default_all_columns": {"type": "boolean"}, "table_name": {"type": "string"}}
+    },
+    "config": {
+      "type": "object",
+      "required": ["m_min", "min_code_support", "rho_plus_default", "history", "config_hash"],
+      "additionalProperties": false,
+      "properties": {"m_min": {"type": "integer"}, "min_code_support": {"type": "integer"}, "rho_plus_default": {"type": "number"}, "history": {"type": ["string", "null"]}, "config_hash": {"type": "string"}}
+    },
+    "batch": {
+      "type": "object",
+      "required": ["decision", "reasons", "repaired_columns", "quarantined_columns", "uncertified_columns"],
+      "additionalProperties": false,
+      "properties": {
+        "decision": {"$ref": "#/$defs/decision"},
+        "reasons": {"type": "array", "items": {"type": "string"}},
+        "repaired_columns": {"type": "array", "items": {"type": "string"}},
+        "quarantined_columns": {"type": "array", "items": {"type": "string"}},
+        "uncertified_columns": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "columns": {"type": "array", "items": {"$ref": "#/$defs/column"}},
+    "replay": {
+      "oneOf": [
+        {"type": "null"},
+        {"type": "object", "required": ["queries", "rows_replayed", "rows_excluded_conflicting", "equal"], "additionalProperties": false,
+         "properties": {"queries": {"type": "integer"}, "rows_replayed": {"type": "integer"}, "rows_excluded_conflicting": {"type": "integer"}, "equal": {"type": "boolean"}}}
+      ]
+    },
+    "repair_sql": {"type": ["string", "null"]}
+  },
+  "allOf": [
+    {"if": {"properties": {"batch": {"properties": {"decision": {"const": "REPAIR"}}}}}, "then": {"properties": {"repair_sql": {"type": "string"}}}},
+    {"if": {"properties": {"batch": {"properties": {"decision": {"enum": ["PASS", "QUARANTINE"]}}}}}, "then": {"properties": {"repair_sql": {"type": "null"}}}}
+  ],
+  "$defs": {
+    "decision": {"enum": ["PASS", "REPAIR", "QUARANTINE"]},
+    "input": {
+      "type": "object",
+      "required": ["source", "digest", "rows", "columns"],
+      "additionalProperties": false,
+      "properties": {"source": {"type": "string"}, "digest": {"type": "string"}, "rows": {"type": "integer"}, "columns": {"type": "array", "items": {"type": "string"}}}
+    },
+    "transform": {
+      "type": "object",
+      "required": ["core", "null_to"],
+      "properties": {
+        "core": {"type": "object", "required": ["kind"], "properties": {"kind": {"enum": ["identity", "scale", "affine", "year_offset", "recode"]}}},
+        "null_to": {"type": ["string", "null"]}
+      }
+    },
+    "hypothesis": {
+      "type": "object",
+      "required": ["ref_column", "new_column", "transform", "description", "m_rows", "conflicts", "explained_fraction", "repairable", "note"],
+      "additionalProperties": false,
+      "properties": {
+        "ref_column": {"type": "string"}, "new_column": {"type": ["string", "null"]}, "transform": {"$ref": "#/$defs/transform"},
+        "description": {"type": "string"}, "m_rows": {"type": "integer"}, "conflicts": {"type": "integer"},
+        "explained_fraction": {"type": "number", "minimum": 0, "maximum": 1}, "repairable": {"type": "boolean"}, "note": {"type": ["string", "null"]}
+      }
+    },
+    "clauses": {
+      "type": "object",
+      "required": ["explained", "coverage", "uniqueness_mod_q", "lossless", "replay"],
+      "additionalProperties": false,
+      "properties": {
+        "explained": {"type": ["boolean", "null"]}, "coverage": {"type": ["boolean", "null"]}, "uniqueness_mod_q": {"type": ["boolean", "null"]},
+        "lossless": {"type": ["boolean", "null"]}, "replay": {"type": ["boolean", "null"]}
+      }
+    },
+    "column": {
+      "type": "object",
+      "required": ["column", "kind", "decision", "evidence_tier", "read_by_queries", "repair", "surviving", "clauses", "m_witness", "m_informative", "conflicts", "rho_plus", "reason", "flags", "sample_pairs"],
+      "additionalProperties": false,
+      "properties": {
+        "column": {"type": "string"}, "kind": {"enum": ["int", "num", "date", "text"]}, "decision": {"$ref": "#/$defs/decision"},
+        "evidence_tier": {"enum": ["A", "digest", "none"]}, "read_by_queries": {"type": "boolean"},
+        "repair": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/hypothesis"}]},
+        "surviving": {"type": "array", "items": {"$ref": "#/$defs/hypothesis"}},
+        "clauses": {"$ref": "#/$defs/clauses"},
+        "m_witness": {"type": "integer"}, "m_informative": {"type": "integer"}, "conflicts": {"type": "integer"}, "rho_plus": {"type": "number"},
+        "reason": {"type": ["string", "null"]}, "flags": {"type": "array", "items": {"type": "string"}},
+        "sample_pairs": {"type": "array", "items": {"type": "array", "items": {"type": "string"}, "minItems": 2, "maxItems": 2}}
+      },
+      "allOf": [
+        {"if": {"properties": {"decision": {"const": "REPAIR"}}}, "then": {"required": ["repair"], "properties": {"repair": {"$ref": "#/$defs/hypothesis"}}}},
+        {"if": {"properties": {"decision": {"const": "QUARANTINE"}}}, "then": {"properties": {"reason": {"type": "string"}}}}
+      ]
+    }
+  }
+}

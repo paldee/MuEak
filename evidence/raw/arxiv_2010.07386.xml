@@ -1,0 +1,48 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/zTlkZxrj53JHzjx5b6yJA1FjHoE</id>
+  <title>arXiv Query: search_query=&amp;id_list=2010.07386&amp;start=0&amp;max_results=10</title>
+  <updated>2026-11-18T11:58:45Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=&amp;start=0&amp;max_results=10&amp;id_list=2010.07386" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>10</opensearch:itemsPerPage>
+  <opensearch:totalResults>1</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2010.07386v2</id>
+    <title>Valentine: Evaluating Matching Techniques for Dataset Discovery</title>
+    <updated>2021-02-13T19:19:28Z</updated>
+    <link href="https://arxiv.org/abs/2010.07386v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2010.07386v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Data scientists today search large data lakes to discover and integrate datasets. In order to bring together disparate data sources, dataset discovery methods rely on some form of schema matching: the process of establishing correspondences between datasets. Traditionally, schema matching has been used to find matching pairs of columns between a source and a target schema. However, the use of schema matching in dataset discovery methods differs from its original use. Nowadays schema matching serves as a building block for indicating and ranking inter-dataset relationships. Surprisingly, although a discovery method's success relies highly on the quality of the underlying matching algorithms, the latest discovery methods employ existing schema matching algorithms in an ad-hoc fashion due to the lack of openly-available datasets with ground truth, reference method implementations, and evaluation metrics. In this paper, we aim to rectify the problem of evaluating the effectiveness and efficiency of schema matching methods for the specific needs of dataset discovery. To this end, we propose Valentine, an extensible open-source experiment suite to execute and organize large-scale automated matching experiments on tabular data. Valentine includes implementations of seminal schema matching methods that we either implemented from scratch (due to absence of open source code) or imported from open repositories. The contributions of Valentine are: i) the definition of four schema matching scenarios as encountered in dataset discovery methods, ii) a principled dataset fabrication process tailored to the scope of dataset discovery methods and iii) the most comprehensive evaluation of schema matching techniques to date, offering insight on the strengths and weaknesses of existing techniques, that can serve as a guide for employing schema matching in future dataset discovery methods.</summary>
+    <category term="cs.DB" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2020-10-14T20:12:23Z</published>
+    <arxiv:primary_category term="cs.DB"/>
+    <author>
+      <name>Christos Koutras</name>
+    </author>
+    <author>
+      <name>George Siachamis</name>
+    </author>
+    <author>
+      <name>Andra Ionescu</name>
+    </author>
+    <author>
+      <name>Kyriakos Psarakis</name>
+    </author>
+    <author>
+      <name>Jerry Brons</name>
+    </author>
+    <author>
+      <name>Marios Fragkoulis</name>
+    </author>
+    <author>
+      <name>Christoph Lofi</name>
+    </author>
+    <author>
+      <name>Angela Bonifati</name>
+    </author>
+    <author>
+      <name>Asterios Katsifodimos</name>
+    </author>
+  </entry>
+</feed>

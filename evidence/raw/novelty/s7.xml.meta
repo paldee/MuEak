@@ -1,0 +1,4 @@
+URL: https://export.arxiv.org/api/query?search_query=all:%22data+diff%22+AND+all:tables&max_results=8&sortBy=relevance
+fetched: 2026-11-18
+engine: arXiv API relevance top8
+UA: research-evidence-bot

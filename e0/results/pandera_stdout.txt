@@ -1,0 +1,12 @@
+D0_clean {'pass'}
+D1_rename {'pass'}
+D2_unit_satang {'fail'}
+D3_ce_to_be {'fail'}
+D4_status_remap {'fail'}
+D5_null_sentinel {'fail'}
+D6_swap_wh {'fail'}
+D7_drop_coupon {'fail'}
+D8_rename_unit {'pass'}
+D9_gross_to_net {'fail'}
+H1_price_up8 {'fail'}
+H2_volume_up30 {'fail'}

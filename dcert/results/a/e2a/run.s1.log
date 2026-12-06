@@ -1,0 +1,10 @@
+e2a: 448 planned, 0 done, 448 to run
+e2a: projection after 40 injection jobs: 3050 s total vs cap 2550
+OVER BUDGET: projected 3050 s > cap (owner decides; nothing more started)
+e2a: 448 planned, 42 done, 406 to run
+e2a: projection after 40 injection jobs: 2587 s total vs cap 3000
+dcert-e2a error: job frontier|inj|D1_rename|energy_kcal_100g|s1|m50|a0: SQL failed: SELECT count(*) FROM new_t WHERE (CAST("nova_group" AS INTEGER)) IS DISTINCT FROM (CASE WHEN "nutriscore_grade" = 'unknown' THEN NULL ELSE CAST("nutriscore_grade" AS INTEGER) END): Conversion Error: Could not convert string 'd' to INT32 when casting from source column nutriscore_grade
+
+LINE 1: ... FROM (CASE WHEN "nutriscore_grade" = 'unknown' THEN NULL ELSE CAST("nutriscore_grade" AS INTEGER) END)
+                                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^: Error code 1: Unknown error code
+e2a: 448 planned, 167 done, 281 to run

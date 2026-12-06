@@ -1,0 +1,64 @@
+# HUNT LOG
+Start: 2026-11-19T00:01:55Z (stop rule: 8h / 6 sources+40 queries / 3 confirmed)
+- 2026-11-19T00:07:36Z SOURCE 2 FDC foundation_food csv 2024-04-18, 2024-10-31, 2025-04-24, 2025-12-18 from fdc.nal.usda.gov/fdc-datasets/ (~22 MB)
+- 2026-11-19T00:08:38Z SOURCE 3 IMF WEO vintages Oct2018/Apr2019/Oct2019 (imf.org/external/pubs/ft/weo/.../WEO*all.xls) ~28 MB; 2024 URL patterns returned 404 (logged as probes, not queries)
+- 2026-11-19T00:09:03Z QUERY q1 websearch: WEO 'Estimates Start After' definition
+- 2026-11-19T00:09:26Z QUERY q2 websearch: schema matching tool unit conversion wrong cents vs dollars postmortem -> no incident (generic papers/support pages); Level-2 none
+- 2026-11-19T00:09:26Z QUERY q3 websearch: dataset version lat/lon swapped release notes issue -> unsplash/datasets issue #63 (lat/lon swapped, unverified, single release, no public pair) -> not pursued
+- 2026-11-19T00:09:41Z QUERY q4 websearch: Explain-Da-V code -> github.com/shraga89/ExplainDaV (needs Metanome jar + Foofah + benchmark download). Decision: NOT RUN (cannot be installed+validated within 1h budget reliably; per PLAN_A fallback). 
+- 2026-11-19T00:09:41Z QUERY q5 websearch: Affidavit explaining dataset changes -> nothing specific; (arXiv 2007.03019 Inside Airbnb incorrect data noted, not pursued)
+- 2026-11-19T00:10:10Z SOURCE 1 ROR (Zenodo conceptrecid 6347574): downloaded v1.73 (2025-10-28), v1.74 (2025-11-24), v2.0 (2025-12-16) zips, ~156 MB. [DL total so far ~156 MB]
+85af91206905d21004a96c204f2ad6420791e6a84d3c5bbf2972f3709c03b344  ../target/release/naive_runner
+85af91206905d21004a96c204f2ad6420791e6a84d3c5bbf2972f3709c03b344  target/release/naive_runner
+- naive_runner built from dcert HEAD 439f42c (crates identical to 9a7025c: git diff 9a7025c HEAD -- crates empty)
+- 2026-11-19T00:32:36Z QUERY q6 websearch: IMF WEO changes between releases/rebasing -> data.imf.org/en/Datasets/WEO/Changes-to-the-Database; per-edition appendix lists rebasings (documentation source for WEO pair)
+- 2026-11-19T00:32:36Z QUERY q7 websearch: ROR v1->v2 release notes types casing -> ror.readme.io/changelog/2024-04-11-schema-api-v2 (v2 lowercases controlled values; documentation for ROR v1.74->v2.0 pair)
+- 2026-11-19T00:32:36Z QUERY q8 websearch: FDC foundation foods release notes energy kcal/kJ -> only CNDB notes; foundation release notes need fdc.nal.usda.gov docs page (follow-up)
+- NOTE: naive runs queued behind another agent's job on cpucompute.lock (waiting); no data seen yet.
+- 2026-11-19T00:55:03Z QUERY q9 websearch: silent unit change 'now in thousands' changelog -> BEA 2018-11-08 regional tables thousands<->millions (bea.gov blog; documented unit change, but pre-change vintage not publicly retrievable -> Level-2 only, no pair)
+- 2026-11-19T00:55:03Z QUERY q10 websearch: OFF energy kj/kcal swapped issue -> OFF wiki data-quality check 'kcal and kJ reversed'; no versioned pair; OFF excluded from hunt sources (E1 data)
+- RESULT FDC foundation (3 consecutive release pairs, 208-210 cols, all tau 0.05/0.01): 100% Pass, 0 Repair, 0 Alert -> no case
+- 2026-11-19T01:09:37Z RESULT ROR v1.73->v1.74 (my flattened 15 cols): all Pass. ROR v1.74->v2.0 (flattened): naive tau0.05 REPAIRS n_links <- status via recode {0,1,2->active} (conflict 0.0196; identity conflict 0.334); n_labels +1 recode (correct: v2 names carries ror_display as label); types lower-case recode (correct). last_modified repair = prep artefact (v1 has no admin) -> discarded. Truth for n_links: ror.readme.io changelog 2024-04-11 'links and wikipedia_url combined into links'; data check: v2.n_links == v1.n_links + has_wikipedia_url for 100% of 120196 ids. Case dir hunt/cases/ror_n_links (CANDIDATE, derived-column caveat; native-CSV run queued)
+- 2026-11-19T01:09:37Z SOURCE 1b ROR native CSVs (inside same zips) queued with naive
+- 2026-11-19T01:16:09Z QUERY q11 websearch: dataset version changed column meaning same name different units release notes -> only generic versioning policies; nothing
+- 2026-11-19T01:16:09Z QUERY q12 websearch: zero-decimal currency JPY x100 incident -> SAP Note 1240163, Drupal commerce_stripe #2913605 etc.: Level-2 motivation only (hard-coded x100, not best-fit explainer); not counted
+- 2026-11-19T01:22:10Z WEO full pair (Oct2018->Oct2019, key ISO|subject): naive runner CRASHED (INT64 overflow in scale candidate x1e6) -> no output. Pre-declared fallback subsets (declared before seeing output): (i) key+Units+Scale+EstimatesStartAfter, (ii) year columns 1980-2023 for rows with all |v|<1e12
+- 2026-11-19T01:23:02Z SOURCE 1c ROR v2.15 (2026-10-20, Zenodo 23500708) native CSV downloaded (+39 MB; DL total ~ 156+22+28+39 = 245 MB + small). Native pairs run: v1.74->v2.0 (done: only degenerate all-null v1 cols admin1.code/admin2.code mapped to status -> REJECTED as degenerate; others correct renames), v2.0->v2.15 (queued)
+- 2026-11-19T01:31:28Z RESULT WEO subset (i) key+Units+Scale+EstimatesStartAfter, 8730 rows: Units/Scale Pass; ESA ALERT at both tau (real +1/+2 shifts on 63%/14% of rows are NOT repaired) -> no wrong repair
+- 2026-11-19T01:37:45Z RESULT ROR native v2.0->v2.15 (35 cols): 0 Repair; all Pass/Alert (all-null cols alert) -> no case
+- 2026-11-19T01:44:55Z WEO subset (ii) first run failed on CSV header sniffing (columns named by year); renamed y1980.. and re-queued (no change of method)
+- 2026-11-19T01:45:26Z RESULT WEO subset (ii) 44 year cols x 7532 rows: all ALERT (no scale/offset explains revisions), 0 Repair, both tau -> no case
+- 2026-11-19T01:47:42Z WDI archive probe: api.worldbank.org source=57 version=2018/2020/2022 -> 'indicator not found'; databank archive zips 301/not retrievable -> WDI NOT RUN (no old vintage obtainable). GLEIF: not run (Level-1 files hundreds of MB, over budget). ROR v1.20 (2023-02-28) + v1.21 (2023-03-16) downloaded (+52 MB; DL total ~ 297 MB)
+- 2026-11-19T01:47:54Z v1.20 zip has no CSV -> deleted (30 MB wasted). Queued long-gap native pair v1.21(2023-03-16) -> v1.74 (2025-11-24).
+- 2026-11-19T01:48:09Z QUERY q13 kg/tonnes factor 1000 github issue -> ISIMIP3a PROMET issue #84 (kg m-2 vs t/ha; NetCDF, not tabular) Level-2 only; JGCRI/CEDS issue 9 (ktCO2 vs ktC label) Level-2 only
+- 2026-11-19T01:48:09Z QUERY q14 OWID energy dataset units changed -> owid/energy-data (CSV with git history; 'primary energy measurement change' documented 2026) => new SOURCE candidate
+- 2026-11-19T01:48:09Z QUERY q15 dbt/airbyte/fivetran silent unit change case study -> vendor blogs only, no independent case; nothing
+- 2026-11-19T01:48:25Z SOURCE 4 owid/energy-data owid-energy-data.csv at commits 555c997c49(2022-12-30) ec6ac2ee20(2023-03-01) a76d1e438f(2023-12-26) 191a2c3791(2024-01-24) 7138c2f4f9(2025-11-14) c24068f74d(2026-01-09) e7897aed55(2026-04-27) via raw.githubusercontent.com (~70 MB?)
+- 2026-11-19T01:48:56Z QUERY q16 'swapped columns' new release dataset csv issue -> tooling bugs only; nothing
+- 2026-11-19T01:48:56Z QUERY q17 data dictionary changelog recoded categories survey public use file -> generic; nothing
+- 2026-11-19T01:48:56Z QUERY q18 Wikidata/GeoNames/Crossref release notes units/semantics -> nothing
+- 2026-11-19T01:48:56Z QUERY q19 UCI repository updated version rescaled -> nothing
+- 2026-11-19T01:48:56Z QUERY q20 NYC open data/data.gov dollars->thousands notice -> BEA 2018 again (no old vintage retrievable); SIPP 1996 user note (dollar fields revised; no public pair fetched)
+- 2026-11-19T01:49:09Z QUERY q21 owid energy-data primary energy substitution->direct -> ourworldindata.org/primary-energy-measurement-change (switch around 2026-08, after the repo's last data commit 2026-04-27; not in my pairs)
+- 2026-11-19T01:49:09Z QUERY q22 OFF dump format change release notes -> API/schema change log page; OFF excluded from hunt
+- 2026-11-19T01:49:22Z OWID unfiltered runs crashed (INT64 overflow, pct-change cols ~1e23). Pre-declared fallback: drop columns with any |value|>=1e12 in either version, keep common columns; re-queued as owidf_* (same 4 pairs)
+- 2026-11-19T01:49:47Z QUERY q23 Explain-Da-V failure cases -> TR sec 8.3 NBA 'double double' correlational artefact (Level-2-ish, in-benchmark, not public-pair-from-wild); noted as literature precedent only
+- 2026-11-19T01:49:47Z QUERY q24 schema matching distribution false positive real dataset -> DUMAS (Bilke&Naumann 2005) mechanism only; no public pair
+- 2026-11-19T01:49:47Z QUERY q25 base-year rebasing CSV pitfalls -> BLS/Eurostat/INSEE rebasing notes (documentation of the phenomenon; no pair retrieved)
+- 2026-11-19T01:49:47Z QUERY q26 Eurostat/OECD code list recode NACE -> NACE Rev2->2.1 correspondence tables documented; no versioned tabular pair fetched
+- 2026-11-19T01:49:47Z QUERY q27 Kaggle/HF dataset new version units changelog -> nothing
+- 2026-11-19T01:49:47Z QUERY q28 Airbnb/NYC taxi/Chicago crime price in cents -> nothing specific (NYC TLC trip records have known schema changes; not pursued, large)
+- 2026-11-19T01:53:22Z SOURCE 1d ROR v1.45.1 (2024-04-18, rec 10995199) + v1.45.2 (2024-04-29, rec 11088562) zips (+118 MB; DL total ~ 465 MB). Reason: ROR v1.45.2 release note documents 'adds the Funder type to all records with Funder IDs' (16,930 updates); native-CSV naive run on v1.21->v1.74 repaired types <- status recode (conflict 0.0194; identity conflict 0.151)
+- 2026-11-19T01:54:55Z RESULT ROR schema-v2 CSV v1.45.1->v1.45.2 (documented Funder-type patch, 16,930 updates): naive tau0.05 AND 0.01 REPAIR types <- ror_display_lang recode (conflict 0.0012; target 99.88% constant). Data matches release note exactly. Case hunt/cases/ror_types_funder = CANDIDATE pending independent adjudication. OWID 4 pairs: 0 repairs (all Pass; 1 Alert/pair).
+- 2026-11-19T01:55:36Z QUERY q29 release notes 'added the type to all records' bulk patch -> OpenAIRE changelogs (not pursued: no pair fetched)
+- 2026-11-19T01:55:36Z QUERY q30 Crossref Funder/ROR/GRID release notes bulk -> ROR v1.15 (status inactive/withdrawn, 148 updates; too small), ROR funder-ID crosswalk releases; already inside ROR source
+- 2026-11-19T01:55:36Z QUERY q31 GitHub issue csv column unit meters/feet celsius -> nothing
+- 2026-11-19T01:55:36Z QUERY q32 GeoNames/OSM/Wikipedia dumps column semantics -> GeoNames readme (adm5 not exported); no pair fetched
+- 2026-11-19T01:55:36Z QUERY q33 JHU CSSE daily reports Province/State -> Province_State rename ~2020-03-22/23 (Stata blog); rename only, no stable key across schemas; not pursued
+- 2026-11-19T01:55:36Z QUERY q34 FIFA/sofifa/FIDE versions -> Kaggle-hosted (login), age/overall; not pursued
+- 2026-11-19T01:55:52Z QUERY q35 'Estimates Start After' definition -> IMF transition guide: field = LATEST_ACTUAL_ANNUAL_DATA (documentation for WEO subset (i))
+- 2026-11-19T01:55:52Z QUERY q36 FDC foundation Atwater/energy release notes -> not found for foundation foods (docs at fdc.nal.usda.gov/Foundation_Foods_Documentation.html not fetched; FDC pairs all Pass so not needed)
+- 2026-11-19T01:55:52Z QUERY q37 OFF last_modified_t unchanged values changed -> nothing confirming; OFF not a hunt source
+- 2026-11-19T01:55:52Z QUERY q38 ROR v1.46.1 release notes language tags -> not found by search; Zenodo description says 'adds new language tags', v2 only; pair not run (budget)
+- 2026-11-19T01:55:52Z QUERY q39 auto-fix schema mapping wrongly converted units published error -> BDIViz arXiv 2604.10763, patent US10685011 (validation by range); Level-2 context only
+- 2026-11-19T01:55:52Z QUERY q40 Affidavit/Explain-Da-V baseline -> nothing new. QUERY BUDGET (40) EXHAUSTED.

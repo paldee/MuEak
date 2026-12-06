@@ -1,0 +1,33 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/+UkFOVHUO6PNuNQaPCErXRQSnA0</id>
+  <title>arXiv Query: search_query=&amp;id_list=2502.10667&amp;start=0&amp;max_results=10</title>
+  <updated>2026-11-18T12:04:14Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=&amp;start=0&amp;max_results=10&amp;id_list=2502.10667" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>10</opensearch:itemsPerPage>
+  <opensearch:totalResults>1</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2502.10667v1</id>
+    <title>Automated Data Quality Validation in an End-to-End GNN Framework</title>
+    <updated>2025-02-15T04:22:24Z</updated>
+    <link href="https://arxiv.org/abs/2502.10667v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2502.10667v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Ensuring data quality is crucial in modern data ecosystems, especially for training or testing datasets in machine learning. Existing validation approaches rely on computing data quality metrics and/or using expert-defined constraints. Although there are automated constraint generation methods, they are often incomplete and may be too strict or too soft, causing false positives or missed errors, thus requiring expert adjustment. These methods may also fail to detect subtle data inconsistencies hidden by complex interdependencies within the data. In this paper, we propose DQuag, an end-to-end data quality validation and repair framework based on an improved Graph Neural Network (GNN) and multi-task learning. The proposed method incorporates a dual-decoder design: one for data quality validation and the other for data repair. Our approach captures complex feature relationships within tabular datasets using a multi-layer GNN architecture to automatically detect explicit and hidden data errors. Unlike previous methods, our model does not require manual input for constraint generation and learns the underlying feature dependencies, enabling it to identify complex hidden errors that traditional systems often miss. Moreover, it can recommend repair values, improving overall data quality. Experimental results validate the effectiveness of our approach in identifying and resolving data quality issues. The paper appeared in EDBT 2025.</summary>
+    <category term="cs.DB" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-02-15T04:22:24Z</published>
+    <arxiv:primary_category term="cs.DB"/>
+    <author>
+      <name>Sijie Dong</name>
+    </author>
+    <author>
+      <name>Soror Sahri</name>
+    </author>
+    <author>
+      <name>Themis Palpanas</name>
+    </author>
+    <author>
+      <name>Qitong Wang</name>
+    </author>
+  </entry>
+</feed>

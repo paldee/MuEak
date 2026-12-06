@@ -1,0 +1,33 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/kRGPynSY41P1yFcVDgRCAw1DKwY</id>
+  <title>arXiv Query: search_query=&amp;id_list=2604.09163&amp;start=0&amp;max_results=10</title>
+  <updated>2026-11-18T12:04:16Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=&amp;start=0&amp;max_results=10&amp;id_list=2604.09163" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>10</opensearch:itemsPerPage>
+  <opensearch:totalResults>1</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2604.09163v1</id>
+    <title>Evaluating Data Quality Tools: Measurement Capabilities and LLM Integration</title>
+    <updated>2026-04-10T09:50:43Z</updated>
+    <link href="https://arxiv.org/abs/2604.09163v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2604.09163v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>High data quality is critical for reliable analytics and operational efficiency. A growing ecosystem of tools has emerged to support data quality management, ranging from lightweight open-source libraries to comprehensive enterprise platforms. This paper evaluates six data quality tools: Great Expectations, Deequ, Evidently, Informatica, Experian, and Ataccama. The evaluation criteria cover rule definition, duplicate detection, metric aggregation, and uncertainty handling, and were derived from real-world use cases of company partners. We further examine to what extent these tools integrate Large Language Models (LLMs). Our findings show that proprietary tools offer more comprehensive measurement features and emerging LLM-based assistance, while open-source tools provide flexibility at the cost of higher implementation effort. Across all tools, LLM integration remains limited to rule creation workflows. Direct data validation through LLMs is not yet supported by any of the evaluated tools.</summary>
+    <category term="cs.DB" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-04-10T09:50:43Z</published>
+    <arxiv:primary_category term="cs.DB"/>
+    <author>
+      <name>Tobias Rehberger</name>
+    </author>
+    <author>
+      <name>Thomas Hütter</name>
+    </author>
+    <author>
+      <name>Lisa Ehrlinger</name>
+    </author>
+    <author>
+      <name>Wolfram Wöß</name>
+    </author>
+  </entry>
+</feed>

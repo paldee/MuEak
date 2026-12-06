@@ -1,0 +1,91 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/ylvqEK2lDKpBvLG/h4AJ99OV2ZA</id>
+  <title>arXiv Query: search_query=all:"schema mapping" AND (all:maintenance OR all:evolution OR all:adaptation) AND all:LLM&amp;id_list=&amp;start=0&amp;max_results=8</title>
+  <updated>2026-11-18T12:03:45Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=all:%22schema+mapping%22+AND+((all:maintenance+OR+(all:evolution+OR+all:adaptation))+AND+all:LLM)&amp;start=0&amp;max_results=8&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>8</opensearch:itemsPerPage>
+  <opensearch:totalResults>4</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2512.22250v1</id>
+    <title>Hallucination Detection for LLM-based Text-to-SQL Generation via Two-Stage Metamorphic Testing</title>
+    <updated>2025-12-24T04:04:26Z</updated>
+    <link href="https://arxiv.org/abs/2512.22250v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2512.22250v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In Text-to-SQL generation, large language models (LLMs) have shown strong generalization and adaptability. However, LLMs sometimes generate hallucinations, i.e.,unrealistic or illogical content, which leads to incorrect SQL queries and negatively impacts downstream applications. Detecting these hallucinations is particularly challenging. Existing Text-to-SQL error detection methods, which are tailored for traditional deep learning models, face significant limitations when applied to LLMs. This is primarily due to the scarcity of ground-truth data. To address this challenge, we propose SQLHD, a novel hallucination detection method based on metamorphic testing (MT) that does not require standard answers. SQLHD splits the detection task into two sequentiial stages: schema-linking hallucination detection via eight structure-aware Metamorphic Relations (MRs) that perturb comparative words, entities, sentence structure or database schema, and logical-synthesis hallucination detection via nine logic-aware MRs that mutate prefix words, extremum expressions, comparison ranges or the entire database. In each stage the LLM is invoked separately to generate schema mappings or SQL artefacts; the follow-up outputs are cross-checked against their source counterparts through the corresponding MRs, and any violation is flagged as a hallucination without requiring ground-truth SQL. The experimental results demonstrate our method's superior performance in terms of the F1-score, which ranges from 69.36\% to 82.76\%. Additionally, SQLHD demonstrates superior performance over LLM Self-Evaluation methods, effectively identifying hallucinations in Text-to-SQL tasks.</summary>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-12-24T04:04:26Z</published>
+    <arxiv:primary_category term="cs.SE"/>
+    <author>
+      <name>Bo Yang</name>
+    </author>
+    <author>
+      <name>Yinfen Xia</name>
+    </author>
+    <author>
+      <name>Weisong Sun</name>
+    </author>
+    <author>
+      <name>Yang Liu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2406.11227v1</id>
+    <title>Compound Schema Registry</title>
+    <updated>2024-06-17T05:50:46Z</updated>
+    <link href="https://arxiv.org/abs/2406.11227v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2406.11227v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Schema evolution is critical in managing database systems to ensure compatibility across different data versions. A schema registry typically addresses the challenges of schema evolution in real-time data streaming by managing, validating, and ensuring schema compatibility. However, current schema registries struggle with complex syntactic alterations like field renaming or type changes, which often require significant manual intervention and can disrupt service. To enhance the flexibility of schema evolution, we propose the use of generalized schema evolution (GSE) facilitated by a compound AI system. This system employs Large Language Models (LLMs) to interpret the semantics of schema changes, supporting a broader range of syntactic modifications without interrupting data streams. Our approach includes developing a task-specific language, Schema Transformation Language (STL), to generate schema mappings as an intermediate representation (IR), simplifying the integration of schema changes across different data processing platforms. Initial results indicate that this approach can improve schema mapping accuracy and efficiency, demonstrating the potential of GSE in practical applications.</summary>
+    <category term="cs.DB" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-06-17T05:50:46Z</published>
+    <arxiv:comment>2 pages, compound ai system workshop 2024</arxiv:comment>
+    <arxiv:primary_category term="cs.DB"/>
+    <author>
+      <name>Silvery D. Fu</name>
+    </author>
+    <author>
+      <name>Xuewei Chen</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2510.14900v1</id>
+    <title>Mapping Smarter, Not Harder: A Test-Time Reinforcement Learning Agent That Improves Without Labels or Model Updates</title>
+    <updated>2025-10-16T17:17:00Z</updated>
+    <link href="https://arxiv.org/abs/2510.14900v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2510.14900v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The Enterprise Intelligence Platform must integrate logs from numerous third-party vendors in order to perform various downstream tasks. However, vendor documentation is often unavailable at test time. It is either misplaced, mismatched, poorly formatted, or incomplete, which makes schema mapping challenging. We introduce a reinforcement learning agent that can self-improve without labeled examples or model weight updates. During inference, the agent: 1) Identifies ambiguous field-mapping attempts. 2) Generates targeted web-search queries to gather external evidence. 3) Applies a confidence-based reward to iteratively refine its mappings. To demonstrate this concept, we converted Microsoft Defender for Endpoint logs into a common schema. Our method increased mapping accuracy from 56.4\%(LLM-only) to 72.73\%(RAG) to 93.94\% over 100 iterations using GPT-4o. At the same time, it reduced the number of low-confidence mappings requiring expert review by 85\%. This new approach provides an evidence-driven, transparent method for solving future industry problems, paving the way for more robust, accountable, scalable, efficient, flexible, adaptable, and collaborative solutions.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-10-16T17:17:00Z</published>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Wen-Kwang Tsao</name>
+    </author>
+    <author>
+      <name>Yao-Ching Yu</name>
+    </author>
+    <author>
+      <name>Chien-Ming Huang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2603.10547v1</id>
+    <title>Automatic End-to-End Data Integration using Large Language Models</title>
+    <updated>2026-03-11T08:56:55Z</updated>
+    <link href="https://arxiv.org/abs/2603.10547v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2603.10547v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Designing data integration pipelines typically requires substantial manual effort from data engineers to configure pipeline components and label training data. While LLMs have shown promise in handling individual steps of the integration process, their potential to replace all human input across end-to-end data integration pipelines has not been investigated. As a step toward exploring this potential, we present an automatic data integration pipeline that uses GPT-5.2 to generate all artifacts required to adapt the pipeline to specific use cases. These artifacts are schema mappings, value mappings for data normalization, training data for entity matching, and validation data for selecting conflict resolution heuristics in data fusion. We compare the performance of this LLM-based pipeline to the performance of human-designed pipelines along three case studies requiring the integration of video game, music, and company related data. Our experiments show that the LLM-based pipeline is able to produce similar results, for some tasks even better results, as the human-designed pipelines. End-to-end, the human and the LLM pipelines produce integrated datasets of comparable size and density. Having the LLM configure the pipelines costs approximately \$10 per case study, which represents only a small fraction of the cost of having human data engineers perform the same tasks.</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-03-11T08:56:55Z</published>
+    <arxiv:comment>8 pages, 9 tables. Accepted at the Beyond SQL Workshop at ICDE 2026</arxiv:comment>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Aaron Steiner</name>
+    </author>
+    <author>
+      <name>Christian Bizer</name>
+    </author>
+  </entry>
+</feed>

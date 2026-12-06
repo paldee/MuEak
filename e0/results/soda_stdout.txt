@@ -1,0 +1,24 @@
+D0_clean S1 {'pass'}
+D0_clean S3 {'pass'}
+D1_rename S1 {'pass'}
+D1_rename S3 {'pass', 'fail'}
+D2_unit_satang S1 {'pass', 'fail'}
+D2_unit_satang S3 {'pass', 'fail'}
+D3_ce_to_be S1 {'pass'}
+D3_ce_to_be S3 {'pass', 'fail'}
+D4_status_remap S1 {'error'}
+D4_status_remap S3 {'error'}
+D5_null_sentinel S1 {'pass', 'fail'}
+D5_null_sentinel S3 {'pass', 'fail'}
+D6_swap_wh S1 {'pass'}
+D6_swap_wh S3 {'pass'}
+D7_drop_coupon S1 {'pass'}
+D7_drop_coupon S3 {'error'}
+D8_rename_unit S1 {'pass'}
+D8_rename_unit S3 {'pass', 'fail'}
+D9_gross_to_net S1 {'pass'}
+D9_gross_to_net S3 {'pass'}
+H1_price_up8 S1 {'pass'}
+H1_price_up8 S3 {'pass'}
+H2_volume_up30 S1 {'pass'}
+H2_volume_up30 S3 {'pass', 'fail'}

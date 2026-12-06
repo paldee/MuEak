@@ -1,0 +1,5 @@
+target/
+results/tmp/
+*.duckdb
+*.duckdb.wal
+data/

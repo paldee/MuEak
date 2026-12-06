@@ -1,0 +1,200 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/6IPDs6dJXpY5XxY9ugINi74l0uM</id>
+  <title>arXiv Query: search_query=all:conformal AND all:"data quality"&amp;id_list=&amp;start=0&amp;max_results=8</title>
+  <updated>2026-11-18T12:23:42Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=all:conformal+AND+all:%22data+quality%22&amp;start=0&amp;max_results=8&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>8</opensearch:itemsPerPage>
+  <opensearch:totalResults>21</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2607.24245v1</id>
+    <title>A Model-Driven Pipeline for Data Quality Specification and Operationalization: A No-Code Approach for Domain Experts</title>
+    <updated>2026-07-27T10:32:26Z</updated>
+    <link href="https://arxiv.org/abs/2607.24245v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2607.24245v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>High-quality data is essential for reliable analysis, decision-making, and research across domains. This is especially relevant in areas such as cultural heritage, where data is collected and curated manually, making it prone to quality issues like inconsistencies. To improve data quality, the data must be analyzed regularly using systematic quality analyses. Quality analyses validate the conformance of data to domain-specific expectations. These expectations are best understood by domain experts, who can express them using natural language. However, they rarely possess the technical expertise to formalize these expectations into executable quality analyses. Consequently, this process requires domain experts and data engineers, making it time-consuming and technically demanding. The required technical expertise and the resulting dependencies pose a significant challenge. To address this challenge, we present a pipeline for formalizing and operationalizing data quality constraints. We support this pipeline using QPM, a metamodel for defining templates for reusable quality analyses. The web application Constrainify enables tailoring templates to specific conceptual requirements and translating them into executable quality analyses via a tool-chain based on model-driven engineering subpipelines. The result is a set of reusable, repeatable, and domain-specific quality analyses.</summary>
+    <category term="cs.IR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-07-27T10:32:26Z</published>
+    <arxiv:comment>10 pages, 12 figures</arxiv:comment>
+    <arxiv:primary_category term="cs.IR"/>
+    <author>
+      <name>Arno Kesper</name>
+    </author>
+    <author>
+      <name>Lukas Sebastian Hofmann</name>
+    </author>
+    <author>
+      <name>Markus Matoni</name>
+    </author>
+    <author>
+      <name>Gabriele Taentzer</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2412.13159v1</id>
+    <title>A Conformal Approach to Feature-based Newsvendor under Model Misspecification</title>
+    <updated>2024-12-17T18:34:43Z</updated>
+    <link href="https://arxiv.org/abs/2412.13159v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2412.13159v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In many data-driven decision-making problems, performance guarantees often depend heavily on the correctness of model assumptions, which may frequently fail in practice. We address this issue in the context of a feature-based newsvendor problem, where demand is influenced by observed features such as demographics and seasonality. To mitigate the impact of model misspecification, we propose a model-free and distribution-free framework inspired by conformal prediction. Our approach consists of two phases: a training phase, which can utilize any type of prediction method, and a calibration phase that conformalizes the model bias. To enhance predictive performance, we explore the balance between data quality and quantity, recognizing the inherent trade-off: more selective training data improves quality but reduces quantity. Importantly, we provide statistical guarantees for the conformalized critical quantile, independent of the correctness of the underlying model. Moreover, we quantify the confidence interval of the critical quantile, with its width decreasing as data quality and quantity improve. We validate our framework using both simulated data and a real-world dataset from the Capital Bikeshare program in Washington, D.C. Across these experiments, our proposed method consistently outperforms benchmark algorithms, reducing newsvendor loss by up to 40% on the simulated data and 25% on the real-world dataset.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="stat.ML" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-12-17T18:34:43Z</published>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Junyu Cao</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2506.11391v1</id>
+    <title>Black-Box Edge AI Model Selection with Conformal Latency and Accuracy Guarantees</title>
+    <updated>2025-06-13T01:24:41Z</updated>
+    <link href="https://arxiv.org/abs/2506.11391v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2506.11391v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Edge artificial intelligence (AI) will be a central part of 6G, with powerful edge servers supporting devices in performing machine learning (ML) inference. However, it is challenging to deliver the latency and accuracy guarantees required by 6G applications, such as automated driving and robotics. This stems from the black-box nature of ML models, the complexities of the tasks, and the interplay between transmitted data quality, chosen inference model, and the random wireless channel. This paper proposes a novel black-box model selection framework for reliable real-time wireless edge AI designed to meet predefined requirements on both deadline violation probability and expected loss. Leveraging conformal risk control and non-parametric statistics, our framework intelligently selects the optimal model combination from a collection of black-box feature-extraction and inference models of varying complexities and computation times. We present both a fixed (relying on channel statistics) and a dynamic (channel-adaptive) model selection scheme. Numerical results validate the framework on a deadline-constrained image classification task while satisfying a maximum misclassification probability requirement. These results indicate that the proposed framework has the potential to provide reliable real-time edge AI services in 6G.</summary>
+    <category term="cs.IT" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.NI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-06-13T01:24:41Z</published>
+    <arxiv:comment>Submitted to IEEE for publication</arxiv:comment>
+    <arxiv:primary_category term="cs.IT"/>
+    <author>
+      <name>Anders E. Kalør</name>
+    </author>
+    <author>
+      <name>Tomoaki Ohtsuki</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2501.06416v3</id>
+    <title>Influencing Humans to Conform to Preference Models for RLHF</title>
+    <updated>2026-04-12T19:37:32Z</updated>
+    <link href="https://arxiv.org/abs/2501.06416v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2501.06416v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Designing a reinforcement learning from human feedback (RLHF) algorithm to approximate a human's unobservable reward function requires assuming, implicitly or explicitly, a model of human preferences. A preference model that poorly describes how humans generate preferences risks learning a poor approximation of the human's reward function. In this paper, we conduct three human studies to asses whether one can influence the expression of real human preferences to more closely conform to a desired preference model. Importantly, our approach does not seek to alter the human's unobserved reward function. Rather, we change how humans use this reward function to generate preferences, such that they better match whatever preference model is assumed by a particular RLHF algorithm. We introduce three interventions: showing humans the quantities that underlie a preference model, which is normally unobservable information derived from the reward function; training people to follow a specific preference model; and modifying the preference elicitation question. All intervention types show significant effects, providing practical tools to improve preference data quality and the resultant alignment of the learned reward functions. Overall we establish a novel research direction in model alignment: designing interfaces and training interventions to increase human conformance with the modeling assumptions of the algorithm that will learn from their input.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.HC" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-01-11T03:12:53Z</published>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Stephane Hatgis-Kessell</name>
+    </author>
+    <author>
+      <name>W. Bradley Knox</name>
+    </author>
+    <author>
+      <name>Serena Booth</name>
+    </author>
+    <author>
+      <name>Peter Stone</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2606.26186v1</id>
+    <title>Enterprise Data Asset Quality: A Management-Standard Conformity-Benefit Realization Framework and Formation Mechanisms</title>
+    <updated>2026-06-24T13:28:12Z</updated>
+    <link href="https://arxiv.org/abs/2606.26186v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2606.26186v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Motivated by the limited standardization of enterprise data asset quality evaluation and the unclear relationship between assessment outcomes and value realization, this study develops a three-dimensional framework comprising Data Asset Management Capability, Data Quality Standard Conformity, and Data Asset Benefit Realization Capability, based on grounded theory and LDA topic modeling. To examine the formation mechanisms of data asset quality, this study adopts a multi-method approach combining PLS-SEM, Necessary Condition Analysis (NCA), and fuzzy-set Qualitative Comparative Analysis (fsQCA), to capture net effects, capability thresholds, and configurational paths. The results show that significant positive relationships exist among the three dimensions, with Data Asset Management Capability exerting the strongest effect on Data Quality Standard Conformity and further promoting Data Asset Benefit Realization Capability, forming a chain mechanism of management foundation-standard enhancement-value realization. In addition, all three dimensions constitute critical necessary conditions for achieving high data asset quality, and multiple equivalent configurational paths reflecting different combinations of Management, Standard, and Benefit are identified, such as governance-oriented and benefit-driven mechanisms. This study integrates structural (PLS-SEM), necessary-condition (NCA), and configurational (fsQCA) analyses within a unified framework, providing a systematic approach to understanding data asset quality formation and offering practical insights for enterprise data governance and data factor market development.</summary>
+    <category term="cs.CY" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-06-24T13:28:12Z</published>
+    <arxiv:comment>48 pages, 6 figures, 33 tables. Preprint</arxiv:comment>
+    <arxiv:primary_category term="cs.CY"/>
+    <author>
+      <name>Yixuan Zhu</name>
+    </author>
+    <author>
+      <name>Aian Wu</name>
+    </author>
+    <author>
+      <name>Runhan Zhang</name>
+    </author>
+    <author>
+      <name>Xiyi Wang</name>
+    </author>
+    <author>
+      <name>Junfeng Yu</name>
+    </author>
+    <author>
+      <name>Aihua Han</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.07819v1</id>
+    <title>Data-quality monitoring of luminosity blocks with ATLAS Open Data: an open benchmark and a learned within-run detector</title>
+    <updated>2026-11-05T10:58:29Z</updated>
+    <link href="https://arxiv.org/abs/2611.07819v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.07819v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Data-quality monitoring at the LHC decides, luminosity block by luminosity block, which collision data enter physics analyses, yet its methods cannot be compared openly because the experiments' monitoring data are not public. We construct a public benchmark from the ATLAS Open Data release of the 2015--2016 proton--proton collisions at $\sqrt{s}=13$~TeV: 1289-bin histograms of reconstructed jets, electrons, photons, muons and the missing transverse momentum computed from them, for 39\,828 luminosity blocks of all 217 runs in the Good Run Lists; eight types of detector defects injected at event level at three strengths; real-data labels from the Good Run Lists and the liquid-argon calorimeter error flag; and a time-ordered protocol in which every detector is trained and calibrated on earlier runs only. Histogram shapes differ far more between runs than within a run (median $χ^2/n_\mathrm{dof}$ of 5.9 against 1.1), so references and autoencoders built across runs fail, and all competitive detectors use residuals with respect to a robust reference of each run. A gradient-boosted classifier on position-invariant features of these residuals, trained on synthetic defects and calibrated by split-conformal prediction, detects 43\% of the luminosity blocks with injected defects at a false-positive rate of 1.0\%, against 25\% for a matched-filter scan and 63\% for a single-histogram test that knows the defect pattern. For defect types excluded from its training, its efficiency falls to 18\%; adding pattern-agnostic synthetic detector failures to the training raises it to 34\%, above the scan, at a cost of three percentage points on the known types.</summary>
+    <category term="hep-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-05T10:58:29Z</published>
+    <arxiv:comment>11 pages, 6 figures</arxiv:comment>
+    <arxiv:primary_category term="hep-ex"/>
+    <author>
+      <name>Renjie Wang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2309.07836v2</id>
+    <title>In-situ metallic coating of atom probe specimen for enhanced yield, performance, and increased field-of-view</title>
+    <updated>2024-01-17T05:03:41Z</updated>
+    <link href="https://arxiv.org/abs/2309.07836v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2309.07836v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Atom probe tomography requires needle-shaped specimens with a diameter typically below 100 nm, making them both very fragile and reactive, and defects (notches at grain boundaries or precipitates) are known to affect the yield and data quality. The use of a conformal coating directly on the sharpened specimen has been proposed to increase yield and reduce background. However, to date, these coatings have been applied ex-situ and mostly are not uniformly. Here, we report on the controlled focused ion beam in-situ deposition of a thin metal film on specimens immediately after specimen preparation. Different metallic targets e.g. Cr were attached to a micromanipulator via a conventional lift-out method and sputtered using the Ga or Xe ions. We showcase the many advantages of coating specimens from metallic to non-metallic materials. We have identified an increase in data quality and yield, an improvement of the mass resolution, as well as an increase in the effective field-of-view enabling visualization of the entire original specimen, including the complete surface oxide layer. The ease of implementation of the approach makes it very attractive for generalizing its use across a very wide range of atom probe analyses.</summary>
+    <category term="physics.app-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.mtrl-sci" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-09-14T16:27:44Z</published>
+    <arxiv:primary_category term="physics.app-ph"/>
+    <author>
+      <name>Tim M. Schwarz</name>
+    </author>
+    <author>
+      <name>Eric Woods</name>
+    </author>
+    <author>
+      <name>Mahander P. Singh</name>
+    </author>
+    <author>
+      <name>Chanwon Jung</name>
+    </author>
+    <author>
+      <name>Leonardo S. Aota</name>
+    </author>
+    <author>
+      <name>Kyuseon Jang</name>
+    </author>
+    <author>
+      <name>Mathias Krämer</name>
+    </author>
+    <author>
+      <name>Se-Ho Kim</name>
+    </author>
+    <author>
+      <name>Ingrid McCarroll</name>
+    </author>
+    <author>
+      <name>Baptiste Gault</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2403.05488v1</id>
+    <title>FFSTC: Fongbe to French Speech Translation Corpus</title>
+    <updated>2024-03-08T17:53:58Z</updated>
+    <link href="https://arxiv.org/abs/2403.05488v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2403.05488v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In this paper, we introduce the Fongbe to French Speech Translation Corpus (FFSTC) for the first time. This corpus encompasses approximately 31 hours of collected Fongbe language content, featuring both French transcriptions and corresponding Fongbe voice recordings. FFSTC represents a comprehensive dataset compiled through various collection methods and the efforts of dedicated individuals. Furthermore, we conduct baseline experiments using Fairseq's transformer_s and conformer models to evaluate data quality and validity. Our results indicate a score of 8.96 for the transformer_s model and 8.14 for the conformer model, establishing a baseline for the FFSTC corpus.</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-03-08T17:53:58Z</published>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>D. Fortune Kponou</name>
+    </author>
+    <author>
+      <name>Frejus A. A. Laleye</name>
+    </author>
+    <author>
+      <name>Eugene C. Ezin</name>
+    </author>
+  </entry>
+</feed>

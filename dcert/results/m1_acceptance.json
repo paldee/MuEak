@@ -1,0 +1,3369 @@
+{
+  "core12_mismatches": 0,
+  "episodes": 200,
+  "mismatches": 0,
+  "results": [
+    {
+      "diagnosis": "",
+      "expected": "PASS",
+      "got": "PASS",
+      "mode": "Report",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "D0_clean",
+      "seconds": 0.852349753,
+      "seed": 1,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "",
+      "expected": "PASS",
+      "got": "PASS",
+      "mode": "Report",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "D0_clean",
+      "seconds": 0.805482647,
+      "seed": 2,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "",
+      "expected": "PASS",
+      "got": "PASS",
+      "mode": "Report",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "D0_clean",
+      "seconds": 0.824277246,
+      "seed": 3,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "",
+      "expected": "PASS",
+      "got": "PASS",
+      "mode": "Report",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "D0_clean",
+      "seconds": 0.846621524,
+      "seed": 4,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "",
+      "expected": "PASS",
+      "got": "PASS",
+      "mode": "Report",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "D0_clean",
+      "seconds": 0.878231107,
+      "seed": 5,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: price <- unit_price via identity",
+      "expected": "REPAIR",
+      "got": "REPAIR",
+      "mode": "Report",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [
+        "price"
+      ],
+      "report_equal": true,
+      "scenario": "D1_rename",
+      "seconds": 1.230761046,
+      "seed": 1,
+      "table_equal": true,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: price <- unit_price via identity",
+      "expected": "REPAIR",
+      "got": "REPAIR",
+      "mode": "Report",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [
+        "price"
+      ],
+      "report_equal": true,
+      "scenario": "D1_rename",
+      "seconds": 1.22581066,
+      "seed": 2,
+      "table_equal": true,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: price <- unit_price via identity",
+      "expected": "REPAIR",
+      "got": "REPAIR",
+      "mode": "Report",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [
+        "price"
+      ],
+      "report_equal": true,
+      "scenario": "D1_rename",
+      "seconds": 1.127243846,
+      "seed": 3,
+      "table_equal": true,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: price <- unit_price via identity",
+      "expected": "REPAIR",
+      "got": "REPAIR",
+      "mode": "Report",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [
+        "price"
+      ],
+      "report_equal": true,
+      "scenario": "D1_rename",
+      "seconds": 1.112630043,
+      "seed": 4,
+      "table_equal": true,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: price <- unit_price via identity",
+      "expected": "REPAIR",
+      "got": "REPAIR",
+      "mode": "Report",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [
+        "price"
+      ],
+      "report_equal": true,
+      "scenario": "D1_rename",
+      "seconds": 1.127477039,
+      "seed": 5,
+      "table_equal": true,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: price <- price via scale 10^2",
+      "expected": "REPAIR",
+      "got": "REPAIR",
+      "mode": "Report",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [
+        "price"
+      ],
+      "report_equal": true,
+      "scenario": "D2_unit_satang",
+      "seconds": 1.169838143,
+      "seed": 1,
+      "table_equal": true,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: price <- price via scale 10^2",
+      "expected": "REPAIR",
+      "got": "REPAIR",
+      "mode": "Report",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [
+        "price"
+      ],
+      "report_equal": true,
+      "scenario": "D2_unit_satang",
+      "seconds": 1.294971709,
+      "seed": 2,
+      "table_equal": true,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: price <- price via scale 10^2",
+      "expected": "REPAIR",
+      "got": "REPAIR",
+      "mode": "Report",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [
+        "price"
+      ],
+      "report_equal": true,
+      "scenario": "D2_unit_satang",
+      "seconds": 1.220757303,
+      "seed": 3,
+      "table_equal": true,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: price <- price via scale 10^2",
+      "expected": "REPAIR",
+      "got": "REPAIR",
+      "mode": "Report",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [
+        "price"
+      ],
+      "report_equal": true,
+      "scenario": "D2_unit_satang",
+      "seconds": 1.182302105,
+      "seed": 4,
+      "table_equal": true,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: price <- price via scale 10^2",
+      "expected": "REPAIR",
+      "got": "REPAIR",
+      "mode": "Report",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [
+        "price"
+      ],
+      "report_equal": true,
+      "scenario": "D2_unit_satang",
+      "seconds": 1.174822767,
+      "seed": 5,
+      "table_equal": true,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "order_date: order_date <- order_date via year offset +543",
+      "expected": "REPAIR",
+      "got": "REPAIR",
+      "mode": "Report",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [
+        "order_date"
+      ],
+      "report_equal": true,
+      "scenario": "D3_ce_to_be",
+      "seconds": 1.109733009,
+      "seed": 1,
+      "table_equal": true,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "order_date: order_date <- order_date via year offset +543",
+      "expected": "REPAIR",
+      "got": "REPAIR",
+      "mode": "Report",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [
+        "order_date"
+      ],
+      "report_equal": true,
+      "scenario": "D3_ce_to_be",
+      "seconds": 1.022645613,
+      "seed": 2,
+      "table_equal": true,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "order_date: order_date <- order_date via year offset +543",
+      "expected": "REPAIR",
+      "got": "REPAIR",
+      "mode": "Report",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [
+        "order_date"
+      ],
+      "report_equal": true,
+      "scenario": "D3_ce_to_be",
+      "seconds": 1.118938782,
+      "seed": 3,
+      "table_equal": true,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "order_date: order_date <- order_date via year offset +543",
+      "expected": "REPAIR",
+      "got": "REPAIR",
+      "mode": "Report",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [
+        "order_date"
+      ],
+      "report_equal": true,
+      "scenario": "D3_ce_to_be",
+      "seconds": 1.070724604,
+      "seed": 4,
+      "table_equal": true,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "order_date: order_date <- order_date via year offset +543",
+      "expected": "REPAIR",
+      "got": "REPAIR",
+      "mode": "Report",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [
+        "order_date"
+      ],
+      "report_equal": true,
+      "scenario": "D3_ce_to_be",
+      "seconds": 1.043712012,
+      "seed": 5,
+      "table_equal": true,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "status_code: status_code <- status_code via recode {1->paid, 2->shipped, 3->cancelled}",
+      "expected": "REPAIR",
+      "got": "REPAIR",
+      "mode": "Report",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [
+        "status_code"
+      ],
+      "report_equal": true,
+      "scenario": "D4_status_remap",
+      "seconds": 1.120280432,
+      "seed": 1,
+      "table_equal": true,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "status_code: status_code <- status_code via recode {1->paid, 2->shipped, 3->cancelled}",
+      "expected": "REPAIR",
+      "got": "REPAIR",
+      "mode": "Report",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [
+        "status_code"
+      ],
+      "report_equal": true,
+      "scenario": "D4_status_remap",
+      "seconds": 1.060668019,
+      "seed": 2,
+      "table_equal": true,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "status_code: status_code <- status_code via recode {1->paid, 2->shipped, 3->cancelled}",
+      "expected": "REPAIR",
+      "got": "REPAIR",
+      "mode": "Report",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [
+        "status_code"
+      ],
+      "report_equal": true,
+      "scenario": "D4_status_remap",
+      "seconds": 1.034442365,
+      "seed": 3,
+      "table_equal": true,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "status_code: status_code <- status_code via recode {1->paid, 2->shipped, 3->cancelled}",
+      "expected": "REPAIR",
+      "got": "REPAIR",
+      "mode": "Report",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [
+        "status_code"
+      ],
+      "report_equal": true,
+      "scenario": "D4_status_remap",
+      "seconds": 1.060767594,
+      "seed": 4,
+      "table_equal": true,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "status_code: status_code <- status_code via recode {1->paid, 2->shipped, 3->cancelled}",
+      "expected": "REPAIR",
+      "got": "REPAIR",
+      "mode": "Report",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [
+        "status_code"
+      ],
+      "report_equal": true,
+      "scenario": "D4_status_remap",
+      "seconds": 1.111109093,
+      "seed": 5,
+      "table_equal": true,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: price <- price via identity + NULL->-1 | coupon_code: coupon_code <- coupon_code via identity + NULL->N/A | width: width <- width via identity + NULL->-1 | height: height <- height via identity + NULL->-1",
+      "expected": "REPAIR",
+      "got": "REPAIR",
+      "mode": "Report",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [
+        "price",
+        "coupon_code",
+        "width",
+        "height"
+      ],
+      "report_equal": true,
+      "scenario": "D5_null_sentinel",
+      "seconds": 1.075529511,
+      "seed": 1,
+      "table_equal": true,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: price <- price via identity + NULL->-1 | coupon_code: coupon_code <- coupon_code via identity + NULL->N/A | width: width <- width via identity + NULL->-1 | height: height <- height via identity + NULL->-1",
+      "expected": "REPAIR",
+      "got": "REPAIR",
+      "mode": "Report",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [
+        "price",
+        "coupon_code",
+        "width",
+        "height"
+      ],
+      "report_equal": true,
+      "scenario": "D5_null_sentinel",
+      "seconds": 1.129528872,
+      "seed": 2,
+      "table_equal": true,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: price <- price via identity + NULL->-1 | coupon_code: coupon_code <- coupon_code via identity + NULL->N/A | width: width <- width via identity + NULL->-1 | height: height <- height via identity + NULL->-1",
+      "expected": "REPAIR",
+      "got": "REPAIR",
+      "mode": "Report",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [
+        "price",
+        "coupon_code",
+        "width",
+        "height"
+      ],
+      "report_equal": true,
+      "scenario": "D5_null_sentinel",
+      "seconds": 1.069864118,
+      "seed": 3,
+      "table_equal": true,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: price <- price via identity + NULL->-1 | coupon_code: coupon_code <- coupon_code via identity + NULL->N/A | width: width <- width via identity + NULL->-1 | height: height <- height via identity + NULL->-1",
+      "expected": "REPAIR",
+      "got": "REPAIR",
+      "mode": "Report",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [
+        "price",
+        "coupon_code",
+        "width",
+        "height"
+      ],
+      "report_equal": true,
+      "scenario": "D5_null_sentinel",
+      "seconds": 1.093420509,
+      "seed": 4,
+      "table_equal": true,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: price <- price via identity + NULL->-1 | coupon_code: coupon_code <- coupon_code via identity + NULL->N/A | width: width <- width via identity + NULL->-1 | height: height <- height via identity + NULL->-1",
+      "expected": "REPAIR",
+      "got": "REPAIR",
+      "mode": "Report",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [
+        "price",
+        "coupon_code",
+        "width",
+        "height"
+      ],
+      "report_equal": true,
+      "scenario": "D5_null_sentinel",
+      "seconds": 1.041454816,
+      "seed": 5,
+      "table_equal": true,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "width: width <- height via identity | height: height <- width via identity",
+      "expected": "REPAIR",
+      "got": "REPAIR",
+      "mode": "Report",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [
+        "width",
+        "height"
+      ],
+      "report_equal": true,
+      "scenario": "D6_swap_wh",
+      "seconds": 1.040419917,
+      "seed": 1,
+      "table_equal": true,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "width: width <- height via identity | height: height <- width via identity",
+      "expected": "REPAIR",
+      "got": "REPAIR",
+      "mode": "Report",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [
+        "width",
+        "height"
+      ],
+      "report_equal": true,
+      "scenario": "D6_swap_wh",
+      "seconds": 1.12826648,
+      "seed": 2,
+      "table_equal": true,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "width: width <- height via identity | height: height <- width via identity",
+      "expected": "REPAIR",
+      "got": "REPAIR",
+      "mode": "Report",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [
+        "width",
+        "height"
+      ],
+      "report_equal": true,
+      "scenario": "D6_swap_wh",
+      "seconds": 1.037195576,
+      "seed": 3,
+      "table_equal": true,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "width: width <- height via identity | height: height <- width via identity",
+      "expected": "REPAIR",
+      "got": "REPAIR",
+      "mode": "Report",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [
+        "width",
+        "height"
+      ],
+      "report_equal": true,
+      "scenario": "D6_swap_wh",
+      "seconds": 1.096758357,
+      "seed": 4,
+      "table_equal": true,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "width: width <- height via identity | height: height <- width via identity",
+      "expected": "REPAIR",
+      "got": "REPAIR",
+      "mode": "Report",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [
+        "width",
+        "height"
+      ],
+      "report_equal": true,
+      "scenario": "D6_swap_wh",
+      "seconds": 1.061388022,
+      "seed": 5,
+      "table_equal": true,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "coupon_code: column 'coupon_code' is absent from the new delivery and no other column explains it (dropped)",
+      "expected": "PASS",
+      "got": "PASS",
+      "mode": "Report",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "D7_drop_coupon",
+      "seconds": 0.765187449,
+      "seed": 1,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "coupon_code: column 'coupon_code' is absent from the new delivery and no other column explains it (dropped)",
+      "expected": "PASS",
+      "got": "PASS",
+      "mode": "Report",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "D7_drop_coupon",
+      "seconds": 0.790886092,
+      "seed": 2,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "coupon_code: column 'coupon_code' is absent from the new delivery and no other column explains it (dropped)",
+      "expected": "PASS",
+      "got": "PASS",
+      "mode": "Report",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "D7_drop_coupon",
+      "seconds": 0.766132735,
+      "seed": 3,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "coupon_code: column 'coupon_code' is absent from the new delivery and no other column explains it (dropped)",
+      "expected": "PASS",
+      "got": "PASS",
+      "mode": "Report",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "D7_drop_coupon",
+      "seconds": 0.761176523,
+      "seed": 4,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "coupon_code: column 'coupon_code' is absent from the new delivery and no other column explains it (dropped)",
+      "expected": "PASS",
+      "got": "PASS",
+      "mode": "Report",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "D7_drop_coupon",
+      "seconds": 0.776958527,
+      "seed": 5,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: price <- unit_price_satang via scale 10^2",
+      "expected": "REPAIR",
+      "got": "REPAIR",
+      "mode": "Report",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [
+        "price"
+      ],
+      "report_equal": true,
+      "scenario": "D8_rename_unit",
+      "seconds": 1.0947423,
+      "seed": 1,
+      "table_equal": true,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: price <- unit_price_satang via scale 10^2",
+      "expected": "REPAIR",
+      "got": "REPAIR",
+      "mode": "Report",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [
+        "price"
+      ],
+      "report_equal": true,
+      "scenario": "D8_rename_unit",
+      "seconds": 1.062674763,
+      "seed": 2,
+      "table_equal": true,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: price <- unit_price_satang via scale 10^2",
+      "expected": "REPAIR",
+      "got": "REPAIR",
+      "mode": "Report",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [
+        "price"
+      ],
+      "report_equal": true,
+      "scenario": "D8_rename_unit",
+      "seconds": 1.103078678,
+      "seed": 3,
+      "table_equal": true,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: price <- unit_price_satang via scale 10^2",
+      "expected": "REPAIR",
+      "got": "REPAIR",
+      "mode": "Report",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [
+        "price"
+      ],
+      "report_equal": true,
+      "scenario": "D8_rename_unit",
+      "seconds": 1.101259593,
+      "seed": 4,
+      "table_equal": true,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: price <- unit_price_satang via scale 10^2",
+      "expected": "REPAIR",
+      "got": "REPAIR",
+      "mode": "Report",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [
+        "price"
+      ],
+      "report_equal": true,
+      "scenario": "D8_rename_unit",
+      "seconds": 1.043204199,
+      "seed": 5,
+      "table_equal": true,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: explained by affine x*93/100 + 0 on 100.00% of 12000 witnesses, but it is not a known unit/offset in the repair vocabulary (a definition change is never auto-repaired)",
+      "expected": "QUARANTINE",
+      "got": "QUARANTINE",
+      "mode": "Report",
+      "ok": true,
+      "quarantined_columns": [
+        "price"
+      ],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "D9_gross_to_net",
+      "seconds": 0.801323175,
+      "seed": 1,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: explained by affine x*93/100 + 0 on 100.00% of 12000 witnesses, but it is not a known unit/offset in the repair vocabulary (a definition change is never auto-repaired)",
+      "expected": "QUARANTINE",
+      "got": "QUARANTINE",
+      "mode": "Report",
+      "ok": true,
+      "quarantined_columns": [
+        "price"
+      ],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "D9_gross_to_net",
+      "seconds": 0.805314868,
+      "seed": 2,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: explained by affine x*93/100 + 0 on 100.00% of 12000 witnesses, but it is not a known unit/offset in the repair vocabulary (a definition change is never auto-repaired)",
+      "expected": "QUARANTINE",
+      "got": "QUARANTINE",
+      "mode": "Report",
+      "ok": true,
+      "quarantined_columns": [
+        "price"
+      ],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "D9_gross_to_net",
+      "seconds": 0.815811392,
+      "seed": 3,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: explained by affine x*93/100 + 0 on 100.00% of 12000 witnesses, but it is not a known unit/offset in the repair vocabulary (a definition change is never auto-repaired)",
+      "expected": "QUARANTINE",
+      "got": "QUARANTINE",
+      "mode": "Report",
+      "ok": true,
+      "quarantined_columns": [
+        "price"
+      ],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "D9_gross_to_net",
+      "seconds": 0.82239777,
+      "seed": 4,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: explained by affine x*93/100 + 0 on 100.00% of 12000 witnesses, but it is not a known unit/offset in the repair vocabulary (a definition change is never auto-repaired)",
+      "expected": "QUARANTINE",
+      "got": "QUARANTINE",
+      "mode": "Report",
+      "ok": true,
+      "quarantined_columns": [
+        "price"
+      ],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "D9_gross_to_net",
+      "seconds": 0.817959797,
+      "seed": 5,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "",
+      "expected": "PASS",
+      "got": "PASS",
+      "mode": "Report",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "H1_price_up8",
+      "seconds": 0.80790923,
+      "seed": 1,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "",
+      "expected": "PASS",
+      "got": "PASS",
+      "mode": "Report",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "H1_price_up8",
+      "seconds": 0.813789482,
+      "seed": 2,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "",
+      "expected": "PASS",
+      "got": "PASS",
+      "mode": "Report",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "H1_price_up8",
+      "seconds": 0.831572889,
+      "seed": 3,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "",
+      "expected": "PASS",
+      "got": "PASS",
+      "mode": "Report",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "H1_price_up8",
+      "seconds": 0.877385983,
+      "seed": 4,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "",
+      "expected": "PASS",
+      "got": "PASS",
+      "mode": "Report",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "H1_price_up8",
+      "seconds": 0.830534281,
+      "seed": 5,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "",
+      "expected": "PASS",
+      "got": "PASS",
+      "mode": "Report",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "H2_volume_up30",
+      "seconds": 0.888661402,
+      "seed": 1,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "",
+      "expected": "PASS",
+      "got": "PASS",
+      "mode": "Report",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "H2_volume_up30",
+      "seconds": 0.88381436,
+      "seed": 2,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "",
+      "expected": "PASS",
+      "got": "PASS",
+      "mode": "Report",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "H2_volume_up30",
+      "seconds": 0.880493965,
+      "seed": 3,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "",
+      "expected": "PASS",
+      "got": "PASS",
+      "mode": "Report",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "H2_volume_up30",
+      "seconds": 0.908331053,
+      "seed": 4,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "",
+      "expected": "PASS",
+      "got": "PASS",
+      "mode": "Report",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "H2_volume_up30",
+      "seconds": 0.885364435,
+      "seed": 5,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: explained by affine x*27/25 + 0 on 100.00% of 12000 witnesses, but it is not a known unit/offset in the repair vocabulary (a definition change is never auto-repaired)",
+      "expected": "QUARANTINE",
+      "got": "QUARANTINE",
+      "mode": "Report",
+      "ok": true,
+      "quarantined_columns": [
+        "price"
+      ],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "H1u_price_up8_all",
+      "seconds": 0.836106072,
+      "seed": 1,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: explained by affine x*27/25 + 0 on 100.00% of 12000 witnesses, but it is not a known unit/offset in the repair vocabulary (a definition change is never auto-repaired)",
+      "expected": "QUARANTINE",
+      "got": "QUARANTINE",
+      "mode": "Report",
+      "ok": true,
+      "quarantined_columns": [
+        "price"
+      ],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "H1u_price_up8_all",
+      "seconds": 0.815137861,
+      "seed": 2,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: explained by affine x*27/25 + 0 on 100.00% of 12000 witnesses, but it is not a known unit/offset in the repair vocabulary (a definition change is never auto-repaired)",
+      "expected": "QUARANTINE",
+      "got": "QUARANTINE",
+      "mode": "Report",
+      "ok": true,
+      "quarantined_columns": [
+        "price"
+      ],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "H1u_price_up8_all",
+      "seconds": 0.787318697,
+      "seed": 3,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: explained by affine x*27/25 + 0 on 100.00% of 12000 witnesses, but it is not a known unit/offset in the repair vocabulary (a definition change is never auto-repaired)",
+      "expected": "QUARANTINE",
+      "got": "QUARANTINE",
+      "mode": "Report",
+      "ok": true,
+      "quarantined_columns": [
+        "price"
+      ],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "H1u_price_up8_all",
+      "seconds": 0.785310953,
+      "seed": 4,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: explained by affine x*27/25 + 0 on 100.00% of 12000 witnesses, but it is not a known unit/offset in the repair vocabulary (a definition change is never auto-repaired)",
+      "expected": "QUARANTINE",
+      "got": "QUARANTINE",
+      "mode": "Report",
+      "ok": true,
+      "quarantined_columns": [
+        "price"
+      ],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "H1u_price_up8_all",
+      "seconds": 0.802435644,
+      "seed": 5,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: no member of the transform algebra explains the witnesses (best partial: price <- status_code via affine x*9/2000 + 0 with 8481/12000 conflicts)",
+      "expected": "QUARANTINE",
+      "got": "QUARANTINE",
+      "mode": "Report",
+      "ok": true,
+      "quarantined_columns": [
+        "price"
+      ],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "O1_price_pow1_1",
+      "seconds": 0.786383088,
+      "seed": 1,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: no member of the transform algebra explains the witnesses (best partial: price <- status_code via affine x*23/5000 + 0 with 8456/12000 conflicts)",
+      "expected": "QUARANTINE",
+      "got": "QUARANTINE",
+      "mode": "Report",
+      "ok": true,
+      "quarantined_columns": [
+        "price"
+      ],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "O1_price_pow1_1",
+      "seconds": 0.796279475,
+      "seed": 2,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: no member of the transform algebra explains the witnesses (best partial: price <- status_code via affine x*47/10000 + 0 with 8573/12000 conflicts)",
+      "expected": "QUARANTINE",
+      "got": "QUARANTINE",
+      "mode": "Report",
+      "ok": true,
+      "quarantined_columns": [
+        "price"
+      ],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "O1_price_pow1_1",
+      "seconds": 0.817841512,
+      "seed": 3,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: no member of the transform algebra explains the witnesses (best partial: price <- status_code via affine x*23/5000 + 0 with 8594/12000 conflicts)",
+      "expected": "QUARANTINE",
+      "got": "QUARANTINE",
+      "mode": "Report",
+      "ok": true,
+      "quarantined_columns": [
+        "price"
+      ],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "O1_price_pow1_1",
+      "seconds": 0.80997166,
+      "seed": 4,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: no member of the transform algebra explains the witnesses (best partial: price <- status_code via affine x*47/10000 + 0 with 8460/12000 conflicts)",
+      "expected": "QUARANTINE",
+      "got": "QUARANTINE",
+      "mode": "Report",
+      "ok": true,
+      "quarantined_columns": [
+        "price"
+      ],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "O1_price_pow1_1",
+      "seconds": 0.879675196,
+      "seed": 5,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: no member of the transform algebra explains the witnesses (best partial: price <- price via identity with 1188/12000 conflicts)",
+      "expected": "QUARANTINE",
+      "got": "QUARANTINE",
+      "mode": "Report",
+      "ok": true,
+      "quarantined_columns": [
+        "price"
+      ],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "O2_group_scale",
+      "seconds": 0.815904569,
+      "seed": 1,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: no member of the transform algebra explains the witnesses (best partial: price <- price via identity with 1146/12000 conflicts)",
+      "expected": "QUARANTINE",
+      "got": "QUARANTINE",
+      "mode": "Report",
+      "ok": true,
+      "quarantined_columns": [
+        "price"
+      ],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "O2_group_scale",
+      "seconds": 0.81396891,
+      "seed": 2,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: no member of the transform algebra explains the witnesses (best partial: price <- price via identity with 1200/12000 conflicts)",
+      "expected": "QUARANTINE",
+      "got": "QUARANTINE",
+      "mode": "Report",
+      "ok": true,
+      "quarantined_columns": [
+        "price"
+      ],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "O2_group_scale",
+      "seconds": 0.823545816,
+      "seed": 3,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: no member of the transform algebra explains the witnesses (best partial: price <- price via identity with 1218/12000 conflicts)",
+      "expected": "QUARANTINE",
+      "got": "QUARANTINE",
+      "mode": "Report",
+      "ok": true,
+      "quarantined_columns": [
+        "price"
+      ],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "O2_group_scale",
+      "seconds": 0.809601286,
+      "seed": 4,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: no member of the transform algebra explains the witnesses (best partial: price <- price via identity with 1176/12000 conflicts)",
+      "expected": "QUARANTINE",
+      "got": "QUARANTINE",
+      "mode": "Report",
+      "ok": true,
+      "quarantined_columns": [
+        "price"
+      ],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "O2_group_scale",
+      "seconds": 0.805305683,
+      "seed": 5,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: no member of the transform algebra explains the witnesses (best partial: price <- price via identity with 7844/12000 conflicts)",
+      "expected": "QUARANTINE",
+      "got": "QUARANTINE",
+      "mode": "Report",
+      "ok": true,
+      "quarantined_columns": [
+        "price"
+      ],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "O3_row_tax",
+      "seconds": 0.895672983,
+      "seed": 1,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: no member of the transform algebra explains the witnesses (best partial: price <- price via affine x*21/20 + 0 with 7838/12000 conflicts)",
+      "expected": "QUARANTINE",
+      "got": "QUARANTINE",
+      "mode": "Report",
+      "ok": true,
+      "quarantined_columns": [
+        "price"
+      ],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "O3_row_tax",
+      "seconds": 0.873484047,
+      "seed": 2,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: no member of the transform algebra explains the witnesses (best partial: price <- price via affine x*21/20 + 0 with 7819/12000 conflicts)",
+      "expected": "QUARANTINE",
+      "got": "QUARANTINE",
+      "mode": "Report",
+      "ok": true,
+      "quarantined_columns": [
+        "price"
+      ],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "O3_row_tax",
+      "seconds": 0.804999226,
+      "seed": 3,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: no member of the transform algebra explains the witnesses (best partial: price <- price via identity with 7831/12000 conflicts)",
+      "expected": "QUARANTINE",
+      "got": "QUARANTINE",
+      "mode": "Report",
+      "ok": true,
+      "quarantined_columns": [
+        "price"
+      ],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "O3_row_tax",
+      "seconds": 0.810455468,
+      "seed": 4,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: no member of the transform algebra explains the witnesses (best partial: price <- price via identity with 7835/12000 conflicts)",
+      "expected": "QUARANTINE",
+      "got": "QUARANTINE",
+      "mode": "Report",
+      "ok": true,
+      "quarantined_columns": [
+        "price"
+      ],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "O3_row_tax",
+      "seconds": 0.868527096,
+      "seed": 5,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: mixed regime: median of 'price' in non-witness rows is 98.9944x the median in re-delivered rows (witness 302.3, non-witness 29926)",
+      "expected": "QUARANTINE",
+      "got": "QUARANTINE",
+      "mode": "Report",
+      "ok": true,
+      "quarantined_columns": [
+        "price"
+      ],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "O4_mixed_regime",
+      "seconds": 0.876323378,
+      "seed": 1,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: mixed regime: median of 'price' in non-witness rows is 99.8401x the median in re-delivered rows (witness 297.005, non-witness 29653)",
+      "expected": "QUARANTINE",
+      "got": "QUARANTINE",
+      "mode": "Report",
+      "ok": true,
+      "quarantined_columns": [
+        "price"
+      ],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "O4_mixed_regime",
+      "seconds": 0.931872933,
+      "seed": 2,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: mixed regime: median of 'price' in non-witness rows is 100.9772x the median in re-delivered rows (witness 294.73, non-witness 29761)",
+      "expected": "QUARANTINE",
+      "got": "QUARANTINE",
+      "mode": "Report",
+      "ok": true,
+      "quarantined_columns": [
+        "price"
+      ],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "O4_mixed_regime",
+      "seconds": 0.940133399,
+      "seed": 3,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: mixed regime: median of 'price' in non-witness rows is 98.7704x the median in re-delivered rows (witness 299.7, non-witness 29601.5)",
+      "expected": "QUARANTINE",
+      "got": "QUARANTINE",
+      "mode": "Report",
+      "ok": true,
+      "quarantined_columns": [
+        "price"
+      ],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "O4_mixed_regime",
+      "seconds": 0.914336192,
+      "seed": 4,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: mixed regime: median of 'price' in non-witness rows is 103.7038x the median in re-delivered rows (witness 289.83500000000004, non-witness 30057)",
+      "expected": "QUARANTINE",
+      "got": "QUARANTINE",
+      "mode": "Report",
+      "ok": true,
+      "quarantined_columns": [
+        "price"
+      ],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "O4_mixed_regime",
+      "seconds": 0.957919671,
+      "seed": 5,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: no member of the transform algebra explains the witnesses (best partial: price <- price via identity with 108/12000 conflicts) | qty: no member of the transform algebra explains the witnesses (best partial: qty <- qty via identity with 108/12000 conflicts)",
+      "expected": "QUARANTINE",
+      "got": "QUARANTINE",
+      "mode": "Report",
+      "ok": true,
+      "quarantined_columns": [
+        "price",
+        "qty"
+      ],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "RV0_revisions",
+      "seconds": 0.856520692,
+      "seed": 1,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: no member of the transform algebra explains the witnesses (best partial: price <- price via identity with 97/12000 conflicts) | qty: no member of the transform algebra explains the witnesses (best partial: qty <- qty via identity with 101/12000 conflicts)",
+      "expected": "QUARANTINE",
+      "got": "QUARANTINE",
+      "mode": "Report",
+      "ok": true,
+      "quarantined_columns": [
+        "price",
+        "qty"
+      ],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "RV0_revisions",
+      "seconds": 0.764561762,
+      "seed": 2,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: no member of the transform algebra explains the witnesses (best partial: price <- price via identity with 128/12000 conflicts) | qty: no member of the transform algebra explains the witnesses (best partial: qty <- qty via identity with 133/12000 conflicts)",
+      "expected": "QUARANTINE",
+      "got": "QUARANTINE",
+      "mode": "Report",
+      "ok": true,
+      "quarantined_columns": [
+        "price",
+        "qty"
+      ],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "RV0_revisions",
+      "seconds": 0.871109921,
+      "seed": 3,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: no member of the transform algebra explains the witnesses (best partial: price <- price via identity with 130/12000 conflicts) | qty: no member of the transform algebra explains the witnesses (best partial: qty <- qty via identity with 130/12000 conflicts)",
+      "expected": "QUARANTINE",
+      "got": "QUARANTINE",
+      "mode": "Report",
+      "ok": true,
+      "quarantined_columns": [
+        "price",
+        "qty"
+      ],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "RV0_revisions",
+      "seconds": 0.874559245,
+      "seed": 4,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: no member of the transform algebra explains the witnesses (best partial: price <- price via identity with 112/12000 conflicts) | qty: no member of the transform algebra explains the witnesses (best partial: qty <- qty via identity with 114/12000 conflicts)",
+      "expected": "QUARANTINE",
+      "got": "QUARANTINE",
+      "mode": "Report",
+      "ok": true,
+      "quarantined_columns": [
+        "price",
+        "qty"
+      ],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "RV0_revisions",
+      "seconds": 0.816642743,
+      "seed": 5,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price | qty",
+      "expected": "PASS",
+      "got": "PASS",
+      "mode": "Report",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "RV1_revisions_hist",
+      "seconds": 2.01798341,
+      "seed": 1,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price | qty",
+      "expected": "PASS",
+      "got": "PASS",
+      "mode": "Report",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "RV1_revisions_hist",
+      "seconds": 2.129413697,
+      "seed": 2,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price | qty",
+      "expected": "PASS",
+      "got": "PASS",
+      "mode": "Report",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "RV1_revisions_hist",
+      "seconds": 2.110714678,
+      "seed": 3,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price | qty",
+      "expected": "PASS",
+      "got": "PASS",
+      "mode": "Report",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "RV1_revisions_hist",
+      "seconds": 2.004833423,
+      "seed": 4,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price | qty",
+      "expected": "PASS",
+      "got": "PASS",
+      "mode": "Report",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "RV1_revisions_hist",
+      "seconds": 2.031362765,
+      "seed": 5,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: price <- price via scale 10^2 | qty",
+      "expected": "REPAIR",
+      "got": "REPAIR",
+      "mode": "Report",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [
+        "price"
+      ],
+      "report_equal": true,
+      "scenario": "RV2_unit_revisions",
+      "seconds": 2.248329403,
+      "seed": 1,
+      "table_equal": true,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: price <- price via scale 10^2 | qty",
+      "expected": "REPAIR",
+      "got": "REPAIR",
+      "mode": "Report",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [
+        "price"
+      ],
+      "report_equal": true,
+      "scenario": "RV2_unit_revisions",
+      "seconds": 2.063286124,
+      "seed": 2,
+      "table_equal": true,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: price <- price via scale 10^2 | qty",
+      "expected": "REPAIR",
+      "got": "REPAIR",
+      "mode": "Report",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [
+        "price"
+      ],
+      "report_equal": true,
+      "scenario": "RV2_unit_revisions",
+      "seconds": 2.243269442,
+      "seed": 3,
+      "table_equal": true,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: price <- price via scale 10^2 | qty",
+      "expected": "REPAIR",
+      "got": "REPAIR",
+      "mode": "Report",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [
+        "price"
+      ],
+      "report_equal": true,
+      "scenario": "RV2_unit_revisions",
+      "seconds": 2.364694107,
+      "seed": 4,
+      "table_equal": true,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: price <- price via scale 10^2 | qty",
+      "expected": "REPAIR",
+      "got": "REPAIR",
+      "mode": "Report",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [
+        "price"
+      ],
+      "report_equal": true,
+      "scenario": "RV2_unit_revisions",
+      "seconds": 2.452886947,
+      "seed": 5,
+      "table_equal": true,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "",
+      "expected": "PASS",
+      "got": "PASS",
+      "mode": "All",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "D0_clean",
+      "seconds": 0.919303561,
+      "seed": 1,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "",
+      "expected": "PASS",
+      "got": "PASS",
+      "mode": "All",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "D0_clean",
+      "seconds": 0.929256625,
+      "seed": 2,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "",
+      "expected": "PASS",
+      "got": "PASS",
+      "mode": "All",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "D0_clean",
+      "seconds": 0.962807586,
+      "seed": 3,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "",
+      "expected": "PASS",
+      "got": "PASS",
+      "mode": "All",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "D0_clean",
+      "seconds": 0.886184522,
+      "seed": 4,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "",
+      "expected": "PASS",
+      "got": "PASS",
+      "mode": "All",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "D0_clean",
+      "seconds": 0.946558183,
+      "seed": 5,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: price <- unit_price via identity",
+      "expected": "REPAIR",
+      "got": "REPAIR",
+      "mode": "All",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [
+        "price"
+      ],
+      "report_equal": true,
+      "scenario": "D1_rename",
+      "seconds": 1.30345404,
+      "seed": 1,
+      "table_equal": true,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: price <- unit_price via identity",
+      "expected": "REPAIR",
+      "got": "REPAIR",
+      "mode": "All",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [
+        "price"
+      ],
+      "report_equal": true,
+      "scenario": "D1_rename",
+      "seconds": 1.349111809,
+      "seed": 2,
+      "table_equal": true,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: price <- unit_price via identity",
+      "expected": "REPAIR",
+      "got": "REPAIR",
+      "mode": "All",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [
+        "price"
+      ],
+      "report_equal": true,
+      "scenario": "D1_rename",
+      "seconds": 1.134837605,
+      "seed": 3,
+      "table_equal": true,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: price <- unit_price via identity",
+      "expected": "REPAIR",
+      "got": "REPAIR",
+      "mode": "All",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [
+        "price"
+      ],
+      "report_equal": true,
+      "scenario": "D1_rename",
+      "seconds": 1.213225659,
+      "seed": 4,
+      "table_equal": true,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: price <- unit_price via identity",
+      "expected": "REPAIR",
+      "got": "REPAIR",
+      "mode": "All",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [
+        "price"
+      ],
+      "report_equal": true,
+      "scenario": "D1_rename",
+      "seconds": 1.269633594,
+      "seed": 5,
+      "table_equal": true,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: price <- price via scale 10^2",
+      "expected": "REPAIR",
+      "got": "REPAIR",
+      "mode": "All",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [
+        "price"
+      ],
+      "report_equal": true,
+      "scenario": "D2_unit_satang",
+      "seconds": 1.4439787,
+      "seed": 1,
+      "table_equal": true,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: price <- price via scale 10^2",
+      "expected": "REPAIR",
+      "got": "REPAIR",
+      "mode": "All",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [
+        "price"
+      ],
+      "report_equal": true,
+      "scenario": "D2_unit_satang",
+      "seconds": 1.245495773,
+      "seed": 2,
+      "table_equal": true,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: price <- price via scale 10^2",
+      "expected": "REPAIR",
+      "got": "REPAIR",
+      "mode": "All",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [
+        "price"
+      ],
+      "report_equal": true,
+      "scenario": "D2_unit_satang",
+      "seconds": 1.351361579,
+      "seed": 3,
+      "table_equal": true,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: price <- price via scale 10^2",
+      "expected": "REPAIR",
+      "got": "REPAIR",
+      "mode": "All",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [
+        "price"
+      ],
+      "report_equal": true,
+      "scenario": "D2_unit_satang",
+      "seconds": 1.161326192,
+      "seed": 4,
+      "table_equal": true,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: price <- price via scale 10^2",
+      "expected": "REPAIR",
+      "got": "REPAIR",
+      "mode": "All",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [
+        "price"
+      ],
+      "report_equal": true,
+      "scenario": "D2_unit_satang",
+      "seconds": 1.324333526,
+      "seed": 5,
+      "table_equal": true,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "order_date: order_date <- order_date via year offset +543",
+      "expected": "REPAIR",
+      "got": "REPAIR",
+      "mode": "All",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [
+        "order_date"
+      ],
+      "report_equal": true,
+      "scenario": "D3_ce_to_be",
+      "seconds": 1.283776389,
+      "seed": 1,
+      "table_equal": true,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "order_date: order_date <- order_date via year offset +543",
+      "expected": "REPAIR",
+      "got": "REPAIR",
+      "mode": "All",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [
+        "order_date"
+      ],
+      "report_equal": true,
+      "scenario": "D3_ce_to_be",
+      "seconds": 1.334193842,
+      "seed": 2,
+      "table_equal": true,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "order_date: order_date <- order_date via year offset +543",
+      "expected": "REPAIR",
+      "got": "REPAIR",
+      "mode": "All",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [
+        "order_date"
+      ],
+      "report_equal": true,
+      "scenario": "D3_ce_to_be",
+      "seconds": 1.386131861,
+      "seed": 3,
+      "table_equal": true,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "order_date: order_date <- order_date via year offset +543",
+      "expected": "REPAIR",
+      "got": "REPAIR",
+      "mode": "All",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [
+        "order_date"
+      ],
+      "report_equal": true,
+      "scenario": "D3_ce_to_be",
+      "seconds": 1.163564177,
+      "seed": 4,
+      "table_equal": true,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "order_date: order_date <- order_date via year offset +543",
+      "expected": "REPAIR",
+      "got": "REPAIR",
+      "mode": "All",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [
+        "order_date"
+      ],
+      "report_equal": true,
+      "scenario": "D3_ce_to_be",
+      "seconds": 1.400954963,
+      "seed": 5,
+      "table_equal": true,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "status_code: status_code <- status_code via recode {1->paid, 2->shipped, 3->cancelled}",
+      "expected": "REPAIR",
+      "got": "REPAIR",
+      "mode": "All",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [
+        "status_code"
+      ],
+      "report_equal": true,
+      "scenario": "D4_status_remap",
+      "seconds": 1.309259108,
+      "seed": 1,
+      "table_equal": true,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "status_code: status_code <- status_code via recode {1->paid, 2->shipped, 3->cancelled}",
+      "expected": "REPAIR",
+      "got": "REPAIR",
+      "mode": "All",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [
+        "status_code"
+      ],
+      "report_equal": true,
+      "scenario": "D4_status_remap",
+      "seconds": 1.285698241,
+      "seed": 2,
+      "table_equal": true,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "status_code: status_code <- status_code via recode {1->paid, 2->shipped, 3->cancelled}",
+      "expected": "REPAIR",
+      "got": "REPAIR",
+      "mode": "All",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [
+        "status_code"
+      ],
+      "report_equal": true,
+      "scenario": "D4_status_remap",
+      "seconds": 1.1951893199999999,
+      "seed": 3,
+      "table_equal": true,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "status_code: status_code <- status_code via recode {1->paid, 2->shipped, 3->cancelled}",
+      "expected": "REPAIR",
+      "got": "REPAIR",
+      "mode": "All",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [
+        "status_code"
+      ],
+      "report_equal": true,
+      "scenario": "D4_status_remap",
+      "seconds": 1.249716895,
+      "seed": 4,
+      "table_equal": true,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "status_code: status_code <- status_code via recode {1->paid, 2->shipped, 3->cancelled}",
+      "expected": "REPAIR",
+      "got": "REPAIR",
+      "mode": "All",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [
+        "status_code"
+      ],
+      "report_equal": true,
+      "scenario": "D4_status_remap",
+      "seconds": 1.265801311,
+      "seed": 5,
+      "table_equal": true,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: price <- price via identity + NULL->-1 | coupon_code: coupon_code <- coupon_code via identity + NULL->N/A | width: width <- width via identity + NULL->-1 | height: height <- height via identity + NULL->-1",
+      "expected": "REPAIR",
+      "got": "REPAIR",
+      "mode": "All",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [
+        "price",
+        "coupon_code",
+        "width",
+        "height"
+      ],
+      "report_equal": true,
+      "scenario": "D5_null_sentinel",
+      "seconds": 1.1410850670000001,
+      "seed": 1,
+      "table_equal": true,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: price <- price via identity + NULL->-1 | coupon_code: coupon_code <- coupon_code via identity + NULL->N/A | width: width <- width via identity + NULL->-1 | height: height <- height via identity + NULL->-1",
+      "expected": "REPAIR",
+      "got": "REPAIR",
+      "mode": "All",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [
+        "price",
+        "coupon_code",
+        "width",
+        "height"
+      ],
+      "report_equal": true,
+      "scenario": "D5_null_sentinel",
+      "seconds": 1.188217552,
+      "seed": 2,
+      "table_equal": true,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: price <- price via identity + NULL->-1 | coupon_code: coupon_code <- coupon_code via identity + NULL->N/A | width: width <- width via identity + NULL->-1 | height: height <- height via identity + NULL->-1",
+      "expected": "REPAIR",
+      "got": "REPAIR",
+      "mode": "All",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [
+        "price",
+        "coupon_code",
+        "width",
+        "height"
+      ],
+      "report_equal": true,
+      "scenario": "D5_null_sentinel",
+      "seconds": 1.226241992,
+      "seed": 3,
+      "table_equal": true,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: price <- price via identity + NULL->-1 | coupon_code: coupon_code <- coupon_code via identity + NULL->N/A | width: width <- width via identity + NULL->-1 | height: height <- height via identity + NULL->-1",
+      "expected": "REPAIR",
+      "got": "REPAIR",
+      "mode": "All",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [
+        "price",
+        "coupon_code",
+        "width",
+        "height"
+      ],
+      "report_equal": true,
+      "scenario": "D5_null_sentinel",
+      "seconds": 1.243986845,
+      "seed": 4,
+      "table_equal": true,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: price <- price via identity + NULL->-1 | coupon_code: coupon_code <- coupon_code via identity + NULL->N/A | width: width <- width via identity + NULL->-1 | height: height <- height via identity + NULL->-1",
+      "expected": "REPAIR",
+      "got": "REPAIR",
+      "mode": "All",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [
+        "price",
+        "coupon_code",
+        "width",
+        "height"
+      ],
+      "report_equal": true,
+      "scenario": "D5_null_sentinel",
+      "seconds": 1.226052971,
+      "seed": 5,
+      "table_equal": true,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "width: width <- height via identity | height: height <- width via identity",
+      "expected": "REPAIR",
+      "got": "REPAIR",
+      "mode": "All",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [
+        "width",
+        "height"
+      ],
+      "report_equal": true,
+      "scenario": "D6_swap_wh",
+      "seconds": 1.173423836,
+      "seed": 1,
+      "table_equal": true,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "width: width <- height via identity | height: height <- width via identity",
+      "expected": "REPAIR",
+      "got": "REPAIR",
+      "mode": "All",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [
+        "width",
+        "height"
+      ],
+      "report_equal": true,
+      "scenario": "D6_swap_wh",
+      "seconds": 1.176650633,
+      "seed": 2,
+      "table_equal": true,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "width: width <- height via identity | height: height <- width via identity",
+      "expected": "REPAIR",
+      "got": "REPAIR",
+      "mode": "All",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [
+        "width",
+        "height"
+      ],
+      "report_equal": true,
+      "scenario": "D6_swap_wh",
+      "seconds": 1.15324523,
+      "seed": 3,
+      "table_equal": true,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "width: width <- height via identity | height: height <- width via identity",
+      "expected": "REPAIR",
+      "got": "REPAIR",
+      "mode": "All",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [
+        "width",
+        "height"
+      ],
+      "report_equal": true,
+      "scenario": "D6_swap_wh",
+      "seconds": 1.108400449,
+      "seed": 4,
+      "table_equal": true,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "width: width <- height via identity | height: height <- width via identity",
+      "expected": "REPAIR",
+      "got": "REPAIR",
+      "mode": "All",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [
+        "width",
+        "height"
+      ],
+      "report_equal": true,
+      "scenario": "D6_swap_wh",
+      "seconds": 1.125285608,
+      "seed": 5,
+      "table_equal": true,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "coupon_code: column 'coupon_code' is absent from the new delivery and no other column explains it (dropped)",
+      "expected": "QUARANTINE",
+      "got": "QUARANTINE",
+      "mode": "All",
+      "ok": true,
+      "quarantined_columns": [
+        "coupon_code"
+      ],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "D7_drop_coupon",
+      "seconds": 0.797492884,
+      "seed": 1,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "coupon_code: column 'coupon_code' is absent from the new delivery and no other column explains it (dropped)",
+      "expected": "QUARANTINE",
+      "got": "QUARANTINE",
+      "mode": "All",
+      "ok": true,
+      "quarantined_columns": [
+        "coupon_code"
+      ],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "D7_drop_coupon",
+      "seconds": 0.781551553,
+      "seed": 2,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "coupon_code: column 'coupon_code' is absent from the new delivery and no other column explains it (dropped)",
+      "expected": "QUARANTINE",
+      "got": "QUARANTINE",
+      "mode": "All",
+      "ok": true,
+      "quarantined_columns": [
+        "coupon_code"
+      ],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "D7_drop_coupon",
+      "seconds": 0.779040119,
+      "seed": 3,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "coupon_code: column 'coupon_code' is absent from the new delivery and no other column explains it (dropped)",
+      "expected": "QUARANTINE",
+      "got": "QUARANTINE",
+      "mode": "All",
+      "ok": true,
+      "quarantined_columns": [
+        "coupon_code"
+      ],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "D7_drop_coupon",
+      "seconds": 0.758549292,
+      "seed": 4,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "coupon_code: column 'coupon_code' is absent from the new delivery and no other column explains it (dropped)",
+      "expected": "QUARANTINE",
+      "got": "QUARANTINE",
+      "mode": "All",
+      "ok": true,
+      "quarantined_columns": [
+        "coupon_code"
+      ],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "D7_drop_coupon",
+      "seconds": 0.785749445,
+      "seed": 5,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: price <- unit_price_satang via scale 10^2",
+      "expected": "REPAIR",
+      "got": "REPAIR",
+      "mode": "All",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [
+        "price"
+      ],
+      "report_equal": true,
+      "scenario": "D8_rename_unit",
+      "seconds": 1.172214927,
+      "seed": 1,
+      "table_equal": true,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: price <- unit_price_satang via scale 10^2",
+      "expected": "REPAIR",
+      "got": "REPAIR",
+      "mode": "All",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [
+        "price"
+      ],
+      "report_equal": true,
+      "scenario": "D8_rename_unit",
+      "seconds": 1.201707978,
+      "seed": 2,
+      "table_equal": true,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: price <- unit_price_satang via scale 10^2",
+      "expected": "REPAIR",
+      "got": "REPAIR",
+      "mode": "All",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [
+        "price"
+      ],
+      "report_equal": true,
+      "scenario": "D8_rename_unit",
+      "seconds": 1.195838138,
+      "seed": 3,
+      "table_equal": true,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: price <- unit_price_satang via scale 10^2",
+      "expected": "REPAIR",
+      "got": "REPAIR",
+      "mode": "All",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [
+        "price"
+      ],
+      "report_equal": true,
+      "scenario": "D8_rename_unit",
+      "seconds": 1.174365122,
+      "seed": 4,
+      "table_equal": true,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: price <- unit_price_satang via scale 10^2",
+      "expected": "REPAIR",
+      "got": "REPAIR",
+      "mode": "All",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [
+        "price"
+      ],
+      "report_equal": true,
+      "scenario": "D8_rename_unit",
+      "seconds": 1.15098799,
+      "seed": 5,
+      "table_equal": true,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: explained by affine x*93/100 + 0 on 100.00% of 12000 witnesses, but it is not a known unit/offset in the repair vocabulary (a definition change is never auto-repaired)",
+      "expected": "QUARANTINE",
+      "got": "QUARANTINE",
+      "mode": "All",
+      "ok": true,
+      "quarantined_columns": [
+        "price"
+      ],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "D9_gross_to_net",
+      "seconds": 0.801067192,
+      "seed": 1,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: explained by affine x*93/100 + 0 on 100.00% of 12000 witnesses, but it is not a known unit/offset in the repair vocabulary (a definition change is never auto-repaired)",
+      "expected": "QUARANTINE",
+      "got": "QUARANTINE",
+      "mode": "All",
+      "ok": true,
+      "quarantined_columns": [
+        "price"
+      ],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "D9_gross_to_net",
+      "seconds": 0.871531766,
+      "seed": 2,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: explained by affine x*93/100 + 0 on 100.00% of 12000 witnesses, but it is not a known unit/offset in the repair vocabulary (a definition change is never auto-repaired)",
+      "expected": "QUARANTINE",
+      "got": "QUARANTINE",
+      "mode": "All",
+      "ok": true,
+      "quarantined_columns": [
+        "price"
+      ],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "D9_gross_to_net",
+      "seconds": 0.784207649,
+      "seed": 3,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: explained by affine x*93/100 + 0 on 100.00% of 12000 witnesses, but it is not a known unit/offset in the repair vocabulary (a definition change is never auto-repaired)",
+      "expected": "QUARANTINE",
+      "got": "QUARANTINE",
+      "mode": "All",
+      "ok": true,
+      "quarantined_columns": [
+        "price"
+      ],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "D9_gross_to_net",
+      "seconds": 0.80482253,
+      "seed": 4,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: explained by affine x*93/100 + 0 on 100.00% of 12000 witnesses, but it is not a known unit/offset in the repair vocabulary (a definition change is never auto-repaired)",
+      "expected": "QUARANTINE",
+      "got": "QUARANTINE",
+      "mode": "All",
+      "ok": true,
+      "quarantined_columns": [
+        "price"
+      ],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "D9_gross_to_net",
+      "seconds": 0.887823262,
+      "seed": 5,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "",
+      "expected": "PASS",
+      "got": "PASS",
+      "mode": "All",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "H1_price_up8",
+      "seconds": 0.810145516,
+      "seed": 1,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "",
+      "expected": "PASS",
+      "got": "PASS",
+      "mode": "All",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "H1_price_up8",
+      "seconds": 0.845987306,
+      "seed": 2,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "",
+      "expected": "PASS",
+      "got": "PASS",
+      "mode": "All",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "H1_price_up8",
+      "seconds": 0.819440174,
+      "seed": 3,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "",
+      "expected": "PASS",
+      "got": "PASS",
+      "mode": "All",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "H1_price_up8",
+      "seconds": 0.88786274,
+      "seed": 4,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "",
+      "expected": "PASS",
+      "got": "PASS",
+      "mode": "All",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "H1_price_up8",
+      "seconds": 0.863547904,
+      "seed": 5,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "",
+      "expected": "PASS",
+      "got": "PASS",
+      "mode": "All",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "H2_volume_up30",
+      "seconds": 1.003438152,
+      "seed": 1,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "",
+      "expected": "PASS",
+      "got": "PASS",
+      "mode": "All",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "H2_volume_up30",
+      "seconds": 0.991186091,
+      "seed": 2,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "",
+      "expected": "PASS",
+      "got": "PASS",
+      "mode": "All",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "H2_volume_up30",
+      "seconds": 0.944796658,
+      "seed": 3,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "",
+      "expected": "PASS",
+      "got": "PASS",
+      "mode": "All",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "H2_volume_up30",
+      "seconds": 0.994869595,
+      "seed": 4,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "",
+      "expected": "PASS",
+      "got": "PASS",
+      "mode": "All",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "H2_volume_up30",
+      "seconds": 1.063051272,
+      "seed": 5,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: explained by affine x*27/25 + 0 on 100.00% of 12000 witnesses, but it is not a known unit/offset in the repair vocabulary (a definition change is never auto-repaired)",
+      "expected": "QUARANTINE",
+      "got": "QUARANTINE",
+      "mode": "All",
+      "ok": true,
+      "quarantined_columns": [
+        "price"
+      ],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "H1u_price_up8_all",
+      "seconds": 0.815838948,
+      "seed": 1,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: explained by affine x*27/25 + 0 on 100.00% of 12000 witnesses, but it is not a known unit/offset in the repair vocabulary (a definition change is never auto-repaired)",
+      "expected": "QUARANTINE",
+      "got": "QUARANTINE",
+      "mode": "All",
+      "ok": true,
+      "quarantined_columns": [
+        "price"
+      ],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "H1u_price_up8_all",
+      "seconds": 0.886262849,
+      "seed": 2,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: explained by affine x*27/25 + 0 on 100.00% of 12000 witnesses, but it is not a known unit/offset in the repair vocabulary (a definition change is never auto-repaired)",
+      "expected": "QUARANTINE",
+      "got": "QUARANTINE",
+      "mode": "All",
+      "ok": true,
+      "quarantined_columns": [
+        "price"
+      ],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "H1u_price_up8_all",
+      "seconds": 0.881388988,
+      "seed": 3,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: explained by affine x*27/25 + 0 on 100.00% of 12000 witnesses, but it is not a known unit/offset in the repair vocabulary (a definition change is never auto-repaired)",
+      "expected": "QUARANTINE",
+      "got": "QUARANTINE",
+      "mode": "All",
+      "ok": true,
+      "quarantined_columns": [
+        "price"
+      ],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "H1u_price_up8_all",
+      "seconds": 0.901190591,
+      "seed": 4,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: explained by affine x*27/25 + 0 on 100.00% of 12000 witnesses, but it is not a known unit/offset in the repair vocabulary (a definition change is never auto-repaired)",
+      "expected": "QUARANTINE",
+      "got": "QUARANTINE",
+      "mode": "All",
+      "ok": true,
+      "quarantined_columns": [
+        "price"
+      ],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "H1u_price_up8_all",
+      "seconds": 0.93064955,
+      "seed": 5,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: no member of the transform algebra explains the witnesses (best partial: price <- status_code via affine x*9/2000 + 0 with 8481/12000 conflicts)",
+      "expected": "QUARANTINE",
+      "got": "QUARANTINE",
+      "mode": "All",
+      "ok": true,
+      "quarantined_columns": [
+        "price"
+      ],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "O1_price_pow1_1",
+      "seconds": 0.798844702,
+      "seed": 1,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: no member of the transform algebra explains the witnesses (best partial: price <- status_code via affine x*23/5000 + 0 with 8456/12000 conflicts)",
+      "expected": "QUARANTINE",
+      "got": "QUARANTINE",
+      "mode": "All",
+      "ok": true,
+      "quarantined_columns": [
+        "price"
+      ],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "O1_price_pow1_1",
+      "seconds": 0.930781728,
+      "seed": 2,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: no member of the transform algebra explains the witnesses (best partial: price <- status_code via affine x*47/10000 + 0 with 8573/12000 conflicts)",
+      "expected": "QUARANTINE",
+      "got": "QUARANTINE",
+      "mode": "All",
+      "ok": true,
+      "quarantined_columns": [
+        "price"
+      ],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "O1_price_pow1_1",
+      "seconds": 0.838705436,
+      "seed": 3,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: no member of the transform algebra explains the witnesses (best partial: price <- status_code via affine x*23/5000 + 0 with 8594/12000 conflicts)",
+      "expected": "QUARANTINE",
+      "got": "QUARANTINE",
+      "mode": "All",
+      "ok": true,
+      "quarantined_columns": [
+        "price"
+      ],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "O1_price_pow1_1",
+      "seconds": 0.898146087,
+      "seed": 4,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: no member of the transform algebra explains the witnesses (best partial: price <- status_code via affine x*47/10000 + 0 with 8460/12000 conflicts)",
+      "expected": "QUARANTINE",
+      "got": "QUARANTINE",
+      "mode": "All",
+      "ok": true,
+      "quarantined_columns": [
+        "price"
+      ],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "O1_price_pow1_1",
+      "seconds": 0.890891304,
+      "seed": 5,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: no member of the transform algebra explains the witnesses (best partial: price <- price via identity with 1188/12000 conflicts)",
+      "expected": "QUARANTINE",
+      "got": "QUARANTINE",
+      "mode": "All",
+      "ok": true,
+      "quarantined_columns": [
+        "price"
+      ],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "O2_group_scale",
+      "seconds": 0.841475842,
+      "seed": 1,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: no member of the transform algebra explains the witnesses (best partial: price <- price via identity with 1146/12000 conflicts)",
+      "expected": "QUARANTINE",
+      "got": "QUARANTINE",
+      "mode": "All",
+      "ok": true,
+      "quarantined_columns": [
+        "price"
+      ],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "O2_group_scale",
+      "seconds": 0.951787555,
+      "seed": 2,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: no member of the transform algebra explains the witnesses (best partial: price <- price via identity with 1200/12000 conflicts)",
+      "expected": "QUARANTINE",
+      "got": "QUARANTINE",
+      "mode": "All",
+      "ok": true,
+      "quarantined_columns": [
+        "price"
+      ],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "O2_group_scale",
+      "seconds": 0.897305276,
+      "seed": 3,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: no member of the transform algebra explains the witnesses (best partial: price <- price via identity with 1218/12000 conflicts)",
+      "expected": "QUARANTINE",
+      "got": "QUARANTINE",
+      "mode": "All",
+      "ok": true,
+      "quarantined_columns": [
+        "price"
+      ],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "O2_group_scale",
+      "seconds": 0.940854918,
+      "seed": 4,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: no member of the transform algebra explains the witnesses (best partial: price <- price via identity with 1176/12000 conflicts)",
+      "expected": "QUARANTINE",
+      "got": "QUARANTINE",
+      "mode": "All",
+      "ok": true,
+      "quarantined_columns": [
+        "price"
+      ],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "O2_group_scale",
+      "seconds": 0.840290073,
+      "seed": 5,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: no member of the transform algebra explains the witnesses (best partial: price <- price via identity with 7844/12000 conflicts)",
+      "expected": "QUARANTINE",
+      "got": "QUARANTINE",
+      "mode": "All",
+      "ok": true,
+      "quarantined_columns": [
+        "price"
+      ],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "O3_row_tax",
+      "seconds": 0.881094448,
+      "seed": 1,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: no member of the transform algebra explains the witnesses (best partial: price <- price via affine x*21/20 + 0 with 7838/12000 conflicts)",
+      "expected": "QUARANTINE",
+      "got": "QUARANTINE",
+      "mode": "All",
+      "ok": true,
+      "quarantined_columns": [
+        "price"
+      ],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "O3_row_tax",
+      "seconds": 0.888241146,
+      "seed": 2,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: no member of the transform algebra explains the witnesses (best partial: price <- price via affine x*21/20 + 0 with 7819/12000 conflicts)",
+      "expected": "QUARANTINE",
+      "got": "QUARANTINE",
+      "mode": "All",
+      "ok": true,
+      "quarantined_columns": [
+        "price"
+      ],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "O3_row_tax",
+      "seconds": 0.92272243,
+      "seed": 3,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: no member of the transform algebra explains the witnesses (best partial: price <- price via identity with 7831/12000 conflicts)",
+      "expected": "QUARANTINE",
+      "got": "QUARANTINE",
+      "mode": "All",
+      "ok": true,
+      "quarantined_columns": [
+        "price"
+      ],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "O3_row_tax",
+      "seconds": 0.895362306,
+      "seed": 4,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: no member of the transform algebra explains the witnesses (best partial: price <- price via identity with 7835/12000 conflicts)",
+      "expected": "QUARANTINE",
+      "got": "QUARANTINE",
+      "mode": "All",
+      "ok": true,
+      "quarantined_columns": [
+        "price"
+      ],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "O3_row_tax",
+      "seconds": 0.841072079,
+      "seed": 5,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: mixed regime: median of 'price' in non-witness rows is 98.9944x the median in re-delivered rows (witness 302.3, non-witness 29926)",
+      "expected": "QUARANTINE",
+      "got": "QUARANTINE",
+      "mode": "All",
+      "ok": true,
+      "quarantined_columns": [
+        "price"
+      ],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "O4_mixed_regime",
+      "seconds": 0.890211619,
+      "seed": 1,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: mixed regime: median of 'price' in non-witness rows is 99.8401x the median in re-delivered rows (witness 297.005, non-witness 29653)",
+      "expected": "QUARANTINE",
+      "got": "QUARANTINE",
+      "mode": "All",
+      "ok": true,
+      "quarantined_columns": [
+        "price"
+      ],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "O4_mixed_regime",
+      "seconds": 0.882653178,
+      "seed": 2,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: mixed regime: median of 'price' in non-witness rows is 100.9772x the median in re-delivered rows (witness 294.73, non-witness 29761)",
+      "expected": "QUARANTINE",
+      "got": "QUARANTINE",
+      "mode": "All",
+      "ok": true,
+      "quarantined_columns": [
+        "price"
+      ],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "O4_mixed_regime",
+      "seconds": 0.916039036,
+      "seed": 3,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: mixed regime: median of 'price' in non-witness rows is 98.7704x the median in re-delivered rows (witness 299.7, non-witness 29601.5)",
+      "expected": "QUARANTINE",
+      "got": "QUARANTINE",
+      "mode": "All",
+      "ok": true,
+      "quarantined_columns": [
+        "price"
+      ],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "O4_mixed_regime",
+      "seconds": 0.882112831,
+      "seed": 4,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: mixed regime: median of 'price' in non-witness rows is 103.7038x the median in re-delivered rows (witness 289.83500000000004, non-witness 30057)",
+      "expected": "QUARANTINE",
+      "got": "QUARANTINE",
+      "mode": "All",
+      "ok": true,
+      "quarantined_columns": [
+        "price"
+      ],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "O4_mixed_regime",
+      "seconds": 0.878447653,
+      "seed": 5,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: no member of the transform algebra explains the witnesses (best partial: price <- price via identity with 108/12000 conflicts) | qty: no member of the transform algebra explains the witnesses (best partial: qty <- qty via identity with 108/12000 conflicts)",
+      "expected": "QUARANTINE",
+      "got": "QUARANTINE",
+      "mode": "All",
+      "ok": true,
+      "quarantined_columns": [
+        "price",
+        "qty"
+      ],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "RV0_revisions",
+      "seconds": 0.816084264,
+      "seed": 1,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: no member of the transform algebra explains the witnesses (best partial: price <- price via identity with 97/12000 conflicts) | qty: no member of the transform algebra explains the witnesses (best partial: qty <- qty via identity with 101/12000 conflicts)",
+      "expected": "QUARANTINE",
+      "got": "QUARANTINE",
+      "mode": "All",
+      "ok": true,
+      "quarantined_columns": [
+        "price",
+        "qty"
+      ],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "RV0_revisions",
+      "seconds": 0.871171865,
+      "seed": 2,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: no member of the transform algebra explains the witnesses (best partial: price <- price via identity with 128/12000 conflicts) | qty: no member of the transform algebra explains the witnesses (best partial: qty <- qty via identity with 133/12000 conflicts)",
+      "expected": "QUARANTINE",
+      "got": "QUARANTINE",
+      "mode": "All",
+      "ok": true,
+      "quarantined_columns": [
+        "price",
+        "qty"
+      ],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "RV0_revisions",
+      "seconds": 0.8251687,
+      "seed": 3,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: no member of the transform algebra explains the witnesses (best partial: price <- price via identity with 130/12000 conflicts) | qty: no member of the transform algebra explains the witnesses (best partial: qty <- qty via identity with 130/12000 conflicts)",
+      "expected": "QUARANTINE",
+      "got": "QUARANTINE",
+      "mode": "All",
+      "ok": true,
+      "quarantined_columns": [
+        "price",
+        "qty"
+      ],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "RV0_revisions",
+      "seconds": 0.832192935,
+      "seed": 4,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: no member of the transform algebra explains the witnesses (best partial: price <- price via identity with 112/12000 conflicts) | qty: no member of the transform algebra explains the witnesses (best partial: qty <- qty via identity with 114/12000 conflicts)",
+      "expected": "QUARANTINE",
+      "got": "QUARANTINE",
+      "mode": "All",
+      "ok": true,
+      "quarantined_columns": [
+        "price",
+        "qty"
+      ],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "RV0_revisions",
+      "seconds": 0.80206431,
+      "seed": 5,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price | qty",
+      "expected": "PASS",
+      "got": "PASS",
+      "mode": "All",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "RV1_revisions_hist",
+      "seconds": 1.951898392,
+      "seed": 1,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price | qty",
+      "expected": "PASS",
+      "got": "PASS",
+      "mode": "All",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "RV1_revisions_hist",
+      "seconds": 1.881716691,
+      "seed": 2,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price | qty",
+      "expected": "PASS",
+      "got": "PASS",
+      "mode": "All",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "RV1_revisions_hist",
+      "seconds": 1.956001221,
+      "seed": 3,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price | qty",
+      "expected": "PASS",
+      "got": "PASS",
+      "mode": "All",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "RV1_revisions_hist",
+      "seconds": 1.902240889,
+      "seed": 4,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price | qty",
+      "expected": "PASS",
+      "got": "PASS",
+      "mode": "All",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [],
+      "report_equal": null,
+      "scenario": "RV1_revisions_hist",
+      "seconds": 1.8678276459999998,
+      "seed": 5,
+      "table_equal": null,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: price <- price via scale 10^2 | qty",
+      "expected": "REPAIR",
+      "got": "REPAIR",
+      "mode": "All",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [
+        "price"
+      ],
+      "report_equal": true,
+      "scenario": "RV2_unit_revisions",
+      "seconds": 2.210933882,
+      "seed": 1,
+      "table_equal": true,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: price <- price via scale 10^2 | qty",
+      "expected": "REPAIR",
+      "got": "REPAIR",
+      "mode": "All",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [
+        "price"
+      ],
+      "report_equal": true,
+      "scenario": "RV2_unit_revisions",
+      "seconds": 2.415652482,
+      "seed": 2,
+      "table_equal": true,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: price <- price via scale 10^2 | qty",
+      "expected": "REPAIR",
+      "got": "REPAIR",
+      "mode": "All",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [
+        "price"
+      ],
+      "report_equal": true,
+      "scenario": "RV2_unit_revisions",
+      "seconds": 2.190532091,
+      "seed": 3,
+      "table_equal": true,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: price <- price via scale 10^2 | qty",
+      "expected": "REPAIR",
+      "got": "REPAIR",
+      "mode": "All",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [
+        "price"
+      ],
+      "report_equal": true,
+      "scenario": "RV2_unit_revisions",
+      "seconds": 2.302244682,
+      "seed": 4,
+      "table_equal": true,
+      "wrong_repair": false
+    },
+    {
+      "diagnosis": "price: price <- price via scale 10^2 | qty",
+      "expected": "REPAIR",
+      "got": "REPAIR",
+      "mode": "All",
+      "ok": true,
+      "quarantined_columns": [],
+      "repaired_columns": [
+        "price"
+      ],
+      "report_equal": true,
+      "scenario": "RV2_unit_revisions",
+      "seconds": 2.414458302,
+      "seed": 5,
+      "table_equal": true,
+      "wrong_repair": false
+    }
+  ],
+  "seeds": 5,
+  "wrong_repairs": 0
+}

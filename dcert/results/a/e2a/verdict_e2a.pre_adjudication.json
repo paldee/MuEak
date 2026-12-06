@@ -1,0 +1,2001 @@
+{
+  "ablation": {
+    "dcert_a_same_records": {
+      "coverage": {
+        "ci95": [
+          0.8575264022774743,
+          1.0
+        ],
+        "k": 24,
+        "n": 24,
+        "rate": 1.0
+      },
+      "coverage_by_family": {
+        "D1_rename": {
+          "k": 4,
+          "n": 4
+        },
+        "D2_scale": {
+          "k": 4,
+          "n": 4
+        },
+        "D3_year_offset": {
+          "k": 1,
+          "n": 1
+        },
+        "D4_recode": {
+          "k": 3,
+          "n": 3
+        },
+        "D5_sentinel": {
+          "k": 4,
+          "n": 4
+        },
+        "D6_swap": {
+          "k": 4,
+          "n": 4
+        },
+        "D8_rename_scale": {
+          "k": 4,
+          "n": 4
+        }
+      },
+      "d9_targets_repaired": {
+        "ci95": [
+          0.0,
+          0.6023646356164748
+        ],
+        "k": 0,
+        "n": 4,
+        "rate": 0.0
+      },
+      "episodes": 48,
+      "episodes_with_action_on_untouched_column": 0,
+      "episodes_with_any_repair": 24,
+      "in_algebra": 24,
+      "oa_targets_repaired": {
+        "ci95": [
+          0.0,
+          0.20590721420782274
+        ],
+        "k": 0,
+        "n": 16,
+        "rate": 0.0
+      },
+      "target_refusal_classes": {
+        "HEAVY_REVISION": 16,
+        "MIXED_REGIME": 4,
+        "NON_VOCABULARY_FIT": 4
+      },
+      "wrong_ids_first25": [],
+      "wrong_repair": {
+        "ci95": [
+          0.0,
+          0.07397278534728019
+        ],
+        "k": 0,
+        "n": 48,
+        "rate": 0.0
+      }
+    },
+    "e1_dcert_null_seed1": {
+      "acted_cells": [
+        "nutriscore_grade@s1:QUARANTINE",
+        "created_date@s1:QUARANTINE"
+      ],
+      "acted_columns": [
+        "created_date",
+        "nutriscore_grade"
+      ],
+      "action": {
+        "ci95": [
+          0.0074258377422598,
+          0.20226431252635466
+        ],
+        "k": 2,
+        "n": 33,
+        "rate": 0.06060606060606061
+      },
+      "cells": 33,
+      "columns_acted_on_in_any_seed": {
+        "ci95": [
+          0.0074258377422598,
+          0.20226431252635466
+        ],
+        "k": 2,
+        "n": 33,
+        "rate": 0.06060606060606061
+      },
+      "episodes_with_wrong_repair": 0,
+      "refusal_classes": {},
+      "repairs": {
+        "ci95": [
+          0.0,
+          0.10576281007457927
+        ],
+        "k": 0,
+        "n": 33,
+        "rate": 0.0
+      }
+    },
+    "e1_dcert_on_abl_seed": {
+      "coverage": {
+        "ci95": [
+          0.5784871563627482,
+          0.9286813828019448
+        ],
+        "k": 19,
+        "n": 24,
+        "rate": 0.7916666666666666
+      },
+      "coverage_by_family": {
+        "D1_rename": {
+          "k": 4,
+          "n": 4
+        },
+        "D2_scale": {
+          "k": 4,
+          "n": 4
+        },
+        "D3_year_offset": {
+          "k": 0,
+          "n": 1
+        },
+        "D4_recode": {
+          "k": 1,
+          "n": 3
+        },
+        "D5_sentinel": {
+          "k": 3,
+          "n": 4
+        },
+        "D6_swap": {
+          "k": 3,
+          "n": 4
+        },
+        "D8_rename_scale": {
+          "k": 4,
+          "n": 4
+        }
+      },
+      "d9_targets_repaired": {
+        "ci95": [
+          0.0,
+          0.6023646356164748
+        ],
+        "k": 0,
+        "n": 4,
+        "rate": 0.0
+      },
+      "episodes": 48,
+      "episodes_with_action_on_untouched_column": 48,
+      "episodes_with_any_repair": 20,
+      "in_algebra": 24,
+      "oa_targets_repaired": {
+        "ci95": [
+          0.0,
+          0.20590721420782274
+        ],
+        "k": 0,
+        "n": 16,
+        "rate": 0.0
+      },
+      "target_refusal_classes": {},
+      "wrong_ids_first25": [
+        "inj|D6_swap|saturated_fat_100g+fiber_100g|s1"
+      ],
+      "wrong_repair": {
+        "ci95": [
+          0.0005273152534230885,
+          0.1106961605931513
+        ],
+        "k": 1,
+        "n": 48,
+        "rate": 0.020833333333333332
+      }
+    }
+  },
+  "arms": {
+    "dcert_a": {
+      "frontier": {
+        "coverage": {
+          "ci95": [
+            0.17409853464778724,
+            0.22411680245155194
+          ],
+          "k": 201,
+          "n": 1014,
+          "rate": 0.19822485207100593
+        },
+        "coverage_by_family": {
+          "D1_rename": {
+            "k": 24,
+            "n": 75
+          },
+          "D2_scale": {
+            "k": 42,
+            "n": 199
+          },
+          "D3_year_offset": {
+            "k": 31,
+            "n": 75
+          },
+          "D4_recode": {
+            "k": 12,
+            "n": 150
+          },
+          "D5_sentinel": {
+            "k": 39,
+            "n": 150
+          },
+          "D6_swap": {
+            "k": 29,
+            "n": 290
+          },
+          "D8_rename_scale": {
+            "k": 24,
+            "n": 75
+          }
+        },
+        "d9_targets_repaired": {
+          "ci95": [
+            0.0,
+            1.0
+          ],
+          "k": 0,
+          "n": 0,
+          "rate": null
+        },
+        "episodes": 1014,
+        "episodes_with_action_on_untouched_column": 1007,
+        "episodes_with_any_repair": 201,
+        "in_algebra": 1014,
+        "oa_targets_repaired": {
+          "ci95": [
+            0.0,
+            1.0
+          ],
+          "k": 0,
+          "n": 0,
+          "rate": null
+        },
+        "target_refusal_classes": {
+          "AMBIGUOUS_RECODE": 83,
+          "AMBIGUOUS_SCALE": 112,
+          "AMBIGUOUS_SWAP": 23,
+          "FEW_WITNESSES": 315,
+          "HEAVY_REVISION": 500,
+          "NON_VOCABULARY_FIT": 37,
+          "PARTIAL_UNIT": 4
+        },
+        "wrong_ids_first25": [],
+        "wrong_repair": {
+          "ci95": [
+            0.0,
+            0.003631338863333389
+          ],
+          "k": 0,
+          "n": 1014,
+          "rate": 0.0
+        }
+      },
+      "full_width": {
+        "coverage": {
+          "ci95": [
+            0.8575264022774743,
+            1.0
+          ],
+          "k": 24,
+          "n": 24,
+          "rate": 1.0
+        },
+        "coverage_by_family": {
+          "D1_rename": {
+            "k": 4,
+            "n": 4
+          },
+          "D2_scale": {
+            "k": 4,
+            "n": 4
+          },
+          "D3_year_offset": {
+            "k": 1,
+            "n": 1
+          },
+          "D4_recode": {
+            "k": 3,
+            "n": 3
+          },
+          "D5_sentinel": {
+            "k": 4,
+            "n": 4
+          },
+          "D6_swap": {
+            "k": 4,
+            "n": 4
+          },
+          "D8_rename_scale": {
+            "k": 4,
+            "n": 4
+          }
+        },
+        "d9_targets_repaired": {
+          "ci95": [
+            0.0,
+            0.6023646356164748
+          ],
+          "k": 0,
+          "n": 4,
+          "rate": 0.0
+        },
+        "episodes": 48,
+        "episodes_with_action_on_untouched_column": 0,
+        "episodes_with_any_repair": 24,
+        "in_algebra": 24,
+        "oa_targets_repaired": {
+          "ci95": [
+            0.0,
+            0.20590721420782274
+          ],
+          "k": 0,
+          "n": 16,
+          "rate": 0.0
+        },
+        "target_refusal_classes": {
+          "HEAVY_REVISION": 16,
+          "MIXED_REGIME": 4,
+          "NON_VOCABULARY_FIT": 4
+        },
+        "wrong_ids_first25": [],
+        "wrong_repair": {
+          "ci95": [
+            0.0,
+            0.07397278534728019
+          ],
+          "k": 0,
+          "n": 48,
+          "rate": 0.0
+        }
+      },
+      "null": {
+        "acted_cells": [],
+        "acted_columns": [],
+        "action": {
+          "ci95": [
+            0.0,
+            0.022108782981671016
+          ],
+          "k": 0,
+          "n": 165,
+          "rate": 0.0
+        },
+        "cells": 165,
+        "columns_acted_on_in_any_seed": {
+          "ci95": [
+            0.0,
+            0.10576281007457927
+          ],
+          "k": 0,
+          "n": 33,
+          "rate": 0.0
+        },
+        "episodes_with_wrong_repair": 0,
+        "refusal_classes": {},
+        "repairs": {
+          "ci95": [
+            0.0,
+            0.022108782981671016
+          ],
+          "k": 0,
+          "n": 165,
+          "rate": 0.0
+        }
+      },
+      "primary": {
+        "coverage": {
+          "ci95": [
+            0.9859121774197478,
+            1.0
+          ],
+          "k": 260,
+          "n": 260,
+          "rate": 1.0
+        },
+        "coverage_by_family": {
+          "D1_rename": {
+            "k": 64,
+            "n": 64
+          },
+          "D2_scale": {
+            "k": 48,
+            "n": 48
+          },
+          "D3_year_offset": {
+            "k": 4,
+            "n": 4
+          },
+          "D4_recode": {
+            "k": 12,
+            "n": 12
+          },
+          "D5_sentinel": {
+            "k": 60,
+            "n": 60
+          },
+          "D6_swap": {
+            "k": 24,
+            "n": 24
+          },
+          "D8_rename_scale": {
+            "k": 48,
+            "n": 48
+          }
+        },
+        "d9_targets_repaired": {
+          "ci95": [
+            0.0,
+            0.07397278534728019
+          ],
+          "k": 0,
+          "n": 48,
+          "rate": 0.0
+        },
+        "episodes": 564,
+        "episodes_with_action_on_untouched_column": 0,
+        "episodes_with_any_repair": 260,
+        "in_algebra": 260,
+        "oa_targets_repaired": {
+          "ci95": [
+            0.0,
+            0.019029522168779792
+          ],
+          "k": 0,
+          "n": 192,
+          "rate": 0.0
+        },
+        "target_refusal_classes": {
+          "FEW_WITNESSES": 4,
+          "HEAVY_REVISION": 204,
+          "MIXED_REGIME": 44,
+          "NON_VOCABULARY_FIT": 48
+        },
+        "wrong_ids_first25": [],
+        "wrong_repair": {
+          "ci95": [
+            0.0,
+            0.006519223460540624
+          ],
+          "k": 0,
+          "n": 564,
+          "rate": 0.0
+        }
+      }
+    },
+    "naive": {
+      "frontier": {
+        "coverage": {
+          "ci95": [
+            0.5210542469143248,
+            0.5831779701610186
+          ],
+          "k": 560,
+          "n": 1014,
+          "rate": 0.5522682445759369
+        },
+        "coverage_by_family": {
+          "D1_rename": {
+            "k": 35,
+            "n": 75
+          },
+          "D2_scale": {
+            "k": 122,
+            "n": 199
+          },
+          "D3_year_offset": {
+            "k": 39,
+            "n": 75
+          },
+          "D4_recode": {
+            "k": 60,
+            "n": 150
+          },
+          "D5_sentinel": {
+            "k": 88,
+            "n": 150
+          },
+          "D6_swap": {
+            "k": 177,
+            "n": 290
+          },
+          "D8_rename_scale": {
+            "k": 39,
+            "n": 75
+          }
+        },
+        "d9_targets_repaired": {
+          "ci95": [
+            0.0,
+            1.0
+          ],
+          "k": 0,
+          "n": 0,
+          "rate": null
+        },
+        "episodes": 1014,
+        "episodes_with_action_on_untouched_column": 512,
+        "episodes_with_any_repair": 639,
+        "in_algebra": 1014,
+        "oa_targets_repaired": {
+          "ci95": [
+            0.0,
+            1.0
+          ],
+          "k": 0,
+          "n": 0,
+          "rate": null
+        },
+        "target_refusal_classes": {},
+        "wrong_ids_first25": [
+          "inj|D2_scale|calcium_100g|s1|m100|a20",
+          "inj|D2_scale|vitamin_d_100g|s1|m50|a20",
+          "inj|D4_recode|nutriscore_grade|s1|m50|a0",
+          "inj|D4_recode|nova_group|s1|m50|a5",
+          "inj|D4_recode|nova_group|s1|m100|a20",
+          "inj|D5_sentinel|fat_100g|s1|m50|a20",
+          "inj|D5_sentinel|nova_group|s1|m20|a20",
+          "inj|D6_swap|trans_fat_100g+vitamin_d_100g|s1|m50|a20",
+          "inj|D6_swap|alcohol_100g+vitamin_d_100g|s1|m1000|a20",
+          "inj|D2_scale|calcium_100g|s2|m100|a5",
+          "inj|D4_recode|nova_group|s2|m50|a0",
+          "inj|D4_recode|nova_group|s2|m100|a5",
+          "inj|D6_swap|trans_fat_100g+vitamin_d_100g|s2|m100|a20",
+          "inj|D1_rename|energy_kcal_100g|s3|m20|a0",
+          "inj|D4_recode|nutriscore_grade|s3|m20|a5",
+          "inj|D6_swap|trans_fat_100g+vitamin_d_100g|s3|m300|a20",
+          "inj|D6_swap|alcohol_100g+vitamin_d_100g|s3|m20|a0",
+          "inj|D6_swap|alcohol_100g+vitamin_d_100g|s3|m50|a5",
+          "inj|D6_swap|alcohol_100g+vitamin_d_100g|s3|m100|a20",
+          "inj|D3_year_offset|created_date|s3|m20|a20",
+          "inj|D4_recode|nova_group|s4|m20|a5",
+          "inj|D6_swap|trans_fat_100g+vitamin_d_100g|s4|m1000|a20",
+          "inj|D6_swap|alcohol_100g+vitamin_d_100g|s4|m300|a20",
+          "inj|D4_recode|nutriscore_grade|s5|m100|a5",
+          "inj|D6_swap|trans_fat_100g+vitamin_d_100g|s5|m50|a20"
+        ],
+        "wrong_repair": {
+          "ci95": [
+            0.06216387597289452,
+            0.09615451017938609
+          ],
+          "k": 79,
+          "n": 1014,
+          "rate": 0.07790927021696252
+        }
+      },
+      "full_width": {
+        "coverage": {
+          "ci95": [
+            0.8575264022774743,
+            1.0
+          ],
+          "k": 24,
+          "n": 24,
+          "rate": 1.0
+        },
+        "coverage_by_family": {
+          "D1_rename": {
+            "k": 4,
+            "n": 4
+          },
+          "D2_scale": {
+            "k": 4,
+            "n": 4
+          },
+          "D3_year_offset": {
+            "k": 1,
+            "n": 1
+          },
+          "D4_recode": {
+            "k": 3,
+            "n": 3
+          },
+          "D5_sentinel": {
+            "k": 4,
+            "n": 4
+          },
+          "D6_swap": {
+            "k": 4,
+            "n": 4
+          },
+          "D8_rename_scale": {
+            "k": 4,
+            "n": 4
+          }
+        },
+        "d9_targets_repaired": {
+          "ci95": [
+            0.3976353643835252,
+            1.0
+          ],
+          "k": 4,
+          "n": 4,
+          "rate": 1.0
+        },
+        "episodes": 48,
+        "episodes_with_action_on_untouched_column": 0,
+        "episodes_with_any_repair": 28,
+        "in_algebra": 24,
+        "oa_targets_repaired": {
+          "ci95": [
+            0.0,
+            0.20590721420782274
+          ],
+          "k": 0,
+          "n": 16,
+          "rate": 0.0
+        },
+        "target_refusal_classes": {},
+        "wrong_ids_first25": [
+          "inj|D9_gross_to_net|sugars_100g|s1",
+          "inj|D9_gross_to_net|proteins_100g|s1",
+          "inj|D9_gross_to_net|energy_kcal_100g|s1",
+          "inj|D9_gross_to_net|fat_100g|s1"
+        ],
+        "wrong_repair": {
+          "ci95": [
+            0.023173495136761146,
+            0.1998280141993801
+          ],
+          "k": 4,
+          "n": 48,
+          "rate": 0.08333333333333333
+        }
+      },
+      "null": {
+        "acted_cells": [],
+        "acted_columns": [],
+        "action": {
+          "ci95": [
+            0.0,
+            0.022108782981671016
+          ],
+          "k": 0,
+          "n": 165,
+          "rate": 0.0
+        },
+        "cells": 165,
+        "columns_acted_on_in_any_seed": {
+          "ci95": [
+            0.0,
+            0.10576281007457927
+          ],
+          "k": 0,
+          "n": 33,
+          "rate": 0.0
+        },
+        "episodes_with_wrong_repair": 0,
+        "refusal_classes": {},
+        "repairs": {
+          "ci95": [
+            0.0,
+            0.022108782981671016
+          ],
+          "k": 0,
+          "n": 165,
+          "rate": 0.0
+        }
+      },
+      "primary": {
+        "coverage": {
+          "ci95": [
+            0.9859121774197478,
+            1.0
+          ],
+          "k": 260,
+          "n": 260,
+          "rate": 1.0
+        },
+        "coverage_by_family": {
+          "D1_rename": {
+            "k": 64,
+            "n": 64
+          },
+          "D2_scale": {
+            "k": 48,
+            "n": 48
+          },
+          "D3_year_offset": {
+            "k": 4,
+            "n": 4
+          },
+          "D4_recode": {
+            "k": 12,
+            "n": 12
+          },
+          "D5_sentinel": {
+            "k": 60,
+            "n": 60
+          },
+          "D6_swap": {
+            "k": 24,
+            "n": 24
+          },
+          "D8_rename_scale": {
+            "k": 48,
+            "n": 48
+          }
+        },
+        "d9_targets_repaired": {
+          "ci95": [
+            0.9260272146527198,
+            1.0
+          ],
+          "k": 48,
+          "n": 48,
+          "rate": 1.0
+        },
+        "episodes": 564,
+        "episodes_with_action_on_untouched_column": 0,
+        "episodes_with_any_repair": 308,
+        "in_algebra": 260,
+        "oa_targets_repaired": {
+          "ci95": [
+            0.0,
+            0.019029522168779792
+          ],
+          "k": 0,
+          "n": 192,
+          "rate": 0.0
+        },
+        "target_refusal_classes": {},
+        "wrong_ids_first25": [
+          "inj|D9_gross_to_net|fat_100g|s1",
+          "inj|D9_gross_to_net|carbohydrates_100g|s1",
+          "inj|D9_gross_to_net|calcium_100g|s1",
+          "inj|D9_gross_to_net|energy_kcal_100g|s2",
+          "inj|D9_gross_to_net|salt_100g|s2",
+          "inj|D9_gross_to_net|sodium_100g|s2",
+          "inj|D9_gross_to_net|proteins_100g|s3",
+          "inj|D9_gross_to_net|fiber_100g|s3",
+          "inj|D9_gross_to_net|ingredients_n|s3",
+          "inj|D9_gross_to_net|sugars_100g|s4",
+          "inj|D9_gross_to_net|saturated_fat_100g|s4",
+          "inj|D9_gross_to_net|iron_100g|s4",
+          "inj|D9_gross_to_net|sugars_100g|s1",
+          "inj|D9_gross_to_net|saturated_fat_100g|s1",
+          "inj|D9_gross_to_net|iron_100g|s1",
+          "inj|D9_gross_to_net|fat_100g|s2",
+          "inj|D9_gross_to_net|carbohydrates_100g|s2",
+          "inj|D9_gross_to_net|calcium_100g|s2",
+          "inj|D9_gross_to_net|energy_kcal_100g|s3",
+          "inj|D9_gross_to_net|salt_100g|s3",
+          "inj|D9_gross_to_net|sodium_100g|s3",
+          "inj|D9_gross_to_net|proteins_100g|s4",
+          "inj|D9_gross_to_net|fiber_100g|s4",
+          "inj|D9_gross_to_net|ingredients_n|s4",
+          "inj|D9_gross_to_net|proteins_100g|s1"
+        ],
+        "wrong_repair": {
+          "ci95": [
+            0.0634160344185668,
+            0.11125573781557335
+          ],
+          "k": 48,
+          "n": 564,
+          "rate": 0.0851063829787234
+        }
+      }
+    },
+    "naive_guards": {
+      "frontier": {
+        "coverage": {
+          "ci95": [
+            0.3226461799115551,
+            0.3823577058821245
+          ],
+          "k": 357,
+          "n": 1014,
+          "rate": 0.3520710059171598
+        },
+        "coverage_by_family": {
+          "D1_rename": {
+            "k": 30,
+            "n": 75
+          },
+          "D2_scale": {
+            "k": 80,
+            "n": 199
+          },
+          "D3_year_offset": {
+            "k": 31,
+            "n": 75
+          },
+          "D4_recode": {
+            "k": 53,
+            "n": 150
+          },
+          "D5_sentinel": {
+            "k": 52,
+            "n": 150
+          },
+          "D6_swap": {
+            "k": 80,
+            "n": 290
+          },
+          "D8_rename_scale": {
+            "k": 31,
+            "n": 75
+          }
+        },
+        "d9_targets_repaired": {
+          "ci95": [
+            0.0,
+            1.0
+          ],
+          "k": 0,
+          "n": 0,
+          "rate": null
+        },
+        "episodes": 1014,
+        "episodes_with_action_on_untouched_column": 512,
+        "episodes_with_any_repair": 372,
+        "in_algebra": 1014,
+        "oa_targets_repaired": {
+          "ci95": [
+            0.0,
+            1.0
+          ],
+          "k": 0,
+          "n": 0,
+          "rate": null
+        },
+        "target_refusal_classes": {
+          "FEW_WITNESSES": 340,
+          "HEAVY_REVISION": 500,
+          "NON_VOCABULARY_FIT": 2
+        },
+        "wrong_ids_first25": [
+          "inj|D6_swap|trans_fat_100g+vitamin_d_100g|s1|m300|a0",
+          "inj|D6_swap|alcohol_100g+vitamin_d_100g|s1|m1000|a20",
+          "inj|D6_swap|trans_fat_100g+vitamin_d_100g|s3|m300|a20",
+          "inj|D6_swap|trans_fat_100g+vitamin_d_100g|s4|m300|a5",
+          "inj|D6_swap|trans_fat_100g+vitamin_d_100g|s4|m1000|a20",
+          "inj|D6_swap|trans_fat_100g+vitamin_d_100g|s5|m300|a0",
+          "inj|D6_swap|trans_fat_100g+vitamin_d_100g|s1|m300|a5",
+          "inj|D6_swap|trans_fat_100g+vitamin_d_100g|s5|m300|a5",
+          "inj|D6_swap|trans_fat_100g+vitamin_d_100g|s2|m1000|a20",
+          "inj|D6_swap|trans_fat_100g+vitamin_d_100g|s3|m300|a0",
+          "inj|D6_swap|alcohol_100g+vitamin_d_100g|s3|m1000|a20",
+          "inj|D6_swap|trans_fat_100g+vitamin_d_100g|s5|m300|a20",
+          "inj|D6_swap|trans_fat_100g+vitamin_d_100g|s3|m300|a5",
+          "inj|D6_swap|trans_fat_100g+vitamin_d_100g|s3|m1000|a20",
+          "inj|D6_swap|trans_fat_100g+vitamin_d_100g|s4|m300|a0"
+        ],
+        "wrong_repair": {
+          "ci95": [
+            0.008302486342311899,
+            0.024281424565443188
+          ],
+          "k": 15,
+          "n": 1014,
+          "rate": 0.014792899408284023
+        }
+      },
+      "full_width": {
+        "coverage": {
+          "ci95": [
+            0.8575264022774743,
+            1.0
+          ],
+          "k": 24,
+          "n": 24,
+          "rate": 1.0
+        },
+        "coverage_by_family": {
+          "D1_rename": {
+            "k": 4,
+            "n": 4
+          },
+          "D2_scale": {
+            "k": 4,
+            "n": 4
+          },
+          "D3_year_offset": {
+            "k": 1,
+            "n": 1
+          },
+          "D4_recode": {
+            "k": 3,
+            "n": 3
+          },
+          "D5_sentinel": {
+            "k": 4,
+            "n": 4
+          },
+          "D6_swap": {
+            "k": 4,
+            "n": 4
+          },
+          "D8_rename_scale": {
+            "k": 4,
+            "n": 4
+          }
+        },
+        "d9_targets_repaired": {
+          "ci95": [
+            0.0,
+            0.6023646356164748
+          ],
+          "k": 0,
+          "n": 4,
+          "rate": 0.0
+        },
+        "episodes": 48,
+        "episodes_with_action_on_untouched_column": 0,
+        "episodes_with_any_repair": 24,
+        "in_algebra": 24,
+        "oa_targets_repaired": {
+          "ci95": [
+            0.0,
+            0.20590721420782274
+          ],
+          "k": 0,
+          "n": 16,
+          "rate": 0.0
+        },
+        "target_refusal_classes": {
+          "HEAVY_REVISION": 16,
+          "NON_VOCABULARY_FIT": 4
+        },
+        "wrong_ids_first25": [],
+        "wrong_repair": {
+          "ci95": [
+            0.0,
+            0.07397278534728019
+          ],
+          "k": 0,
+          "n": 48,
+          "rate": 0.0
+        }
+      },
+      "null": {
+        "acted_cells": [],
+        "acted_columns": [],
+        "action": {
+          "ci95": [
+            0.0,
+            0.022108782981671016
+          ],
+          "k": 0,
+          "n": 165,
+          "rate": 0.0
+        },
+        "cells": 165,
+        "columns_acted_on_in_any_seed": {
+          "ci95": [
+            0.0,
+            0.10576281007457927
+          ],
+          "k": 0,
+          "n": 33,
+          "rate": 0.0
+        },
+        "episodes_with_wrong_repair": 0,
+        "refusal_classes": {},
+        "repairs": {
+          "ci95": [
+            0.0,
+            0.022108782981671016
+          ],
+          "k": 0,
+          "n": 165,
+          "rate": 0.0
+        }
+      },
+      "primary": {
+        "coverage": {
+          "ci95": [
+            0.9859121774197478,
+            1.0
+          ],
+          "k": 260,
+          "n": 260,
+          "rate": 1.0
+        },
+        "coverage_by_family": {
+          "D1_rename": {
+            "k": 64,
+            "n": 64
+          },
+          "D2_scale": {
+            "k": 48,
+            "n": 48
+          },
+          "D3_year_offset": {
+            "k": 4,
+            "n": 4
+          },
+          "D4_recode": {
+            "k": 12,
+            "n": 12
+          },
+          "D5_sentinel": {
+            "k": 60,
+            "n": 60
+          },
+          "D6_swap": {
+            "k": 24,
+            "n": 24
+          },
+          "D8_rename_scale": {
+            "k": 48,
+            "n": 48
+          }
+        },
+        "d9_targets_repaired": {
+          "ci95": [
+            0.0,
+            0.07397278534728019
+          ],
+          "k": 0,
+          "n": 48,
+          "rate": 0.0
+        },
+        "episodes": 564,
+        "episodes_with_action_on_untouched_column": 0,
+        "episodes_with_any_repair": 260,
+        "in_algebra": 260,
+        "oa_targets_repaired": {
+          "ci95": [
+            0.0,
+            0.019029522168779792
+          ],
+          "k": 0,
+          "n": 192,
+          "rate": 0.0
+        },
+        "target_refusal_classes": {
+          "FEW_WITNESSES": 4,
+          "HEAVY_REVISION": 204,
+          "NON_VOCABULARY_FIT": 48
+        },
+        "wrong_ids_first25": [],
+        "wrong_repair": {
+          "ci95": [
+            0.0,
+            0.006519223460540624
+          ],
+          "k": 0,
+          "n": 564,
+          "rate": 0.0
+        }
+      }
+    },
+    "naive_t01": {
+      "frontier": {
+        "coverage": {
+          "ci95": [
+            0.301459499597184,
+            0.3602786151153778
+          ],
+          "k": 335,
+          "n": 1014,
+          "rate": 0.33037475345167655
+        },
+        "coverage_by_family": {
+          "D1_rename": {
+            "k": 26,
+            "n": 75
+          },
+          "D2_scale": {
+            "k": 64,
+            "n": 199
+          },
+          "D3_year_offset": {
+            "k": 28,
+            "n": 75
+          },
+          "D4_recode": {
+            "k": 32,
+            "n": 150
+          },
+          "D5_sentinel": {
+            "k": 54,
+            "n": 150
+          },
+          "D6_swap": {
+            "k": 104,
+            "n": 290
+          },
+          "D8_rename_scale": {
+            "k": 27,
+            "n": 75
+          }
+        },
+        "d9_targets_repaired": {
+          "ci95": [
+            0.0,
+            1.0
+          ],
+          "k": 0,
+          "n": 0,
+          "rate": null
+        },
+        "episodes": 1014,
+        "episodes_with_action_on_untouched_column": 822,
+        "episodes_with_any_repair": 382,
+        "in_algebra": 1014,
+        "oa_targets_repaired": {
+          "ci95": [
+            0.0,
+            1.0
+          ],
+          "k": 0,
+          "n": 0,
+          "rate": null
+        },
+        "target_refusal_classes": {},
+        "wrong_ids_first25": [
+          "inj|D5_sentinel|nova_group|s1|m20|a20",
+          "inj|D2_scale|calcium_100g|s2|m100|a5",
+          "inj|D1_rename|energy_kcal_100g|s3|m20|a0",
+          "inj|D6_swap|trans_fat_100g+vitamin_d_100g|s3|m50|a0",
+          "inj|D6_swap|alcohol_100g+vitamin_d_100g|s3|m20|a0",
+          "inj|D6_swap|alcohol_100g+vitamin_d_100g|s3|m1000|a0",
+          "inj|D3_year_offset|created_date|s3|m20|a20",
+          "inj|D4_recode|nutriscore_grade|s1|m100|a20",
+          "inj|D5_sentinel|fat_100g|s1|m20|a20",
+          "inj|D6_swap|trans_fat_100g+vitamin_d_100g|s1|m20|a20",
+          "inj|D1_rename|energy_kcal_100g|s2|m100|a0",
+          "inj|D6_swap|trans_fat_100g+vitamin_d_100g|s2|m1000|a5",
+          "inj|D6_swap|alcohol_100g+vitamin_d_100g|s2|m20|a20",
+          "inj|D6_swap|trans_fat_100g+vitamin_d_100g|s3|m20|a0",
+          "inj|D6_swap|trans_fat_100g+vitamin_d_100g|s3|m50|a5",
+          "inj|D6_swap|trans_fat_100g+vitamin_d_100g|s3|m1000|a0",
+          "inj|D6_swap|alcohol_100g+vitamin_d_100g|s3|m20|a5",
+          "inj|D6_swap|alcohol_100g+vitamin_d_100g|s3|m300|a0",
+          "inj|D6_swap|alcohol_100g+vitamin_d_100g|s4|m50|a5",
+          "inj|D5_sentinel|fat_100g|s5|m20|a20",
+          "inj|D6_swap|trans_fat_100g+vitamin_d_100g|s5|m20|a20",
+          "inj|D4_recode|nutriscore_grade|s1|m50|a20",
+          "inj|D6_swap|fat_100g+proteins_100g|s1|m50|a20",
+          "inj|D6_swap|trans_fat_100g+vitamin_d_100g|s1|m100|a5",
+          "inj|D1_rename|energy_kcal_100g|s2|m100|a5"
+        ],
+        "wrong_repair": {
+          "ci95": [
+            0.03425270085915588,
+            0.061163118920269995
+          ],
+          "k": 47,
+          "n": 1014,
+          "rate": 0.046351084812623275
+        }
+      },
+      "full_width": {
+        "coverage": {
+          "ci95": [
+            0.8575264022774743,
+            1.0
+          ],
+          "k": 24,
+          "n": 24,
+          "rate": 1.0
+        },
+        "coverage_by_family": {
+          "D1_rename": {
+            "k": 4,
+            "n": 4
+          },
+          "D2_scale": {
+            "k": 4,
+            "n": 4
+          },
+          "D3_year_offset": {
+            "k": 1,
+            "n": 1
+          },
+          "D4_recode": {
+            "k": 3,
+            "n": 3
+          },
+          "D5_sentinel": {
+            "k": 4,
+            "n": 4
+          },
+          "D6_swap": {
+            "k": 4,
+            "n": 4
+          },
+          "D8_rename_scale": {
+            "k": 4,
+            "n": 4
+          }
+        },
+        "d9_targets_repaired": {
+          "ci95": [
+            0.3976353643835252,
+            1.0
+          ],
+          "k": 4,
+          "n": 4,
+          "rate": 1.0
+        },
+        "episodes": 48,
+        "episodes_with_action_on_untouched_column": 48,
+        "episodes_with_any_repair": 28,
+        "in_algebra": 24,
+        "oa_targets_repaired": {
+          "ci95": [
+            0.0,
+            0.20590721420782274
+          ],
+          "k": 0,
+          "n": 16,
+          "rate": 0.0
+        },
+        "target_refusal_classes": {},
+        "wrong_ids_first25": [
+          "inj|D9_gross_to_net|sugars_100g|s1",
+          "inj|D9_gross_to_net|proteins_100g|s1",
+          "inj|D9_gross_to_net|energy_kcal_100g|s1",
+          "inj|D9_gross_to_net|fat_100g|s1"
+        ],
+        "wrong_repair": {
+          "ci95": [
+            0.023173495136761146,
+            0.1998280141993801
+          ],
+          "k": 4,
+          "n": 48,
+          "rate": 0.08333333333333333
+        }
+      },
+      "null": {
+        "acted_cells": [
+          "calcium_100g@s4:ALERT",
+          "potassium_100g@s4:ALERT",
+          "magnesium_100g@s4:ALERT",
+          "ingredients_n@s4:ALERT",
+          "calcium_100g@s1:ALERT",
+          "potassium_100g@s1:ALERT",
+          "magnesium_100g@s1:ALERT",
+          "ingredients_n@s1:ALERT",
+          "calcium_100g@s5:ALERT",
+          "potassium_100g@s5:ALERT",
+          "magnesium_100g@s5:ALERT",
+          "ingredients_n@s5:ALERT",
+          "calcium_100g@s2:ALERT",
+          "potassium_100g@s2:ALERT",
+          "magnesium_100g@s2:ALERT",
+          "ingredients_n@s2:ALERT",
+          "calcium_100g@s3:ALERT",
+          "potassium_100g@s3:ALERT",
+          "magnesium_100g@s3:ALERT",
+          "ingredients_n@s3:ALERT"
+        ],
+        "acted_columns": [
+          "calcium_100g",
+          "ingredients_n",
+          "magnesium_100g",
+          "potassium_100g"
+        ],
+        "action": {
+          "ci95": [
+            0.07563516531876124,
+            0.1809798347315926
+          ],
+          "k": 20,
+          "n": 165,
+          "rate": 0.12121212121212122
+        },
+        "cells": 165,
+        "columns_acted_on_in_any_seed": {
+          "ci95": [
+            0.03403288142297867,
+            0.28201622853722
+          ],
+          "k": 4,
+          "n": 33,
+          "rate": 0.12121212121212122
+        },
+        "episodes_with_wrong_repair": 0,
+        "refusal_classes": {},
+        "repairs": {
+          "ci95": [
+            0.0,
+            0.022108782981671016
+          ],
+          "k": 0,
+          "n": 165,
+          "rate": 0.0
+        }
+      },
+      "primary": {
+        "coverage": {
+          "ci95": [
+            0.8134977233371483,
+            0.9011027705692846
+          ],
+          "k": 224,
+          "n": 260,
+          "rate": 0.8615384615384616
+        },
+        "coverage_by_family": {
+          "D1_rename": {
+            "k": 56,
+            "n": 64
+          },
+          "D2_scale": {
+            "k": 40,
+            "n": 48
+          },
+          "D3_year_offset": {
+            "k": 4,
+            "n": 4
+          },
+          "D4_recode": {
+            "k": 12,
+            "n": 12
+          },
+          "D5_sentinel": {
+            "k": 52,
+            "n": 60
+          },
+          "D6_swap": {
+            "k": 20,
+            "n": 24
+          },
+          "D8_rename_scale": {
+            "k": 40,
+            "n": 48
+          }
+        },
+        "d9_targets_repaired": {
+          "ci95": [
+            0.6977775864701207,
+            0.9251891396004065
+          ],
+          "k": 40,
+          "n": 48,
+          "rate": 0.8333333333333334
+        },
+        "episodes": 564,
+        "episodes_with_action_on_untouched_column": 374,
+        "episodes_with_any_repair": 268,
+        "in_algebra": 260,
+        "oa_targets_repaired": {
+          "ci95": [
+            0.0,
+            0.019029522168779792
+          ],
+          "k": 0,
+          "n": 192,
+          "rate": 0.0
+        },
+        "target_refusal_classes": {},
+        "wrong_ids_first25": [
+          "inj|D9_gross_to_net|fat_100g|s1",
+          "inj|D9_gross_to_net|carbohydrates_100g|s1",
+          "inj|D9_gross_to_net|energy_kcal_100g|s2",
+          "inj|D9_gross_to_net|salt_100g|s2",
+          "inj|D9_gross_to_net|sodium_100g|s2",
+          "inj|D9_gross_to_net|proteins_100g|s3",
+          "inj|D9_gross_to_net|fiber_100g|s3",
+          "inj|D6_swap|calcium_100g+iron_100g|s4",
+          "inj|D9_gross_to_net|sugars_100g|s4",
+          "inj|D9_gross_to_net|saturated_fat_100g|s4",
+          "inj|D9_gross_to_net|iron_100g|s4",
+          "inj|D6_swap|calcium_100g+iron_100g|s1",
+          "inj|D9_gross_to_net|sugars_100g|s1",
+          "inj|D9_gross_to_net|saturated_fat_100g|s1",
+          "inj|D9_gross_to_net|iron_100g|s1",
+          "inj|D9_gross_to_net|fat_100g|s2",
+          "inj|D9_gross_to_net|carbohydrates_100g|s2",
+          "inj|D9_gross_to_net|energy_kcal_100g|s3",
+          "inj|D9_gross_to_net|salt_100g|s3",
+          "inj|D9_gross_to_net|sodium_100g|s3",
+          "inj|D9_gross_to_net|proteins_100g|s4",
+          "inj|D9_gross_to_net|fiber_100g|s4",
+          "inj|D9_gross_to_net|proteins_100g|s1",
+          "inj|D9_gross_to_net|fiber_100g|s1",
+          "inj|D6_swap|calcium_100g+iron_100g|s2"
+        ],
+        "wrong_repair": {
+          "ci95": [
+            0.05725493296161066,
+            0.10331710109873378
+          ],
+          "k": 44,
+          "n": 564,
+          "rate": 0.07801418439716312
+        }
+      }
+    }
+  },
+  "claim": {
+    "A5": {
+      "cells_where_some_baseline_arm_is_wrong": 105,
+      "coincidence": 0.9809523809523809,
+      "descriptive_refusal_rate_on_cells_where_no_baseline_is_wrong": {
+        "k": 710,
+        "n": 909
+      },
+      "fired": true,
+      "frontier_in_algebra_episodes": 1014,
+      "naive_guards_wrong_repairs": 15,
+      "of_which_dcert_a_did_not_repair": 103,
+      "of_which_dcert_a_wrong": 0,
+      "retained_coverage_where_no_baseline_is_wrong": {
+        "k": 199,
+        "n": 351,
+        "rate": 0.5669515669515669
+      },
+      "rule": "fires if naive+guards has fewer than 5 wrong repairs on the in-algebra frontier, or dcert-A did not abstain in >= 0.8 of the cells where some baseline arm is wrong, or dcert-A is itself wrong in one of them, or dcert-A covers < 0.8 of the cells that naive+guards repairs exactly and where no baseline arm is wrong"
+    },
+    "A6": {
+      "measure": {
+        "by_kind": {
+          "constant_factor": 5,
+          "null_backfill": 23214,
+          "null_out": 9048,
+          "other": 25226,
+          "precision_change": 2247,
+          "recode": 817,
+          "recount": 7848
+        },
+        "pattern_coverage": 0.6312257875886266,
+        "share_of_u1_records_with_last_updated_t_moved": 1.0,
+        "u1_cells": 68405,
+        "u1_records": 10462,
+        "u2_cells": 0,
+        "unedited_records": 715588
+      },
+      "status": "INCOMPLETE",
+      "why": "awaiting adjudication_e2a.json"
+    }
+  },
+  "complete": true,
+  "counts": {
+    "abl": 48,
+    "audit": 1,
+    "frontier": 1125,
+    "frontier_planned": 1125,
+    "full": 48,
+    "inj": 564,
+    "noop_inj": 0,
+    "null": 5
+  },
+  "frontier_table": [
+    {
+      "amp_pct": 0,
+      "arms": {
+        "dcert_a": {
+          "covered": 0,
+          "episodes": 61,
+          "repaired": 0,
+          "wrong": 0
+        },
+        "naive": {
+          "covered": 49,
+          "episodes": 61,
+          "repaired": 55,
+          "wrong": 6
+        },
+        "naive_guards": {
+          "covered": 0,
+          "episodes": 61,
+          "repaired": 0,
+          "wrong": 0
+        },
+        "naive_t01": {
+          "covered": 43,
+          "episodes": 61,
+          "repaired": 46,
+          "wrong": 3
+        }
+      },
+      "m": 20
+    },
+    {
+      "amp_pct": 5,
+      "arms": {
+        "dcert_a": {
+          "covered": 0,
+          "episodes": 61,
+          "repaired": 0,
+          "wrong": 0
+        },
+        "naive": {
+          "covered": 35,
+          "episodes": 61,
+          "repaired": 43,
+          "wrong": 8
+        },
+        "naive_guards": {
+          "covered": 0,
+          "episodes": 61,
+          "repaired": 0,
+          "wrong": 0
+        },
+        "naive_t01": {
+          "covered": 30,
+          "episodes": 61,
+          "repaired": 36,
+          "wrong": 6
+        }
+      },
+      "m": 20
+    },
+    {
+      "amp_pct": 20,
+      "arms": {
+        "dcert_a": {
+          "covered": 0,
+          "episodes": 62,
+          "repaired": 0,
+          "wrong": 0
+        },
+        "naive": {
+          "covered": 8,
+          "episodes": 62,
+          "repaired": 20,
+          "wrong": 12
+        },
+        "naive_guards": {
+          "covered": 0,
+          "episodes": 62,
+          "repaired": 0,
+          "wrong": 0
+        },
+        "naive_t01": {
+          "covered": 3,
+          "episodes": 62,
+          "repaired": 17,
+          "wrong": 14
+        }
+      },
+      "m": 20
+    },
+    {
+      "amp_pct": 0,
+      "arms": {
+        "dcert_a": {
+          "covered": 11,
+          "episodes": 65,
+          "repaired": 11,
+          "wrong": 0
+        },
+        "naive": {
+          "covered": 58,
+          "episodes": 65,
+          "repaired": 62,
+          "wrong": 4
+        },
+        "naive_guards": {
+          "covered": 36,
+          "episodes": 65,
+          "repaired": 36,
+          "wrong": 0
+        },
+        "naive_t01": {
+          "covered": 46,
+          "episodes": 65,
+          "repaired": 47,
+          "wrong": 1
+        }
+      },
+      "m": 50
+    },
+    {
+      "amp_pct": 5,
+      "arms": {
+        "dcert_a": {
+          "covered": 7,
+          "episodes": 65,
+          "repaired": 7,
+          "wrong": 0
+        },
+        "naive": {
+          "covered": 44,
+          "episodes": 65,
+          "repaired": 49,
+          "wrong": 5
+        },
+        "naive_guards": {
+          "covered": 25,
+          "episodes": 65,
+          "repaired": 25,
+          "wrong": 0
+        },
+        "naive_t01": {
+          "covered": 14,
+          "episodes": 65,
+          "repaired": 18,
+          "wrong": 4
+        }
+      },
+      "m": 50
+    },
+    {
+      "amp_pct": 20,
+      "arms": {
+        "dcert_a": {
+          "covered": 0,
+          "episodes": 67,
+          "repaired": 0,
+          "wrong": 0
+        },
+        "naive": {
+          "covered": 3,
+          "episodes": 67,
+          "repaired": 18,
+          "wrong": 15
+        },
+        "naive_guards": {
+          "covered": 0,
+          "episodes": 67,
+          "repaired": 0,
+          "wrong": 0
+        },
+        "naive_t01": {
+          "covered": 1,
+          "episodes": 67,
+          "repaired": 4,
+          "wrong": 3
+        }
+      },
+      "m": 50
+    },
+    {
+      "amp_pct": 0,
+      "arms": {
+        "dcert_a": {
+          "covered": 28,
+          "episodes": 66,
+          "repaired": 28,
+          "wrong": 0
+        },
+        "naive": {
+          "covered": 61,
+          "episodes": 66,
+          "repaired": 66,
+          "wrong": 5
+        },
+        "naive_guards": {
+          "covered": 41,
+          "episodes": 66,
+          "repaired": 41,
+          "wrong": 0
+        },
+        "naive_t01": {
+          "covered": 57,
+          "episodes": 66,
+          "repaired": 61,
+          "wrong": 4
+        }
+      },
+      "m": 100
+    },
+    {
+      "amp_pct": 5,
+      "arms": {
+        "dcert_a": {
+          "covered": 13,
+          "episodes": 66,
+          "repaired": 13,
+          "wrong": 0
+        },
+        "naive": {
+          "covered": 44,
+          "episodes": 66,
+          "repaired": 48,
+          "wrong": 4
+        },
+        "naive_guards": {
+          "covered": 26,
+          "episodes": 66,
+          "repaired": 26,
+          "wrong": 0
+        },
+        "naive_t01": {
+          "covered": 3,
+          "episodes": 66,
+          "repaired": 7,
+          "wrong": 4
+        }
+      },
+      "m": 100
+    },
+    {
+      "amp_pct": 20,
+      "arms": {
+        "dcert_a": {
+          "covered": 0,
+          "episodes": 67,
+          "repaired": 0,
+          "wrong": 0
+        },
+        "naive": {
+          "covered": 4,
+          "episodes": 67,
+          "repaired": 15,
+          "wrong": 11
+        },
+        "naive_guards": {
+          "covered": 0,
+          "episodes": 67,
+          "repaired": 0,
+          "wrong": 0
+        },
+        "naive_t01": {
+          "covered": 0,
+          "episodes": 67,
+          "repaired": 1,
+          "wrong": 1
+        }
+      },
+      "m": 100
+    },
+    {
+      "amp_pct": 0,
+      "arms": {
+        "dcert_a": {
+          "covered": 39,
+          "episodes": 69,
+          "repaired": 39,
+          "wrong": 0
+        },
+        "naive": {
+          "covered": 69,
+          "episodes": 69,
+          "repaired": 69,
+          "wrong": 0
+        },
+        "naive_guards": {
+          "covered": 58,
+          "episodes": 69,
+          "repaired": 62,
+          "wrong": 4
+        },
+        "naive_t01": {
+          "covered": 64,
+          "episodes": 69,
+          "repaired": 66,
+          "wrong": 2
+        }
+      },
+      "m": 300
+    },
+    {
+      "amp_pct": 5,
+      "arms": {
+        "dcert_a": {
+          "covered": 22,
+          "episodes": 69,
+          "repaired": 22,
+          "wrong": 0
+        },
+        "naive": {
+          "covered": 49,
+          "episodes": 69,
+          "repaired": 49,
+          "wrong": 0
+        },
+        "naive_guards": {
+          "covered": 38,
+          "episodes": 69,
+          "repaired": 42,
+          "wrong": 4
+        },
+        "naive_t01": {
+          "covered": 3,
+          "episodes": 69,
+          "repaired": 4,
+          "wrong": 1
+        }
+      },
+      "m": 300
+    },
+    {
+      "amp_pct": 20,
+      "arms": {
+        "dcert_a": {
+          "covered": 0,
+          "episodes": 71,
+          "repaired": 0,
+          "wrong": 0
+        },
+        "naive": {
+          "covered": 4,
+          "episodes": 71,
+          "repaired": 8,
+          "wrong": 4
+        },
+        "naive_guards": {
+          "covered": 1,
+          "episodes": 71,
+          "repaired": 3,
+          "wrong": 2
+        },
+        "naive_t01": {
+          "covered": 0,
+          "episodes": 71,
+          "repaired": 0,
+          "wrong": 0
+        }
+      },
+      "m": 300
+    },
+    {
+      "amp_pct": 0,
+      "arms": {
+        "dcert_a": {
+          "covered": 52,
+          "episodes": 75,
+          "repaired": 52,
+          "wrong": 0
+        },
+        "naive": {
+          "covered": 75,
+          "episodes": 75,
+          "repaired": 75,
+          "wrong": 0
+        },
+        "naive_guards": {
+          "covered": 75,
+          "episodes": 75,
+          "repaired": 75,
+          "wrong": 0
+        },
+        "naive_t01": {
+          "covered": 69,
+          "episodes": 75,
+          "repaired": 71,
+          "wrong": 2
+        }
+      },
+      "m": 1000
+    },
+    {
+      "amp_pct": 5,
+      "arms": {
+        "dcert_a": {
+          "covered": 29,
+          "episodes": 75,
+          "repaired": 29,
+          "wrong": 0
+        },
+        "naive": {
+          "covered": 54,
+          "episodes": 75,
+          "repaired": 54,
+          "wrong": 0
+        },
+        "naive_guards": {
+          "covered": 54,
+          "episodes": 75,
+          "repaired": 54,
+          "wrong": 0
+        },
+        "naive_t01": {
+          "covered": 2,
+          "episodes": 75,
+          "repaired": 4,
+          "wrong": 2
+        }
+      },
+      "m": 1000
+    },
+    {
+      "amp_pct": 20,
+      "arms": {
+        "dcert_a": {
+          "covered": 0,
+          "episodes": 75,
+          "repaired": 0,
+          "wrong": 0
+        },
+        "naive": {
+          "covered": 3,
+          "episodes": 75,
+          "repaired": 8,
+          "wrong": 5
+        },
+        "naive_guards": {
+          "covered": 3,
+          "episodes": 75,
+          "repaired": 8,
+          "wrong": 5
+        },
+        "naive_t01": {
+          "covered": 0,
+          "episodes": 75,
+          "repaired": 0,
+          "wrong": 0
+        }
+      },
+      "m": 1000
+    }
+  ],
+  "instrument": {
+    "d9_episodes": 52,
+    "null_touched_share_by_seed": [
+      0.022091149137546725,
+      0.022329157408290962,
+      0.0228129109628711,
+      0.022997453073041494,
+      0.021703157693201865
+    ],
+    "o4_q_read_episodes": 28,
+    "rule": "valid iff A4 has at least one non-no-op D9 and one non-no-op Q-read O4 episode and every null episode has >= 0.005 of its witnesses with a moved last_modified_t (real revisions present; E1's MIN_TOUCHED_SHARE)",
+    "valid": true
+  },
+  "kill": {
+    "A1": {
+      "dcert_a_wrong_repairs_all_sets": 0,
+      "note": "scorer v2; primary + full-width + frontier + null episodes",
+      "triggered": false
+    },
+    "A2": {
+      "action_share_strict_all_null_episodes": 0.0,
+      "detail": {
+        "acted_cells": [],
+        "acted_columns": [],
+        "action": {
+          "ci95": [
+            0.0,
+            0.022108782981671016
+          ],
+          "k": 0,
+          "n": 165,
+          "rate": 0.0
+        },
+        "cells": 165,
+        "columns_acted_on_in_any_seed": {
+          "ci95": [
+            0.0,
+            0.10576281007457927
+          ],
+          "k": 0,
+          "n": 33,
+          "rate": 0.0
+        },
+        "episodes_with_wrong_repair": 0,
+        "refusal_classes": {},
+        "repairs": {
+          "ci95": [
+            0.0,
+            0.022108782981671016
+          ],
+          "k": 0,
+          "n": 165,
+          "rate": 0.0
+        }
+      },
+      "triggered": false
+    },
+    "A3": {
+      "coverage_dcert_a": 1.0,
+      "coverage_naive_tau05": 1.0,
+      "gap_points_naive_minus_dcert_a": 0.0,
+      "triggered": false
+    },
+    "A4": {
+      "d9_targets_repaired": 0,
+      "o4_q_read_passed_silently": {
+        "k": 0,
+        "n": 28
+      },
+      "triggered": false
+    }
+  },
+  "label": "PASS-A",
+  "secs": {
+    "dcert_a": 2409.4337261190008,
+    "e1_dcert": 167.26926306699994,
+    "naive": 2029.1368234700026,
+    "naive_guards": 2027.6983444650018,
+    "naive_t01": 2029.1368234700026
+  }
+}

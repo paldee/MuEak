@@ -1,0 +1,5 @@
+name: e0
+version: "1.0"
+profile: e0
+model-paths: ["models"]
+macro-paths: ["macros"]

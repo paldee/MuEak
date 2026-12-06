@@ -1,0 +1,44 @@
+schema_type: dataframe
+api: pandas
+columns:
+  order_id:
+    dtype: int64
+    greater_than_or_equal_to: 1.0
+    less_than_or_equal_to: 60000.0
+  order_date:
+    dtype: datetime64[ns]
+    greater_than_or_equal_to: '2025-01-01 00:00:00'
+    less_than_or_equal_to: '2025-12-28 00:00:00'
+  customer_id:
+    dtype: int64
+    greater_than_or_equal_to: 1.0
+    less_than_or_equal_to: 20000.0
+  price:
+    dtype: float64
+    nullable: true
+    greater_than_or_equal_to: 30.0
+    less_than_or_equal_to: 3000.0
+  qty:
+    dtype: int64
+    greater_than_or_equal_to: 1.0
+    less_than_or_equal_to: 10.0
+  status_code:
+    dtype: int64
+    greater_than_or_equal_to: 1.0
+    less_than_or_equal_to: 3.0
+  coupon_code:
+    dtype: string[pyarrow]
+    nullable: true
+  width:
+    dtype: float64
+    nullable: true
+    greater_than_or_equal_to: 5.0
+    less_than_or_equal_to: 50.0
+  height:
+    dtype: float64
+    nullable: true
+    greater_than_or_equal_to: 60.0
+    less_than_or_equal_to: 200.0
+index:
+- dtype: int64
+coerce: true

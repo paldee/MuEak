@@ -1,0 +1,50 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/wMoxbhgKoqVlVtdyjdP8pOPUMbw</id>
+  <title>arXiv Query: search_query=all:"schema evolution" AND all:"data versioning"&amp;id_list=&amp;start=0&amp;max_results=8</title>
+  <updated>2026-11-18T12:23:39Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=all:%22schema+evolution%22+AND+all:%22data+versioning%22&amp;start=0&amp;max_results=8&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>8</opensearch:itemsPerPage>
+  <opensearch:totalResults>2</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2406.11227v1</id>
+    <title>Compound Schema Registry</title>
+    <updated>2024-06-17T05:50:46Z</updated>
+    <link href="https://arxiv.org/abs/2406.11227v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2406.11227v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Schema evolution is critical in managing database systems to ensure compatibility across different data versions. A schema registry typically addresses the challenges of schema evolution in real-time data streaming by managing, validating, and ensuring schema compatibility. However, current schema registries struggle with complex syntactic alterations like field renaming or type changes, which often require significant manual intervention and can disrupt service. To enhance the flexibility of schema evolution, we propose the use of generalized schema evolution (GSE) facilitated by a compound AI system. This system employs Large Language Models (LLMs) to interpret the semantics of schema changes, supporting a broader range of syntactic modifications without interrupting data streams. Our approach includes developing a task-specific language, Schema Transformation Language (STL), to generate schema mappings as an intermediate representation (IR), simplifying the integration of schema changes across different data processing platforms. Initial results indicate that this approach can improve schema mapping accuracy and efficiency, demonstrating the potential of GSE in practical applications.</summary>
+    <category term="cs.DB" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-06-17T05:50:46Z</published>
+    <arxiv:comment>2 pages, compound ai system workshop 2024</arxiv:comment>
+    <arxiv:primary_category term="cs.DB"/>
+    <author>
+      <name>Silvery D. Fu</name>
+    </author>
+    <author>
+      <name>Xuewei Chen</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2512.09762v2</id>
+    <title>Baseline: Operation-Based Evolution and Versioning of Data</title>
+    <updated>2026-06-17T01:42:36Z</updated>
+    <link href="https://arxiv.org/abs/2512.09762v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2512.09762v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Baseline is a platform for richly structured data supporting change in multiple dimensions: mutation over time, collaboration across space, and evolution through design changes. It is built upon \textit{Operational Differencing}, a new technique for managing data in terms of high-level operations that include refactorings and schema changes. We use operational differencing to construct an operation-based form of version control on data structures used in programming languages and relational databases.
+  This approach to data version control offers high-fidelity diffing and merging despite intervening structural transformations like schema changes. It offers users a simplified conceptual model of version control for ad hoc usage: There is no repo; Branching is just copying. The information maintained in a repo can be synthesized more precisely from the append-only histories of branches. Branches can be flexibly shared as is commonly done with document files, except with the added benefit of diffing and merging.
+  We conjecture that queries can be operationalized into a sequence of schema and data operations. We develop that idea on a query language fragment containing selects and joins. Operationalized queries are represented as a future timeline that is speculatively executed as a branch off of the present state, returning a value from its hypothetical future. Operationalized queries get rewritten to accommodate schema change ``for free'' by the machinery of operational differencing.
+  We evaluate Baseline with case studies of schema evolution problems identified iin a literature review, including the set of challenge problems we identified in a prior paper.</summary>
+    <category term="cs.DB" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-12-10T15:45:17Z</published>
+    <arxiv:comment>Submitted to The Art, Science, and Engineering of Programming</arxiv:comment>
+    <arxiv:primary_category term="cs.DB"/>
+    <author>
+      <name>Jonathan Edwards</name>
+    </author>
+    <author>
+      <name>Tomas Petricek</name>
+    </author>
+  </entry>
+</feed>

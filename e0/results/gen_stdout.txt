@@ -1,0 +1,12 @@
+D0_clean 60000 0.0000 0.0000 False
+D1_rename 60000 -1.0000 1.0000 True
+D2_unit_satang 60000 99.0000 99.0000 True
+D3_ce_to_be 60000 -1.0000 1.0000 True
+D4_status_remap 60000 -1.0000 1.0000 True
+D5_null_sentinel 60000 -0.0000 0.0000 False
+D6_swap_wh 60000 0.0000 0.0000 False
+D7_drop_coupon 60000 0.0000 0.0000 False
+D8_rename_unit 60000 -1.0000 1.0000 True
+D9_gross_to_net 60000 -0.0700 0.0700 True
+H1_price_up8 60000 0.0800 0.0800 True
+H2_volume_up30 78000 0.3015 0.3153 True

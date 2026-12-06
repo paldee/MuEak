@@ -1,0 +1,17 @@
+   Compiling dc-cli v0.1.0 (/home/user/research/lines/SCHEMA-DRIFT/dcert/crates/dc-cli)
+    Finished `release` profile [optimized] target(s) in 1.30s
+==> results/e1/run.s0.log <==
+e1: 263 planned, 0 done, 263 to run
+e1: projection after 30 injection jobs: 2789 s total vs cap 7200
+
+==> results/e1/run.s1.log <==
+e1: 263 planned, 0 done, 263 to run
+e1: projection after 30 injection jobs: 2647 s total vs cap 7200
+
+==> results/e1/run.s2.log <==
+e1: 263 planned, 0 done, 263 to run
+e1: projection after 30 injection jobs: 2629 s total vs cap 7200
+
+==> results/e1/run.s3.log <==
+e1: 263 planned, 0 done, 263 to run
+e1: projection after 30 injection jobs: 2604 s total vs cap 7200

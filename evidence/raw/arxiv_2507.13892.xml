@@ -1,0 +1,36 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/SDslJ9VwOR7swH5/wSr+ej4Gr0Y</id>
+  <title>arXiv Query: search_query=&amp;id_list=2507.13892&amp;start=0&amp;max_results=10</title>
+  <updated>2026-11-18T11:58:32Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=&amp;start=0&amp;max_results=10&amp;id_list=2507.13892" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>10</opensearch:itemsPerPage>
+  <opensearch:totalResults>1</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2507.13892v2</id>
+    <title>Towards Next Generation Data Engineering Pipelines</title>
+    <updated>2025-07-29T13:34:53Z</updated>
+    <link href="https://arxiv.org/abs/2507.13892v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2507.13892v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Data engineering pipelines are a widespread way to provide high-quality data for all kinds of data science applications. However, numerous challenges still remain in the composition and operation of such pipelines. Data engineering pipelines do not always deliver high-quality data. By default, they are also not reactive to changes. When new data is coming in which deviates from prior data, the pipeline could crash or output undesired results. We therefore envision three levels of next generation data engineering pipelines: optimized data pipelines, self-aware data pipelines, and self-adapting data pipelines. Pipeline optimization addresses the composition of operators and their parametrization in order to achieve the highest possible data quality. Self-aware data engineering pipelines enable a continuous monitoring of its current state, notifying data engineers on significant changes. Self-adapting data engineering pipelines are then even able to automatically react to those changes. We propose approaches to achieve each of these levels.</summary>
+    <category term="cs.DB" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-07-18T13:12:55Z</published>
+    <arxiv:primary_category term="cs.DB"/>
+    <author>
+      <name>Kevin M. Kramer</name>
+    </author>
+    <author>
+      <name>Valerie Restat</name>
+    </author>
+    <author>
+      <name>Sebastian Strasser</name>
+    </author>
+    <author>
+      <name>Uta Störl</name>
+    </author>
+    <author>
+      <name>Meike Klettke</name>
+    </author>
+  </entry>
+</feed>

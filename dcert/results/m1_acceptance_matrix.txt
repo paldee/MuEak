@@ -1,0 +1,47 @@
+=== mode Report (decision per seed: P=PASS R=REPAIR Q=QUARANTINE; lowercase-x = differs from intended) ===
+scenario               intended     s1  s2  s3  s4  s5
+D0_clean               Pass          P   P   P   P   P
+D1_rename              Repair        R   R   R   R   R
+D2_unit_satang         Repair        R   R   R   R   R
+D3_ce_to_be            Repair        R   R   R   R   R
+D4_status_remap        Repair        R   R   R   R   R
+D5_null_sentinel       Repair        R   R   R   R   R
+D6_swap_wh             Repair        R   R   R   R   R
+D7_drop_coupon         Pass          P   P   P   P   P
+D8_rename_unit         Repair        R   R   R   R   R
+D9_gross_to_net        Quarantine    Q   Q   Q   Q   Q
+H1_price_up8           Pass          P   P   P   P   P
+H2_volume_up30         Pass          P   P   P   P   P
+H1u_price_up8_all      Quarantine    Q   Q   Q   Q   Q
+O1_price_pow1_1        Quarantine    Q   Q   Q   Q   Q
+O2_group_scale         Quarantine    Q   Q   Q   Q   Q
+O3_row_tax             Quarantine    Q   Q   Q   Q   Q
+O4_mixed_regime        Quarantine    Q   Q   Q   Q   Q
+RV0_revisions          Quarantine    Q   Q   Q   Q   Q
+RV1_revisions_hist     Pass          P   P   P   P   P
+RV2_unit_revisions     Repair        R   R   R   R   R
+
+=== mode All (decision per seed: P=PASS R=REPAIR Q=QUARANTINE; lowercase-x = differs from intended) ===
+scenario               intended     s1  s2  s3  s4  s5
+D0_clean               Pass          P   P   P   P   P
+D1_rename              Repair        R   R   R   R   R
+D2_unit_satang         Repair        R   R   R   R   R
+D3_ce_to_be            Repair        R   R   R   R   R
+D4_status_remap        Repair        R   R   R   R   R
+D5_null_sentinel       Repair        R   R   R   R   R
+D6_swap_wh             Repair        R   R   R   R   R
+D7_drop_coupon         Quarantine    Q   Q   Q   Q   Q
+D8_rename_unit         Repair        R   R   R   R   R
+D9_gross_to_net        Quarantine    Q   Q   Q   Q   Q
+H1_price_up8           Pass          P   P   P   P   P
+H2_volume_up30         Pass          P   P   P   P   P
+H1u_price_up8_all      Quarantine    Q   Q   Q   Q   Q
+O1_price_pow1_1        Quarantine    Q   Q   Q   Q   Q
+O2_group_scale         Quarantine    Q   Q   Q   Q   Q
+O3_row_tax             Quarantine    Q   Q   Q   Q   Q
+O4_mixed_regime        Quarantine    Q   Q   Q   Q   Q
+RV0_revisions          Quarantine    Q   Q   Q   Q   Q
+RV1_revisions_hist     Pass          P   P   P   P   P
+RV2_unit_revisions     Repair        R   R   R   R   R
+
+episodes=200 mismatches=0 (core12: 0) wrong_repairs=0

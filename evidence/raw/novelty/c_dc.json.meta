@@ -1,0 +1,4 @@
+URL: https://api.crossref.org/works?query.bibliographic=Discovering+denial+constraints+Chu+Ilyas+Papotti&rows=3&select=title,author,issued,container-title,DOI
+fetched: 2026-11-18
+engine: Crossref API
+UA: research-evidence-bot

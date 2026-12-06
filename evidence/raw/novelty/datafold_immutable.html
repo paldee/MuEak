@@ -1,0 +1,656 @@
+<!DOCTYPE html><html lang="en"> <head><meta charset="utf-8"><title>Datafold catches unintended changes to immutable data</title><meta content="Understand how Datafold's value-level data diffs detect and prevent unintended changes to immutable data." name="description"><meta content="Datafold catches unintended changes to immutable data" property="og:title"><meta content="Understand how Datafold's value-level data diffs detect and prevent unintended changes to immutable data." property="og:description"><meta content="https://cdn.prod.website-files.com/66e408a2a1c53743a642f485/673e0a1a079c8cf631d2c531_datafold-catches-unintended-changes-immutable.png" property="og:image"><meta content="Datafold catches unintended changes to immutable data" property="twitter:title"><meta content="Understand how Datafold's value-level data diffs detect and prevent unintended changes to immutable data." property="twitter:description"><meta content="https://cdn.prod.website-files.com/66e408a2a1c53743a642f485/673e0a1a079c8cf631d2c531_datafold-catches-unintended-changes-immutable.png" property="twitter:image"><meta property="og:type" content="article"><meta content="summary_large_image" name="twitter:card"><meta content="width=device-width, initial-scale=1" name="viewport"><meta content="EDXHNL17EIUeugZ1ERdKwEoiGe-66ENBthULCXNZvn8" name="google-site-verification"><link href="/css/normalize.css" rel="stylesheet" type="text/css"><link href="/css/components.css" rel="stylesheet" type="text/css"><link href="/css/datafold-tonik.css" rel="stylesheet" type="text/css"><script type="text/javascript">
+      !(function (o, c) {
+        var n = c.documentElement,
+          t = ' w-mod-';
+        ((n.className += t + 'js'),
+          ('ontouchstart' in o || (o.DocumentTouch && c instanceof DocumentTouch)) &&
+            (n.className += t + 'touch'));
+      })(window, document);
+    </script><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" href="/images/favicon.png"><link rel="shortcut icon" href="/favicon.ico"><link href="/images/webclip.png" rel="apple-touch-icon"><link href="https://www.datafold.com/blog/catching-unintended-changes-to-immutable-data/" rel="canonical"><meta property="og:url" content="https://www.datafold.com/blog/catching-unintended-changes-to-immutable-data/"><script id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="1bba03e7-16c6-428f-bae8-d7cf37213162" type="text/javascript"></script><!--  Datafold pixel smart tracker  --><script>
+      fetch('https://app.datafold.com/status_check?x=dbg', {
+        method: 'GET',
+        referrerPolicy: 'unsafe-url',
+      });
+    </script><!--  End DPST  --><!--  Google Analytics (GA4)  --><script async="" src="https://www.googletagmanager.com/gtag/js?id=G-Y2WJ1FSBEC"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag('js', new Date());
+      gtag('config', 'G-Y2WJ1FSBEC');
+    </script><!--  End Google Analytics (GA4)  --><!--  Ahrefs Web Analytics  --><script src="https://analytics.ahrefs.com/analytics.js" data-key="wq6lL+dIlyUTQ/ruHX81Ng" async></script><!--  UTM parameter tracking (migrated from datafold-landing-components)  --><script>
+      document.addEventListener('DOMContentLoaded', function () {
+        var urlParams = new URLSearchParams(location.search);
+        var utmCookies = {
+          utm_term: 'datafold_utm_term',
+          utm_source: 'datafold_utm_source',
+          utm_medium: 'datafold_utm_medium',
+          utm_content: 'datafold_utm_content',
+          utm_campaign: 'datafold_utm_campaign',
+        };
+        Object.entries(utmCookies).forEach(function (entry) {
+          var metric = urlParams.get(entry[0]);
+          if (metric != null) {
+            var expires = new Date(Date.now() + 14 * 24 * 60 * 60 * 1000).toUTCString();
+            document.cookie =
+              entry[1] +
+              '=' +
+              encodeURIComponent(metric) +
+              ';expires=' +
+              expires +
+              ';path=/;secure;samesite=strict';
+          }
+        });
+      });
+    </script><!--  [Attributes by Finsweet] Disable scrolling  --><script defer="" src="https://cdn.jsdelivr.net/npm/@finsweet/attributes-scrolldisable@1/scrolldisable.js"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.5.1/styles/default.min.css" integrity="sha512-hasIneQUHlh06VNBe7f6ZcHmeRTLIaQWFd43YriJ0UND19bvYRauxthDg8E4eVNPm9bRUhr5JGeqH7FRFXQu5g==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+<script is:inline defer="" src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.5.1/highlight.min.js" integrity="sha512-yUUc0qWm2rhM7X0EFe82LNnv2moqArj5nro/w1bi05A09hRVeIZbN6jlMoyu0+4I/Bu4Ck/85JQIU82T82M28w==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script is:inline defer="">document.addEventListener('DOMContentLoaded', function () { hljs.highlightAll(); });</script>
+<style>pre code.hljs { max-width: 90vw; }</style>
+<script is:inline async="" src="https://cdn.jsdelivr.net/npm/@finsweet/attributes-socialshare@1/socialshare.js"></script>
+<script is:inline>
+document.addEventListener('DOMContentLoaded', function() {
+  var container = document.getElementById('toc-links');
+  var content = document.getElementById('rich1');
+  if (!container || !content) return;
+  var skip = [];
+  var headings = content.querySelectorAll('h2');
+  headings.forEach(function(h) {
+    if (skip.indexOf(h.textContent.trim()) !== -1) return;
+    if (!h.id) h.id = h.textContent.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+    var wrapper = document.createElement('div');
+    wrapper.className = 'fs-toc_link-wrapper is-h2';
+    var a = document.createElement('a');
+    a.href = '#' + h.id;
+    a.className = 'toc_list-item_link margin-bottom margin-tiny w-inline-block';
+    var div = document.createElement('div');
+    div.className = 'toc_link';
+    div.textContent = h.textContent;
+    a.appendChild(div);
+    wrapper.appendChild(a);
+    container.appendChild(wrapper);
+  });
+
+  // Scroll-spy: highlight the active TOC item
+  var tocLinkMap = {};
+  container.querySelectorAll('a[href^="#"]').forEach(function(a) {
+    tocLinkMap[a.getAttribute('href').slice(1)] = a;
+  });
+  var trackedHeadings = Array.from(content.querySelectorAll('h2')).filter(function(h) {
+    return h.id && tocLinkMap[h.id];
+  });
+  var currentActive = null;
+  function updateTocActive() {
+    var offset = 160;
+    var scrollY = window.scrollY + offset;
+    var active = null;
+    for (var i = 0; i < trackedHeadings.length; i++) {
+      if (trackedHeadings[i].getBoundingClientRect().top + window.scrollY <= scrollY) {
+        active = trackedHeadings[i].id;
+      }
+    }
+    if (!active && trackedHeadings.length) active = trackedHeadings[0].id;
+    if (active === currentActive) return;
+    if (currentActive && tocLinkMap[currentActive]) tocLinkMap[currentActive].classList.remove('is-toc-active');
+    currentActive = active;
+    if (currentActive && tocLinkMap[currentActive]) tocLinkMap[currentActive].classList.add('is-toc-active');
+  }
+  window.addEventListener('scroll', updateTocActive, { passive: true });
+  updateTocActive();
+});
+</script>
+<script is:inline>
+document.addEventListener('click', function(e) {
+  var link = e.target.closest('a[href^="#"]');
+  if (!link) return;
+  var id = link.getAttribute('href').slice(1);
+  if (!id) return;
+  var target = document.getElementById(id);
+  if (!target) return;
+  e.preventDefault();
+  e.stopImmediatePropagation();
+  var offset = 140;
+  var top = target.getBoundingClientRect().top + window.scrollY - offset;
+  window.scrollTo({ top: top, behavior: 'smooth' });
+  history.pushState(null, '', '#' + id);
+}, true);
+</script>
+<style is:global>
+.text-rich-text iframe {
+  width: 100%;
+  aspect-ratio: 16/9;
+  border: none;
+  border-radius: 0.5rem;
+}
+.text-rich-text table {
+  display: block;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  margin: 1.5rem 0;
+}
+.text-rich-text thead {
+  position: sticky;
+  top: 0;
+}
+.text-rich-text th {
+  background: #f4f6fa;
+  font-weight: 600;
+  text-align: left;
+  padding: 0.625rem 0.75rem;
+  border-bottom: 2px solid #e2e6ee;
+  white-space: nowrap;
+}
+.text-rich-text th:first-child {
+  font-size: 0;
+  width: 0;
+  padding-left: 0;
+  padding-right: 0;
+}
+.text-rich-text td {
+  padding: 0.625rem 0.75rem;
+  border-bottom: 1px solid #e2e6ee;
+  vertical-align: top;
+}
+.text-rich-text td:first-child {
+  font-weight: 600;
+  white-space: nowrap;
+}
+.text-rich-text tbody tr:hover {
+  background: #f9fafb;
+}
+.blog-featured-cta_wrapper:not(:has(.blog-featured-cta_image)) {
+  grid-template-columns: 1fr;
+  text-align: center;
+}
+.blog-featured-cta_wrapper:not(:has(.blog-featured-cta_image)) .blog-featured-cta_content {
+  align-items: center;
+}
+.blogposts_image-wrapper { box-shadow: 0px 0px 0px 0px rgba(53, 111, 255, 0); transition: box-shadow 350ms ease-out; }
+.blogposts_morearticles-item .blogpost_image { transform: scale(1); transition: transform 350ms ease-out; }
+.blogposts_morearticles-item .heading-style-h6 { opacity: 1; transition: opacity 350ms ease-out; }
+.blogposts_morearticles-item:hover .blogposts_image-wrapper { box-shadow: 0px 8px 33.333px 0px rgba(53, 111, 255, 0.16); transition: box-shadow 350ms ease-in; }
+.blogposts_morearticles-item:hover .blogpost_image { transform: scale(1.1); transition: transform 350ms ease-in; }
+.blogposts_morearticles-item:hover .heading-style-h6 { opacity: 0.6; transition: opacity 350ms ease-in; }
+.toc_list-item_link { transition: color 150ms ease; }
+.toc_list-item_link.is-toc-active .toc_link { color: #356FFF; font-weight: 600; }
+@media screen and (min-width: 992px) {
+  .toc_wrapper { min-width: 22rem; }
+  .toc_link-content.is-test { grid-row-gap: 0.625rem; }
+}
+</style>
+<meta property="article:published_time" content="2024-06-04T00:00:00.000Z" />
+<meta property="article:section" content="Data Quality Best Practices" />
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"Datafold catches unintended changes to immutable data","description":"Understand how Datafold's value-level data diffs detect and prevent unintended changes to immutable data.","datePublished":"2024-06-04T00:00:00.000Z","dateModified":"2024-06-04T00:00:00.000Z","author":[],"publisher":{"@type":"Organization","name":"Datafold","url":"https://www.datafold.com"},"image":"https://cdn.prod.website-files.com/66e408a2a1c53743a642f485/673e0a1a079c8cf631d2c531_datafold-catches-unintended-changes-immutable.png","mainEntityOfPage":"https://www.datafold.com/blog/catching-unintended-changes-to-immutable-data"}
+</script><link rel="stylesheet" href="/_astro/401.B-WVcfbg.css">
+<link rel="stylesheet" href="/_astro/calculator.c-_wH5tw.css"></head> <body> <div class="page-wrapper"> <div class="global-styles w-embed">   <!--  navbar styles  -->   </div> <div data-animation="default" class="nav-wrapper w-nav" data-wf--navbar--variant="base" data-easing2="ease" theme="transparent" fs-scrolldisable-element="smart-nav" data-easing="ease" data-collapse="medium" role="banner" data-duration="400"> <div class="nav-v2_component"> <div class="navbar_banner"> <p class="text-size-body3">Data Engineering in 2026: 12 Predictions</p> <a href="/blog/data-engineering-in-2026-predictions/" class="navbar_banner-link w-inline-block"> <div class="text-size-body3 text-color-lime">Read the blog post</div><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 10 10" fill="none" class="banner2_icon is-nav"> <path d="M2.59583 8.42918L3.33333 9.16668L7.49999 5.00001L3.33333 0.833344L2.59583 1.57084L6.02499 5.00001L2.59583 8.42918Z" fill="currentColor"></path> </svg> </a> </div> <div class="nav-v2_nav"> <div class="padding-global"> <div class="container-large"> <div class="nav-v2_nav-content"> <a href="/" class="nav_brand-logo w-nav-brand"><img src="/images/datafold-logo.svg" loading="lazy" alt="Datafold data engineering" class="icon-embed-custom is-solid"></a> <nav role="navigation" class="nav-v2_nav-menu w-nav-menu"> <div class="nav-v2_nav-menu-left"> <div data-hover="true" data-delay="0" data-w-id="1a30e113-e787-eb3e-04ce-c3d6dc530c5f" class="nav-v2_dropdown w-dropdown"> <div aria-controls="solutions-region" class="nav-v2_dropdown-toggle w-dropdown-toggle"> <div>Solutions</div> <div class="nav-v2_dropdown-toggle-arrow w-embed"> <svg width="14" height="8" viewBox="0 0 14 8" fill="none" xmlns="http://www.w3.org/2000/svg"> <path fill-rule="evenodd" clip-rule="evenodd" d="M7.59887 7.39778C7.37919 7.61746 7.02309 7.61746 6.80342 7.39778L1.06856 1.66291C0.848892 1.44323 0.848892 1.08713 1.06856 0.867456L1.33373 0.602256C1.5534 0.382581 1.90955 0.382581 2.12922 0.602256L7.20114 5.67421L12.2731 0.602256C12.4928 0.382581 12.8489 0.382581 13.0685 0.602256L13.3337 0.867456C13.5534 1.08713 13.5534 1.44323 13.3337 1.66291L7.59887 7.39778Z" fill="currentColor"></path> </svg> </div> </div> <nav id="solutions-region" class="nav-v2_dropdown-list-wrapper w-dropdown-list"> <div class="nav-v2_dropdown-list"> <div class="nav-v2_dropdown-content"> <div class="nav-v2_dropdown-col"> <div class="nav-v2_dropdown-link-wrapper"> <a data-w-id="1a30e113-e787-eb3e-04ce-c3d6dc530c6b" href="/data-migration/" class="nav-v2_dropdown-link-block w-inline-block"> <div class="nav-v2_dropdown-link-icon-wrapper"> <img src="/images/data-platform-migrations-icon.svg" loading="lazy" alt="" class="nav-v2_dropdown-link-icon"> </div> <div class="nav-v2_dropdown-link-content"> <div class="nav-v2_dropdown-link-header"> <div class="text-weight-semibold">Data Platform Migrations</div> <div class="nav-v2_dropdown-link-arrow-wrapper"> <div class="w-embed"> <svg width="4" height="8" viewBox="0 0 4 8" fill="none" xmlns="http://www.w3.org/2000/svg"> <path fill-rule="evenodd" clip-rule="evenodd" d="M3.90751 3.74738C4.03083 3.88691 4.03083 4.1131 3.90751 4.25264L0.687944 7.89535C0.564618 8.03488 0.364703 8.03488 0.241378 7.89535L0.0924943 7.72692C-0.0308314 7.58739 -0.0308315 7.36117 0.0924942 7.22163L2.93989 4.00001L0.092494 0.778364C-0.0308317 0.638829 -0.0308318 0.412638 0.0924939 0.273103L0.241377 0.104651C0.364703 -0.0348835 0.564618 -0.0348835 0.687943 0.104651L3.90751 3.74738Z" fill="currentColor"></path> </svg> </div> </div> </div> <div>
+Migrate in weeks, not years with guaranteed price, timeline and
+                                  quality
+</div> </div> </a> <a data-w-id="1a30e113-e787-eb3e-04ce-c3d6dc530c81" href="/data-knowledge-graph/" class="nav-v2_dropdown-link-block w-inline-block"> <div class="nav-v2_dropdown-link-icon-wrapper"> <img src="/images/graph-icon.svg" loading="lazy" alt="" class="nav-v2_dropdown-link-icon"> </div> <div class="nav-v2_dropdown-link-content"> <div class="nav-v2_dropdown-link-header"> <div class="text-weight-semibold">AI-Driven Data Development</div> <div class="nav-v2_dropdown-link-arrow-wrapper"> <div class="w-embed"> <svg width="4" height="8" viewBox="0 0 4 8" fill="none" xmlns="http://www.w3.org/2000/svg"> <path fill-rule="evenodd" clip-rule="evenodd" d="M3.90751 3.74738C4.03083 3.88691 4.03083 4.1131 3.90751 4.25264L0.687944 7.89535C0.564618 8.03488 0.364703 8.03488 0.241378 7.89535L0.0924943 7.72692C-0.0308314 7.58739 -0.0308315 7.36117 0.0924942 7.22163L2.93989 4.00001L0.092494 0.778364C-0.0308317 0.638829 -0.0308318 0.412638 0.0924939 0.273103L0.241377 0.104651C0.364703 -0.0348835 0.564618 -0.0348835 0.687943 0.104651L3.90751 3.74738Z" fill="currentColor"></path> </svg> </div> </div> </div> <div>
+Accelerate data engineering with context layer for your AI agents
+</div> </div> </a> <a data-w-id="1a30e113-e787-eb3e-04ce-c3d6dc530c8c" href="/data-quality-platform/" class="nav-v2_dropdown-link-block w-inline-block"> <div class="nav-v2_dropdown-link-icon-wrapper"> <img src="/images/code-review-icon.svg" loading="lazy" alt="" class="nav-v2_dropdown-link-icon"> </div> <div class="nav-v2_dropdown-link-content"> <div class="nav-v2_dropdown-link-header"> <div class="text-weight-semibold">Data Quality</div> <div class="nav-v2_dropdown-link-arrow-wrapper"> <div class="w-embed"> <svg width="4" height="8" viewBox="0 0 4 8" fill="none" xmlns="http://www.w3.org/2000/svg"> <path fill-rule="evenodd" clip-rule="evenodd" d="M3.90751 3.74738C4.03083 3.88691 4.03083 4.1131 3.90751 4.25264L0.687944 7.89535C0.564618 8.03488 0.364703 8.03488 0.241378 7.89535L0.0924943 7.72692C-0.0308314 7.58739 -0.0308315 7.36117 0.0924942 7.22163L2.93989 4.00001L0.092494 0.778364C-0.0308317 0.638829 -0.0308318 0.412638 0.0924939 0.273103L0.241377 0.104651C0.364703 -0.0348835 0.564618 -0.0348835 0.687943 0.104651L3.90751 3.74738Z" fill="currentColor"></path> </svg> </div> </div> </div> <div>
+End-to-end toolkit to automate data quality for human and AI
+                                  engineers
+</div> </div> </a> </div> </div> </div> </div> </nav> </div> <div data-hover="true" data-delay="0" data-w-id="nav-technology-dropdown" class="nav-v2_dropdown w-dropdown"> <div aria-controls="technology-region" class="nav-v2_dropdown-toggle w-dropdown-toggle"> <div>Product</div> <div class="nav-v2_dropdown-toggle-arrow w-embed"> <svg width="14" height="8" viewBox="0 0 14 8" fill="none" xmlns="http://www.w3.org/2000/svg"> <path fill-rule="evenodd" clip-rule="evenodd" d="M7.59887 7.39778C7.37919 7.61746 7.02309 7.61746 6.80342 7.39778L1.06856 1.66291C0.848892 1.44323 0.848892 1.08713 1.06856 0.867456L1.33373 0.602256C1.5534 0.382581 1.90955 0.382581 2.12922 0.602256L7.20114 5.67421L12.2731 0.602256C12.4928 0.382581 12.8489 0.382581 13.0685 0.602256L13.3337 0.867456C13.5534 1.08713 13.5534 1.44323 13.3337 1.66291L7.59887 7.39778Z" fill="currentColor"></path> </svg> </div> </div> <nav id="technology-region" class="nav-v2_dropdown-list-wrapper w-dropdown-list"> <div class="nav-v2_dropdown-list"> <div class="nav-v2_dropdown-content"> <div class="nav-v2_dropdown-col"> <div class="nav-v2_dropdown-link-wrapper"> <a data-w-id="1a30e113-e787-eb3e-04ce-c3d6dc530c9c" href="/ai-agents/" class="nav-v2_dropdown-link-block w-inline-block"> <div class="nav-v2_dropdown-link-icon-wrapper"> <img src="/images/ai-icon.svg" loading="lazy" alt="" class="nav-v2_dropdown-link-icon"> </div> <div class="nav-v2_dropdown-link-content"> <div class="nav-v2_dropdown-link-header"> <div class="text-weight-semibold">AI Agents</div> <div class="nav-v2_dropdown-link-arrow-wrapper"> <div class="w-embed"> <svg width="4" height="8" viewBox="0 0 4 8" fill="none" xmlns="http://www.w3.org/2000/svg"> <path fill-rule="evenodd" clip-rule="evenodd" d="M3.90751 3.74738C4.03083 3.88691 4.03083 4.1131 3.90751 4.25264L0.687944 7.89535C0.564618 8.03488 0.364703 8.03488 0.241378 7.89535L0.0924943 7.72692C-0.0308314 7.58739 -0.0308315 7.36117 0.0924942 7.22163L2.93989 4.00001L0.092494 0.778364C-0.0308317 0.638829 -0.0308318 0.412638 0.0924939 0.273103L0.241377 0.104651C0.364703 -0.0348835 0.564618 -0.0348835 0.687943 0.104651L3.90751 3.74738Z" fill="currentColor"></path> </svg> </div> </div> </div> <div>
+Specialized AI agents for migrations, optimization and code
+                                  reviews
+</div> </div> </a> <a data-w-id="1a30e113-e787-eb3e-04ce-c3d6dc530cbd" href="/data-knowledge-graph/" class="nav-v2_dropdown-link-block w-inline-block"> <div class="nav-v2_dropdown-link-icon-wrapper"> <img src="/images/graph-icon.svg" loading="lazy" alt="" class="nav-v2_dropdown-link-icon"> </div> <div class="nav-v2_dropdown-link-content"> <div class="nav-v2_dropdown-link-header"> <div class="text-weight-semibold">
+Data Knowledge Graph <span style="display: inline-block; background: var(--color--lime); color: #1a1a2e; font-size: 0.5rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; padding: 0.125rem 0.375rem; border-radius: 1rem; vertical-align: middle; margin-left: 0.25rem;">Beta</span> </div> <div class="nav-v2_dropdown-link-arrow-wrapper"> <div class="w-embed"> <svg width="4" height="8" viewBox="0 0 4 8" fill="none" xmlns="http://www.w3.org/2000/svg"> <path fill-rule="evenodd" clip-rule="evenodd" d="M3.90751 3.74738C4.03083 3.88691 4.03083 4.1131 3.90751 4.25264L0.687944 7.89535C0.564618 8.03488 0.364703 8.03488 0.241378 7.89535L0.0924943 7.72692C-0.0308314 7.58739 -0.0308315 7.36117 0.0924942 7.22163L2.93989 4.00001L0.092494 0.778364C-0.0308317 0.638829 -0.0308318 0.412638 0.0924939 0.273103L0.241377 0.104651C0.364703 -0.0348835 0.564618 -0.0348835 0.687943 0.104651L3.90751 3.74738Z" fill="currentColor"></path> </svg> </div> </div> </div> <div>
+The context layer that makes your AI agents effective for data
+                                  engineering
+</div> </div> </a> <a data-w-id="1a30e113-e787-eb3e-04ce-c3d6dc530ca7" href="/data-diff/" class="nav-v2_dropdown-link-block w-inline-block"> <div class="nav-v2_dropdown-link-icon-wrapper"> <img src="/images/data-diff-icon.svg" loading="lazy" alt="" class="nav-v2_dropdown-link-icon"> </div> <div class="nav-v2_dropdown-link-content"> <div class="nav-v2_dropdown-link-header"> <div class="text-weight-semibold">Data Diff</div> <div class="nav-v2_dropdown-link-arrow-wrapper"> <div class="w-embed"> <svg width="4" height="8" viewBox="0 0 4 8" fill="none" xmlns="http://www.w3.org/2000/svg"> <path fill-rule="evenodd" clip-rule="evenodd" d="M3.90751 3.74738C4.03083 3.88691 4.03083 4.1131 3.90751 4.25264L0.687944 7.89535C0.564618 8.03488 0.364703 8.03488 0.241378 7.89535L0.0924943 7.72692C-0.0308314 7.58739 -0.0308315 7.36117 0.0924942 7.22163L2.93989 4.00001L0.092494 0.778364C-0.0308317 0.638829 -0.0308318 0.412638 0.0924939 0.273103L0.241377 0.104651C0.364703 -0.0348835 0.564618 -0.0348835 0.687943 0.104651L3.90751 3.74738Z" fill="currentColor"></path> </svg> </div> </div> </div> <div>
+Compare datasets within or across databases with value-level
+                                  precision at any scale
+</div> </div> </a> <a data-w-id="1a30e113-e787-eb3e-04ce-c3d6dc530cb2" href="/data-quality-monitoring/" class="nav-v2_dropdown-link-block w-inline-block"> <div class="nav-v2_dropdown-link-icon-wrapper"> <img src="/images/anomaly-detection-icon.svg" loading="lazy" alt="" class="nav-v2_dropdown-link-icon"> </div> <div class="nav-v2_dropdown-link-content"> <div class="nav-v2_dropdown-link-header"> <div class="text-weight-semibold">Anomaly Detection</div> <div class="nav-v2_dropdown-link-arrow-wrapper"> <div class="w-embed"> <svg width="4" height="8" viewBox="0 0 4 8" fill="none" xmlns="http://www.w3.org/2000/svg"> <path fill-rule="evenodd" clip-rule="evenodd" d="M3.90751 3.74738C4.03083 3.88691 4.03083 4.1131 3.90751 4.25264L0.687944 7.89535C0.564618 8.03488 0.364703 8.03488 0.241378 7.89535L0.0924943 7.72692C-0.0308314 7.58739 -0.0308315 7.36117 0.0924942 7.22163L2.93989 4.00001L0.092494 0.778364C-0.0308317 0.638829 -0.0308318 0.412638 0.0924939 0.273103L0.241377 0.104651C0.364703 -0.0348835 0.564618 -0.0348835 0.687943 0.104651L3.90751 3.74738Z" fill="currentColor"></path> </svg> </div> </div> </div> <div>
+ML-driven monitoring across all dimensions of data quality
+</div> </div> </a> </div> </div> </div> </div> </nav> </div> <a href="/case-studies/" class="nav-v2_nav-link w-nav-link">Customers</a> <div data-hover="true" data-delay="0" data-w-id="1a30e113-e787-eb3e-04ce-c3d6dc530cca" class="nav-v2_dropdown w-dropdown"> <div aria-controls="resources-region" class="nav-v2_dropdown-toggle w-dropdown-toggle"> <div>Resources</div> <div class="nav-v2_dropdown-toggle-arrow w-embed"> <svg width="14" height="8" viewBox="0 0 14 8" fill="none" xmlns="http://www.w3.org/2000/svg"> <path fill-rule="evenodd" clip-rule="evenodd" d="M7.59887 7.39778C7.37919 7.61746 7.02309 7.61746 6.80342 7.39778L1.06856 1.66291C0.848892 1.44323 0.848892 1.08713 1.06856 0.867456L1.33373 0.602256C1.5534 0.382581 1.90955 0.382581 2.12922 0.602256L7.20114 5.67421L12.2731 0.602256C12.4928 0.382581 12.8489 0.382581 13.0685 0.602256L13.3337 0.867456C13.5534 1.08713 13.5534 1.44323 13.3337 1.66291L7.59887 7.39778Z" fill="currentColor"></path> </svg> </div> </div> <nav id="resources-region" class="nav-v2_dropdown-list-wrapper is-resources w-dropdown-list"> <div class="nav-v2_dropdown-list"> <div class="nav-v2_dropdown-content"> <div class="nav-v2_dropdown-col"> <div class="text-style-buttoncaption text-color-gray">Resources</div> <div class="nav-v2_dropdown-link-wrapper"> <a data-w-id="1a30e113-e787-eb3e-04ce-c3d6dc530cd6" href="/blog/" class="nav-v2_dropdown-link-block is-resources w-inline-block"> <div class="nav-v2_dropdown-link-icon-wrapper"> <img src="/images/blog-icon.svg" loading="lazy" alt="" class="nav-v2_dropdown-link-icon"> </div> <div class="nav-v2_dropdown-link-content"> <div class="nav-v2_dropdown-link-header"> <div class="text-weight-semibold">Blog</div> <div class="nav-v2_dropdown-link-arrow-wrapper"> <div class="w-embed"> <svg width="4" height="8" viewBox="0 0 4 8" fill="none" xmlns="http://www.w3.org/2000/svg"> <path fill-rule="evenodd" clip-rule="evenodd" d="M3.90751 3.74738C4.03083 3.88691 4.03083 4.1131 3.90751 4.25264L0.687944 7.89535C0.564618 8.03488 0.364703 8.03488 0.241378 7.89535L0.0924943 7.72692C-0.0308314 7.58739 -0.0308315 7.36117 0.0924942 7.22163L2.93989 4.00001L0.092494 0.778364C-0.0308317 0.638829 -0.0308318 0.412638 0.0924939 0.273103L0.241377 0.104651C0.364703 -0.0348835 0.564618 -0.0348835 0.687943 0.104651L3.90751 3.74738Z" fill="currentColor"></path> </svg> </div> </div> </div> <div>Insight and analysis of the latest trends</div> </div> </a> <a data-w-id="1a30e113-e787-eb3e-04ce-c3d6dc530cf7" href="https://docs.datafold.com/welcome" target="_blank" class="nav-v2_dropdown-link-block w-inline-block"> <div class="nav-v2_dropdown-link-icon-wrapper"> <img src="/images/docs-icon.svg" loading="lazy" alt="" class="nav-v2_dropdown-link-icon"> </div> <div class="nav-v2_dropdown-link-content"> <div class="nav-v2_dropdown-link-header"> <div class="text-weight-semibold">Docs</div> <div class="nav-v2_dropdown-link-arrow-wrapper"> <div class="w-embed"> <svg width="4" height="8" viewBox="0 0 4 8" fill="none" xmlns="http://www.w3.org/2000/svg"> <path fill-rule="evenodd" clip-rule="evenodd" d="M3.90751 3.74738C4.03083 3.88691 4.03083 4.1131 3.90751 4.25264L0.687944 7.89535C0.564618 8.03488 0.364703 8.03488 0.241378 7.89535L0.0924943 7.72692C-0.0308314 7.58739 -0.0308315 7.36117 0.0924942 7.22163L2.93989 4.00001L0.092494 0.778364C-0.0308317 0.638829 -0.0308318 0.412638 0.0924939 0.273103L0.241377 0.104651C0.364703 -0.0348835 0.564618 -0.0348835 0.687943 0.104651L3.90751 3.74738Z" fill="currentColor"></path> </svg> </div> </div> </div> <div>How to put Datafold to work for your team</div> </div> </a> <a href="https://security.datafold.com" target="_blank" class="nav-v2_dropdown-link-block w-inline-block"> <div class="nav-v2_dropdown-link-icon-wrapper"> <img src="/images/compliance/soc2.png" loading="lazy" alt="" class="nav-v2_dropdown-link-icon"> </div> <div class="nav-v2_dropdown-link-content"> <div class="nav-v2_dropdown-link-header"> <div class="text-weight-semibold">Trust Center</div> <div class="nav-v2_dropdown-link-arrow-wrapper"> <div class="w-embed"> <svg width="4" height="8" viewBox="0 0 4 8" fill="none" xmlns="http://www.w3.org/2000/svg"> <path fill-rule="evenodd" clip-rule="evenodd" d="M3.90751 3.74738C4.03083 3.88691 4.03083 4.1131 3.90751 4.25264L0.687944 7.89535C0.564618 8.03488 0.364703 8.03488 0.241378 7.89535L0.0924943 7.72692C-0.0308314 7.58739 -0.0308315 7.36117 0.0924942 7.22163L2.93989 4.00001L0.092494 0.778364C-0.0308317 0.638829 -0.0308318 0.412638 0.0924939 0.273103L0.241377 0.104651C0.364703 -0.0348835 0.564618 -0.0348835 0.687943 0.104651L3.90751 3.74738Z" fill="currentColor"></path> </svg> </div> </div> </div> <div>GDPR, HIPAA, and SOC 2 compliance</div> </div> </a> <a href="/legal/" class="nav-v2_dropdown-link-block w-inline-block"> <div class="nav-v2_dropdown-link-icon-wrapper"> <img src="/images/docs-icon.svg" loading="lazy" alt="" class="nav-v2_dropdown-link-icon"> </div> <div class="nav-v2_dropdown-link-content"> <div class="nav-v2_dropdown-link-header"> <div class="text-weight-semibold">Legal</div> <div class="nav-v2_dropdown-link-arrow-wrapper"> <div class="w-embed"> <svg width="4" height="8" viewBox="0 0 4 8" fill="none" xmlns="http://www.w3.org/2000/svg"> <path fill-rule="evenodd" clip-rule="evenodd" d="M3.90751 3.74738C4.03083 3.88691 4.03083 4.1131 3.90751 4.25264L0.687944 7.89535C0.564618 8.03488 0.364703 8.03488 0.241378 7.89535L0.0924943 7.72692C-0.0308314 7.58739 -0.0308315 7.36117 0.0924942 7.22163L2.93989 4.00001L0.092494 0.778364C-0.0308317 0.638829 -0.0308318 0.412638 0.0924939 0.273103L0.241377 0.104651C0.364703 -0.0348835 0.564618 -0.0348835 0.687943 0.104651L3.90751 3.74738Z" fill="currentColor"></path> </svg> </div> </div> </div> <div>Agreements, data processing and security terms</div> </div> </a> <a href="/careers/" class="nav-v2_dropdown-link-block w-inline-block"> <div class="nav-v2_dropdown-link-icon-wrapper"> <img src="/images/User.svg" loading="lazy" alt="" class="nav-v2_dropdown-link-icon"> </div> <div class="nav-v2_dropdown-link-content"> <div class="nav-v2_dropdown-link-header"> <div class="text-weight-semibold">Careers</div> <div class="nav-v2_dropdown-link-arrow-wrapper"> <div class="w-embed"> <svg width="4" height="8" viewBox="0 0 4 8" fill="none" xmlns="http://www.w3.org/2000/svg"> <path fill-rule="evenodd" clip-rule="evenodd" d="M3.90751 3.74738C4.03083 3.88691 4.03083 4.1131 3.90751 4.25264L0.687944 7.89535C0.564618 8.03488 0.364703 8.03488 0.241378 7.89535L0.0924943 7.72692C-0.0308314 7.58739 -0.0308315 7.36117 0.0924942 7.22163L2.93989 4.00001L0.092494 0.778364C-0.0308317 0.638829 -0.0308318 0.412638 0.0924939 0.273103L0.241377 0.104651C0.364703 -0.0348835 0.564618 -0.0348835 0.687943 0.104651L3.90751 3.74738Z" fill="currentColor"></path> </svg> </div> </div> </div> </div> </a> </div> </div> <div class="div-style-vertical-line"></div> <div class="nav-v2_dropdown-col"> <div class="text-style-buttoncaption text-color-gray">Featured Blog</div> <div class="w-dyn-list"> <div role="list" class="w-dyn-items"> <div role="listitem" class="nav-v2_dropdown-link-wrapper w-dyn-item"> <a href="/blog/data-engineering-in-2026-predictions/" class="nav-v2_dropdown-feature-link w-inline-block"> <div class="nav-v2_dropdown-feature-image-wrapper"> <img src="/images/data-engineering-2026-predictions.webp" loading="lazy" alt="Data Engineering in 2026: 12 Predictions" class="nav-v2_dropdown-feature-image"> </div> <div class="nav-v2_dropdown-feature-link-content"> <div class="text-weight-semibold">
+Data Engineering in 2026: 12 Predictions
+</div> </div> </a> </div> </div> </div> </div> </div> </div> </nav> </div> </div> <div class="nav-v2_nav-menu-right"> <a href="https://app.datafold.com/login" target="_blank" class="nav-v2_nav-link is-log-in w-nav-link">Log in</a> <a id="request-demo-cta_navbar" data-gsap="hover.1" data-w-id="1a30e113-e787-eb3e-04ce-c3d6dc530d17" href="#" class="button nav blue w-inline-block"> <div class="text-style-buttoncaption">Request a Demo</div> </a> </div> </nav> <div class="mav-v2_menu-button w-nav-button"> <img src="/images/nav2-menu-button.svg" loading="lazy" width="24" alt=""> </div> </div> </div> </div> </div> </div> </div> <div id="demo_popup-component_wrapper" class="demo_popup-component_wrapper"> <div class="padding-global"> <div class="demo_popup-wrapper"> <div class="heading-style-h5">Request a 30-minute demo</div> <div class="demo_popup-content_wrapper"> <div class="demo_popup-content_left"> <p class="text-size-body3 text-color-grey400">
+Our product expert will guide you through our demo to show you how to automate testing
+            for every part of your workflow.
+</p> <div class="demo_popup-content_list"> <div class="demo_popup-content_list-item"> <div class="popup_content-icon w-embed"> <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 32 32" fill="none" preserveAspectRatio="xMidYMid meet" aria-hidden="true" role="img"> <g clip-path="url(#clip0_585_491)"> <path opacity="0.1" d="M15.9997 26.6667C21.8907 26.6667 26.6663 21.8911 26.6663 16C26.6663 10.109 21.8907 5.33337 15.9997 5.33337C10.1086 5.33337 5.33301 10.109 5.33301 16C5.33301 21.8911 10.1086 26.6667 15.9997 26.6667Z" fill="#356FFF"></path> <path d="M12.5625 16.2222L14.7847 18.2222L19.2292 14.2222" stroke="#356FFF"></path> </g> <defs> <clipPath id="clip0_585_491"> <rect width="21.3333" height="21.3333" fill="white" transform="translate(5.33301 5.33337)"></rect> </clipPath> </defs> </svg> </div> <div class="text-size-body3 text-color-grey400">See data diffing in real time</div> </div> <div class="demo_popup-content_list-item"> <div class="popup_content-icon w-embed"> <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 32 32" fill="none" preserveAspectRatio="xMidYMid meet" aria-hidden="true" role="img"> <g clip-path="url(#clip0_585_491)"> <path opacity="0.1" d="M15.9997 26.6667C21.8907 26.6667 26.6663 21.8911 26.6663 16C26.6663 10.109 21.8907 5.33337 15.9997 5.33337C10.1086 5.33337 5.33301 10.109 5.33301 16C5.33301 21.8911 10.1086 26.6667 15.9997 26.6667Z" fill="#356FFF"></path> <path d="M12.5625 16.2222L14.7847 18.2222L19.2292 14.2222" stroke="#356FFF"></path> </g> <defs> <clipPath id="clip0_585_491"> <rect width="21.3333" height="21.3333" fill="white" transform="translate(5.33301 5.33337)"></rect> </clipPath> </defs> </svg> </div> <div class="text-size-body3 text-color-grey400">Data stack integration</div> </div> <div class="demo_popup-content_list-item"> <div class="popup_content-icon w-embed"> <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 32 32" fill="none" preserveAspectRatio="xMidYMid meet" aria-hidden="true" role="img"> <g clip-path="url(#clip0_585_491)"> <path opacity="0.1" d="M15.9997 26.6667C21.8907 26.6667 26.6663 21.8911 26.6663 16C26.6663 10.109 21.8907 5.33337 15.9997 5.33337C10.1086 5.33337 5.33301 10.109 5.33301 16C5.33301 21.8911 10.1086 26.6667 15.9997 26.6667Z" fill="#356FFF"></path> <path d="M12.5625 16.2222L14.7847 18.2222L19.2292 14.2222" stroke="#356FFF"></path> </g> <defs> <clipPath id="clip0_585_491"> <rect width="21.3333" height="21.3333" fill="white" transform="translate(5.33301 5.33337)"></rect> </clipPath> </defs> </svg> </div> <div class="text-size-body3 text-color-grey400">Discuss pricing and features</div> </div> <div class="demo_popup-content_list-item"> <div class="popup_content-icon w-embed"> <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 32 32" fill="none" preserveAspectRatio="xMidYMid meet" aria-hidden="true" role="img"> <g clip-path="url(#clip0_585_491)"> <path opacity="0.1" d="M15.9997 26.6667C21.8907 26.6667 26.6663 21.8911 26.6663 16C26.6663 10.109 21.8907 5.33337 15.9997 5.33337C10.1086 5.33337 5.33301 10.109 5.33301 16C5.33301 21.8911 10.1086 26.6667 15.9997 26.6667Z" fill="#356FFF"></path> <path d="M12.5625 16.2222L14.7847 18.2222L19.2292 14.2222" stroke="#356FFF"></path> </g> <defs> <clipPath id="clip0_585_491"> <rect width="21.3333" height="21.3333" fill="white" transform="translate(5.33301 5.33337)"></rect> </clipPath> </defs> </svg> </div> <div class="text-size-body3 text-color-grey400">
+Get answers to all your questions
+</div> </div> </div> <div class="demo_popup-form_wrapper"> <style>astro-island,astro-slot,astro-static-slot{display:contents}</style><script>(()=>{var a=(s,i,o)=>{let r=async()=>{await(await s())()},t=typeof i.value=="object"?i.value:void 0,c={rootMargin:t==null?void 0:t.rootMargin},n=new IntersectionObserver(e=>{for(let l of e)if(l.isIntersecting){n.disconnect(),r();break}},c);for(let e of o.children)n.observe(e)};(self.Astro||(self.Astro={})).visible=a;window.dispatchEvent(new Event("astro:visible"));})();</script><script>(()=>{var A=Object.defineProperty;var g=(i,o,a)=>o in i?A(i,o,{enumerable:!0,configurable:!0,writable:!0,value:a}):i[o]=a;var d=(i,o,a)=>g(i,typeof o!="symbol"?o+"":o,a);{let i={0:t=>m(t),1:t=>a(t),2:t=>new RegExp(t),3:t=>new Date(t),4:t=>new Map(a(t)),5:t=>new Set(a(t)),6:t=>BigInt(t),7:t=>new URL(t),8:t=>new Uint8Array(t),9:t=>new Uint16Array(t),10:t=>new Uint32Array(t),11:t=>1/0*t},o=t=>{let[l,e]=t;return l in i?i[l](e):void 0},a=t=>t.map(o),m=t=>typeof t!="object"||t===null?t:Object.fromEntries(Object.entries(t).map(([l,e])=>[l,o(e)]));class y extends HTMLElement{constructor(){super(...arguments);d(this,"Component");d(this,"hydrator");d(this,"hydrate",async()=>{var b;if(!this.hydrator||!this.isConnected)return;let e=(b=this.parentElement)==null?void 0:b.closest("astro-island[ssr]");if(e){e.addEventListener("astro:hydrate",this.hydrate,{once:!0});return}let c=this.querySelectorAll("astro-slot"),n={},h=this.querySelectorAll("template[data-astro-template]");for(let r of h){let s=r.closest(this.tagName);s!=null&&s.isSameNode(this)&&(n[r.getAttribute("data-astro-template")||"default"]=r.innerHTML,r.remove())}for(let r of c){let s=r.closest(this.tagName);s!=null&&s.isSameNode(this)&&(n[r.getAttribute("name")||"default"]=r.innerHTML)}let p;try{p=this.hasAttribute("props")?m(JSON.parse(this.getAttribute("props"))):{}}catch(r){let s=this.getAttribute("component-url")||"<unknown>",v=this.getAttribute("component-export");throw v&&(s+=` (export ${v})`),console.error(`[hydrate] Error parsing props for component ${s}`,this.getAttribute("props"),r),r}let u;await this.hydrator(this)(this.Component,p,n,{client:this.getAttribute("client")}),this.removeAttribute("ssr"),this.dispatchEvent(new CustomEvent("astro:hydrate"))});d(this,"unmount",()=>{this.isConnected||this.dispatchEvent(new CustomEvent("astro:unmount"))})}disconnectedCallback(){document.removeEventListener("astro:after-swap",this.unmount),document.addEventListener("astro:after-swap",this.unmount,{once:!0})}connectedCallback(){if(!this.hasAttribute("await-children")||document.readyState==="interactive"||document.readyState==="complete")this.childrenConnectedCallback();else{let e=()=>{document.removeEventListener("DOMContentLoaded",e),c.disconnect(),this.childrenConnectedCallback()},c=new MutationObserver(()=>{var n;((n=this.lastChild)==null?void 0:n.nodeType)===Node.COMMENT_NODE&&this.lastChild.nodeValue==="astro:end"&&(this.lastChild.remove(),e())});c.observe(this,{childList:!0}),document.addEventListener("DOMContentLoaded",e)}}async childrenConnectedCallback(){let e=this.getAttribute("before-hydration-url");e&&await import(e),this.start()}async start(){let e=JSON.parse(this.getAttribute("opts")),c=this.getAttribute("client");if(Astro[c]===void 0){window.addEventListener(`astro:${c}`,()=>this.start(),{once:!0});return}try{await Astro[c](async()=>{let n=this.getAttribute("renderer-url"),[h,{default:p}]=await Promise.all([import(this.getAttribute("component-url")),n?import(n):()=>()=>{}]),u=this.getAttribute("component-export")||"default";if(!u.includes("."))this.Component=h[u];else{this.Component=h;for(let f of u.split("."))this.Component=this.Component[f]}return this.hydrator=p,this.hydrate},e,this)}catch(n){console.error(`[astro-island] Error hydrating ${this.getAttribute("component-url")}`,n)}}attributeChangedCallback(){this.hydrate()}}d(y,"observedAttributes",["props"]),customElements.get("astro-island")||customElements.define("astro-island",y)}})();</script><astro-island uid="1mtdSc" prefix="r4" component-url="/_astro/RequestDemoFormWithCalendly.B5VBlXio.js" component-export="RequestDemoFormWithCalendly" renderer-url="/_astro/client.DBhBzy1v.js" props="{&quot;mode&quot;:[0,&quot;inline&quot;],&quot;expanded&quot;:[0,true]}" ssr client="visible" opts="{&quot;name&quot;:&quot;RequestDemoFormWithCalendly&quot;,&quot;value&quot;:true}" await-children><form id="request-demo-form" class="ant-form ant-form-vertical datafold-custom-form"><div class="ant-form-item"><div class="ant-row ant-form-item-row"><div class="ant-col ant-form-item-control"><div class="ant-form-item-control-input"><div class="ant-form-item-control-input-content"><input name="email" placeholder="Work email" id="request-demo-form_email" aria-required="true" class="ant-input" type="text" value=""/></div></div></div></div></div><div class="datafold-custom-form__section form-section_expanded"><div class="ant-row" style="margin-left:-4px;margin-right:-4px"><div style="padding-left:4px;padding-right:4px" class="ant-col ant-col-12"><div class="ant-form-item"><div class="ant-row ant-form-item-row"><div class="ant-col ant-form-item-control"><div class="ant-form-item-control-input"><div class="ant-form-item-control-input-content"><input name="first-name" placeholder="First Name" id="request-demo-form_first-name" aria-required="true" class="ant-input" type="text" value=""/></div></div></div></div></div></div><div style="padding-left:4px;padding-right:4px" class="ant-col ant-col-12"><div class="ant-form-item"><div class="ant-row ant-form-item-row"><div class="ant-col ant-form-item-control"><div class="ant-form-item-control-input"><div class="ant-form-item-control-input-content"><input name="last-name" placeholder="Last Name" id="request-demo-form_last-name" aria-required="true" class="ant-input" type="text" value=""/></div></div></div></div></div></div></div><div class="ant-form-item"><div class="ant-row ant-form-item-row"><div class="ant-col ant-form-item-control"><div class="ant-form-item-control-input"><div class="ant-form-item-control-input-content"><div class="ant-select ant-select-in-form-item ant-select-single ant-select-show-arrow ant-select-show-search" style="font-family:inherit" name="heard-about-datafold"><div class="ant-select-selector"><span class="ant-select-selection-search"><input type="search" id="request-demo-form_heard-about-datafold" autoComplete="off" class="ant-select-selection-search-input" role="combobox" aria-haspopup="listbox" aria-owns="request-demo-form_heard-about-datafold_list" aria-autocomplete="list" aria-controls="request-demo-form_heard-about-datafold_list" aria-activedescendant="request-demo-form_heard-about-datafold_list_0" value=""/></span><span class="ant-select-selection-placeholder">How did you hear about Datafold?</span></div><span class="ant-select-arrow" style="user-select:none;-webkit-user-select:none" unselectable="on" aria-hidden="true"><span role="img" aria-label="down" class="anticon anticon-down ant-select-suffix"><svg viewBox="64 64 896 896" focusable="false" data-icon="down" width="1em" height="1em" fill="currentColor" aria-hidden="true"><path d="M884 256h-75c-5.1 0-9.9 2.5-12.9 6.6L512 654.2 227.9 262.6c-3-4.1-7.8-6.6-12.9-6.6h-75c-6.5 0-10.3 7.4-6.5 12.7l352.6 486.1c12.8 17.6 39 17.6 51.7 0l352.6-486.1c3.9-5.3.1-12.7-6.4-12.7z"></path></svg></span></span></div></div></div></div></div></div></div><button id="request-demo-form__submit-cta" type="submit" style="width:100%">Book a demo</button><div class="ant-typography ant-typography-secondary" style="margin:12px 0 0">By providing this information, you agree to be kept informed about Datafold&#x27;s products and services.</div><div class="ant-form-item ant-form-item-hidden"><div class="ant-row ant-form-item-row"><div class="ant-col ant-form-item-control"><div class="ant-form-item-control-input"><div class="ant-form-item-control-input-content"><input name="UTM_campaign" id="request-demo-form_UTM_campaign" class="ant-input" type="text" value=""/></div></div></div></div></div><div class="ant-form-item ant-form-item-hidden"><div class="ant-row ant-form-item-row"><div class="ant-col ant-form-item-control"><div class="ant-form-item-control-input"><div class="ant-form-item-control-input-content"><input name="UTM_content" id="request-demo-form_UTM_content" class="ant-input" type="text" value=""/></div></div></div></div></div><div class="ant-form-item ant-form-item-hidden"><div class="ant-row ant-form-item-row"><div class="ant-col ant-form-item-control"><div class="ant-form-item-control-input"><div class="ant-form-item-control-input-content"><input name="UTM_source" id="request-demo-form_UTM_source" class="ant-input" type="text" value=""/></div></div></div></div></div><div class="ant-form-item ant-form-item-hidden"><div class="ant-row ant-form-item-row"><div class="ant-col ant-form-item-control"><div class="ant-form-item-control-input"><div class="ant-form-item-control-input-content"><input name="UTM_medium" id="request-demo-form_UTM_medium" class="ant-input" type="text" value=""/></div></div></div></div></div><div class="ant-form-item ant-form-item-hidden"><div class="ant-row ant-form-item-row"><div class="ant-col ant-form-item-control"><div class="ant-form-item-control-input"><div class="ant-form-item-control-input-content"><input name="UTM_term" id="request-demo-form_UTM_term" class="ant-input" type="text" value=""/></div></div></div></div></div></form><!--astro:end--></astro-island> </div> </div> <div class="demo_popup-content_right"> <div class="demo_popup-label is-active"> <div class="icon-embed-custom-17 w-embed"> <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 18 18" fill="none" preserveAspectRatio="xMidYMid meet" aria-hidden="true" role="img"> <path d="M6 1H3C1.89543 1 1 1.89543 1 3V6" stroke="#BFBFBF"></path> <path d="M12 1H15C16.1046 1 17 1.89543 17 3V6" stroke="#BFBFBF"></path> <path d="M6 17H3C1.89543 17 1 16.1046 1 15V12" stroke="#BFBFBF"></path> <path d="M12 17H15C16.1046 17 17 16.1046 17 15V12" stroke="#BFBFBF"></path> <rect x="7" y="7" width="4" height="4" fill="#356FFF"></rect> </svg> </div> <div class="text-style-buttoncaption text-color-blue">Submit your credentials</div> </div> <div class="demo_popup-label"> <div class="icon-embed-custom-16 w-embed"> <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 4 4" fill="none" preserveAspectRatio="xMidYMid meet" aria-hidden="true" role="img"> <rect width="4" height="4" fill="currentColor"></rect> </svg> </div> <div class="text-style-buttoncaption text-color-grey">
+Schedule date and time for the demo
+</div> </div> <div class="demo_popup-label"> <div class="icon-embed-custom-16 w-embed"> <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 4 4" fill="none" preserveAspectRatio="xMidYMid meet" aria-hidden="true" role="img"> <rect width="4" height="4" fill="currentColor"></rect> </svg> </div> <div class="text-style-buttoncaption text-color-grey">
+Get a 30-minute demo and see datafold in action
+</div> </div> </div> </div><img src="/images/KV---testimonials---grey_2.avif" loading="lazy" alt="" class="demo_popup-image"><button data-w-id="91d0a908-e7da-0fc2-7309-6899e21b8cc4" aria-label="Close" class="demo_popup-close_icon-wrapper"> <div class="demo_popup-close_icon w-embed"> <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 48 48" fill="none" preserveAspectRatio="xMidYMid meet" aria-hidden="true" role="img"> <path d="M18 30L30 18" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path> <path d="M18 18L30 30" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path> </svg> </div> </button> </div> </div> </div>  <main class="main-wrapper">  <div class="section_blogpost"> <img src="/images/Hero-2_1.avif" loading="lazy" alt="" class="hero-bg_img is-blogpost"> <div class="padding-global"> <div class="container-large"> <div class="blogpost_component-wrapper" style> <div class="blogpost_content-wrapper" style> <div class="blogpost_hero-component-wrapper"> <div class="blogpost_hero-labels_wrapper"> <div class="blogpost_hero-component_top"> <div class="text-style-buttoncaption text-color-blue">June 4, 2024</div> <div class="text-style-buttoncaption text-color-grey">5 min read</div> </div> <div class="blogpost_hero-component_middle-wrapper"> <h1 class="heading-style-h3">Datafold catches unintended changes to immutable data</h1> <div class="blogpost_hero-component_description-wrapper"> <p>Understand how Datafold&#39;s value-level data diffs detect and prevent unintended changes to immutable data.</p> </div> </div>  </div> </div> <div class="blogpost_richtext-component_wrapper"> <div class="blogpost_richtext-image_wrapper"> <img src="https://cdn.prod.website-files.com/66e408a2a1c53743a642f485/673e0a1a079c8cf631d2c531_datafold-catches-unintended-changes-immutable.png" loading="lazy" alt="Datafold catches unintended changes to immutable data"> </div> <div class="blogpost_richtexts-component_wrapper"> <div class="blogpost_richtexts-wrapper"> <div id="rich1" fs-toc-offsettop="6rem" fs-toc-element="contents" class="text-rich-text w-richtext"> <h2 id="datafold-catches-unintended-changes-to-immutable-data">Datafold catches unintended changes to immutable data</h2>
+<p>As data engineers, we talk a lot about what it takes to optimize our complex data pipelines to efficiently process and transform data at scale. We often focus on improving performance and streamlining workflows to create data pipelines that enable our colleagues in analytics, operations, and strategy to work better together.</p>
+<p>But the issue of data quality often gets overlooked because it’s a messy problem. How do you validate, at scale, the accuracy of data produced across all your data pipelines? Popular methods include dbt tests, unit tests, manual SQL queries to verify ground truth – or perhaps more commonly than we like to admit, just shipping changes to production without any validation because it’s just too hard and time consuming to figure out.</p>
+<p>You can set up your pipeline meticulously to ensure everything is extracted, transformed, and loaded efficiently, but if you don’t have a way to compare the two versions of your data during deployment, you have no way of knowing if your immutable data changed when it should not change.</p>
+<p>It doesn’t have to be this way–and we have a pretty simple solution for how you can proactively catch unintended changes to immutable data <em>before</em> anything gets deployed to production.</p>
+<h2 id="when-immutable-data-changes">When immutable data changes</h2>
+<p>First, a word on immutable data. What is it? It’s a type of data that once created, should not be modified because it’s expected to remain constant over time:</p>
+<ul>
+<li>Names</li>
+<li>Birthdays</li>
+<li>Event timestamps
+But immutable data can and does change–and that’s not as rare as you might imagine. There are four main reasons why immutable data can <em>inadvertently</em> change:</li>
+</ul>
+<ol>
+<li>
+<p>Coding errors: An error in an automated data processing script may overwrite existing timestamps or names with incorrect values, leading to unexpected changes in the data.</p>
+</li>
+<li>
+<p>Data integration failure: When data from multiple sources is merged or synchronized, discrepancies can arise. For example, if conflicting birthdate information is received from different data sources, it could result in an incorrect update to the birthdate field.</p>
+</li>
+<li>
+<p>Data transformation errors: The process of data cleaning or normalization can inadvertently modify immutable data. For instance, if a data transformation rule incorrectly updates name formatting or date representations, it could result in unintended changes to the immutable data.</p>
+</li>
+<li>
+<p>Data migration errors: During data migration, data is transferred between systems or platforms, which increases the likelihood of data integrity issues. We’ve seen how inaccurate mapping or transformation of data during migration can result in unintended changes to immutable data fields.</p>
+</li>
+</ol>
+<h2 id="typical-strategies-dont-protect-your-data-quality">Typical strategies don’t protect your data quality</h2>
+<p>So there are plenty of opportunities for immutable data to start changing. What are your options for catching this before bad data hits production?</p>
+<p>     Test    What they do    Where they fail        dbt tests    Automated tests that are easy to use in your dbt project to validate your data transformations. Tests include assertions about data schema, data types, row counts, and other criteria to ensure that the transformed data meets expected standards.    dbt tests don’t compare two versions of the data to compare changes, so they can’t catch unintended changes to immutable data.        Data “unit tests”    These are similar to dbt tests in that they try to uncover “known unknowns”, such as the correctness of calculations, the accuracy of aggregations, or the integrity of certain data fields.    They’re great for validating data transformations but are not specifically designed to detect changes in immutable data as they also don’t compare two versions of the data.        Custom SQL tests    Bespoke SQL queries designed to catch your edge cases against predefined rules.    They’re best suited to catch anomalies, and less so for finding changes in immutable data fields without additional logic or mechanisms for data diff-ing.        “Just ship it”    An approach where data changes are deployed to production without thorough validation or testing.    This one’s pretty self-explanatory! As data pipelines increasingly serve critical production services like ML models, not knowing if you have bad code impacting your data can have serious repercussions, such as compliance violations.  If you’ve already guessed it, there’s one clear reason why these approaches all fail to guarantee data quality: **they don’t compare the two versions of the data to detect unintended changes. **</p>
+<h2 id="value-level-data-diffs-guarantee-peace-of-mind">Value-level data diffs guarantee peace of mind</h2>
+<p>You need value-level data diffs to compare individual data points or records between two datasets to find differences. This is absolutely critical for detecting unintended changes in immutable data because it allows for a granular examination of data at the most fundamental level.</p>
+<p>There’s no way of checking for changes outside tests that you have predefined and scripted upfront. It’s just not possible for data engineers to provide complete custom test coverage for the hundreds or thousands of models they’re responsible for.</p>
+<p>Even if there was only one data model, it would not be possible to write a test for every value.</p>
+<p>Through a value-level comparison, data engineers can pinpoint exactly which immutable data fields have been altered, allowing for targeted investigation and remediation. You will be able to figure out if it was just a single character change in a name field or a minute adjustment in a timestamp–changes that might be small, but which could have significant implications for data integrity.</p>
+<p>Also, unlike other testing methods that focus on validating data transformations or integrity rules, value-level diffs compare the entire dataset or selected subsets across two versions. This comprehensive comparison ensures that no changes to immutable data go unnoticed, regardless of the scale or complexity of the dataset.</p>
+<h2 id="automating-value-level-data-diffs-with-datafold-cloud">Automating value-level data diffs with Datafold Cloud</h2>
+<p>Hopefully, we’ve now convinced you that value-level data diffs serve an important need that no existing testing tools can meet.</p>
+<p>Setting up value-level diffs to run during each deployment cycle can be tricky, unless you automate the process. Datafold Cloud makes it easy to do so with its integration into your development workflow.</p>
+<p>Whenever you open a new pull request with some code changes, our Datafold bot comments with diff summary statistics and value-level diffs that you and any reviewers can glance at:</p>
+<p><img src="https://cdn.prod.website-files.com/66e408a2a1c53743a642f485/66fa1784c50a28b58f2ae6f4_665f5bab068522b67a4a1d87_datafold-bot.png" alt="__wf_reserved_inherit">
+‍</p>
+<p>Similarly, the highlighted values make it easy to see how the data changed at a very granular level:</p>
+<p><img src="https://cdn.prod.website-files.com/66e408a2a1c53743a642f485/66fa177fe82c283b404e6284_66d8c8c4cbb2a553cff96d2b_665f332553f44dd4c5647a25_datafold-cloud-values.png" alt="__wf_reserved_inherit">
+If you’re curious to learn more about how Datafold’s data diffing in CI can help your team prevent shipping code that breaks production data, here are a couple of ways to learn more:</p>
+<ul>
+<li><a href="https://calendly.com/d/2ym-jwz-9zt/datafold-s-free-dbt-ci-setup-coalesce-session?month=2024-01">Set up a free CI consultation</a> with Datafold’s CI experts to talk about what CI setup makes sense for your specific data environment and infrastructure.</li>
+<li>If you’re ready to start working on building CI for data, we have <a href="https://app.datafold.com/org-signup">a free trial experience of Datafold Cloud</a>, so you can start connecting your databases as soon as today.</li>
+</ul> </div> </div> <div class="blog-featured-cta_wrapper"> <img loading="lazy" alt="" src="https://cdn.prod.website-files.com/66e408a2a1c53743a642f485/6716ae8789463e13aeb1cf50_dbt%20data%20testing%20cover.png" class="blog-featured-cta_image"> <div class="blog-featured-cta_content"> <div class="blog-featured-cta_title">Looking to level up data testing? Download our new guide to testing with dbt</div> <div class="blog-featured-cta_embed w-richtext"><div data-rt-embed-type='true'><div id="datafold-whitepaper-inline-form_dbt-testing-guide"></div></div></div>  </div> </div>  </div> </div> </div> <div class="toc_wrapper-column"> <div class="toc_wrapper"> <div class="text-style-buttoncaption text-color-blue">In this article</div> <div class="toc_link-content is-test" id="toc-links"></div> <div class="toc_divider"></div> <div class="toc_social-share_wrapper"> <div class="text-style-buttoncaption">share:</div> <div class="toc_social-share_icons"> <a fs-socialshare-element="Linkedin" href="#" class="toc_social-share_icon w-inline-block"> <div class="icon-embed-xsmall w-embed"> <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 24 24" fill="none"> <path d="M19.7143 3H4.2817C3.57455 3 3 3.58259 3 4.29777V19.7022C3 20.4174 3.57455 21 4.2817 21H19.7143C20.4214 21 21 20.4174 21 19.7022V4.29777C21 3.58259 20.4214 3 19.7143 3ZM8.44018 18.4286H5.77232V9.83839H8.4442V18.4286H8.44018ZM7.10625 8.66518C6.25045 8.66518 5.55938 7.97009 5.55938 7.1183C5.55938 6.26652 6.25045 5.57143 7.10625 5.57143C7.95804 5.57143 8.65312 6.26652 8.65312 7.1183C8.65312 7.97411 7.96205 8.66518 7.10625 8.66518ZM18.4406 18.4286H15.7728V14.25C15.7728 13.2536 15.7527 11.9719 14.3866 11.9719C12.9964 11.9719 12.7835 13.0567 12.7835 14.1777V18.4286H10.1156V9.83839H12.675V11.0116H12.7112C13.0687 10.3366 13.9406 9.62545 15.2384 9.62545C17.9384 9.62545 18.4406 11.4054 18.4406 13.7196V18.4286Z" fill="currentColor"></path> </svg> </div> </a> <a fs-socialshare-element="Twitter" href="#" class="toc_social-share_icon w-inline-block"> <div class="icon-embed-xsmall w-embed"> <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 24 24" fill="none"> <path d="M3.04389 3L9.99348 12.3765L3 20H4.57395L10.6967 13.3255L15.6438 20H21L13.6594 10.0961L20.1689 3H18.5949L12.9561 9.14707L8.40011 3H3.04389ZM5.3585 4.16989H7.81916L18.685 18.8299H16.2244L5.3585 4.16989Z" fill="currentColor"></path> </svg> </div> </a> <a fs-socialshare-element="Facebook" href="#" class="toc_social-share_icon w-inline-block"> <div class="icon-embed-xsmall w-embed"> <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 24 24" fill="none"> <path d="M16.3447 13.0485L16.863 9.81553H13.621V7.71751C13.621 6.83302 14.0739 5.97087 15.526 5.97087H17V3.21845C17 3.21845 15.6623 3 14.3833 3C11.7132 3 9.96804 4.54835 9.96804 7.35146V9.81553H7V13.0485H9.96804V20.8641C10.5632 20.9535 11.1732 21 11.7945 21C12.4159 21 13.0259 20.9535 13.621 20.8641V13.0485H16.3447Z" fill="currentColor"></path> </svg> </div> </a> </div> </div> </div> </div> </div> </div> </div> </div> <section class="section_blogpost-morearticles"> <div class="padding-global"> <div class="container-large"> <div class="blogpost_morearticles-component"> <div class="blogposts_animation-embed hide w-embed"></div> <h2 class="heading-style-h3">More articles</h2> <div class="blogpost_morearticles-wrapper"> <div class="blogposts_morearticles-list_wrapper"> <div role="list" class="blogposts_morearticles-list"> <div role="listitem" class="blogposts_morearticles-item_wrapper"> <a href="/blog/best-practices-for-data-diffing/" class="blogposts_morearticles-item w-inline-block"> <div class="blogposts_image-wrapper"> <img src="https://cdn.prod.website-files.com/66e408a2a1c53743a642f485/67474cfa01e4d95a50071295_best-practices-for-data-diffing-shift-left-approach.png" loading="lazy" alt="Best practices for data diffing with a shift-left approach" class="blogpost_image"> </div> <div class="blogposts_labels-wrapper"> <div class="blogposts_date-wrapper"> <div class="text-style-buttoncaption text-color-grey"> Oct 10, 2024 </div> </div> <div class="text-style-buttoncaption text-color-blue"> Data Quality Best Practices </div> </div> <div class="heading-style-h6">Best practices for data diffing with a shift-left approach</div> </a> </div><div role="listitem" class="blogposts_morearticles-item_wrapper"> <a href="/blog/9-best-tools-for-data-quality-in-2021/" class="blogposts_morearticles-item w-inline-block"> <div class="blogposts_image-wrapper"> <img src="https://cdn.prod.website-files.com/66e408a2a1c53743a642f485/67474f3bacccd926c4063116_nine-best-tools-data-quality-2024.png" loading="lazy" alt="9 Best Tools for Data Quality in 2024" class="blogpost_image"> </div> <div class="blogposts_labels-wrapper"> <div class="blogposts_date-wrapper"> <div class="text-style-buttoncaption text-color-grey"> Sep 4, 2024 </div> </div> <div class="text-style-buttoncaption text-color-blue"> Data Quality Best Practices </div> </div> <div class="heading-style-h6">9 Best Tools for Data Quality in 2024</div> </a> </div><div role="listitem" class="blogposts_morearticles-item_wrapper"> <a href="/blog/crafting-a-data-quality-scorecard/" class="blogposts_morearticles-item w-inline-block"> <div class="blogposts_image-wrapper"> <img src="https://cdn.prod.website-files.com/66e408a2a1c53743a642f485/674757cd8c6df902b90b1210_crafting-a-data-quality-scorecard.png" loading="lazy" alt="Crafting a data quality scorecard" class="blogpost_image"> </div> <div class="blogposts_labels-wrapper"> <div class="blogposts_date-wrapper"> <div class="text-style-buttoncaption text-color-grey"> Jul 2, 2024 </div> </div> <div class="text-style-buttoncaption text-color-blue"> Data Quality Best Practices </div> </div> <div class="heading-style-h6">Crafting a data quality scorecard</div> </a> </div> </div> </div> </div> </div> </div> </div> </section><script>(()=>{var e=async t=>{await(await t())()};(self.Astro||(self.Astro={})).load=e;window.dispatchEvent(new Event("astro:load"));})();</script><astro-island uid="2rL2v" prefix="r3" component-url="/_astro/WhitepaperInlineFormMounter.B3YnkGoD.js" component-export="WhitepaperInlineFormMounter" renderer-url="/_astro/client.DBhBzy1v.js" props="{}" ssr client="load" opts="{&quot;name&quot;:&quot;WhitepaperInlineFormMounter&quot;,&quot;value&quot;:true}"></astro-island>  </main> <footer data-wf--footer--variant="base" class="footer-wrapper"> <div class="footer-v2_component"> <div class="padding-global padding-footer-v2" style="padding-bottom: 4rem;"> <div class="container-large"> <div class="footer-v2_wrapper"> <div class="footer-v2_brand-col"> <a href="/" class="footer-v2_brand-wrapper w-inline-block"> <div class="w-embed"> <svg width="127" height="34" viewBox="0 0 127 34" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M0.524414 33.7351L10.6965 30.5461L5.78442 25.2959L0.524414 33.7351Z" fill="white"></path> <path d="M11.7539 29.4598L13.1013 14.5303L1.14062 18.0771L11.7548 29.4598H11.7539Z" fill="white"></path> <path d="M13.2275 29.1909L20.6903 21.5497L14.4816 15.1929L13.2275 29.1909Z" fill="white"></path> <path d="M20.9967 19.7677V7.32324L14.9092 13.5557L20.9967 19.7685V19.7677Z" fill="white"></path> <path d="M0.5 0.927734L0.525375 16.7274L12.4787 13.1683L0.5 0.927734Z" fill="white"></path> <path d="M10.4717 8.87258L13.8859 12.3702L17.0266 9.16808L13.7639 0.927734L10.4725 8.87258H10.4717Z" fill="white"></path> <path d="M22.4141 7.21338L22.4419 11.9241L26.9063 12.8295L25.4934 8.57463L22.4141 7.21338Z" fill="white"></path> <path d="M50.6839 10.4211C49.7764 9.66234 48.6687 9.1996 47.36 9.03118C46.9776 8.9854 46.5805 8.95842 46.1718 8.95106C45.7616 8.9437 45.4892 8.94043 45.3521 8.94043H40.0811V25.4153H45.3521C45.4892 25.4153 45.7657 25.412 46.1792 25.4047C46.5928 25.3973 46.9866 25.3703 47.3616 25.3246C48.6703 25.1569 49.7797 24.6934 50.6856 23.9347C51.5931 23.176 52.2798 22.2096 52.7467 21.0348C53.2136 19.8599 53.4475 18.5747 53.4475 17.1799C53.4475 15.7851 53.2128 14.4991 52.7467 13.3251C52.2807 12.151 51.5939 11.1838 50.6856 10.4251L50.6839 10.4219V10.4211ZM50.1678 19.649C49.9331 20.4347 49.5729 21.1026 49.0822 21.6512C48.5916 22.1998 47.9565 22.5464 47.177 22.6928C46.9005 22.7459 46.5862 22.7803 46.2293 22.795C45.8723 22.8097 45.5794 22.8187 45.3505 22.8187H42.8922V11.5379H45.3505C45.5794 11.5379 45.8723 11.5436 46.2293 11.5542C46.5862 11.5648 46.9013 11.6016 47.177 11.6638C47.9417 11.8077 48.5719 12.1486 49.0658 12.6816C49.5598 13.2163 49.9241 13.8761 50.1621 14.6602C50.4 15.4458 50.519 16.2847 50.519 17.1766C50.519 18.0686 50.4017 18.8617 50.1694 19.6473L50.1678 19.649Z" fill="white"></path> <path d="M65.1046 14.9726C64.7003 14.1568 64.0829 13.5677 63.2466 13.2093C62.412 12.8501 61.4467 12.6709 60.3499 12.6709C58.8946 12.6709 57.7374 12.9884 56.8815 13.6217C56.0257 14.255 55.4442 15.0945 55.138 16.1402L57.6517 16.9306C57.8575 16.2973 58.2201 15.8505 58.737 15.5911C59.254 15.3318 59.7913 15.2025 60.3491 15.2025C61.2711 15.2025 61.9269 15.4054 62.3148 15.8104C62.6374 16.1459 62.8212 16.6409 62.8702 17.2889C62.3728 17.3618 61.8885 17.433 61.4165 17.5009C60.6349 17.6121 59.9122 17.7324 59.245 17.8625C58.5786 17.9918 57.9971 18.1383 57.5014 18.297C56.8456 18.5179 56.314 18.8027 55.9024 19.1496C55.4908 19.4965 55.1861 19.9089 54.9877 20.3867C54.7892 20.8629 54.6904 21.3997 54.6904 21.9945C54.6904 22.6737 54.8489 23.2955 55.1641 23.8617C55.481 24.4271 55.9473 24.878 56.5647 25.2175C57.1821 25.5571 57.9367 25.7265 58.8268 25.7265C59.94 25.7265 60.8669 25.5186 61.61 25.1022C62.1817 24.783 62.6978 24.3191 63.1584 23.7169V25.3836H65.5701V17.7913C65.5701 17.2562 65.5464 16.762 65.5006 16.3095C65.4549 15.8554 65.3218 15.4111 65.0997 14.975L65.1013 14.9734L65.1046 14.9726ZM62.5664 21.4774C62.4757 21.7605 62.2985 22.0616 62.0347 22.3824C61.7726 22.7039 61.4189 22.974 60.9779 23.1949C60.5353 23.4158 60.0037 23.5271 59.3789 23.5271C58.9453 23.5271 58.581 23.4575 58.2878 23.3209C57.9947 23.1842 57.7725 22.9977 57.619 22.7661C57.4663 22.5321 57.3895 22.2646 57.3895 21.9594C57.3895 21.6926 57.4475 21.4594 57.5659 21.2606C57.6843 21.0618 57.8534 20.8867 58.0739 20.7328C58.2944 20.5798 58.5655 20.4465 58.8848 20.3311C59.2131 20.2255 59.5896 20.1265 60.0159 20.039C60.4422 19.9514 60.9526 19.8582 61.548 19.7575C61.9285 19.6937 62.3565 19.6242 62.8342 19.5472C62.8285 19.7575 62.8212 19.9948 62.8105 20.2665C62.7926 20.7206 62.7101 21.1223 62.5647 21.475L62.5664 21.4766V21.4774Z" fill="white"></path> <path d="M72.8143 23.287C72.2065 23.2335 71.7623 22.9768 71.4864 22.5161C71.3395 22.2775 71.2618 21.9714 71.2486 21.5946C71.2379 21.2186 71.2321 20.7817 71.2321 20.2823V8.94043H68.4583V13.0864H66.1924V15.2634H68.4583V20.4444C68.4583 21.1511 68.4658 21.7838 68.4823 22.3441C68.4971 22.9036 68.6482 23.4524 68.934 23.9905C69.2577 24.5812 69.7317 25.0124 70.356 25.2863C70.9802 25.5578 71.6863 25.7043 72.4757 25.7232C73.266 25.7413 74.0728 25.6755 74.8961 25.5216V23.1965C74.119 23.3117 73.4246 23.343 72.8168 23.2878H72.8151L72.8143 23.287Z" fill="white"></path> <path d="M89.8142 15.5665V25.4153H92.6399V12.6136C92.6399 12.1868 92.7706 11.8418 93.032 11.5778C93.2934 11.3154 93.6938 11.1821 94.2333 11.1821H96.3386L96.3403 11.1837V8.94043H94.1169C93.8128 8.94043 93.4551 8.94942 93.0496 8.96986C92.6441 8.98785 92.2311 9.07205 91.8122 9.22166C91.3933 9.37127 91.0046 9.63942 90.6461 10.0277C90.3562 10.3327 90.1585 10.6736 90.0479 11.0456C89.9373 11.4192 89.872 11.7952 89.8477 12.1721C89.8234 12.5498 89.8125 12.894 89.8125 13.2079V13.4033" fill="white"></path> <path d="M89.8202 12.9814H87.9551V15.1574H89.8202" fill="white"></path> <path d="M105.907 13.5072C104.998 12.9508 103.931 12.6709 102.706 12.6709C101.481 12.6709 100.459 12.9467 99.5504 13.4958C98.6413 14.0449 97.9312 14.8084 97.4199 15.7863C96.9078 16.7625 96.6533 17.9016 96.6533 19.1995C96.6533 20.4974 96.9037 21.6013 97.4022 22.5833C97.9022 23.5653 98.6051 24.3337 99.5142 24.8901C100.423 25.4466 101.486 25.7265 102.703 25.7265C103.919 25.7265 104.982 25.449 105.892 24.8959C106.801 24.3427 107.509 23.5743 108.017 22.5939C108.524 21.6136 108.776 20.4802 108.776 19.1987C108.776 17.9172 108.525 16.7969 108.023 15.8149C107.519 14.8345 106.814 14.0645 105.903 13.508L105.907 13.5064L105.907 13.5072ZM105.116 22.0391C104.589 22.7731 103.787 23.1381 102.704 23.1381C101.621 23.1381 100.868 22.7805 100.331 22.0669C99.7936 21.3533 99.5263 20.3967 99.5263 19.1979C99.5263 18.4188 99.639 17.7339 99.8636 17.1422C100.09 16.5506 100.436 16.089 100.906 15.7568C101.374 15.4246 101.974 15.2584 102.704 15.2584C103.77 15.2584 104.569 15.6161 105.102 16.3296C105.635 17.0432 105.902 17.9998 105.902 19.1987C105.902 20.3975 105.639 21.305 105.114 22.0391H105.115H105.116Z" fill="white"></path> <path d="M113.132 8.94043H110.334V25.4153H113.132V8.94043Z" fill="white"></path> <path d="M123.742 13.6501C123.702 13.6191 123.664 13.5864 123.623 13.5571C122.833 12.9892 121.855 12.7069 120.69 12.7069C119.525 12.7069 118.528 12.9908 117.672 13.5571C116.817 14.125 116.157 14.8969 115.693 15.876C115.229 16.8535 114.995 17.9673 114.995 19.2157C114.995 20.4641 115.226 21.5558 115.687 22.539C116.149 23.5198 116.799 24.2974 117.638 24.8686C118.477 25.4398 119.46 25.7261 120.587 25.7261C121.782 25.7261 122.783 25.4406 123.593 24.8686C123.765 24.7462 123.926 24.614 124.081 24.4737V25.3818H126.496V8.94043H123.741V13.6509L123.742 13.6501ZM123.771 21.329C123.563 21.9385 123.234 22.4118 122.784 22.7504C122.334 23.089 121.743 23.2579 121.009 23.2579C120.276 23.2579 119.712 23.0792 119.252 22.721C118.792 22.3628 118.449 21.8781 118.225 21.2645C118.002 20.6509 117.89 19.9688 117.89 19.2149C117.89 18.4609 118.004 17.7894 118.231 17.1766C118.458 16.563 118.809 16.0775 119.284 15.7153C119.761 15.353 120.365 15.1727 121.099 15.1727C121.795 15.1727 122.361 15.3416 122.8 15.6802C123.24 16.0188 123.562 16.4904 123.769 17.0958C123.978 17.7021 124.08 18.4063 124.08 19.2141C124.08 20.0218 123.978 20.717 123.769 21.3274H123.771V21.329Z" fill="white"></path> <path d="M86.2423 14.9726C85.838 14.1568 85.2206 13.5677 84.3843 13.2093C83.5497 12.8501 82.5844 12.6709 81.4876 12.6709C80.0323 12.6709 78.8751 12.9884 78.0192 13.6217C77.1634 14.255 76.5819 15.0945 76.2757 16.1402L78.7894 16.9306C78.9952 16.2973 79.3578 15.8505 79.8747 15.5911C80.3917 15.3318 80.929 15.2025 81.4868 15.2025C82.4088 15.2025 83.0646 15.4054 83.4525 15.8104C83.7751 16.1459 83.9589 16.6409 84.0079 17.2889C83.5105 17.3618 83.0262 17.433 82.5542 17.5009C81.7726 17.6121 81.0499 17.7324 80.3827 17.8625C79.7163 17.9918 79.1348 18.1383 78.6391 18.297C77.9833 18.5179 77.4517 18.8027 77.0401 19.1496C76.6285 19.4965 76.3238 19.9089 76.1254 20.3867C75.9269 20.8629 75.8281 21.3997 75.8281 21.9945C75.8281 22.6737 75.9866 23.2955 76.3018 23.8617C76.6187 24.4271 77.085 24.878 77.7024 25.2175C78.3198 25.5571 79.0744 25.7265 79.9645 25.7265C81.0777 25.7265 82.0046 25.5186 82.7477 25.1022C83.3194 24.783 83.8355 24.3191 84.2961 23.7169V25.3836H86.7078V17.7913C86.7078 17.2562 86.6841 16.762 86.6383 16.3095C86.5926 15.8554 86.4595 15.4111 86.2374 14.975L86.239 14.9734L86.2423 14.9726ZM83.7049 21.4774C83.6142 21.7605 83.437 22.0616 83.1732 22.3824C82.9111 22.7039 82.5575 22.974 82.1165 23.1949C81.6738 23.4158 81.1422 23.5271 80.5174 23.5271C80.0838 23.5271 79.7195 23.4575 79.4264 23.3209C79.1332 23.1842 78.911 22.9977 78.7575 22.7661C78.6048 22.5321 78.528 22.2646 78.528 21.9594C78.528 21.6926 78.586 21.4594 78.7044 21.2606C78.8228 21.0618 78.9919 20.8867 79.2124 20.7328C79.4329 20.5798 79.704 20.4465 80.0233 20.3311C80.3516 20.2255 80.7281 20.1265 81.1544 20.039C81.5807 19.9514 82.0903 19.8582 82.6865 19.7575C83.0671 19.6937 83.495 19.6242 83.9727 19.5472C83.967 19.7575 83.9597 19.9948 83.9491 20.2665C83.9311 20.7206 83.8486 21.1223 83.7032 21.475L83.7049 21.4766V21.4774Z" fill="white"></path> <path d="M96.3425 12.9814H93.5449V15.1574H96.3425V12.9814Z" fill="white"></path> <path d="M74.8933 12.9814H72.0957V15.1574H74.8933V12.9814Z" fill="white"></path> </svg> </div> </a> <div class="footer-v2_brand-bottom"> <div class="footer-v2_social-links"> <a aria-label="linkedin" href="https://www.linkedin.com/company/datafold/" class="footer-v2_social-link w-inline-block"> <div role="none" class="footer-v2_social-embed w-embed"> <svg width="22" height="25" viewBox="0 0 22 25" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M17.2143 3.73535H1.7817C1.07455 3.73535 0.5 4.31794 0.5 5.03312V20.4376C0.5 21.1528 1.07455 21.7354 1.7817 21.7354H17.2143C17.9214 21.7354 18.5 21.1528 18.5 20.4376V5.03312C18.5 4.31794 17.9214 3.73535 17.2143 3.73535ZM5.94018 19.1639H3.27232V10.5737H5.9442V19.1639H5.94018ZM4.60625 9.40053C3.75045 9.40053 3.05938 8.70544 3.05938 7.85365C3.05938 7.00187 3.75045 6.30678 4.60625 6.30678C5.45804 6.30678 6.15312 7.00187 6.15312 7.85365C6.15312 8.70946 5.46205 9.40053 4.60625 9.40053ZM15.9406 19.1639H13.2728V14.9854C13.2728 13.9889 13.2527 12.7072 11.8866 12.7072C10.4964 12.7072 10.2835 13.792 10.2835 14.913V19.1639H7.61563V10.5737H10.175V11.747H10.2112C10.5687 11.072 11.4406 10.3608 12.7384 10.3608C15.4384 10.3608 15.9406 12.1407 15.9406 14.455V19.1639Z" fill="#356FFF"></path> </svg> </div> </a> <a aria-label="twitter" href="https://twitter.com/datafoldcom" target="_blank" class="footer-v2_social-link w-inline-block"> <div role="none" class="footer-v2_social-embed w-embed"> <svg width="25" height="25" viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M3.54389 3.73535L10.4935 13.1119L3.5 20.7354H5.07395L11.1967 14.0609L16.1438 20.7354H21.5L14.1594 10.8314L20.6689 3.73535H19.0949L13.4561 9.88242L8.90011 3.73535H3.54389ZM5.8585 4.90524H8.31916L19.185 19.5653H16.7244L5.8585 4.90524Z" fill="#356FFF"></path> </svg> </div> </a> <a aria-label="github" href="https://github.com/datafold" target="_blank" class="footer-v2_social-link w-inline-block"> <div role="none" class="footer-v2_social-embed w-embed"> <svg width="25" height="25" viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M9.52056 18.2289C9.52056 18.3034 9.4371 18.3629 9.33185 18.3629C9.2121 18.3741 9.12863 18.3145 9.12863 18.2289C9.12863 18.1545 9.2121 18.0949 9.31734 18.0949C9.42621 18.0838 9.52056 18.1433 9.52056 18.2289ZM8.39194 18.0614C8.36653 18.1359 8.43911 18.2215 8.54798 18.2438C8.64234 18.281 8.75121 18.2438 8.77298 18.1694C8.79476 18.0949 8.72581 18.0093 8.61694 17.9758C8.52258 17.9498 8.41734 17.987 8.39194 18.0614ZM9.99597 17.9982C9.89073 18.0242 9.81814 18.0949 9.82903 18.1805C9.83992 18.255 9.93427 18.3034 10.0431 18.2773C10.1484 18.2513 10.221 18.1805 10.2101 18.1061C10.1992 18.0354 10.1012 17.987 9.99597 17.9982ZM12.3839 3.73535C7.3504 3.73535 3.5 7.65465 3.5 12.8171C3.5 16.9448 6.03306 20.477 9.65121 21.7202C10.1157 21.8058 10.279 21.5118 10.279 21.2698C10.279 21.0391 10.2681 19.7661 10.2681 18.9845C10.2681 18.9845 7.72782 19.5428 7.19435 17.8753C7.19435 17.8753 6.78065 16.7922 6.18548 16.5131C6.18548 16.5131 5.35444 15.9287 6.24355 15.9399C6.24355 15.9399 7.14718 16.0143 7.64435 16.9002C8.43911 18.3369 9.77097 17.9237 10.2899 17.6781C10.3734 17.0825 10.6093 16.6694 10.8706 16.4237C8.84194 16.193 6.79516 15.8915 6.79516 12.3109C6.79516 11.2873 7.07097 10.7737 7.65161 10.1186C7.55726 9.8767 7.24879 8.87919 7.74597 7.59137C8.50444 7.34944 10.25 8.59632 10.25 8.59632C10.9758 8.38789 11.756 8.27995 12.529 8.27995C13.302 8.27995 14.0823 8.38789 14.8081 8.59632C14.8081 8.59632 16.5536 7.34572 17.3121 7.59137C17.8093 8.88292 17.5008 9.8767 17.4065 10.1186C17.9871 10.7774 18.3427 11.2911 18.3427 12.3109C18.3427 15.9027 16.2052 16.1893 14.1766 16.4237C14.5105 16.7178 14.7935 17.2761 14.7935 18.1508C14.7935 19.4051 14.7827 20.9572 14.7827 21.2624C14.7827 21.5043 14.9496 21.7983 15.4105 21.7127C19.0395 20.477 21.5 16.9448 21.5 12.8171C21.5 7.65465 17.4173 3.73535 12.3839 3.73535ZM7.02742 16.5726C6.98024 16.6098 6.99113 16.6954 7.05282 16.7662C7.11089 16.8257 7.19435 16.8518 7.24153 16.8034C7.28871 16.7662 7.27782 16.6806 7.21613 16.6098C7.15806 16.5503 7.0746 16.5242 7.02742 16.5726ZM6.63548 16.2711C6.61008 16.3195 6.64637 16.3791 6.71895 16.4163C6.77702 16.4535 6.8496 16.4424 6.875 16.3902C6.9004 16.3419 6.86411 16.2823 6.79153 16.2451C6.71895 16.2228 6.66089 16.2339 6.63548 16.2711ZM7.81129 17.5962C7.75323 17.6446 7.775 17.7562 7.85847 17.8269C7.94194 17.9126 8.04718 17.9237 8.09435 17.8642C8.14153 17.8158 8.11976 17.7041 8.04718 17.6334C7.96734 17.5478 7.85847 17.5366 7.81129 17.5962ZM7.39758 17.049C7.33952 17.0863 7.33952 17.183 7.39758 17.2686C7.45565 17.3542 7.55363 17.3915 7.60081 17.3542C7.65887 17.3059 7.65887 17.2091 7.60081 17.1235C7.55 17.0379 7.45565 17.0007 7.39758 17.049Z" fill="#356FFF"></path> </svg> </div> </a> <a aria-label="youtube" href="https://www.youtube.com/@datafold7706/featured" target="_blank" class="footer-v2_social-link w-inline-block"> <div role="none" class="footer-v2_social-embed w-embed"> <svg width="25" height="25" viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M23.4022 6.9058C23.1404 5.92039 22.3694 5.1443 21.3903 4.88093C19.6157 4.40234 12.4999 4.40234 12.4999 4.40234C12.4999 4.40234 5.38403 4.40234 3.6094 4.88093C2.63036 5.14434 1.85928 5.92039 1.59757 6.9058C1.12207 8.69193 1.12207 12.4185 1.12207 12.4185C1.12207 12.4185 1.12207 16.1451 1.59757 17.9312C1.85928 18.9166 2.63036 19.6604 3.6094 19.9238C5.38403 20.4023 12.4999 20.4023 12.4999 20.4023C12.4999 20.4023 19.6157 20.4023 21.3903 19.9238C22.3694 19.6604 23.1404 18.9166 23.4022 17.9312C23.8777 16.1451 23.8777 12.4185 23.8777 12.4185C23.8777 12.4185 23.8777 8.69193 23.4022 6.9058ZM10.1726 15.802V9.03505L16.12 12.4186L10.1726 15.802Z" fill="#356FFF"></path> </svg> </div> </a> </div> <div class="footer-v2_brand-links-wrapper"> <div class="footer-v2_brand-links"> <a href="/privacy-policy/" class="footer-v2_brand-link">Privacy Policy</a> <div>|</div> <a href="/legal/msa/" class="footer-v2_brand-link">MSA</a> <div>|</div> <a href="/legal/dpa/" class="footer-v2_brand-link">DPA</a> <div>|</div> <a href="/legal/security-addendum/" class="footer-v2_brand-link">Security Addendum</a> </div> <div>© 2026 Datafold</div> </div> <div class="footer-v2_compliance-shields" style="display: flex; gap: 1.5rem; margin-top: 1.25rem;"> <div style="display: flex; flex-direction: column; align-items: center; gap: 0.25rem;"> <img src="/images/compliance/gdpr.svg" alt="GDPR compliant" width="48" height="48" loading="lazy"> <span style="font-size: 0.75rem; color: #ffffffa0;">GDPR</span> </div> <div style="display: flex; flex-direction: column; align-items: center; gap: 0.25rem;"> <img src="/images/compliance/hipaa.svg" alt="HIPAA compliant" width="48" height="48" loading="lazy"> <span style="font-size: 0.75rem; color: #ffffffa0;">HIPAA</span> </div> <div style="display: flex; flex-direction: column; align-items: center; gap: 0.25rem;"> <img src="/images/compliance/soc2.png" alt="SOC 2 compliant" width="48" height="48" loading="lazy"> <span style="font-size: 0.75rem; color: #ffffffa0;">SOC 2</span> </div> </div> </div> </div> <div class="w-layout-grid footer-v2_link-grid"> <div class="footer-v2_link-col"> <div class="text-weight-semibold">Solutions</div> <ul role="list" class="footer-v2_link-list w-list-unstyled"> <li class="footer-v2_link-list-item"> <a href="/data-migration/" class="footer-v2_link-link">Data Platform Migrations</a> </li> <li class="footer-v2_link-list-item"> <a href="/data-knowledge-graph/" class="footer-v2_link-link">AI-Driven Data Development</a> </li> <li class="footer-v2_link-list-item"> <a href="/data-quality-platform/" class="footer-v2_link-link">Data Quality</a> </li> </ul> </div> <div class="footer-v2_link-col"> <div class="text-weight-semibold">Product</div> <ul role="list" class="footer-v2_link-list w-list-unstyled"> <li class="footer-v2_link-list-item"> <a href="/ai-agents/" class="footer-v2_link-link">AI Agents</a> </li> <li class="footer-v2_link-list-item"> <a href="/data-knowledge-graph/" class="footer-v2_link-link">Data Knowledge Graph</a> </li> <li class="footer-v2_link-list-item"> <a href="/data-diff/" class="footer-v2_link-link">Data Diff</a> </li> <li class="footer-v2_link-list-item"> <a href="/data-quality-monitoring/" class="footer-v2_link-link">Anomaly Detection</a> </li> </ul> </div> <div class="footer-v2_link-col"> <div class="text-weight-semibold">Resources</div> <ul role="list" class="footer-v2_link-list w-list-unstyled"> <li class="footer-v2_link-list-item"> <a href="/blog/" class="footer-v2_link-link">Blog</a> </li> <li class="footer-v2_link-list-item"> <a href="/case-studies/" class="footer-v2_link-link">Customers</a> </li> <li class="footer-v2_link-list-item"> <a href="https://docs.datafold.com/welcome" target="_blank" class="footer-v2_link-link">Docs</a> </li> <li class="footer-v2_link-list-item"> <a href="https://security.datafold.com" target="_blank" class="footer-v2_link-link">Trust Center</a> </li> <li class="footer-v2_link-list-item"> <a href="/legal/" class="footer-v2_link-link">Legal</a> </li> </ul> </div> <div class="footer-v2_link-col is-last"> <div class="text-weight-semibold">Company</div> <ul role="list" class="footer-v2_link-list w-list-unstyled"> <li class="footer-v2_link-list-item"> <a href="/about/" class="footer-v2_link-link">About</a> </li> <li class="footer-v2_link-list-item"> <a href="/careers/" class="footer-v2_link-link">Careers</a> </li> <li class="footer-v2_link-list-item"> <a href="/contact-us/" class="footer-v2_link-link">Contact</a> </li> </ul> </div> </div> <div class="footer_links-wrapper"> <div class="w-embed">  </div> <div class="footer_form-wrapper is-footer-v2"> <astro-island uid="Z1dH3A0" prefix="r5" component-url="/_astro/RequestDemoFormWithCalendly.B5VBlXio.js" component-export="RequestDemoFormWithCalendly" renderer-url="/_astro/client.DBhBzy1v.js" props="{&quot;mode&quot;:[0,&quot;inline&quot;]}" ssr client="visible" opts="{&quot;name&quot;:&quot;RequestDemoFormWithCalendly&quot;,&quot;value&quot;:true}" await-children><form id="request-demo-form" class="ant-form ant-form-vertical datafold-custom-form"><div class="ant-form-item"><div class="ant-row ant-form-item-row"><div class="ant-col ant-form-item-control"><div class="ant-form-item-control-input"><div class="ant-form-item-control-input-content"><input name="email" placeholder="Work email" id="request-demo-form_email" aria-required="true" class="ant-input" type="text" value=""/></div></div></div></div></div><div class="datafold-custom-form__section form-section_hidden"><div class="ant-row" style="margin-left:-4px;margin-right:-4px"><div style="padding-left:4px;padding-right:4px" class="ant-col ant-col-12"><div class="ant-form-item"><div class="ant-row ant-form-item-row"><div class="ant-col ant-form-item-control"><div class="ant-form-item-control-input"><div class="ant-form-item-control-input-content"><input name="first-name" placeholder="First Name" id="request-demo-form_first-name" aria-required="true" class="ant-input" type="text" value=""/></div></div></div></div></div></div><div style="padding-left:4px;padding-right:4px" class="ant-col ant-col-12"><div class="ant-form-item"><div class="ant-row ant-form-item-row"><div class="ant-col ant-form-item-control"><div class="ant-form-item-control-input"><div class="ant-form-item-control-input-content"><input name="last-name" placeholder="Last Name" id="request-demo-form_last-name" aria-required="true" class="ant-input" type="text" value=""/></div></div></div></div></div></div></div><div class="ant-form-item"><div class="ant-row ant-form-item-row"><div class="ant-col ant-form-item-control"><div class="ant-form-item-control-input"><div class="ant-form-item-control-input-content"><div class="ant-select ant-select-in-form-item ant-select-single ant-select-show-arrow ant-select-show-search" style="font-family:inherit" name="heard-about-datafold"><div class="ant-select-selector"><span class="ant-select-selection-search"><input type="search" id="request-demo-form_heard-about-datafold" autoComplete="off" class="ant-select-selection-search-input" role="combobox" aria-haspopup="listbox" aria-owns="request-demo-form_heard-about-datafold_list" aria-autocomplete="list" aria-controls="request-demo-form_heard-about-datafold_list" aria-activedescendant="request-demo-form_heard-about-datafold_list_0" value=""/></span><span class="ant-select-selection-placeholder">How did you hear about Datafold?</span></div><span class="ant-select-arrow" style="user-select:none;-webkit-user-select:none" unselectable="on" aria-hidden="true"><span role="img" aria-label="down" class="anticon anticon-down ant-select-suffix"><svg viewBox="64 64 896 896" focusable="false" data-icon="down" width="1em" height="1em" fill="currentColor" aria-hidden="true"><path d="M884 256h-75c-5.1 0-9.9 2.5-12.9 6.6L512 654.2 227.9 262.6c-3-4.1-7.8-6.6-12.9-6.6h-75c-6.5 0-10.3 7.4-6.5 12.7l352.6 486.1c12.8 17.6 39 17.6 51.7 0l352.6-486.1c3.9-5.3.1-12.7-6.4-12.7z"></path></svg></span></span></div></div></div></div></div></div></div><button id="request-demo-form__submit-cta" type="submit" style="width:100%">Request a demo</button><div class="ant-form-item ant-form-item-hidden"><div class="ant-row ant-form-item-row"><div class="ant-col ant-form-item-control"><div class="ant-form-item-control-input"><div class="ant-form-item-control-input-content"><input name="UTM_campaign" id="request-demo-form_UTM_campaign" class="ant-input" type="text" value=""/></div></div></div></div></div><div class="ant-form-item ant-form-item-hidden"><div class="ant-row ant-form-item-row"><div class="ant-col ant-form-item-control"><div class="ant-form-item-control-input"><div class="ant-form-item-control-input-content"><input name="UTM_content" id="request-demo-form_UTM_content" class="ant-input" type="text" value=""/></div></div></div></div></div><div class="ant-form-item ant-form-item-hidden"><div class="ant-row ant-form-item-row"><div class="ant-col ant-form-item-control"><div class="ant-form-item-control-input"><div class="ant-form-item-control-input-content"><input name="UTM_source" id="request-demo-form_UTM_source" class="ant-input" type="text" value=""/></div></div></div></div></div><div class="ant-form-item ant-form-item-hidden"><div class="ant-row ant-form-item-row"><div class="ant-col ant-form-item-control"><div class="ant-form-item-control-input"><div class="ant-form-item-control-input-content"><input name="UTM_medium" id="request-demo-form_UTM_medium" class="ant-input" type="text" value=""/></div></div></div></div></div><div class="ant-form-item ant-form-item-hidden"><div class="ant-row ant-form-item-row"><div class="ant-col ant-form-item-control"><div class="ant-form-item-control-input"><div class="ant-form-item-control-input-content"><input name="UTM_term" id="request-demo-form_UTM_term" class="ant-input" type="text" value=""/></div></div></div></div></div></form><!--astro:end--></astro-island> </div> </div> </div> </div> </div> </div> </footer>  </div>  <!--  Lightweight Webflow component runtime (replaces 937KB datafold-tonik.js)  --> <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        // --- Dropdowns (w-dropdown) ---
+        document.querySelectorAll('.w-dropdown').forEach(function (dd) {
+          var toggle = dd.querySelector('.w-dropdown-toggle');
+          var list = dd.querySelector('.w-dropdown-list');
+          if (!toggle || !list) return;
+          var useHover = dd.getAttribute('data-hover') === 'true';
+          var closeTimer;
+          function open() {
+            clearTimeout(closeTimer);
+            toggle.classList.add('w--open');
+            list.classList.add('w--open');
+            toggle.setAttribute('aria-expanded', 'true');
+          }
+          function close() {
+            toggle.classList.remove('w--open');
+            list.classList.remove('w--open');
+            toggle.setAttribute('aria-expanded', 'false');
+          }
+          if (useHover) {
+            dd.addEventListener('mouseenter', open);
+            dd.addEventListener('mouseleave', function () {
+              closeTimer = setTimeout(close, 80);
+            });
+          }
+          toggle.addEventListener('click', function (e) {
+            e.preventDefault();
+            toggle.classList.contains('w--open') ? close() : open();
+          });
+          // Close on outside click
+          document.addEventListener('click', function (e) {
+            if (!dd.contains(e.target)) close();
+          });
+          // Close on Escape
+          document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') close();
+          });
+        });
+
+        // --- Tabs (w-tabs) ---
+        document.querySelectorAll('.w-tabs').forEach(function (tabContainer) {
+          var links = tabContainer.querySelectorAll('.w-tab-link');
+          var panes = tabContainer.querySelectorAll('.w-tab-pane');
+          function activate(tabName) {
+            links.forEach(function (l) {
+              l.classList.toggle('w--current', l.getAttribute('data-w-tab') === tabName);
+            });
+            panes.forEach(function (p) {
+              p.classList.toggle('w--tab-active', p.getAttribute('data-w-tab') === tabName);
+            });
+            tabContainer.setAttribute('data-current', tabName);
+          }
+          links.forEach(function (link) {
+            link.addEventListener('click', function (e) {
+              e.preventDefault();
+              activate(link.getAttribute('data-w-tab'));
+            });
+          });
+          // Set initial state
+          var initial = tabContainer.getAttribute('data-current');
+          if (initial) activate(initial);
+        });
+
+        // --- Mobile nav (w-nav) ---
+        document.querySelectorAll('.w-nav-button').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var isOpen = btn.classList.toggle('w--open');
+            var nav = btn.closest('.w-nav');
+            var menu = nav ? nav.querySelector('.w-nav-menu') : null;
+            if (menu) {
+              if (isOpen) {
+                menu.setAttribute('data-nav-menu-open', '');
+              } else {
+                menu.removeAttribute('data-nav-menu-open');
+              }
+            }
+          });
+        });
+
+        // --- Custom checkboxes (w-checkbox) — use delegation for Finsweet compatibility ---
+        document.addEventListener('click', function (e) {
+          var el = e.target.closest('.w-checkbox-input--inputType-custom');
+          if (!el) return;
+          // If inside a <label>, the browser toggles the input natively —
+          // only handle the case where there is no wrapping label.
+          if (el.closest('label')) return;
+          var input = el.parentElement.querySelector('input[type="checkbox"]');
+          if (!input) return;
+          input.checked = !input.checked;
+          el.classList.toggle('w--redirected-checked', input.checked);
+          input.dispatchEvent(new Event('change', { bubbles: true }));
+        });
+        document.addEventListener('change', function (e) {
+          if (e.target.type !== 'checkbox') return;
+          var wrapper = e.target.closest('.w-checkbox');
+          if (!wrapper) return;
+          var el = wrapper.querySelector('.w-checkbox-input--inputType-custom');
+          if (el) el.classList.toggle('w--redirected-checked', e.target.checked);
+        });
+      });
+    </script> <!--  Unified navigation script: scroll styling + mobile menu --> <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        // --- Define all required elements ---
+        const navbarContainer = document.querySelector('.navbar_container');
+        const navbarComponent = document.querySelector('.navbar_component');
+        const banner = document.querySelector('.navbar_banner');
+        const themeElement = document.querySelector('[theme]');
+        const navButton = document.querySelector('.w-nav-button');
+        const navBrand = document.querySelector('.w-nav-brand');
+        const menuButton = document.querySelector('.nav1_menu-button');
+        // --- SCRIPT 1: Handle navbar styling on scroll ---
+        function updateNavbarOnScroll() {
+          const scrolled = window.scrollY >= 32;
+          // Only run if the main navbar container exists
+          if (navbarContainer) {
+            navbarContainer.style.width = scrolled ? '100vw' : '100%';
+            navbarContainer.style.top = scrolled ? '0' : '1.5rem';
+            navbarContainer.style.borderBottomLeftRadius = scrolled ? '0' : '4px';
+            navbarContainer.style.borderBottomRightRadius = scrolled ? '0' : '4px';
+          }
+          // Only run if the navbar component exists
+          if (navbarComponent) {
+            navbarComponent.style.width = scrolled ? '100vw' : '85rem';
+          }
+          // Only run if the banner exists
+          if (banner) {
+            banner.style.width = scrolled ? '100vw' : '100%';
+            banner.style.top = scrolled ? '0' : '1.5rem';
+            banner.style.borderTopLeftRadius = scrolled ? '0' : '0';
+            banner.style.borderTopRightRadius = scrolled ? '0' : '0';
+          }
+          // Only run if the theme element exists
+          if (themeElement) {
+            const initialTheme = themeElement.getAttribute('data-initial-theme') || 'transparent';
+            themeElement.setAttribute('theme', scrolled ? 'white' : initialTheme);
+          }
+        }
+        // Store the initial theme to revert back to it
+        if (themeElement) {
+          themeElement.setAttribute('data-initial-theme', themeElement.getAttribute('theme'));
+        }
+        // Add scroll listener and run once on page load
+        window.addEventListener('scroll', updateNavbarOnScroll);
+        updateNavbarOnScroll();
+        // --- SCRIPT 2: Handle mobile navigation menu styling ---
+        if (navButton && navBrand && navbarContainer && menuButton) {
+          navButton.addEventListener('click', function () {
+            // Use a short timeout to wait for Webflow to add its 'w--open' class
+            setTimeout(function () {
+              const isOpen = navButton.classList.contains('w--open');
+              const mainNavbar = navbarComponent ? navbarComponent.closest('.w-nav') : null;
+              // Apply styles if the menu is open
+              if (mainNavbar) mainNavbar.style.backgroundColor = isOpen ? 'white' : '';
+              if (navBrand) navBrand.style.color = isOpen ? '#356fff' : '';
+              if (navbarContainer)
+                navbarContainer.style.borderColor = isOpen ? 'rgba(63, 63, 63, 0.16)' : '';
+              if (menuButton) {
+                menuButton.style.color = isOpen ? 'black' : '';
+                menuButton.style.borderColor = isOpen ? 'rgba(63, 63, 63, 0.16)' : '';
+              }
+            }, 10);
+          });
+        }
+      });
+    </script> <!--  Datafold pixel smart tracker  --> <img width="1" height="1" src="https://app.datafold.com/status_check?x=dbg-img" referrerpolicy="unsafe-url" alt="" style="
+            position: fixed;
+            top: 0px;
+            left: 0px;"> <!--  End DPST  --> <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        // Accordion
+        document.querySelectorAll('.accordion-item__title').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var item = this.getAttribute('data-accordion-item');
+            document.querySelectorAll('.accordion-info, .accordion-item').forEach(function (el) {
+              el.classList.remove('active');
+            });
+            this.parentElement.classList.add('active');
+            var target = document.querySelector('div[data-accordion="' + item + '"]');
+            if (target) target.classList.add('active');
+          });
+        });
+
+        // Popup open/close handlers
+        function handlePopupOpen() {
+          document.body.style.overflow = 'hidden';
+          document.body.style.height = '100vh';
+          var formWrapper = document.querySelector('.form-wrapper');
+          if (formWrapper) formWrapper.style.overflow = 'auto';
+        }
+        function handlePopupOpenAndPlayVideo() {
+          handlePopupOpen();
+          var video = document.getElementById('demo-video-element');
+          if (video) video.play();
+        }
+        function handlePopupClose() {
+          if (document.body.style.overflow === 'hidden') {
+            document.body.style.height = 'unset';
+            document.body.style.overflow = 'auto';
+          }
+          var video = document.getElementById('demo-video-element');
+          if (video) video.pause();
+        }
+
+        // Bind open handlers
+        [
+          'open-popup-form',
+          'open-popup-form-nav',
+          'open-popup-meeting',
+          'open-popup-see-demo',
+        ].forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el) el.addEventListener('click', handlePopupOpen);
+        });
+        var openVideoBtn = document.getElementById('open-video');
+        if (openVideoBtn) openVideoBtn.addEventListener('click', handlePopupOpenAndPlayVideo);
+        document.querySelectorAll('.open-popup-see-demo').forEach(function (el) {
+          el.addEventListener('click', handlePopupOpenAndPlayVideo);
+        });
+
+        // Bind close handlers
+        document
+          .querySelectorAll(
+            '.popup-close, .meeting-calendly-popup-close, .ad_popup_component .popup_close-wrapper',
+          )
+          .forEach(function (el) {
+            el.addEventListener('click', handlePopupClose);
+          });
+
+        // Request a Demo CTA buttons → open demo popup
+        var demoWrapper = document.getElementById('demo_popup-component_wrapper');
+        if (demoWrapper) {
+          // Open: any element whose id starts with "request-demo-cta"
+          document.querySelectorAll('[id^="request-demo-cta"]').forEach(function (btn) {
+            btn.addEventListener('click', function (e) {
+              e.preventDefault();
+              demoWrapper.style.display = 'flex';
+              handlePopupOpen();
+            });
+          });
+          // Close button inside the demo popup
+          var demoCloseBtn = demoWrapper.querySelector('.demo_popup-close_icon-wrapper');
+          if (demoCloseBtn) {
+            demoCloseBtn.addEventListener('click', function () {
+              demoWrapper.style.display = 'none';
+              handlePopupClose();
+            });
+          }
+          // Close on custom form submit event
+          demoWrapper.addEventListener('customDemoFormSubmit', function (e) {
+            e.currentTarget.style.display = 'none';
+            handlePopupClose();
+          });
+        }
+
+        // Close any open popup/modal on Escape
+        document.addEventListener('keydown', function (e) {
+          if (e.key !== 'Escape') return;
+          // Demo popup
+          if (demoWrapper && demoWrapper.style.display !== 'none') {
+            demoWrapper.style.display = 'none';
+            handlePopupClose();
+            return;
+          }
+          // Generic popups (form, meeting, video)
+          document
+            .querySelectorAll('.popup-component, .meeting-calendly-popup')
+            .forEach(function (popup) {
+              if (popup.offsetParent !== null) {
+                popup.style.display = 'none';
+                handlePopupClose();
+              }
+            });
+        });
+
+        // Meeting code height
+        var meetingCode = document.getElementById('meeting-code');
+        if (meetingCode) meetingCode.style.height = 'calc(100% - 120px)';
+      });
+    </script> <!--  Github stars button — loaded only on pages that need it via extraHead  --> <!--  Ad popups (vanilla JS, no jQuery/js-cookie dependency) --> <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        var POPUP_DELAY_MS = 20000;
+        var DAILY_COOKIE_DAYS = 1;
+        var WEEKLY_COOKIE_DAYS = 7;
+
+        function getCookie(name) {
+          var match = document.cookie.match(new RegExp('(^| )' + name + '=([^;]+)'));
+          return match ? match[2] : null;
+        }
+        function setCookie(name, value, days) {
+          var expires = new Date(Date.now() + days * 864e5).toUTCString();
+          document.cookie =
+            name + '=' + value + ';expires=' + expires + ';path=/;SameSite=Strict;Secure';
+        }
+        function isIncluded(pathnames, pathname) {
+          return pathnames.some(function (p) {
+            return pathname.includes(p);
+          });
+        }
+
+        var currentPath = window.location.pathname;
+
+        var commonExcludedPages = [
+          '/pricing',
+          '/careers',
+          '/demo',
+          '/resources',
+          '/guides',
+          '/data-quality-guide',
+          '/calculator',
+          '/data-migration-guide',
+          '/readiness-quiz',
+        ];
+
+        if (isIncluded(commonExcludedPages, currentPath) || getCookie('alert')) {
+          return;
+        }
+
+        var popupConfigs = [
+          {
+            id: 'datafold-main-popup',
+            excludedPages: [
+              '/blog',
+              '/cloud-demo-days',
+              '/virtual-hands-on-lab',
+              '/data-quality-meetup',
+            ],
+            includedPages: null,
+          },
+          {
+            id: 'datafold-blog-popup',
+            excludedPages: null,
+            includedPages: ['/blog'],
+          },
+          {
+            id: 'datafold-events-popup',
+            excludedPages: null,
+            includedPages: ['/cloud-demo-days', '/virtual-hands-on-lab', '/data-quality-meetup'],
+          },
+        ];
+
+        var relevantPopupIds = popupConfigs
+          .filter(function (config) {
+            return (
+              !getCookie(config.id + '-alert') &&
+              !(config.excludedPages && isIncluded(config.excludedPages, currentPath)) &&
+              !(config.includedPages && !isIncluded(config.includedPages, currentPath))
+            );
+          })
+          .sort(function (config) {
+            return config.includedPages && isIncluded(config.includedPages, currentPath) ? -1 : 1;
+          })
+          .map(function (config) {
+            return config.id;
+          });
+
+        if (relevantPopupIds.length) {
+          setTimeout(function () {
+            var popupElement = document.getElementById(relevantPopupIds[0]);
+            if (popupElement) {
+              popupElement.style.setProperty('display', 'flex');
+              document.body.style.setProperty('overflow', 'hidden');
+              setCookie('alert', 'true', DAILY_COOKIE_DAYS);
+              setCookie(popupElement.id + '-alert', 'true', WEEKLY_COOKIE_DAYS);
+            }
+          }, POPUP_DELAY_MS);
+        }
+      });
+    </script> <!--  End ad popups --> <script type="text/javascript">
+      _linkedin_partner_id = '3380484';
+      window._linkedin_data_partner_ids = window._linkedin_data_partner_ids || [];
+      window._linkedin_data_partner_ids.push(_linkedin_partner_id);
+    </script> <script type="text/javascript">
+      (function (l) {
+        if (!l) {
+          window.lintrk = function (a, b) {
+            window.lintrk.q.push([a, b]);
+          };
+          window.lintrk.q = [];
+        }
+        var s = document.getElementsByTagName('script')[0];
+        var b = document.createElement('script');
+        b.type = 'text/javascript';
+        b.async = true;
+        b.src = 'https://snap.licdn.com/li.lms-analytics/insight.min.js';
+        s.parentNode.insertBefore(b, s);
+      })(window.lintrk);
+    </script> <noscript> <img height="1" width="1" style="display:none;" alt="" src="https://px.ads.linkedin.com/collect/?pid=3380484&fmt=gif"> </noscript> </body></html>

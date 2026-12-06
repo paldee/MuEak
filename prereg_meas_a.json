@@ -1,0 +1,211 @@
+{
+ "status": "FROZEN 2026-11-19 (threshold_lock_commit 9867470; Fable review reviews/FABLE_E2A_MEASA_REVIEW_2026-11-19.md; owner approved CPU runs after freeze; run needs the owner's approval file)",
+ "experiment": "MEAS-A (claim (a), PLAN_A section 2)",
+ "doc": "PREREG_MEAS_A_DRAFT.md (human text; its sha256 is recorded at the freeze under doc_sha256)",
+ "owner_approval": "none yet (frozen 2026-11-19); owner creates dcert/results/a/meas/APPROVED_meas_a (empty file) only after review and freeze",
+ "approval_file": "lines/SCHEMA-DRIFT/dcert/results/a/meas/APPROVED_meas_a",
+ "holdout_exclusion": "no pair involves off_8a2ab9ba (H); the runner never names it",
+ "pairs": "m2->m1, h0->a, a->b, b->c (PREREG_MEAS_A_DRAFT.md section 2)",
+ "budget": {
+  "cpu_wall_cap_s": 3600,
+  "lock": "nice -n 15 flock /home/user/flyproj/.orchestra/cpucompute.lock (scripts/run_meas_a.sh; binary needs DCERT_MEAS_LOCKED=1)",
+  "never": "gpu.lock, cpu.lock",
+  "rule": "owner: a job above 3 hours needs asking",
+  "estimate": "5-15 min, single process"
+ },
+ "exit_codes": {
+  "0": "done",
+  "2": "usage / error",
+  "3": "partial or incomplete",
+  "4": "no approval file",
+  "5": "not FROZEN, params / code / data mismatch",
+  "6": "projected over budget",
+  "42": "cap reached"
+ },
+ "commands": {
+  "hashes": "python3 scripts/a_build_prereg.py meas [--status '<text>']",
+  "run": "scripts/run_meas_a.sh",
+  "score": "dcert-meas score --results results/a/meas"
+ },
+ "adjudication": {
+  "file": "results/a/meas/adjudication_meas_a.json",
+  "format": {
+   "labels": {
+    "cNNNN": "<kind>"
+   }
+  },
+  "blind_file": "results/a/meas/blind_sample_meas_a.json",
+  "key_file": "results/a/meas/sample_key_meas_a.json",
+  "sample": "50 smallest-hash cells per kind pooled over pairs",
+  "rule": "overall agreement >= 0.80 and no kind with >= 10% share and >= 25 sampled below 0.70",
+  "adjudicator": "a non-Claude model (Gemini via agy or an OpenCode model); receives blind_file only; written rule = taxonomy + order inside the blind file; sample written once by the runner when the fourth pair is done, never overwritten, refused if an adjudication file already exists"
+ },
+ "lines": {
+  "validity": "a pair is valid with rev and last_updated_t present in both files and >= 100000 unedited joined records; else INVALID-PAIR",
+  "statistics_fields": "scans_n, unique_scans_n: reported per field, excluded from positivity, totals, M2, N1 and the sample",
+  "M1": "<= 1 of 4 positive pairs (valid pair; CP lower bound of a non-statistics field's U1 share >= 0.001) = anecdote; 2 = sporadic; >= 3 = recurrent",
+  "M2": "pooled over positive pairs U2 >= 200 cells and U2/U1 >= 0.20 and >= 200 U2 cells in a positive pair other than a->b, else strong form dropped (the changes were declared by rev / last_updated_t)",
+  "M3": "detector adjudication",
+  "N1": "null fill >= 90% of U1 cells narrows the claim"
+ },
+ "params": {
+  "adj_kind_min_agreement": 0.7,
+  "adj_kind_min_sampled": 25,
+  "adj_kind_min_share": 0.1,
+  "adj_min_agreement": 0.8,
+  "anecdote_max_pairs": 1,
+  "audit_cfg": {
+   "edit_clock": [
+    "last_modified_t"
+   ],
+   "examples_per_cell": 5,
+   "int_as_category": [
+    "nova_group"
+   ],
+   "key": "code",
+   "other_clocks": [
+    "rev",
+    "last_updated_t"
+   ],
+   "skip": [
+    "last_modified_by",
+    "_bucket",
+    "_grp"
+   ],
+   "stat_fields": [
+    "scans_n",
+    "unique_scans_n"
+   ]
+  },
+  "cap_secs": 3600,
+  "ci": "Clopper-Pearson 95%, two-sided",
+  "discovery_pair": "a->b",
+  "frequent_pairs": 3,
+  "min_unedited_records": 100000,
+  "null_fill_narrow": 0.9,
+  "pairs": [
+   [
+    "m2->m1",
+    "off_1c2d438c.parquet",
+    "off_eac88dec.parquet",
+    "2026-06-25",
+    "2026-07-26"
+   ],
+   [
+    "h0->a",
+    "off_3dc10b54.parquet",
+    "off_d8315cc6.parquet",
+    "2026-09-23",
+    "2026-10-21"
+   ],
+   [
+    "a->b",
+    "off_d8315cc6.parquet",
+    "off_09cc7403.parquet",
+    "2026-10-21",
+    "2026-11-17"
+   ],
+   [
+    "b->c",
+    "off_09cc7403.parquet",
+    "off_3f4070df.parquet",
+    "2026-11-17",
+    "2026-11-18"
+   ]
+  ],
+  "positive_lower_bound": 0.001,
+  "required_clocks": [
+   "rev",
+   "last_updated_t"
+  ],
+  "sample_per_kind": 50,
+  "u2_min_cells": 200,
+  "u2_min_ratio": 0.2
+ },
+ "code_sha256": {
+  "Cargo.lock": "84369ed7d6eb106f8432411115cbb1daf53e0dd9b53aca3cb9b9f4e4f5b6a33d",
+  "Cargo.toml": "1b3b3559da7ec6581d0a6a2c6d6f9717bd269873b1df9e994972d49453e9a181",
+  "crates/dc-cli/Cargo.toml": "6744c602dba4de868c82cc7e11b5229781ea6f1a13ffcf10e8dd7bf3c4463fdf",
+  "crates/dc-cli/src/lib.rs": "62caa76da3cc4ce18c8bc35069c0dd2fa2de25c8b7f6f5acdb9eb489c11595d4",
+  "crates/dc-cli/src/check_a.rs": "02498850112f6abb5a8c14ac26042b04731e893083d1f57dd30fbdaa20e67f04",
+  "crates/dc-cli/src/bench.rs": "fd61fae847a6eb210d4a4969fadc7622eee834a2f9ee82b8b7c84c1806a93e6d",
+  "crates/dc-core/src/lib.rs": "4e30996a01e7fd0cca24db90fe1202a448c8c6b1fcb6d2a0af614f19e2560954",
+  "crates/dc-core/src/transform.rs": "1e012180a2e314fe321d9462d9eb593c1931216d3aa41c11165a7176c93210d2",
+  "crates/dc-core/src/verdict.rs": "24e09c0f19e702f0bb158fe40660edd6011e766a2fa3145c03776aa6714ea88e",
+  "crates/dc-engine/src/lib.rs": "184d7ff2c6fea49384fc8bac1a1c8d3bf1118fff2b396cc978a3f011a12e5359",
+  "crates/dc-engine/src/fit.rs": "99860c70c3dbc06e0b5190a127d9947552910b569ed060f5463f8813275fae09",
+  "crates/dc-engine/src/naive.rs": "cec08f4d6b339527286aa9727b473e05225c15ed3609480453f2eea6961a0a42",
+  "crates/dc-engine/src/pipeline.rs": "be0c49fd671c46e381aacae8e3c97ce7b41b86efbef680db4fa7dd70ec4a744a",
+  "crates/dc-engine/src/replay.rs": "5e43254bcb4cccbbfc42f8eb6bd1fd78b6c0dd975865735c8313cf087073088e",
+  "crates/dc-engine/src/stats.rs": "316650c02c4889552b04b7f4d367f9a82c806cd87de74e79f3dc5367bb726597",
+  "crates/dc-engine/src/dcert_a.rs": "210dd0802555c86ce000f376848fa966c8652a05babf0a87bfcd64c253edcb9a",
+  "crates/dc-engine/src/audit.rs": "8c9abc4f2a9298500a0304e6a12c6d718be89efd4179b5d6af8d717060798134",
+  "crates/dc-engine/src/report.rs": "9df63a340fb620f504a6ab25310cb3059cbdf433de0cb07ef6c21235abcf43a3",
+  "crates/dc-io/src/lib.rs": "b513df3f0ca9d1179dc61438873de9b232381a2b1323ee69b32ebd5c1db490e1",
+  "crates/dc-gen/src/lib.rs": "c4655e0e7ff202ea925d0cd1cfe838597a62f2835bb7d48e5c5889314c38ecec",
+  "crates/dc-cli/src/e1/sha256.rs": "ef1bc28884ef55429876132445098ae5d131697b8fd48ac201dfc1e6d94dcd50",
+  "crates/dc-cli/src/e1/score.rs": "3f1b4b86f8aae9865af89ab860021b69f8f08a8b70fac89e26f998b25c60f641",
+  "crates/dc-cli/src/e1/eval.rs": "3e78adaea7bac757036e7d6d8595266a9fe4183d9d46cdf8ebea4595453e2ac8",
+  "crates/dc-cli/src/e1/inject.rs": "99558b99b5c714366dbaaf4004b7d4ba62b00d1c168391403e48bbcf1c3c2c5b",
+  "crates/dc-cli/src/e1/mod.rs": "d0748c41ad6a1991ab8a659b6d228a978e06d656d3e57986a63d7d0596637a73",
+  "crates/dc-cli/src/e1/runner.rs": "16770a28100ea1a8c1725bec3bb9776786fd87e1378d35f59e9eff4248d164ab",
+  "crates/dc-cli/src/e1/synth.rs": "4cbde13f05041b8a84a0291dad033c885ca53615c8d2e65468eb1b68b99971e7",
+  "crates/dc-cli/src/e2a/mod.rs": "aa1fdbe4d09dc6a722b142e7b776addc0aded6353897558197986558987362d0",
+  "crates/dc-cli/src/e2a/arms.rs": "b86044432306d791a4abfb898b8edaf2cfbe02062f59998c46ac90fceb91c220",
+  "crates/dc-cli/src/e2a/episode.rs": "b4d0b7481c4c3018220f9c48b9f9b157c07ca0be1d92288d3ac80212d45a4044",
+  "crates/dc-cli/src/e2a/runner.rs": "329f4c2940d02814d28de9ad0fcd66225866b0429fbb5e3c162e9b8cd8042297",
+  "crates/dc-cli/src/e2a/score.rs": "0b59d8cd3bd515251d562967bdbffadc8b7f8520bfc4d4b0557d7c0f79afb3af",
+  "crates/dc-cli/src/meas/mod.rs": "adec5705d60723dfbe66275818e8132f0251a7cf9a2de1231e194ae0691b43b4",
+  "crates/dc-cli/tests/common/mod.rs": "ae6b84cf4381220ae3c342d14d5e040029c3b8d62688b3f7e86c47f1927f5b46",
+  "crates/dc-engine/tests/dcert_a.rs": "0dbf907bc0e11657f5f36b23263bde2a2a0fd654288df3b8aaa412a88695696a",
+  "scripts/a_prep_off.py": "a06b35efd326c5bab7df52f404d81eecd0998a7c466b384a96bd82180217728f",
+  "crates/dc-cli/src/bin/dcert_meas.rs": "cb95ef67df05f93116643d80079632e9271640f5e0dd0393b7186fac82bde255",
+  "crates/dc-cli/tests/meas_synth.rs": "fba45da1dffb53c7fc913d0334f27721b9ef8c6638550bb30242171294ba973a",
+  "scripts/run_meas_a.sh": "c5cc533c7bd8afb637c02c9613d3657e13f07e0e5d5eee15c7982d993e0c516d"
+ },
+ "data_sha256": {
+  "off_m2": "58929fc30094a1c56e195b4501fc94997904faa4fc35abd3c625cbe265e45574",
+  "off_m1": "f64e13b606ac6f90a5881daf137308da2afc46e9ab1b8d0203acf994294ab90e",
+  "off_h0": "c23e48722bd733e489786173372bb3d192ad5ce21e3658783de8fc9754507e4f",
+  "off_a": "e04dfa6ec041aa8235604a90deaffe1d64b00ffa22fbb39a978f9ee9605a052f",
+  "off_b": "e58f7e7f7de378214937c0c16e36a51255739edb205e65eb66ffba0bc3f3dcaa",
+  "off_c": "acc79d992925120d8d0a1ec8722dade1b0fba33f8a37017fc20ded421f17c311"
+ },
+ "review": "reviews/FABLE_E2A_MEASA_REVIEW_2026-11-19.md: FREEZE-AFTER-FIXES, must-fixes G1-G8 applied (PREREG_MEAS_A_DRAFT.md section 10); review and freeze read manifests only",
+ "labels": [
+  "INCOMPLETE",
+  "INVALID-PAIR",
+  "KILLED-M1-anecdote",
+  "WEAK-FORM-ONLY-M2",
+  "KILLED-M3-detector",
+  "INCOMPLETE-ADJUDICATION",
+  "SUPPORTED-RECURRENT",
+  "SUPPORTED-SPORADIC"
+ ],
+ "reviewer_priors_2026-11-19": {
+  "positive": {
+   "m2->m1": 0.35,
+   "h0->a": 0.25,
+   "a->b": 0.97,
+   "b->c": 0.4
+  },
+  "recurrent": 0.17,
+  "sporadic": 0.4,
+  "anecdote": 0.43,
+  "strong_form_survives_M2_given_2plus_positive": 0.25,
+  "label": {
+   "KILLED-M1-anecdote": 0.43,
+   "WEAK-FORM-ONLY-M2": 0.41,
+   "SUPPORTED-SPORADIC": 0.07,
+   "SUPPORTED-RECURRENT": 0.04,
+   "KILLED-M3_or_INCOMPLETE-ADJUDICATION": 0.03,
+   "INVALID-PAIR": 0.02
+  },
+  "note": "Fable, recorded before any measurement"
+ },
+ "code_sha256_note": "paths relative to lines/SCHEMA-DRIFT/dcert/; scripts/a_build_prereg.py is excluded (it writes this block)",
+ "doc_sha256": "26032a0887898d94c97bedde159ffca488c2c453ff46c0497c658bcf7506b4af",
+ "threshold_lock_commit": "9867470",
+ "params_sha256": "267d5c39457351bcb505f941a37c243b15220fb0662608aa2b6f5dc22a2c3c2a",
+ "params_sha256_note": "sha256 of json.dumps(params, sort_keys=True, separators=(',',':'))"
+}
